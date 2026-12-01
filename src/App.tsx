@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { CookieBanner } from '@/components/ui/CookieBanner';
 import { Cursor } from '@/components/ui/Cursor';
 import { Grain } from '@/components/ui/Grain';
 import { SkipLink } from '@/components/ui/SkipLink';
@@ -25,6 +24,20 @@ if (typeof window !== 'undefined') {
 }
 
 const DetailSheet = lazy(() => import('@/components/shelf/DetailSheet'));
+const CookieBanner = lazy(() => import('@/components/ui/CookieBanner').then((m) => ({ default: m.CookieBanner })));
+
+/** Loads the cookie banner and analytics code after mount, production only, so none of it is in the initial JS. */
+function ConsentLoader() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (import.meta.env.MODE === 'production') setOn(true);
+  }, []);
+  return on ? (
+    <Suspense fallback={null}>
+      <CookieBanner />
+    </Suspense>
+  ) : null;
+}
 
 interface LocationState {
   /** Set when the project detail sheet opens over the page it came from (plan 4.4). */
@@ -91,7 +104,7 @@ export function App() {
       <Footer />
       {isHome && <Ruler />}
       <Toast />
-      <CookieBanner />
+      <ConsentLoader />
       <Grain />
       <Cursor />
       <div id="game-status" className="sr-only" role="status" aria-live="polite" aria-atomic="true">
