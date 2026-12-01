@@ -78,19 +78,6 @@ export interface Project {
   updated: `${number}-${number}-${number}`; // ISO date for sitemap lastmod
 }
 
-export type LevelId = 'spawn' | 'origin' | 'skills' | 'archive' | 'career' | 'contact';
-
-export interface Level {
-  id: LevelId;
-  index: 1 | 2 | 3 | 4 | 5 | 6;
-  anchor: `level-${LevelId}`;
-  name: string;          // "Archive"
-  eyebrow: string;       // "LEVEL 04 / 06 · ARCHIVE"
-  heading: string;       // descriptive H2 (H1 for level 1)
-  urdu: string;          // decorative halftone word (Nastaliq), e.g. "کام"
-  xp: { enter: 40; clear: 60 };
-}
-
 export type SkillDepth = 'core' | 'working' | 'familiar';
 
 export interface SkillNode<Slug extends string = string> {

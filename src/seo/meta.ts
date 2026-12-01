@@ -19,8 +19,6 @@ const ogFile = (slug: string) => ((media[slug]?.hero?.widths.length ?? 0) > 0 ? 
 const OG_ALT = {
   default: 'The hero of the portfolio of Mohammad Hamza, Senior Frontend Engineer: his name and title beside a collage of project prints',
   projects: 'Project archive of Mohammad Hamza: Shopify, Web3, 3D and full-stack work',
-  arcade: 'Reel Pong, a small Pong game on the portfolio of Mohammad Hamza',
-  interview: 'Frontend interview questions on JavaScript, React and Next.js',
 } as const;
 
 const STATIC: Record<string, Omit<RouteMeta, 'canonical' | 'og'> & { path: string | null; og: { type: 'profile' | 'website'; file: string; alt: string } | null }> = {
@@ -41,28 +39,12 @@ const STATIC: Record<string, Omit<RouteMeta, 'canonical' | 'og'> & { path: strin
       `${PROJECTS.length} projects by Mohammad Hamza: Shopify checkouts and storefronts, Web3 dashboards and wallets, Three.js sites, Next.js and ERPNext products, WordPress builds.`,
     robots: 'index, follow',
   },
-  '/arcade': {
-    path: '/arcade',
-    og: { type: 'website', file: 'arcade', alt: OG_ALT.arcade },
-    title: 'Arcade: Reel Pong | Mohammad Hamza',
-    description:
-      'Play Reel Pong, a small paper-and-green Pong game built for this portfolio. First to five wins; touch, mouse and keyboard supported.',
-    robots: 'index, follow',
-  },
-  '/interview-framework': {
-    path: '/interview-framework',
-    og: { type: 'website', file: 'interview', alt: OG_ALT.interview },
-    title: 'Frontend interview questions: React, Next.js, JS | Mohammad Hamza',
-    description:
-      'A searchable set of frontend interview questions and short answers on JavaScript, TypeScript, React, Next.js, Angular and Shopify.',
-    robots: 'index, follow',
-  },
-  '/404': { path: null, og: null, title: 'Lost reel | Mohammad Hamza', description: '', robots: 'noindex' },
+  '/404': { path: null, og: null, title: 'Page not found | Mohammad Hamza', description: '', robots: 'noindex' },
 };
 
-/** Every prerendered route: `/`, `/projects`, one page per project, `/arcade`, `/interview-framework`, `/404`. */
+/** Every prerendered route: `/`, `/projects`, one page per project, `/404`. */
 export function getAllRoutes(): string[] {
-  return ['/', '/projects', ...PROJECTS.map((p) => `/projects/${p.slug}`), '/arcade', '/interview-framework', '/404'];
+  return ['/', '/projects', ...PROJECTS.map((p) => `/projects/${p.slug}`), '/404'];
 }
 
 export function getRouteMeta(pathname: string): RouteMeta {
@@ -85,7 +67,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
       og: { type: 'article', image: `${SITE_URL}/og/projects/${ogFile(project.slug)}`, imageAlt: project.media.alt },
     };
   }
-  return { title: 'Lost reel | Mohammad Hamza', description: '', robots: 'noindex', canonical: null, og: null };
+  return { title: 'Page not found | Mohammad Hamza', description: '', robots: 'noindex', canonical: null, og: null };
 }
 
 export { SITE_NAME };

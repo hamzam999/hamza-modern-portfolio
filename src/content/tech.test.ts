@@ -3,12 +3,10 @@ import icons from './tech-icons.json';
 import { HERO_CONTENT } from './profile';
 import { SKILL_BRANCHES } from './skills';
 import { CONCEPTS, techIcon } from './tech';
-import { TICKER_SKILLS } from '../components/art/Ticker';
 
 const names = [
   ...SKILL_BRANCHES.flatMap((b) => b.nodes.map((n) => n.name)),
   ...HERO_CONTENT.focus,
-  ...TICKER_SKILLS,
 ];
 
 describe('technology icons', () => {

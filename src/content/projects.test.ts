@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { EARLIER_WORK, FEATURED, PROJECTS } from './projects';
 import { SKILL_BRANCHES } from './skills';
 import { EXPERIENCES } from './experience';
-import { LEVELS } from './levels';
 
 const slugs = new Set<string>(PROJECTS.map((p) => p.slug));
 
@@ -51,11 +50,6 @@ describe('project content', () => {
       }
     }
     for (const x of EXPERIENCES) for (const s of x.relatedProjects ?? []) expect(slugs.has(s)).toBe(true);
-  });
-
-  it('has six levels with matching anchors', () => {
-    expect(LEVELS.map((l) => l.anchor)).toEqual(LEVELS.map((l) => `level-${l.id}`));
-    expect(LEVELS.map((l) => l.index)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it('never contains a phone number in src/content', () => {

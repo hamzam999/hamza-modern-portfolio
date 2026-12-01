@@ -4,6 +4,10 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/arcade", "destination": "/", "permanent": true },
+    { "source": "/interview-framework", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/llms.txt", "destination": "/llms.txt" },
     { "source": "/llms-full.txt", "destination": "/llms-full.txt" },

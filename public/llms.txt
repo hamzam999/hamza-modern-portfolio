@@ -6,10 +6,10 @@ This site is his portfolio. Every project below has its own page with a plain-la
 
 ## About
 
-- [Profile and quick facts](https://erhamza.tech/#level-origin): role, experience since 2020, education (Bachelor of Computer Science, CSJM University, Kanpur, 2020), recognition ("Promising Newcomer" at ITH Technologies)
-- [Career path](https://erhamza.tech/#level-career): Frontend & ERP Developer (Freelance) (Jan 2026–present); Frontend & Web3 Engineer at ITH Technologies (Feb 2023–Dec 2025); Shopify Developer / Frontend Developer at House of THL (Mar 2022–Jan 2023); Shopify & WordPress Developer (Founder) (Jan 2020–Jan 2022)
-- [Skills](https://erhamza.tech/#level-skills): Frontend, Architecture, 3D & Animation, Shopify, Web3 & Blockchain, E-commerce & SaaS, ERP, DevOps & Tools, AI & Automation; currently learning backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
-- [Contact](https://erhamza.tech/#level-contact): email erhamza.dev@gmail.com, LinkedIn, GitHub
+- [Profile and quick facts](https://erhamza.tech/#about): role, experience since 2020, education (Bachelor of Computer Science, CSJM University, Kanpur, 2020), recognition ("Promising Newcomer" at ITH Technologies)
+- [Career path](https://erhamza.tech/#experience): Frontend & ERP Developer (Freelance) (Jan 2026–present); Frontend & Web3 Engineer at ITH Technologies (Feb 2023–Dec 2025); Shopify Developer / Frontend Developer at House of THL (Mar 2022–Jan 2023); Shopify & WordPress Developer (Founder) (Jan 2020–Jan 2022)
+- [Skills](https://erhamza.tech/#capabilities): Frontend, Architecture, 3D & Animation, Shopify, Web3 & Blockchain, E-commerce & SaaS, ERP, DevOps & Tools, AI & Automation; currently learning backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
+- [Contact](https://erhamza.tech/#contact): email erhamza.dev@gmail.com, LinkedIn, GitHub
 
 ## Projects: interactive web
 
@@ -51,7 +51,5 @@ This site is his portfolio. Every project below has its own page with a plain-la
 
 - [Full project archive](https://erhamza.tech/projects), including an "Earlier work" list of older client sites and tools (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) that are no longer online
 - [Full text for language models](https://erhamza.tech/llms-full.txt)
-- [Frontend interview questions](https://erhamza.tech/interview-framework)
-- [Arcade](https://erhamza.tech/arcade)
 - [GitHub](https://github.com/hamzam999)
 - [LinkedIn](https://www.linkedin.com/in/er-mohammad-hamza/)

@@ -70,8 +70,6 @@ const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const indexable = (S.getAllRoutes()).filter((r) => getRouteMeta(r).robots !== 'noindex');
 const lastmod = (r) => {
   if (r === '/' || r === '/projects') return S.CONTENT_UPDATED;
-  if (r === '/arcade') return S.ARCADE_UPDATED;
-  if (r === '/interview-framework') return S.INTERVIEW_UPDATED;
   return PROJECTS.find((p) => `/projects/${p.slug}` === r).updated;
 };
 const urls = indexable.map((r) => {
@@ -120,18 +118,16 @@ This site is his portfolio. Every project below has its own page with a plain-la
 
 ## About
 
-- [Profile and quick facts](${SITE_URL}/#level-origin): role, experience since 2020, education (${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.city}, ${PROFILE.education.year}), recognition ("Promising Newcomer" at ITH Technologies)
-- [Career path](${SITE_URL}/#level-career): ${careerLine}
-- [Skills](${SITE_URL}/#level-skills): ${skillTitles}${learningNames ? `; currently learning backend (${learningNames})` : ''}
-- [Contact](${SITE_URL}/#level-contact): email ${PROFILE.email}, LinkedIn, GitHub
+- [Profile and quick facts](${SITE_URL}/#about): role, experience since 2020, education (${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.city}, ${PROFILE.education.year}), recognition ("Promising Newcomer" at ITH Technologies)
+- [Career path](${SITE_URL}/#experience): ${careerLine}
+- [Skills](${SITE_URL}/#capabilities): ${skillTitles}${learningNames ? `; currently learning backend (${learningNames})` : ''}
+- [Contact](${SITE_URL}/#contact): email ${PROFILE.email}, LinkedIn, GitHub
 
 ${sections}
 ## Optional
 
 - [Full project archive](${SITE_URL}/projects), including an "Earlier work" list of older client sites and tools (${EARLIER_WORK.map((e) => e.name).join(', ')}) that are no longer online
 - [Full text for language models](${SITE_URL}/llms-full.txt)
-- [Frontend interview questions](${SITE_URL}/interview-framework)
-- [Arcade](${SITE_URL}/arcade)
 - [GitHub](${PROFILE.links.github})
 - [LinkedIn](${PROFILE.links.linkedin})
 `;

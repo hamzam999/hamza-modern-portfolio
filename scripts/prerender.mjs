@@ -17,10 +17,10 @@ else throw new Error('dist/index.html is already prerendered and no template cop
 const manifest = JSON.parse(readFileSync(join(dist, '.vite', 'manifest.json'), 'utf8'));
 const { render, getAllRoutes, getRouteMeta, getJsonLd } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
-/** Preload exactly the two above-the-fold fonts (plan 3.7). */
+/** Preload exactly one font (Archivo variable) (plan 3.7). */
 const fontFiles = Object.values(manifest)
   .map((e) => e.file)
-  .filter((f) => /inter-tight-latin-600-normal-.*\.woff2$|newsreader-latin-400-normal-.*\.woff2$/.test(f));
+  .filter((f) => /archivo-var-.*\.woff2$/.test(f));
 const preloads = fontFiles.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${f}">`);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

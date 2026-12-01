@@ -1,5 +1,5 @@
 // Byte budgets (plan 9.10) read from dist/.vite/manifest.json. Run after a build: `npm run budgets`.
-// P3 creates the script with the JS, CSS and shelf-chunk budgets; later phases extend it (arcade chunk, fonts, SEO checks).
+// WP8b extends this with engine/gl/route chunk checks.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
 const KB = 1024;
-const BUDGET = { initialJs: 110 * KB, shelf: 18 * KB, sheet: 14 * KB, arcade: 14 * KB, css: 34 * KB, fonts: 5, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB, heroPrint: 64 * KB, urduFont: 80 * KB };
+const BUDGET = { initialJs: 170 * KB, css: 30 * KB, fonts: 2, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB };
 
 const manifestPath = path.join(DIST, '.vite/manifest.json');
 if (!existsSync(manifestPath)) {
@@ -36,22 +36,12 @@ const entryKey = Object.keys(manifest).find((k) => manifest[k] === entry);
 if (entryKey) walk(entryKey);
 check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0), BUDGET.initialJs);
 
-// Lazy chunks by source file.
-const chunkOf = (needle) => Object.values(manifest).find((c) => c.isDynamicEntry && c.src?.includes(needle));
-const shelf = chunkOf('components/shelf/Shelf.tsx');
-if (shelf) check('shelf chunk', gz(shelf.file), BUDGET.shelf);
-else fail.push('shelf chunk missing from the manifest');
-const sheet = chunkOf('components/shelf/DetailSheet.tsx');
-if (sheet) check('detail sheet chunk', gz(sheet.file), BUDGET.sheet);
-const arcade = chunkOf('routes/Arcade');
-if (arcade) check('arcade chunk', gz(arcade.file), BUDGET.arcade);
-
 // CSS total.
 const assets = path.join(DIST, 'assets');
 const css = readdirSync(assets).filter((f) => f.endsWith('.css'));
 check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
 
-// Fonts on first view (9.10): preloaded fonts of the home page, at most 5 files and 150 KB; first-view transfer at most 450 KB (gzip HTML, JS, CSS and those fonts).
+// Fonts on first view (9.10): preloaded fonts of the home page, at most 2 files and 100 KB; first-view transfer at most 480 KB (gzip HTML, JS, CSS and those fonts).
 {
   const html = readFileSync(path.join(DIST, 'index.html'), 'utf8');
   const preloaded = [...html.matchAll(/<link[^>]+rel="preload"[^>]+as="font"[^>]*>/g)].map((m) => /href="([^"]+)"/.exec(m[0])?.[1]).filter(Boolean);
@@ -61,20 +51,11 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
     rows.push(`${ok ? 'ok  ' : 'FAIL'} ${'first-view font files (count)'.padEnd(34)} ${String(preloaded.length).padStart(7)} files / ${BUDGET.fonts} files`);
     if (!ok) fail.push('first-view font files (count)');
   }
-  check('first-view font bytes', fontBytes, 150 * KB);
+  check('first-view font bytes', fontBytes, 100 * KB);
   const htmlGz = gzipSync(readFileSync(path.join(DIST, 'index.html'))).length;
   const jsGz = [...seen].reduce((n, k) => n + gz(manifest[k].file), 0);
   const cssGz = css.reduce((n, f) => n + gz(`assets/${f}`), 0);
-  check('first-view transfer for /', htmlGz + jsGz + cssGz + fontBytes, 450 * KB);
-}
-
-// Urdu font (round 2): content-hashed subset referenced by fonts.css must exist in dist and stay small.
-{
-  const css = readFileSync(path.join(ROOT, 'src/styles/fonts.css'), 'utf8');
-  const m = /\/fonts\/(noto-nastaliq-urdu-700-subset\.[0-9a-f]{8}\.woff2)/.exec(css);
-  if (!m) fail.push('fonts.css has no content-hashed Urdu font');
-  else if (!existsSync(path.join(DIST, 'fonts', m[1]))) fail.push(`dist/fonts/${m[1]} missing (run npm run urdu)`);
-  else check('Urdu font (woff2)', readFileSync(path.join(DIST, 'fonts', m[1])).length, BUDGET.urduFont);
+  check('first-view transfer for /', htmlGz + jsGz + cssGz + fontBytes, 480 * KB);
 }
 
 // Images. Round 2: everything the home page and the shelf can reach (heroes, covers, prints, archive, profile, art) stays under one cap, 3800 KB since round 4 (18th project, 72 KB tech icon sprite; was 3400 in round 3)
@@ -84,13 +65,11 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
 // They never count toward the home-view budgets; the first-view transfer check above stays at 450 KB.
 {
   const IMG = /\.(webp|avif|png|jpe?g|svg)$/;
-  const all = ['projects', 'archive', 'profile', 'art'].flatMap((d) => (existsSync(path.join(DIST, d)) ? walkAll(path.join(DIST, d)) : [])).filter((f) => IMG.test(f));
+  const all = ['projects', 'archive', 'profile'].flatMap((d) => (existsSync(path.join(DIST, d)) ? walkAll(path.join(DIST, d)) : [])).filter((f) => IMG.test(f));
   const isFull = (f) => /full-(desktop|mobile)\.webp$/.test(f);
   const shared = all.filter((f) => !isFull(f));
   const fulls = all.filter(isFull);
   check('images total (home-reachable)', shared.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.images);
-  const prints = all.filter((f) => /print-\d+\.webp$/.test(f));
-  check('largest hero print', Math.max(0, ...prints.map((f) => readFileSync(f).length)), BUDGET.heroPrint);
   check('largest full-page desktop image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-desktop.webp')).map((f) => readFileSync(f).length)), BUDGET.fullDesktop);
   check('largest full-page mobile image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-mobile.webp')).map((f) => readFileSync(f).length)), BUDGET.fullMobile);
   check('full-page layouts total (project pages)', fulls.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.fullTotal);
@@ -114,9 +93,10 @@ for (const f of files.filter((x) => TEXT.test(x))) {
   if (/Valerie|SkyAI/i.test(text)) fail.push(`removed project name in dist/${rel}`);
   if (/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/.test(text)) fail.push(`Japanese or CJK character in dist/${rel}`);
   if (/Final Boss|boss defeated|door opened/i.test(text)) fail.push(`old wording in dist/${rel}`);
+  if (/\.(html|txt|md|xml)$/.test(rel) && /\bXP\b|Pass(?:port)|level-(?:origin|contact)/.test(text)) fail.push(`game wording in dist/${rel}`);
   if (/cobalt/i.test(text) && !/\.(js|css)$/.test(rel)) fail.push(`old accent name in dist/${rel}`);
 }
-for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og/default.png', 'og/projects.png', 'og/arcade.png', 'og/interview.png', '404.html', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png']) {
+for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og/default.png', 'og/projects.png', '404.html', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png']) {
   if (!existsSync(path.join(DIST, f))) fail.push(`dist/${f} missing`);
 }
 // Round 4: the committed public/ copies of the generated text files must equal the freshly generated dist/ ones

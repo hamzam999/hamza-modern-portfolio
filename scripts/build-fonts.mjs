@@ -1,0 +1,39 @@
+// Font subsets (npm run fonts). Outputs are committed source files; the build does not re-run this.
+//   src/assets/fonts/archivo-var.woff2      Archivo variable, wdth 75..125, wght 400..800, Latin subset
+//   src/assets/fonts/martian-mono-400.woff2 Martian Mono 400, digits and the units that travel with them
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import subsetFont from 'subset-font';
+
+const root = resolve(import.meta.dirname, '..');
+const out = resolve(root, 'src/assets/fonts');
+mkdirSync(out, { recursive: true });
+
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)).join('');
+
+const archivoText = range(0x20, 0x7e) + '’‘“”…×é·•' + ' ';
+const monoText = '0123456789.,:+%×/ -msFPSKB' + ' ';
+
+const archivoSrc = readFileSync(resolve(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'));
+const monoSrc = readFileSync(resolve(root, 'node_modules/@fontsource/martian-mono/files/martian-mono-latin-400-normal.woff2'));
+
+let archivo;
+try {
+  archivo = await subsetFont(archivoSrc, archivoText, {
+    targetFormat: 'woff2',
+    variationAxes: { wdth: { min: 75, max: 125 }, wght: { min: 400, max: 800 } },
+  });
+  console.log('fonts: Archivo subset with narrowed axes');
+} catch (e) {
+  console.warn(`fonts: variationAxes rejected (${e.message}); subsetting glyphs only`);
+  archivo = await subsetFont(archivoSrc, archivoText, { targetFormat: 'woff2' });
+}
+const mono = await subsetFont(monoSrc, monoText, { targetFormat: 'woff2' });
+
+writeFileSync(resolve(out, 'archivo-var.woff2'), archivo);
+writeFileSync(resolve(out, 'martian-mono-400.woff2'), mono);
+console.log(`fonts: archivo-var.woff2 ${archivo.length} bytes, martian-mono-400.woff2 ${mono.length} bytes`);
+if (archivo.length > 92000) {
+  console.error('fonts: Archivo subset is over 92,000 bytes');
+  process.exit(1);
+}

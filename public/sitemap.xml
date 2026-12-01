@@ -117,12 +117,4 @@
     <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-desktop.webp</image:loc></image:image>
     <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-mobile.webp</image:loc></image:image>
   </url>
-  <url>
-    <loc>https://erhamza.tech/arcade</loc>
-    <lastmod>2026-11-25</lastmod>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/interview-framework</loc>
-    <lastmod>2026-11-25</lastmod>
-  </url>
 </urlset>

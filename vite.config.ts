@@ -2,12 +2,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
 import { FontaineTransform } from 'fontaine';
 
 /** `vite preview` only: serve prerendered files like a static host (clean URLs, real 404 page). */
 const staticHostPreview: Plugin = {
-  name: 'aq-static-host-preview',
+  name: 'site-static-host-preview',
   configurePreviewServer(server) {
     const dist = path.resolve(__dirname, 'dist');
     server.middlewares.use((req, res, next) => {
@@ -38,7 +37,7 @@ const TEXT_FILES: Record<string, string> = {
  * with the right Content-Type. Source: the committed copies in public/ (written by scripts/gen-seo-files.mjs), then dist/.
  */
 const seoTextFiles: Plugin = {
-  name: 'aq-seo-text-files',
+  name: 'site-seo-text-files',
   configureServer(server) {
     server.middlewares.use(serveSeoText([path.resolve(__dirname, 'public'), path.resolve(__dirname, 'dist')]));
   },
@@ -76,17 +75,16 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    tailwindcss(),
     seoTextFiles,
     staticHostPreview,
     // Metric-adjusted local fallbacks so the web-font swap causes no layout shift (plan 3.7).
     FontaineTransform.vite({
       fallbacks: {
-        'Inter Tight': ['Arial'],
-        Newsreader: ['Georgia'],
+        Archivo: ['Arial'],
+        'Martian Mono': ['Courier New'],
       },
       fallbackName: (name) => `${name} Fallback`,
-      resolvePath: (id) => new URL(`./node_modules/${id.replace(/^\.\//, '')}`, import.meta.url).href,
+      resolvePath: (id) => new URL('./src/assets/fonts/' + id.split('/').pop(), import.meta.url),
     }),
   ],
   resolve: {
@@ -99,7 +97,7 @@ export default defineConfig(({ mode }) => ({
   },
   define: {
     __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
-    // The e2e build (`vite build --mode e2e`) enables window.__aq test hooks (plan 11.1).
+    // The e2e build (`vite build --mode e2e`) enables window.__engine test hooks (plan 11.1).
     'import.meta.env.VITE_TEST_HOOKS': JSON.stringify(mode === 'e2e' ? 'true' : ''),
   },
 }));

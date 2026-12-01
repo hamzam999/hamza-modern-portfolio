@@ -4,7 +4,7 @@ import { PROFILE } from '@/content/profile';
 import { PROJECTS } from '@/content/projects';
 import { SKILL_BRANCHES } from '@/content/skills';
 import type { MediaManifest } from '@/types/content';
-import { ARCADE_UPDATED, CONTENT_UPDATED, INTERVIEW_UPDATED, PROJECTS_UPDATED } from './dates';
+import { CONTENT_UPDATED, PROJECTS_UPDATED } from './dates';
 import { getRouteMeta } from './meta';
 import { SITE_NAME, SITE_URL } from './site';
 
@@ -175,32 +175,11 @@ function projectsIndex(): Json {
   ]);
 }
 
-function plainPage(path: string, updated: string): Json {
-  const m = getRouteMeta(path);
-  return graph([
-    {
-      '@type': 'WebPage',
-      '@id': `${SITE_URL}${path}#page`,
-      url: `${SITE_URL}${path}`,
-      name: m.title,
-      description: m.description,
-      isPartOf: { '@id': ID.website },
-      dateModified: updated,
-    },
-    crumbs([['Home', '/'], [m.title.split(' | ')[0] ?? m.title, path]]),
-    websiteNode(),
-    logoNode(),
-    personStub,
-  ]);
-}
-
 /** JSON-LD document for a route, or null when the route is not indexable (404). */
 export function getJsonLd(route: string): Json | null {
   const path = route.length > 1 ? route.replace(/\/$/, '') : route;
   if (path === '/') return home();
   if (path === '/projects') return projectsIndex();
-  if (path === '/arcade') return plainPage(path, ARCADE_UPDATED);
-  if (path === '/interview-framework') return plainPage(path, INTERVIEW_UPDATED);
   if (path.startsWith('/projects/')) return project(path.slice('/projects/'.length));
   return null;
 }

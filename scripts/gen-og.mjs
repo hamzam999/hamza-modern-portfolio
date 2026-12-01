@@ -5,20 +5,23 @@ import { pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
-import { projectCard, siteCard, halftoneUrdu } from './og/templates.mjs';
+import subsetFont from 'subset-font';
+import { projectCard, siteCard } from './og/templates.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 const S = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
 const { PROJECTS, CATEGORY_LABEL, heroImage } = S;
-const URDU = JSON.parse(readFileSync(join(root, 'scripts/og/urdu-paths.json'), 'utf8'));
 const favicon = readFileSync(join(root, 'public/favicon.svg'));
 const logo = `data:image/svg+xml;base64,${favicon.toString('base64')}`;
 
-const font = (pkg, file) => readFileSync(join(root, 'node_modules/@fontsource', pkg, 'files', file));
+// satori reads TrueType/OpenType, not woff2: pin the Archivo variable file to one instance and convert it.
+const archivo = readFileSync(join(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'));
+const glyphs = Array.from({ length: 0x7e - 0x20 + 1 }, (_, i) => String.fromCodePoint(0x20 + i)).join('') + '’‘“”…×é·•';
+const instance = (wght) => subsetFont(archivo, glyphs, { targetFormat: 'truetype', variationAxes: { wght, wdth: 100 } });
 const fonts = [
-  { name: 'Inter Tight', data: font('inter-tight', 'inter-tight-latin-600-normal.woff'), weight: 600, style: 'normal' },
-  { name: 'Newsreader', data: font('newsreader', 'newsreader-latin-400-normal.woff'), weight: 400, style: 'normal' },
+  { name: 'Archivo', data: await instance(400), weight: 400, style: 'normal' },
+  { name: 'Archivo', data: await instance(700), weight: 700, style: 'normal' },
 ];
 
 const MAX = 300 * 1024;
@@ -34,16 +37,10 @@ async function emit(rel, tree) {
   return png.length;
 }
 
-const urdu = (word) => {
-  if (!URDU[word]) throw new Error(`no shaped outline for ${word}; run npm run urdu`);
-  return halftoneUrdu(URDU[word], 230);
-};
 const sizes = [];
 const site = [
-  ['default.png', { title: 'Mohammad Hamza', line: 'Senior Frontend Engineer', focus: 'React · Next.js · Three.js · Shopify · Web3', urdu: urdu('آغاز'), logo }],
-  ['projects.png', { title: 'Project archive', line: 'Selected work by Mohammad Hamza', focus: 'Shopify · Web3 · 3D · Full-stack', urdu: urdu('کام'), logo }],
-  ['arcade.png', { title: 'Arcade: Reel Pong', line: 'A small Pong game on this portfolio', focus: 'First to five wins', urdu: urdu('کھیل'), logo }],
-  ['interview.png', { title: 'Frontend interview questions', line: 'JavaScript, React and Next.js', focus: 'Short answers, searchable', urdu: urdu('ہنر'), logo }],
+  ['default.png', { title: 'Mohammad Hamza', line: 'Senior Frontend Engineer', focus: 'React · Next.js · Three.js · Shopify · Web3', logo }],
+  ['projects.png', { title: 'Work', line: 'Selected work by Mohammad Hamza', focus: 'Shopify · Web3 · 3D · Full-stack', logo }],
 ];
 for (const [file, props] of site) {
   // `/` uses a real capture of the hero (media-src/og/home-hero.png, made by `npm run og:hero`) so the build needs no browser.
