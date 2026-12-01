@@ -1,4 +1,5 @@
 import type { Profile } from '../types/content';
+import { PROJECTS } from './projects';
 
 /** Profile from resume v6. There is deliberately no phone field anywhere. */
 export const PROFILE = {
@@ -47,10 +48,10 @@ export const HERO_CONTENT = {
 /** Credit-style stats (plan 5.2). Each carries its context so it is never shown bare. */
 export const ABOUT_STATS = [
   { value: '6+', label: 'years of experience', source: 'resume' },
-  { value: '25+', label: 'projects shipped', source: 'previous-site' },
+  { value: String(PROJECTS.length), label: 'projects in the archive', source: 'site' },
   {
     value: '35%',
-    label: 'faster page loads after merging trading tools into one Next.js CRM',
+    label: 'shorter load times after merging trading tools into one Next.js CRM',
     source: 'resume',
   },
   { value: '30–50%', label: 'performance gains from SSR/SSG and code splitting', source: 'resume' },

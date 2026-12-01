@@ -205,16 +205,16 @@ export const PROJECTS = [
       'Frontend developer in a team. Built DEX & CEX trading dashboards with real-time data and wallet integrations; integrated Solana exchanges (Raydium SDK, SPL tokens, RPCs). Developed a multi-signature wallet with secure transaction workflows; worked with Node.js backend services and APIs alongside the frontend.',
     stack: ['React', 'Next.js', 'Ethers.js', 'Wagmi', 'Web3.js', 'Solana RPC', 'Raydium SDK'],
     highlights: [
-      'Proposal, confirm and execute flows',
-      'Wallet tagging and recovery',
-      'Governance dashboards',
+      'Real-time DEX and CEX trading dashboards with wallet integrations',
+      'Solana exchange integrations (Raydium SDK, SPL tokens, RPCs)',
+      'A multi-signature wallet with secure transaction workflows',
     ],
     link: { kind: 'private', reason: 'client-internal' },
     spine: 'ink',
     media: {
       focal: FOCAL,
-      alt: 'Trading dashboard and multi-signature wallet screens (alt text placeholder)',
-      altStatus: 'placeholder',
+      alt: 'Poster for Trading Desk and Multi-sig, a private project: the title in large type on a black background',
+      altStatus: 'final',
     },
     seo: {
       title: 'DEX/CEX dashboards and multi-sig wallet | Mohammad Hamza',
@@ -276,7 +276,7 @@ export const PROJECTS = [
     ],
     link: { kind: 'private', reason: 'client-internal' },
     spine: 'graphite',
-    media: { focal: FOCAL, alt: 'Trading CRM dashboard (alt text placeholder)', altStatus: 'placeholder' },
+    media: { focal: FOCAL, alt: 'Poster for Unified Trading CRM, a private project: the title in large type on a dark grey background', altStatus: 'final' },
     seo: {
       title: 'Angular to Next.js trading CRM | Mohammad Hamza',
       description:
@@ -308,7 +308,7 @@ export const PROJECTS = [
     ],
     link: { kind: 'offline', reason: 'shut-down' },
     spine: 'paper',
-    media: { focal: FOCAL, alt: 'NFT marketplace screen (alt text placeholder)', altStatus: 'placeholder' },
+    media: { focal: FOCAL, alt: 'Poster for NFT Marketplace, a project that has shut down: the title in large type on an off-white background', altStatus: 'final' },
     seo: {
       title: 'NFT marketplace on Base, Sui and Solana | Mohammad Hamza',
       description:
@@ -387,18 +387,18 @@ export const PROJECTS = [
     yearStatus: 'confirmed',
     featured: false,
     synopsis:
-      'A full Shopify store build for Downtowns Fashion, a multi-brand-style fashion store. It is a separate client from HE Fashion.',
-    engagement: 'Client (a different owner from HE Fashion)',
+      'A full Shopify store build for Downtowns Fashion, a multi-brand fashion store.',
+    engagement: 'Client',
     role: 'Full store build on Shopify',
     stack: ['Shopify'],
     link: { kind: 'live', url: 'https://downtownsfashion.com' },
     spine: 'paper',
-    media: { focal: FOCAL, alt: 'Downtowns Fashion (alt text placeholder)', altStatus: 'placeholder' },
+    media: { focal: FOCAL, alt: 'Poster for Downtowns Fashion: the title in large type on an off-white background', altStatus: 'final' },
     seo: {
       title: 'Downtowns Fashion: Shopify store build | Mohammad Hamza',
       description:
-        'Downtowns Fashion: a full Shopify store build for a multi-brand-style fashion store, delivered by Mohammad Hamza as a freelance frontend and Shopify developer.',
-      llmsSummary: 'Full Shopify store build for a multi-brand-style fashion store.',
+        'Downtowns Fashion: a full Shopify store build for a multi-brand fashion store, delivered by Mohammad Hamza as a freelance frontend and Shopify developer.',
+      llmsSummary: 'Full Shopify store build for a multi-brand fashion store.',
       schemaType: 'CreativeWork',
     },
     updated: UPDATED,
@@ -425,7 +425,7 @@ export const PROJECTS = [
     ],
     link: { kind: 'private', reason: 'client' },
     spine: 'graphite',
-    media: { focal: FOCAL, alt: 'ERPNext production tracking app (alt text placeholder)', altStatus: 'placeholder' },
+    media: { focal: FOCAL, alt: 'Poster for ERPNext for Manufacturing, a private client project: the title in large type on a dark grey background', altStatus: 'final' },
     seo: {
       title: 'ERPNext customization for manufacturing | Mohammad Hamza',
       description:
@@ -463,7 +463,7 @@ export const PROJECTS = [
     tools: ['Claude Code'],
     link: { kind: 'private', reason: 'private-repo' },
     spine: 'accent',
-    media: { focal: FOCAL, alt: 'AI agent team control panel (alt text placeholder)', altStatus: 'placeholder' },
+    media: { focal: FOCAL, alt: 'Poster for Agent Workflows, a private project: the title in large type on a green background', altStatus: 'final' },
     seo: {
       title: 'Agent Workflows: AI agents for marketing | Mohammad Hamza',
       description:
@@ -524,7 +524,7 @@ export const PROJECTS = [
     stack: ['PHP 8', 'WordPress', 'object-oriented PHP', 'WordPress REST API'],
     link: { kind: 'repo', url: 'https://github.com/hamzam999/bookEase' },
     spine: 'ink',
-    media: { focal: FOCAL, alt: 'BookEase booking plugin (alt text placeholder)', altStatus: 'placeholder' },
+    media: { focal: FOCAL, alt: 'Poster for BookEase, a WordPress booking plugin: the title in large type on a black background', altStatus: 'final' },
     seo: {
       title: 'BookEase: WordPress booking plugin | Mohammad Hamza',
       description:

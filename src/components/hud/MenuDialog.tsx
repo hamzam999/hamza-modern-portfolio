@@ -67,11 +67,7 @@ export function MenuDialog({ open, onClose, onAfterClose, onNavigate, goLevel, n
             </li>
             <li>
               <Link className="menu__link menu__link--small" to="/arcade" onClick={toPage('/arcade')}>
-                {unlocked ? (
-                  <>Arcade {!arcadeSeen && <span className="menu__new">NEW</span>}</>
-                ) : (
-                  'Arcade · clear Level 3 to unlock'
-                )}
+                Arcade {unlocked && !arcadeSeen && <span className="menu__new">NEW</span>}
               </Link>
             </li>
             <li>

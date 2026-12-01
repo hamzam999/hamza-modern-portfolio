@@ -23,7 +23,7 @@ This site is his portfolio. Every project below has its own page with a plain-la
 - [Nighat Ahmad Official](https://erhamza.tech/projects/nighat-ahmad-official): Fast, mobile-first Shopify Online Store 2.0 storefront on Dawn for a fashion brand
 - [Berbanto Atelier](https://erhamza.tech/projects/berbanto-atelier): Eleven custom features for a Shopify store on the Atelier theme, editable in the theme editor
 - [HE Fashion](https://erhamza.tech/projects/hefashion): Full Shopify store build for a multi-brand fashion store: reviews and popularity notices
-- [Downtowns Fashion](https://erhamza.tech/projects/downtowns-fashion): Full Shopify store build for a multi-brand-style fashion store
+- [Downtowns Fashion](https://erhamza.tech/projects/downtowns-fashion): Full Shopify store build for a multi-brand fashion store
 
 ## Projects: Web3
 

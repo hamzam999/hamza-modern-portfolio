@@ -75,7 +75,7 @@ export function Footer() {
             <h2 className="footer__title">Extras</h2>
             <ul className="footer__list">
               <li>
-                <Link to="/arcade">{unlocked ? (arcadeSeen ? 'Arcade' : 'Arcade · NEW') : 'Arcade · clear Level 3 to unlock'}</Link>
+                <Link to="/arcade">{unlocked && !arcadeSeen ? 'Arcade · NEW' : 'Arcade'}</Link>
               </li>
               <li>
                 <button type="button" className="footer__linkbtn" aria-haspopup="dialog" onClick={() => setPassportOpen(true)}>
