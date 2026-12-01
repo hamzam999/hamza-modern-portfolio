@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { Page } from '@/components/layout/Page';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { PROFILE } from '@/content/profile';
 import { Head } from '@/seo/Head';
@@ -25,16 +26,19 @@ function ConsentLoader() {
 
 /** WP1 stub shell. WP3 replaces it with Header, Footer and the route table. */
 export function App() {
+  const { pathname } = useLocation();
   return (
     <>
       <Head />
       <SkipLink />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<Work />} />
-        <Route path="/projects/:slug" element={<Project />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Page key={pathname}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Work />} />
+          <Route path="/projects/:slug" element={<Project />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Page>
       <footer>
         <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
       </footer>

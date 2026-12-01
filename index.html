@@ -26,6 +26,14 @@
     <!--app-head-->
   </head>
   <body>
+    <div id="gl" aria-hidden="true"></div>
+    <div id="curtain" aria-hidden="true"><div class="curtain__panel"></div><p class="curtain__label"></p></div>
+    <div id="loader" role="status" aria-label="Loading" data-tone="ink">
+      <p class="loader__head"><span class="loader__name">Mohammad Hamza</span> <span class="loader__count" data-loader-count>0 ms</span></p>
+      <ol class="loader__rows" data-waterfall aria-hidden="true"></ol>
+      <div class="loader__axis" data-loader-bar></div>
+    </div>
+    <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
