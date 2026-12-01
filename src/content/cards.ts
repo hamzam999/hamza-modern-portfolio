@@ -1,0 +1,56 @@
+// Slim projection of projects.ts for Home and Work: those routes never import projects.ts, so the full
+// case-study text stays out of their chunks. Image URLs follow the media pipeline naming.
+import manifest from './media-manifest.json';
+import type { MediaManifest, ProjectCategory } from '../types/content';
+import { formatRange, linkLabel, yearRange } from './format';
+import { PROJECTS } from './projects';
+
+const media = manifest as unknown as MediaManifest;
+
+export interface Card {
+  slug: string;
+  title: string;
+  cardTitle: string;
+  /** Display year, dash-free ('2025 to 2026'). */
+  year: string;
+  /** Decimal-year span for the time axis. */
+  range: { start: number; end: number };
+  lane: 'ith' | 'freelance';
+  category: ProjectCategory;
+  oneLiner: string;
+  roleLine: string;
+  stackShort: string[];
+  linkLabel: string;
+  focal: { x: number; y: number };
+  alt: string;
+  hasCapture: boolean;
+  tier: 'full' | 'compact';
+}
+
+export const CARDS: readonly Card[] = PROJECTS.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  cardTitle: p.cardTitle,
+  year: formatRange(p.year ?? ''),
+  range: yearRange(p),
+  lane: p.lane,
+  category: p.category,
+  oneLiner: p.oneLiner,
+  roleLine: p.roleLine,
+  stackShort: p.stack.slice(0, 4),
+  linkLabel: linkLabel(p.link),
+  focal: p.media.focal,
+  alt: p.media.alt,
+  hasCapture: Boolean(media[p.slug]?.hero),
+  tier: p.tier,
+}));
+
+export const FEATURED = ['navig', 'codeslytic-budget', 'lammles', 'studio-solyn', 'unified-trading-crm', 'gesim'] as const;
+export const PROJECT_COUNT = PROJECTS.length;
+
+/** Image URLs for a project: avif and webp at 640w, webp at 1280w. */
+export const heroUrls = (slug: string) => ({
+  avif640: `/projects/${slug}/hero-640.avif`,
+  webp640: `/projects/${slug}/hero-640.webp`,
+  webp1280: `/projects/${slug}/hero-1280.webp`,
+});

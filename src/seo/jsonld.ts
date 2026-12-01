@@ -147,7 +147,7 @@ function project(slug: string): Json | null {
   if (!p) return null;
   return graph([
     projectNode(p),
-    crumbs([['Home', '/'], ['Projects', '/projects'], [p.title, `/projects/${p.slug}`]]),
+    crumbs([['Home', '/'], ['Work', '/projects'], [p.title, `/projects/${p.slug}`]]),
     websiteNode(),
     logoNode(),
     personStub,
@@ -168,7 +168,7 @@ function projectsIndex(): Json {
       hasPart: PROJECTS.map((p) => ({ '@id': workId(p.slug) })),
     },
     ...PROJECTS.map(projectNode),
-    crumbs([['Home', '/'], ['Projects', '/projects']]),
+    crumbs([['Home', '/'], ['Work', '/projects']]),
     websiteNode(),
     logoNode(),
     personStub,

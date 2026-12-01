@@ -1,10 +1,18 @@
 @import './fonts.css';
 @import './tokens.css';
 @import './engine.css';
-
-/* Temporary base; WP3 replaces this file. */
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--c-bg); color: var(--c-fg); font-family: var(--f-body); font-size: var(--t-body); line-height: 1.55; }
-a { color: inherit; }
-::selection { background: var(--c-fg); color: var(--c-bg); }
-:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+@import './base.css';
+@import './layout.css';
+@import './media.css';
+@import './sections/home-hero-trace.css';
+@import './sections/home-capabilities.css';
+@import './sections/home-about.css';
+@import './sections/home-experience.css';
+@import './sections/home-contact.css';
+@import './trace-motion.css';
+@import './work.css';
+@import './case.css';
+@import './loader.css';
+@import './curtain.css';
+@import './notfound.css';
+@import './consent.css';

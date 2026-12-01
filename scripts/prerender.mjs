@@ -15,7 +15,7 @@ else if (existsSync(savedTemplate)) template = readFileSync(savedTemplate, 'utf8
 else throw new Error('dist/index.html is already prerendered and no template copy exists. Run the client build first.');
 
 const manifest = JSON.parse(readFileSync(join(dist, '.vite', 'manifest.json'), 'utf8'));
-if (/ScrollTrigger|lenis|from "ogl"|gsap/.test(readFileSync(join(ssrDir, 'entry-server.js'), 'utf8'))) {
+if (/ScrollTrigger|from "(?:gsap|lenis|ogl)[/"]/.test(readFileSync(join(ssrDir, 'entry-server.js'), 'utf8'))) {
   throw new Error('SSR bundle contains motion code');
 }
 const { render, getAllRoutes, getRouteMeta, getJsonLd } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);

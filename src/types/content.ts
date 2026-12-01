@@ -55,6 +55,10 @@ export interface Project {
   spineTitle: string;                // uppercase on spine, <= 14 characters
   category: ProjectCategory;
   secondaryCategories?: readonly ProjectCategory[];
+  oneLiner: string;                  // one sentence for index rows and cards (03-content, Work index)
+  roleLine: string;                  // short role line for index rows and cards
+  tier: 'full' | 'compact';          // case page template
+  lane: 'ith' | 'freelance';         // employer lane in the trace
   genre: string;                     // short real descriptor (tech or kind of work), paired with the category in the eyebrow and captions
   year: string | null;               // e.g. '2024' or '2025–2026'; null only if genuinely unknown
   yearStatus: 'confirmed' | 'inferred' | 'tbc'; // 'inferred' = derived from resume role dates; UI shows e.g. "2023–2025 (approx.)"

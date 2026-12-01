@@ -1,13 +1,12 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
 import { Page } from '@/components/layout/Page';
 import { SkipLink } from '@/components/ui/SkipLink';
-import { PROFILE } from '@/content/profile';
+import { lifecycle } from '@/lib/lifecycle';
+import { ROUTES } from '@/routes/routes';
 import { Head } from '@/seo/Head';
-import Home from '@/routes/Home';
-import NotFound from '@/routes/NotFound';
-import Project from '@/routes/Project';
-import Work from '@/routes/Work';
 
 const CookieBanner = lazy(() => import('@/components/ui/CookieBanner').then((m) => ({ default: m.CookieBanner })));
 
@@ -24,24 +23,39 @@ function ConsentLoader() {
   ) : null;
 }
 
-/** WP1 stub shell. WP3 replaces it with Header, Footer and the route table. */
+/** Hash-only changes (back and forward between #about and #contact) scroll; Page and the engine are not involved. */
+function useHashScroll() {
+  const { pathname, hash } = useLocation();
+  const last = useRef({ pathname, hash });
+  useEffect(() => {
+    const prev = last.current;
+    last.current = { pathname, hash };
+    if (prev.pathname === pathname && prev.hash !== hash) {
+      if (hash) lifecycle.scrollToHash(hash);
+      else lifecycle.scrollToTop();
+    }
+  }, [pathname, hash]);
+}
+
+/** Shell: head sync, skip link, header, routes (each page wrapped in `Page`), footer finale, consent. */
 export function App() {
   const { pathname } = useLocation();
+  useHashScroll();
   return (
     <>
       <Head />
       <SkipLink />
+      <Header />
       <Page key={pathname}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Work />} />
-          <Route path="/projects/:slug" element={<Project />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            {ROUTES.map(({ path, Component }) => (
+              <Route key={path} path={path} element={<Component />} />
+            ))}
+          </Routes>
+        </Suspense>
       </Page>
-      <footer>
-        <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-      </footer>
+      <Footer />
       <ConsentLoader />
     </>
   );

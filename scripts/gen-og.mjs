@@ -39,12 +39,13 @@ async function emit(rel, tree) {
 
 const sizes = [];
 const site = [
-  ['default.png', { title: 'Mohammad Hamza', line: 'Senior Frontend Engineer', focus: 'React · Next.js · Three.js · Shopify · Web3', logo }],
-  ['projects.png', { title: 'Work', line: 'Selected work by Mohammad Hamza', focus: 'Shopify · Web3 · 3D · Full-stack', logo }],
+  ['default.png', { title: 'Mohammad Hamza', line: 'Senior frontend engineer', focus: '3D websites · Shopify checkouts · React and Next.js apps', logo }],
+  ['projects.png', { title: 'Work', line: `${PROJECTS.length} projects by Mohammad Hamza`, focus: 'Shopify · Web3 · 3D · Full-stack', logo }],
 ];
 for (const [file, props] of site) {
   // `/` uses a real capture of the hero (media-src/og/home-hero.png, made by `npm run og:hero`) so the build needs no browser.
-  if (file === 'default.png' && existsSync(HOME_HERO)) {
+  // The old capture shows the retired design: use the generated card until WP9 re-captures the hero (OG_USE_HERO=1).
+  if (file === 'default.png' && process.env.OG_USE_HERO === '1' && existsSync(HOME_HERO)) {
     let png = await sharp(HOME_HERO).resize(1200, 630, { fit: 'cover', position: 'top' }).png({ compressionLevel: 9, palette: true, quality: 90, effort: 9 }).toBuffer();
     if (png.length > MAX) throw new Error(`home hero og image is ${(png.length / 1024).toFixed(0)} KB (max 300)`);
     writeFileSync(join(dist, 'og', file), png);

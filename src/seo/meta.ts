@@ -1,3 +1,4 @@
+import { HOME_META } from '@/content/site';
 import manifest from '@/content/media-manifest.json';
 import { PROJECTS } from '@/content/projects';
 import type { MediaManifest } from '@/types/content';
@@ -17,8 +18,8 @@ const media = manifest as MediaManifest;
 const ogFile = (slug: string) => ((media[slug]?.hero?.widths.length ?? 0) > 0 ? `${slug}.jpg` : `${slug}.png`);
 
 const OG_ALT = {
-  default: 'The hero of the portfolio of Mohammad Hamza, Senior Frontend Engineer: his name and title beside a collage of project prints',
-  projects: 'Project archive of Mohammad Hamza: Shopify, Web3, 3D and full-stack work',
+  default: 'Mohammad Hamza, senior frontend engineer: portfolio card',
+  projects: 'Work by Mohammad Hamza: Shopify, Web3, 3D and full-stack projects',
 } as const;
 
 const STATIC: Record<string, Omit<RouteMeta, 'canonical' | 'og'> & { path: string | null; og: { type: 'profile' | 'website'; file: string; alt: string } | null }> = {
@@ -26,15 +27,14 @@ const STATIC: Record<string, Omit<RouteMeta, 'canonical' | 'og'> & { path: strin
     path: '/',
     // og/default.png is a 1200x630 capture of the real hero (npm run og:hero), not a generated card.
     og: { type: 'website', file: 'default', alt: OG_ALT.default },
-    title: 'Mohammad Hamza · Senior Frontend Developer (React, Next.js)',
-    description:
-      'Senior frontend engineer in India with 6+ years building React and Next.js apps, Shopify storefronts, Web3 dashboards and Three.js sites. Remote.',
+    title: HOME_META.title,
+    description: HOME_META.description,
     robots: 'index, follow',
   },
   '/projects': {
     path: '/projects',
     og: { type: 'website', file: 'projects', alt: OG_ALT.projects },
-    title: 'Project archive: React, Shopify, Web3 and 3D work | Mohammad Hamza',
+    title: `Work: ${PROJECTS.length} projects by Mohammad Hamza`,
     description:
       `${PROJECTS.length} projects by Mohammad Hamza: Shopify checkouts and storefronts, Web3 dashboards and wallets, Three.js sites, Next.js and ERPNext products, WordPress builds.`,
     robots: 'index, follow',

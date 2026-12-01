@@ -1,0 +1,16 @@
+/* MEDIA: project pictures and typographic covers. */
+picture { display: block; }
+picture img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Cover for projects with no screenshot (private, rights unverified): a poster in type, on ink. */
+.type-cover {
+  container-type: inline-size; position: relative; display: grid; align-content: space-between;
+  width: 100%; padding: calc(var(--u) * 2); overflow: clip;
+}
+.type-cover__title {
+  font-stretch: 125%; font-weight: 800; font-size: clamp(1.25rem, 10cqi, 3.25rem);
+  line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance;
+}
+.type-cover__note { color: var(--c-muted); }
+.type-cover__year { position: absolute; right: calc(var(--u) * 2); bottom: calc(var(--u) * 2); }
+.type-cover__note { align-self: end; }

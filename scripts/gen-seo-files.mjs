@@ -177,7 +177,7 @@ ${countWord(PROJECTS.length)} projects. Results marked "owner-reported" are as s
 
 ${projectSections}
 
-## Earlier work (out of print)
+## Earlier work (no longer online)
 
 ${earlier}
 

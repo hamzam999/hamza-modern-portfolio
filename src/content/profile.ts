@@ -14,8 +14,8 @@ export const PROFILE = {
     site: 'https://erhamza.tech',
   },
   summary: [
-    'Results-driven Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. Proficient in React, Next.js, TypeScript and Shopify, with deep expertise in Shopify Store 2.0, Shopify Functions, Shopify Extensions and custom app development.',
-    'Strong focus on performance optimization (SSR/SSG and code splitting, 30–50% gains), scalable architectures, reusable components, REST/GraphQL API integration, offline-first apps and conversion-driven UI/UX.',
+    'Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. Proficient in React, Next.js, TypeScript and Shopify, with deep expertise in Shopify Store 2.0, Shopify Functions, Shopify Extensions and custom app development.',
+    'Strong focus on performance optimization (SSR/SSG and code splitting, 30 to 50% gains), scalable architectures, reusable components, REST/GraphQL API integration, offline-first apps and conversion-driven UI/UX.',
     'Adapts quickly to new domains (Web3, Shopify, 3D web), with strong problem-solving and self-learning capabilities. Currently learning backend development (Node.js, Express, PostgreSQL).',
   ],
   education: {
@@ -39,10 +39,7 @@ export const SOCIAL_LINKS = {
 
 export const HERO_CONTENT = {
   name: PROFILE.name,
-  tagline: 'Engineering Business Impact.',
-  lead: 'Results-driven Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences.',
   focus: ['React', 'Next.js', 'Three.js / WebGL', 'Shopify', 'Web3'],
-  availability: 'Available for Collaborations',
 } as const;
 
 /** Credit-style stats (plan 5.2). Each carries its context so it is never shown bare. */
@@ -54,7 +51,7 @@ export const ABOUT_STATS = [
     label: 'shorter load times after merging trading tools into one Next.js CRM',
     source: 'resume',
   },
-  { value: '30–50%', label: 'performance gains from SSR/SSG and code splitting', source: 'resume' },
+  { value: '30 to 50%', label: 'performance gains from SSR/SSG and code splitting', source: 'resume' },
   { value: '30%', label: 'more organic traffic from technical SEO at House of THL', source: 'resume' },
 ] as const;
 
