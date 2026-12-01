@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { CookieBanner } from '@/components/ui/CookieBanner';
 import { Cursor } from '@/components/ui/Cursor';
 import { Grain } from '@/components/ui/Grain';
 import { SkipLink } from '@/components/ui/SkipLink';
@@ -90,6 +91,7 @@ export function App() {
       <Footer />
       {isHome && <Ruler />}
       <Toast />
+      <CookieBanner />
       <Grain />
       <Cursor />
       <div id="game-status" className="sr-only" role="status" aria-live="polite" aria-atomic="true">

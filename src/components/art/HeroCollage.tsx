@@ -1,9 +1,9 @@
 import { PROJECTS } from '@/content/projects';
 
 const PRINTS = [
-  { slug: 'gesim', cls: 'a', note: 'Shopify, eSIM storefront' },
-  { slug: 'lammles', cls: 'b', note: 'Checkout, Shopify Functions' },
-  { slug: 'nighat-ahmad-official', cls: 'c', note: 'Official site' },
+  { slug: 'gesim', cls: 'c', note: 'eSIM storefront, blockchain' },
+  { slug: 'lammles', cls: 'a', note: 'Checkout, Shopify Functions' },
+  { slug: 'nighat-ahmad-official', cls: 'b', note: 'Shopify Storefront' },
 ] as const;
 
 /**
@@ -34,15 +34,11 @@ export function HeroCollage() {
           </figure>
         );
       })}
-      <div className="stub">
-        <span className="stub__top">Admit one</span>
-        <span className="stub__no">No. 0001</span>
-        <span className="stub__bot">Level 01 · Spawn</span>
-      </div>
+ 
       <img className="film-reel" src="/art/reel.svg" width={240} height={240} alt="" loading="lazy" decoding="async" />
       <span className="sticker sticker--a">6+ yrs</span>
       <span className="sticker sticker--b">144 FPS</span>
-      <span className="sticker sticker--c">Shopify Functions</span>
+      <span className="sticker sticker--c">Javascript</span>
     </div>
   );
 }

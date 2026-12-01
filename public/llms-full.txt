@@ -191,9 +191,9 @@ Live trading screens for crypto exchanges that show prices as they change, and a
 
 ### Highlights
 
-- Proposal, confirm and execute flows
-- Wallet tagging and recovery
-- Governance dashboards
+- Real-time DEX and CEX trading dashboards with wallet integrations
+- Solana exchange integrations (Raydium SDK, SPL tokens, RPCs)
+- A multi-signature wallet with secure transaction workflows
 
 ## Nighat Ahmad Official
 
@@ -280,13 +280,13 @@ A full Shopify store build for a multi-brand fashion store, including customer r
 - Category: E-commerce and Shopify
 - Status: live
 - Year: 2026
-- Engagement: Client (a different owner from HE Fashion)
+- Engagement: Client
 - Role: Full store build on Shopify
 - Stack: Shopify
 - Link: https://downtownsfashion.com
 - Page: https://erhamza.tech/projects/downtowns-fashion
 
-A full Shopify store build for Downtowns Fashion, a multi-brand-style fashion store. It is a separate client from HE Fashion.
+A full Shopify store build for Downtowns Fashion, a multi-brand fashion store.
 
 ## ERPNext for Manufacturing
 

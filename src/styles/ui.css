@@ -92,6 +92,21 @@ html.js:not(.reduced) .mask-line[data-state='pending'] > .mask-line__in { transf
 .toast__label { font-weight: 500; letter-spacing: 0; }
 @media (max-width: 599px) { .toast { left: var(--gutter); } .toast__chip { border-radius: 14px; } }
 
+/* ---------- Cookie banner (production only) ---------- */
+.consent {
+  position: fixed; z-index: var(--z-toast);
+  inset-inline: max(var(--gutter), env(safe-area-inset-left)); bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  max-width: 440px; padding: var(--space-4) var(--space-5);
+  background: var(--sheet); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-2);
+  box-shadow: 0 8px 24px rgb(20 20 20 / 0.14);
+}
+.app--ruler .consent { bottom: calc(var(--ruler-h) + var(--space-3) + env(safe-area-inset-bottom)); }
+.consent__title { font-size: var(--fs-ui); font-weight: 600; line-height: 1.3; }
+.consent__text { margin-top: var(--space-2); font-size: var(--fs-small); line-height: 1.5; color: var(--muted-strong); }
+.consent__actions { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
+.consent__actions .btn { flex: 1; }
+@media (min-width: 600px) { .consent { inset-inline-end: auto; } }
+
 /* ---------- Level shell (P1-8) ---------- */
 .level {
   position: relative; overflow: hidden; overflow: clip;

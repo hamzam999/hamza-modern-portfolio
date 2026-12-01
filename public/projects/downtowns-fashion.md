@@ -3,12 +3,12 @@
 - Category: E-commerce and Shopify
 - Status: live
 - Year: 2026
-- Engagement: Client (a different owner from HE Fashion)
+- Engagement: Client
 - Role: Full store build on Shopify
 - Stack: Shopify
 - Link: https://downtownsfashion.com
 - Page: https://erhamza.tech/projects/downtowns-fashion
 
-A full Shopify store build for Downtowns Fashion, a multi-brand-style fashion store. It is a separate client from HE Fashion.
+A full Shopify store build for Downtowns Fashion, a multi-brand fashion store.
 
 By Mohammad Hamza: https://erhamza.tech/

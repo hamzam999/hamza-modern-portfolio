@@ -13,8 +13,8 @@ Live trading screens for crypto exchanges that show prices as they change, and a
 
 ## Highlights
 
-- Proposal, confirm and execute flows
-- Wallet tagging and recovery
-- Governance dashboards
+- Real-time DEX and CEX trading dashboards with wallet integrations
+- Solana exchange integrations (Raydium SDK, SPL tokens, RPCs)
+- A multi-signature wallet with secure transaction workflows
 
 By Mohammad Hamza: https://erhamza.tech/

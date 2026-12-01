@@ -76,7 +76,7 @@ function ExpCard({ e }: { e: Experience<string> }) {
       {e.id === 'ith' && <p className="l5__award">“Promising Newcomer” award.</p>}
       {e.id === 'thl' && (
         <p className="l5__rel">
-          <Link to="/#earlier-work">Earlier client stores from this period</Link>
+          <Link to="/#earlier-work">Earlier client work</Link>
         </p>
       )}
       {related.length > 0 && (
