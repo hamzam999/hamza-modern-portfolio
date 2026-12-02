@@ -84,9 +84,16 @@ function zoomIntro(main: HTMLElement, mm: gsap.MatchMedia, undo: Undo[]) {
     const dist = () => innerHeight * (wide ? 1.2 : 0.9);
     // Pose at progress 0: the h1's bottom-left point sits near the bottom of the screen, scaled so the name is cropped like a poster.
     const pose = { s: 4, x: 0, y: 0 };
+    // The inline script (pose.ts) already painted the pose: while the viewport is the same, keep exactly those numbers, so the name never
+    // repaints slightly larger once this code arrives (that would register as a late, bigger LCP candidate).
+    const st0 = document.documentElement.style;
+    const inline = root.contains('zoom-pose') && st0.getPropertyValue('--zs')
+      ? { key: `${stage.clientWidth}x${stage.clientHeight}`, s: parseFloat(st0.getPropertyValue('--zs')), x: parseFloat(st0.getPropertyValue('--zx')), y: parseFloat(st0.getPropertyValue('--zy')) }
+      : null;
     const measure = () => {
       const W = stage.clientWidth;
       const H = stage.clientHeight;
+      if (inline && inline.key === `${W}x${H}`) { pose.s = inline.s; pose.x = inline.x; pose.y = inline.y; return; }
       const w = 7.22 * parseFloat(getComputedStyle(h1).fontSize); // 7.22 em: same constant as src/motion/pose.ts
       const h = h1.offsetHeight;
       const top = 70; // below the header

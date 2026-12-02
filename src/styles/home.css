@@ -34,7 +34,7 @@
 .s1__name .ln { display: block; }
 .s1__name .ln > span { display: block; }
 .s1__name .sr-only { position: absolute; display: block; }
-.s1__name .l2 { background: var(--blue); display: inline-block; padding: 0 0.12em; border-radius: 0.14em; transform: rotate(-1.2deg); margin-top: 0.06em; }
+.s1__name .l2 { margin-left: 0.09em; background: var(--blue); display: inline-block; padding: 0 0.12em; border-radius: 0.14em; transform: rotate(-1.2deg); margin-top: 0.06em; }
 /* Until the inline pose script has run (it runs right after the hero markup, before the first paint in practice) the name is not painted, so
    the first painted frame is already the huge pose and never a flash of the small one. The animation is the safety net if the script never runs. */
 html.motion:not(.pose-ok):not(.anim-off) .s1__name { visibility: hidden; animation: poseshow 0s 1.5s forwards; }
@@ -44,7 +44,7 @@ html.motion:not(.pose-ok):not(.anim-off) .s1__name { visibility: hidden; animati
 html.motion:not(.anim-off):not(.zoom-off):not(.pin-ready) #hero { margin-bottom: 120svh; }
 @media (max-width: 900px) { html.motion:not(.anim-off):not(.zoom-off):not(.pin-ready) #hero { margin-bottom: 90svh; } }
 /* The pose set by the inline script in index.html (before first paint); zoomIntro() removes the class once GSAP owns the h1. */
-html.zoom-pose:not(.anim-off):not(.zoom-off) .s1__name { translate: var(--zx) var(--zy); scale: var(--zs); }
+html.zoom-pose:not(.anim-off):not(.zoom-off) .s1__name { transform: translate(var(--zx), var(--zy)) scale(var(--zs)); }
 .s1__role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 26px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1rem; font-weight: 800; }
 .s1__role b { font-weight: 900; }
 .s1__role span { border: var(--bd) solid var(--ink); border-radius: 99px; padding: 3px 14px; background: var(--mint); letter-spacing: 0.06em; }
@@ -83,6 +83,7 @@ html.zoom-pose:not(.anim-off):not(.zoom-off) .s1__name { translate: var(--zx) va
 .s1__stxt { min-width: 0; max-width: 860px; }
 .s1__srole { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; font-weight: 800; }
 .s1__srole b { font-weight: 900; }
+.s1__slead > ::before { content: attr(data-t); }
 .s1__srole > ::before { content: attr(data-t); } /* painted from data-t: a decorative copy of the real role line, not repeated page text */
 .s1__srole span { border: var(--bd) solid var(--ink); border-radius: 99px; padding: 2px 12px; background: var(--mint); letter-spacing: 0.06em; }
 .s1__slead { margin: 0; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.16; font-weight: 700; letter-spacing: -0.02em; }
@@ -137,10 +138,11 @@ html.motion:not(.anim-off):not(.zoom-off) .s1__name { will-change: transform; }
 .alt__fig { position: relative; flex: 1 1 64px; min-height: 64px; margin-top: 14px; overflow: hidden; border: 2px solid var(--cream); border-radius: 12px; background: #1d1c25; }
 .alt__fig picture { position: absolute; inset: 0; display: block; }
 .alt__fig img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.alt__ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center; font-family: var(--f-num, monospace); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream); }
+.alt__ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); }
 .alt__tag { position: absolute; left: 8px; bottom: 8px; background: var(--cream); color: var(--ink); border-radius: 99px; padding: 2px 10px; font-size: 0.8rem; font-weight: 800; line-height: 1.3; }
 .float__card picture { display: block; width: 100%; height: 100%; }
 .alt mark { background: none; color: var(--hi); font-weight: 800; padding: 0; }
+.bx .alt { display: flex; }
 .bx.open .alt, .bx:focus-visible .alt { transform: none; }
 @media (hover: hover) { .bx:hover .alt { transform: none; } }
 /* No script: no taps, so the detail sits under the face as ordinary text. */

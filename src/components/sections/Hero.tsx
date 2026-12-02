@@ -65,7 +65,7 @@ export function Hero() {
                   <span data-t={HERO.roleLine.place} />
                 </p>
                 <p className="s1__slead">
-                  <Rich text={HERO.lead} />
+                  {HERO.lead.map((part, i) => (typeof part === 'string' ? <span key={i} data-t={part} /> : <mark key={i} data-t={part.mark} />))}
                 </p>
               </div>
               <div className="s1__sact">
