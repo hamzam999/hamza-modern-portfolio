@@ -8,7 +8,7 @@ export function Contact() {
     <section className="sec s6" id="contact" aria-labelledby="contact-title">
       <div className="wrap">
         <p className="kick" data-reveal="up">{c.kicker}</p>
-        <h2 id="contact-title" data-reveal="up">
+        <h2 id="contact-title" data-type>
           {c.title[0]} <br />
           {c.title[1]}
           <mark>{c.titleMark}</mark>

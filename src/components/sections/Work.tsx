@@ -9,7 +9,7 @@ export function Work() {
     <section className="sec s3" id="work" aria-labelledby="work-title">
       <div className="wrap">
         <p className="kick" data-reveal="up">{WORK.kicker}</p>
-        <h2 id="work-title" data-reveal="up"><Rich text={WORK.title} /></h2>
+        <h2 id="work-title" data-lines><Rich text={WORK.title} /></h2>
         <div className="stack">
           {WORK.cards.map((c) => (
             <article key={c.slug} className="card" aria-labelledby={`work-${c.slug}`}>
@@ -25,7 +25,7 @@ export function Work() {
                   <small>{c.unit}</small>
                 </p>
                 <h3 id={`work-${c.slug}`}>{c.title}</h3>
-                <p>{c.text}</p>
+                <p data-words>{c.text}</p>
                 <ul className="tg">
                   {c.tags.map((t) => (
                     <li key={t}>{t}</li>

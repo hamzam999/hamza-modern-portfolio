@@ -9,11 +9,11 @@ export function Hero() {
       <section className="sec s1" id="hero" aria-labelledby="hero-title">
         <div className="wrap">
           <h1 id="hero-title" className="s1__name">
-            <span>{HERO.nameLines[0]}</span>{' '}
-            <span className="l2">{HERO.nameLines[1]}</span>
+            <span data-lines>{HERO.nameLines[0]}</span>{' '}
+            <span className="l2" data-lines>{HERO.nameLines[1]}</span>
             <span className="sr-only">, {HERO.role}</span>
           </h1>
-          <p className="lead">
+          <p className="lead" data-words="intro">
             <Rich text={HERO.lead} /> <em>{HERO.accent}</em>
           </p>
           <ul className="chips" aria-label="Main tools">

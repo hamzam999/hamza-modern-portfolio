@@ -6,6 +6,7 @@ import { SplitText } from 'gsap/SplitText';
 import { CustomEase } from 'gsap/CustomEase';
 import { onPage } from '@/engine';
 import { idle, startIdle } from './idle';
+import { initHome } from './home';
 import { initTransition } from './transition';
 
 export function setupMotion() {
@@ -14,6 +15,7 @@ export function setupMotion() {
   startIdle();
   initTransition();
   startDroppedFrame();
+  onPage(({ intro }) => initHome(intro));
 }
 
 /** 404: the end edge of the dropped-frame bar breathes 2 px from the idle clock. Off under reduced motion. */

@@ -39,7 +39,7 @@ export function Build() {
     <section className="sec s2" id="build" aria-labelledby="build-title">
       <div className="wrap">
         <p className="kick" data-reveal="up">{BUILD.kicker}</p>
-        <h2 id="build-title" data-reveal="up"><Rich text={BUILD.title} /></h2>
+        <h2 id="build-title" data-lines><Rich text={BUILD.title} /></h2>
         <div className="bento">
           {BUILD.cards.map((c) => (
             <Card key={c.id} c={c} />

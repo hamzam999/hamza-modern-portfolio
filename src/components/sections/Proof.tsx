@@ -10,7 +10,7 @@ export function Proof() {
     <section className="sec s5" id="proof" aria-labelledby="proof-title">
       <div className="wrap">
         <p className="kick" data-reveal="up">{PROOF.kicker}</p>
-        <h2 id="proof-title" data-reveal="up"><Rich text={PROOF.title} /></h2>
+        <h2 id="proof-title" data-lines><Rich text={PROOF.title} /></h2>
         <ul className="pf">
           {PROOF.stats.map((s) => (
             <li key={s.text}>

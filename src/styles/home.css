@@ -6,9 +6,10 @@
 :where(.home) :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
 .wrap { max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
 .sec { padding: clamp(80px, 10vw, 160px) 0; position: relative; }
+.sec > .wrap { position: relative; }
 
 .home mark {
-  background: linear-gradient(var(--hi), var(--hi)) 0 90% / 100% 62% no-repeat; color: inherit;
+  background: linear-gradient(var(--hi), var(--hi)) 0 90% / calc(var(--hw, 1) * 100%) 62% no-repeat; color: inherit;
   padding: 0 0.1em; border-radius: 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .kick {
@@ -63,7 +64,7 @@
 .mq__dot { display: inline-block; width: 0.32em; height: 0.32em; margin: 0 0.5em 0.12em; background: var(--hi); transform: rotate(45deg); border-radius: 0.06em; }
 
 /* 2 build: five flip cards (buttons) */
-.s2 { background: var(--blue); }
+.s2 { background: var(--blue); --prev: var(--cream); }
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 56px; }
 .bx {
   grid-column: span 2; border: var(--bd) solid var(--ink); border-radius: var(--r); padding: clamp(22px, 2.4vw, 38px); min-height: 330px;
@@ -92,7 +93,7 @@ html:not(.js) .bx { overflow: visible; }
 html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border-radius: 16px; }
 
 /* 3 work: sticky stack of browser frames */
-.s3 { background: var(--peach); }
+.s3 { background: var(--peach); --prev: var(--blue); }
 .stack { margin-top: 60px; }
 .card {
   position: sticky; top: 88px; display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(20px, 3vw, 50px); align-items: center; background: var(--cream);
@@ -104,7 +105,7 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
 .fr .bar { display: flex; gap: 7px; padding: 10px 14px; border-bottom: var(--bd) solid var(--ink); background: var(--butter); }
 .fr .bar i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
 .fr .vp { aspect-ratio: 16 / 10; overflow: hidden; position: relative; container-type: inline-size; }
-.fr .vp img { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; }
+.fr .vp img { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; will-change: transform; }
 .pr .n { font-size: clamp(72px, 10.5vw, 176px); line-height: 0.82; font-weight: 900; letter-spacing: -0.06em; font-stretch: 112%; }
 .pr .n small { display: block; font-size: 0.15em; letter-spacing: 0.02em; font-weight: 800; margin-top: 12px; text-transform: uppercase; }
 .pr h3 { font-size: clamp(28px, 3vw, 48px); line-height: 1; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; margin: 22px 0 10px; }
@@ -118,7 +119,7 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
 .chipbar .chipbar__all { background: var(--ink); color: var(--cream); }
 
 /* 4 method */
-.s4 { background: var(--mint); }
+.s4 { background: var(--mint); --prev: var(--peach); }
 .mt { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 56px; }
 .m {
   background: var(--cream); border: var(--bd) solid var(--ink); border-radius: var(--r); padding: clamp(26px, 3vw, 48px);
@@ -127,10 +128,20 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
 .m .n { font-size: clamp(70px, 8vw, 128px); font-weight: 900; line-height: 0.78; letter-spacing: -0.06em; }
 .m h3 { font-size: clamp(28px, 2.8vw, 46px); line-height: 1; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 12px; }
 .m p { font-size: clamp(19px, 1.55vw, 26px); line-height: 1.3; font-weight: 500; }
-.m mark { font-weight: 800; padding: 0 0.2em; border-radius: 6px; background: var(--hi); }
+.m b {
+  --k: 1; display: inline-block; position: relative; padding: 0 0.2em; border-radius: 6px; background: var(--hi);
+  font-weight: calc(500 + 300 * var(--k)); color: color-mix(in srgb, var(--ink) calc(var(--k) * 100%), var(--c-muted));
+}
+/* Reserves the bold width so the weight change never reflows the paragraph (the clone is invisible and 0 high). */
+.m b::after { content: attr(data-t) / ''; display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 800; }
+.mt { position: relative; }
+.mt__line { position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(50% - 9px); width: 18px; padding: 0; display: flex; justify-content: center; pointer-events: none; }
+.mt__line { transform-origin: top; }
+.mt__line::before { content: ''; width: 5px; height: 100%; background: var(--ink); border-radius: 3px; }
+.m { position: relative; z-index: 1; }
 
 /* 5 proof */
-.s5 { background: var(--butter); }
+.s5 { background: var(--butter); --prev: var(--mint); }
 .pf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 50px; }
 .pf li { background: var(--cream); border: var(--bd) solid var(--ink); border-radius: var(--r); padding: 30px; }
 .pf b { font-size: clamp(70px, 9.5vw, 160px); line-height: 0.82; font-weight: 900; letter-spacing: -0.06em; font-stretch: 112%; display: block; font-variant-numeric: tabular-nums; }
@@ -140,7 +151,7 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
 .xp b { font-weight: 900; }
 
 /* 6 contact */
-.s6 { background: var(--lilac); min-height: 92svh; display: grid; align-items: center; }
+.s6 { background: var(--lilac); --prev: var(--butter); min-height: 92svh; display: grid; align-items: center; }
 .s6 h2 { font-size: clamp(54px, 11vw, 184px); }
 .mail {
   display: inline-flex; align-items: center; min-height: 56px; margin-top: 32px; background: var(--ink); color: var(--cream); padding: 16px 34px;
@@ -156,9 +167,9 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
 html.motion .btn, html.motion .badge, html.motion .chipbar a, html.motion .bx, html.motion .m, html.motion .pf li, html.motion .xp li,
 html.motion .float, html.motion .mail, html.motion .fr { transition: transform 0.3s, background-color 0.3s, color 0.3s, box-shadow 0.35s; }
 html.motion .alt { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-html.motion .fr .vp img { transition: transform 5s ease-in-out; }
 html.motion .btn i svg { transition: transform 0.3s; }
 html.motion .mq > div { animation: mq 30s linear infinite; }
+.mq.is-js > div { animation: none; }
 @keyframes mq { to { transform: translateX(-50%); } }
 @media (hover: hover) {
   .btn:hover { background: var(--peach); color: var(--ink); }
@@ -181,7 +192,6 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
   html.motion .mail:hover { transform: scale(1.04) rotate(-1deg); }
   html.motion .float:hover { transform: rotate(0) scale(1.08); }
   html.motion .card:hover .fr { transform: translate(-3px, -3px); }
-  html.motion .card:hover .fr .vp img { transform: translateY(calc(-100% + 62.5cqw)); }
 }
 
 @media (max-width: 900px) {
@@ -193,18 +203,43 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
   .float { display: none; }
   .s1 { min-height: 0; padding-top: 120px; }
   .m { grid-template-columns: 1fr; gap: 12px; }
+  .mt__line { left: -14px; width: 8px; }
+  .mt__line::before { width: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .mq > div { animation: none; } }
 
-/* Side dots and the progress bar (home only). Each dot is a 24 px target around a 14 px ring. */
-.prog { position: fixed; top: 0; left: 0; right: 0; height: 5px; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: calc(var(--z-header) + 20); pointer-events: none; }
+/* Side rail (home only): real anchors, a line that fills with scroll progress, the active dot grows and its label
+   slides in beside it (always on from 1200 px, hover or focus below). Each dot is a 24 px target around a 14 px ring. */
+.prog { position: fixed; top: 0; left: 0; right: 0; height: 5px; background: var(--accent); transform-origin: left; opacity: 0; z-index: calc(var(--z-header) + 20); pointer-events: none; }
 .dots { position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: calc(var(--z-header) + 5); display: grid; gap: 6px; }
-.dots a { position: relative; width: 24px; height: 24px; display: grid; place-items: center; }
+.dots__track { position: absolute; z-index: 0; top: 12px; bottom: 12px; left: 50%; width: 4px; margin-left: -2px; background: var(--c-line-strong); border-radius: 2px; overflow: hidden; }
+.dots__fill { position: absolute; inset: 0; background: var(--ink); transform-origin: top; visibility: hidden; }
+.dots a { position: relative; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; }
 .dots a::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: var(--bd) solid var(--ink); background: #fff; box-sizing: border-box; }
-.dots a[aria-current='location']::before { background: var(--ink); transform: scale(1.3); }
-.dots a:hover::after, .dots a:focus-visible::after {
-  content: attr(data-l); position: absolute; right: 32px; top: 50%; transform: translateY(-50%); background: var(--ink); color: #fff;
-  font-size: 0.9rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+.dots a[aria-current='location']::before { background: var(--ink); transform: scale(1.5); }
+.dots a::after {
+  content: attr(data-l); position: absolute; right: 34px; top: 50%; transform: translate(10px, -50%); background: var(--ink); color: #fff;
+  font-size: 0.9rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; pointer-events: none;
 }
+.dots a:hover::after, .dots a:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+@media (min-width: 1200px) { .dots a[aria-current='location']::after { opacity: 1; transform: translate(0, -50%); } }
 html.motion .dots a::before { transition: transform 0.3s, background-color 0.3s; }
+html.motion .dots a::after { transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (max-width: 900px) { .dots { display: none; } }
+
+/* ---- Scroll animations (src/motion/home.ts) ----
+   Hidden starting states live under html.motion:not(.anim-off): no script, reduced motion or a failed init (the
+   script adds .anim-off) all see the final, fully visible page. */
+html.motion:not(.anim-off) [data-lines], html.motion:not(.anim-off) [data-type], html.motion:not(.anim-off) [data-words] { visibility: hidden; }
+html.motion:not(.anim-off) .home h2, html.motion:not(.anim-off) .lead mark { --hw: 0; }
+html.motion:not(.anim-off) .m b { --k: 0; }
+.split-mask { padding: 0.08em 0 0.1em; margin: -0.08em 0 -0.1em; }
+/* Wipe: the section's top 70svh starts in the previous colour and the section colour rises through it. Created by JS. */
+.wipe { position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 70svh; max-height: 100%; background: var(--prev, transparent); pointer-events: none; }
+@media (max-width: 900px) { .wipe { height: 45svh; } }
+/* Typewriter caret rides on the last typed character, out of flow. */
+.tw-caret { position: relative; }
+.tw-caret::after { content: ''; position: absolute; right: -0.07em; top: 0.12em; width: 0.07em; height: 0.78em; background: var(--ink); animation: caret 0.9s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.mail.is-pulse { animation: pulse 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgb(20 19 26 / 0.45); } 40% { transform: scale(1.07); } 100% { transform: scale(1); box-shadow: 0 0 0 28px rgb(20 19 26 / 0); } }
