@@ -39,7 +39,7 @@ for (const route of ROUTES) {
 test.describe('@perf throttled mobile vitals', () => {
   test.describe.configure({ retries: 3 });
   test('@perf @throttle LCP under 2500 ms and CLS under 0.05 on mobile (4x CPU, slow 4G)', async ({ page, browserName }, info) => {
-    test.skip(browserName !== 'chromium' || skipNoJs(info) || info.project.name !== 'mobile-390', 'one mobile project, CDP throttling is Chromium only');
+    test.skip(browserName !== 'chromium' || skipNoJs(info) || info.project.name !== 'mobile-360', 'one Chromium mobile project, CDP throttling is Chromium only');
     await observe(page);
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
