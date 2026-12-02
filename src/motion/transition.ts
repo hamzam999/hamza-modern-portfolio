@@ -1,0 +1,140 @@
+// Page transitions (DESIGN 11.2 and 11.3). One setTransition: the playhead wipe for ordinary links and the
+// shared element (a ghost of the clicked image grows into the case hero) for bars, work rows and the next bar.
+import { gsap } from 'gsap';
+import { ease, setTransition } from '@/engine';
+
+type Pending = { x: number; y: number; source: HTMLElement | null; path: string; title: string };
+let pending: Pending | null = null;
+let origin: 'left' | 'right' = 'left';
+let ghost: HTMLElement | null = null;
+
+const CASE = /^\/projects\/[^/]+\/?$/;
+const pretty = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+
+function stackLabel(p: Pending | null): string {
+  const path = p?.path ?? location.pathname;
+  if (path === '/') return 'Career';
+  const parts = path.split('/').filter(Boolean);
+  const out = ['Career'];
+  if (parts[0] === 'projects') {
+    out.push('Work');
+    if (parts[1]) out.push(p?.title || pretty(parts[1]));
+  } else {
+    parts.forEach((s) => out.push(pretty(s)));
+  }
+  return out.join(' > ');
+}
+
+function record(e: MouseEvent) {
+  const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+  if (!a) { pending = null; return; }
+  const url = new URL(a.href, location.href);
+  let { clientX: x, clientY: y } = e;
+  if (!x && !y) { const r = a.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+  const aria = a.getAttribute('aria-label');
+  const title = a.dataset.title || a.querySelector<HTMLElement>('.bar__title, .work-row__title, [data-title]')?.textContent?.trim() || (aria ? aria.split(',')[0]!.trim() : '');
+  pending = { x, y, source: a.querySelector<HTMLElement>('[data-flip-src]'), path: url.pathname, title };
+  // Warm the sharp image the ghost will use.
+  const src = pending.source?.dataset.flipImg;
+  if (src && e.type === 'pointerdown') new Image().src = src;
+}
+
+/** The case hero rect (contract with case.css `.case-hero`). */
+function heroRect() {
+  const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
+  const vw = innerWidth;
+  const phone = vw < 768;
+  return {
+    left: 0,
+    top: header,
+    width: document.documentElement.clientWidth,
+    height: phone ? 0.5625 * vw : Math.min(0.62 * innerHeight, 0.625 * vw),
+  };
+}
+
+function makeGhost(src: HTMLElement): HTMLElement | null {
+  const r = src.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return null;
+  let el: HTMLElement;
+  const url = src.dataset.flipImg;
+  if (url) {
+    const img = new Image();
+    img.src = url;
+    img.alt = '';
+    const [fx = '50%', fy = '50%'] = (src.dataset.focal || '50% 50%').split(' ');
+    img.style.objectPosition = `${fx} ${fy}`;
+    el = img;
+  } else {
+    const tc = src.querySelector<HTMLElement>('.type-cover');
+    if (!tc) return null;
+    el = tc.cloneNode(true) as HTMLElement;
+    el.style.aspectRatio = 'auto';
+  }
+  el.classList.add('flip-ghost');
+  Object.assign(el.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+  return el;
+}
+
+const parts = (c: HTMLElement) => ({
+  panel: c.querySelector<HTMLElement>('.curtain__panel')!,
+  label: c.querySelector<HTMLElement>('.curtain__label')!,
+});
+
+function leave(c: HTMLElement) {
+  const { panel, label } = parts(c);
+  const p = pending;
+  gsap.killTweensOf([panel, label]);
+  const g = p && CASE.test(p.path) && p.source ? makeGhost(p.source) : null;
+  if (g && p) {
+    ghost = g;
+    c.classList.add('is-flip');
+    c.appendChild(g);
+    label.textContent = '';
+    gsap.set(panel, { scaleX: 1, transformOrigin: 'left center', autoAlpha: 0 });
+    const t = heroRect();
+    const tl = gsap.timeline().set(c, { autoAlpha: 1 });
+    tl.to(panel, { autoAlpha: 1, duration: 0.5, ease: 'none' }, 0)
+      .to(g, { left: t.left, top: t.top, width: t.width, height: t.height, duration: 0.9, ease: ease.inOut }, 0);
+    return tl;
+  }
+  origin = (p?.x ?? innerWidth) < innerWidth / 2 ? 'left' : 'right';
+  label.textContent = stackLabel(p);
+  gsap.set(panel, { scaleX: 0, transformOrigin: `${origin} center`, autoAlpha: 1 });
+  gsap.set(label, { clipPath: 'inset(0 100% 0 0)', autoAlpha: 1 });
+  return gsap.timeline().set(c, { autoAlpha: 1 })
+    .to(panel, { scaleX: 1, duration: 0.8, ease: ease.inOut }, 0)
+    .to(label, { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: ease.span }, 0.15);
+}
+
+async function enter(c: HTMLElement) {
+  const { panel, label } = parts(c);
+  const reset = () => {
+    ghost?.remove(); ghost = null;
+    c.classList.remove('is-flip');
+    gsap.set([panel, label], { clearProps: 'all' });
+    label.textContent = '';
+    gsap.set(c, { autoAlpha: 0 });
+    pending = null;
+  };
+  if (ghost) {
+    // The case hero is already at the ghost's rect; wait for its image, then fade the ghost out.
+    const hero = document.querySelector<HTMLImageElement>('.case-hero img');
+    if (hero && !hero.complete) await Promise.race([hero.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1200))]);
+    return gsap.timeline()
+      .to(ghost, { autoAlpha: 0, duration: 0.3, delay: 0.1, ease: 'none' })
+      .to(panel, { autoAlpha: 0, duration: 0.2, ease: 'none' }, 0)
+      .add(reset);
+  }
+  const flip = origin === 'left' ? 'right' : 'left';
+  gsap.set(panel, { transformOrigin: `${flip} center` });
+  return gsap.timeline()
+    .to(label, { clipPath: 'inset(0 0 0 100%)', duration: 0.25, ease: ease.inOut }, 0)
+    .to(panel, { scaleX: 0, duration: 0.8, ease: ease.inOut }, 0.1)
+    .add(reset);
+}
+
+export function initTransition() {
+  document.addEventListener('pointerdown', record, true);
+  document.addEventListener('click', record, true);
+  setTransition({ leave, enter });
+}

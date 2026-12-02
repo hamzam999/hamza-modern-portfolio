@@ -1,1 +1,10 @@
-/* curtain.css: filled by WP5. Imported by app.css; nothing else edits app.css. */
+/* CURTAIN (DESIGN 11.2, 11.3): ink panel wipe with a call-stack label, or a paper ground under a flying ghost. */
+.curtain__label {
+  position: absolute; left: var(--gutter); bottom: var(--gutter); max-width: calc(100% - var(--gutter) * 2);
+  margin: 0; color: var(--c-bg); font-size: var(--t-l); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em;
+  white-space: nowrap; overflow: hidden; clip-path: inset(0 100% 0 0);
+}
+#curtain.is-flip .curtain__panel { background: var(--c-bg); }
+#curtain.is-flip .curtain__label { display: none; }
+.flip-ghost { position: fixed; object-fit: cover; z-index: 1; margin: 0; max-width: none; max-height: none; }
+.flip-ghost.type-cover { overflow: hidden; }
