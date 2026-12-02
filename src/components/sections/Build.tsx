@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { CARDS } from '@/content/cards';
+import { Picture } from '@/components/media/Picture';
 import { BUILD, type BuildCard } from '@/content/site';
 import { Rich } from './Rich';
 
@@ -8,6 +10,7 @@ import { Rich } from './Rich';
  */
 function Card({ c }: { c: BuildCard }) {
   const [open, setOpen] = useState(false);
+  const card = CARDS.find((x) => x.slug === c.slug);
   return (
     <button
       type="button"
@@ -26,9 +29,19 @@ function Card({ c }: { c: BuildCard }) {
         <span className="bx__line">{c.line}</span>
       </span>
       <span className="alt">
-        <span>
+        <span className="alt__t">
           <Rich text={c.detail} />
         </span>
+        {card && (
+          <span className="alt__fig" aria-hidden="true">
+            {card.hasCapture ? (
+              <Picture card={card} sizes="(min-width: 901px) 20vw, 60vw" width={640} height={400} decorative />
+            ) : (
+              <span className="alt__ph">{card.captureNote}</span>
+            )}
+            <span className="alt__tag">{card.cardTitle}</span>
+          </span>
+        )}
       </span>
     </button>
   );

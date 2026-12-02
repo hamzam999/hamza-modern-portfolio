@@ -69,6 +69,8 @@ export interface BuildCard {
   detail: Rich;
   tone: 'mint' | 'rose' | 'butter' | 'cream' | 'lilac';
   span: 2 | 3;
+  /** The project the back face shows a capture of (a slug in projects.ts). */
+  slug: string;
 }
 export const BUILD = {
   kicker: 'What I build',
@@ -76,27 +78,27 @@ export const BUILD = {
   hint: 'Hover or tap for detail',
   cards: [
     {
-      id: 'web-3d', big: '25K+', title: '3D and WebGL sites', line: 'Particles that reshape as you scroll, at 144 FPS.',
+      id: 'web-3d', slug: 'navig', big: '25K+', title: '3D and WebGL sites', line: 'Particles that reshape as you scroll, at 144 FPS.',
       detail: [{ mark: 'NAVIG' }, ': a crypto and AI product site. 25,000+ GPU particles turn into ocean waves, waterfalls and data streams. Three.js, GLSL, GSAP. I was the sole frontend developer.'],
       tone: 'mint', span: 3,
     },
     {
-      id: 'shopify', big: '11', title: 'Shopify, end to end', line: 'Themes, Functions and checkout extensions.',
+      id: 'shopify', slug: 'berbanto-atelier', big: '11', title: 'Shopify, end to end', line: 'Themes, Functions and checkout extensions.',
       detail: [{ mark: 'Berbanto' }, ' got 11 new store features, all editable in the theme editor. ', { mark: 'Lammle’s' }, ' checkout validates customers and adjusts delivery and payment before they pay.'],
       tone: 'rose', span: 3,
     },
     {
-      id: 'offline', big: '1.5K', title: 'Offline-first apps', line: 'Works with no signal. Syncs when back.',
+      id: 'offline', slug: 'codeslytic-budget', big: '1.5K', title: 'Offline-first apps', line: 'Works with no signal. Syncs when back.',
       detail: [{ mark: 'CodesLytic Budget' }, ': many currencies, shared expenses, UPI settle-up. 1,500+ unit and integration tests, 160+ E2E.'],
       tone: 'butter', span: 2,
     },
     {
-      id: 'web3', big: '190+', title: 'Web3 interfaces', line: 'Wallets, trading screens, eSIM data.',
+      id: 'web3', slug: 'gesim', big: '190+', title: 'Web3 interfaces', line: 'Wallets, trading screens, eSIM data.',
       detail: [{ mark: 'GeSIM' }, ' sells eSIM data across 190+ countries. Also trading dashboards and a multi-signature wallet in the style of Safe.'],
       tone: 'cream', span: 2,
     },
     {
-      id: 'erp', big: 'Daily', title: 'ERP for factories', line: 'A custom ERPNext app in daily use.',
+      id: 'erp', slug: 'erpnext-manufacturing', big: 'Daily', title: 'ERP for factories', line: 'A custom ERPNext app in daily use.',
       detail: ['Replaced manual production tracking and creates weekly ', { mark: 'labour vouchers' }, ' automatically. Private project, in daily use at the factory.'],
       tone: 'lilac', span: 2,
     },
@@ -149,7 +151,7 @@ export const ABOUT = {
   statsLabel: 'Highlights',
   factsLabel: 'Quick facts',
   /** Phrases set in bold inside the three summary paragraphs. */
-  bold: ['6+ years', 'React, Next.js, TypeScript and Shopify', 'Shopify Store 2.0, Shopify Functions, Shopify Extensions', '30 to 50% gains', 'offline-first apps', 'Currently learning backend development (Node.js, Express, PostgreSQL).'],
+  bold: ['6+ years', 'React, Next.js, TypeScript and Shopify', 'Shopify Store 2.0, Shopify Functions, Shopify Extensions', '30 to 50% gains', 'offline-first apps'],
   facts: [
     ['Role', `${PROFILE.title} (current title: ${PROFILE.currentRole.replace(' (Freelance)', ', freelance')})`],
     ['Experience', '6+ years, since January 2020'],
