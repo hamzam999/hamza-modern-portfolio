@@ -7,10 +7,9 @@ declare global {
   }
 }
 
-/** Wait until the engine finished booting and the loader is gone (e2e build exposes window.__engine). */
+/** Wait until the engine finished booting (e2e build exposes window.__engine). */
 export async function waitReady(page: Page) {
   await page.waitForFunction(() => window.__engine?.booted === true);
-  await expect(page.locator('#loader')).toBeHidden({ timeout: 6000 });
 }
 
 export const scrollTriggers = (page: Page) => page.evaluate(() => window.__engine!.scrollTriggers());

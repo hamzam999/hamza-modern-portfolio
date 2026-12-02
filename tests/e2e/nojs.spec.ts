@@ -7,11 +7,11 @@ test.describe('@nojs', () => {
     test.skip(!info.project.name.startsWith('nojs'), 'JavaScript-disabled project only');
   });
 
-  test('@nojs home: every section is visible, loader and curtain are hidden', async ({ page }) => {
+  test('@nojs home: every section is visible, curtain is hidden', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Mohammad');
     expect(await page.evaluate(() => document.documentElement.classList.contains('js'))).toBe(false);
-    for (const sel of ['#loader', '#curtain']) {
+    for (const sel of ['#curtain']) {
       const box = await page.locator(sel).boundingBox();
       const vis = await page.locator(sel).isVisible();
       expect(vis && box && box.width > 0 && box.height > 0, `${sel} must not cover the page`).toBeFalsy();
@@ -25,13 +25,17 @@ test.describe('@nojs', () => {
       }).map((e) => `${e.tagName}:${(e as HTMLElement).innerText.slice(0, 30)}`),
     );
     expect(hidden).toEqual([]);
-    for (const id of ['about', 'contact']) await expect(page.locator(`#${id}`)).toBeVisible();
+    for (const id of ['hero', 'build', 'work', 'how', 'proof', 'contact']) await expect(page.locator(`#${id}`)).toBeVisible();
   });
 
-  test('@nojs home links every project', async ({ page }) => {
+  test('@nojs home links the featured work, the index and the contact path', async ({ page }) => {
     await page.goto('/');
-    const hrefs = await page.locator('a[href^="/projects/"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-    for (const p of PROJECTS) expect(hrefs, p.slug).toContain(`/projects/${p.slug}`);
+    const hrefs = await page.locator('a[href^="/projects"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    for (const slug of ['navig', 'codeslytic-budget', 'lammles', 'gesim']) expect(hrefs, slug).toContain(`/projects/${slug}`);
+    expect(hrefs).toContain('/projects');
+    // The five flip cards keep their detail text in the page when there is no script to flip them.
+    await expect(page.locator('#build')).toContainText('25,000+ GPU particles');
+    await expect(page.locator('#build .alt').first()).toBeVisible();
     await expect(page.getByRole('link', { name: /Start a project/i }).first()).toBeVisible();
     expect(await page.content()).not.toMatch(/\+91|9919/);
   });

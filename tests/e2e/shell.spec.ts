@@ -4,16 +4,17 @@ import { waitReady } from './helpers';
 const narrow = (info: { project: { use: { viewport?: { width: number } | null } } }) => (info.project.use.viewport?.width ?? 0) < 768;
 
 test.describe('@shell', () => {
-  test('@shell header shows the mark and the nav (Menu button on phones)', async ({ page }, info) => {
+  test('@shell header shows the logo pill, the nav (Menu button on phones) and Hire me', async ({ page }, info) => {
     await page.goto('/');
-    await expect(page.getByRole('link', { name: 'Mohammad Hamza, home' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'M. Hamza, home' })).toBeVisible();
     if (narrow(info)) {
       await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
     } else {
       const nav = page.getByRole('navigation', { name: 'Main' });
-      for (const n of ['Work', 'About', 'Contact']) await expect(nav.getByRole('link', { name: n })).toBeVisible();
+      for (const n of ['Work', 'How I work', 'Contact']) await expect(nav.getByRole('link', { name: n })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
     }
+    await expect(page.getByRole('link', { name: /^Hire me/ })).toBeVisible();
   });
 
   test('@shell menu dialog opens, traps focus, closes on Escape and restores focus', async ({ page }, info) => {

@@ -3,7 +3,7 @@
 // route changes is covered end to end in tests/e2e/transition.spec.ts.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const calls = { initScroll: 0, runLoader: 0, mountGL: 0, unmountGL: 0, revert: 0, contexts: 0 };
+const calls = { initScroll: 0, revert: 0, contexts: 0 };
 let liveTriggers = 0;
 
 vi.mock('gsap', () => ({
@@ -27,17 +27,7 @@ vi.mock('./scroll', () => ({
   scrollToTarget: () => {},
 }));
 vi.mock('./reveal', () => ({ initReveals: () => ({ play: () => {} }) }));
-vi.mock('./gl', () => ({
-  initGL: () => {},
-  mountGL: () => { calls.mountGL += 1; },
-  unmountGL: () => { calls.unmountGL += 1; },
-  hideGL: () => {}, setBackground: () => {}, clearBackground: () => {}, glSupported: () => false, glUniform: () => {}, onGLReady: () => {},
-}));
 vi.mock('./interactions', () => ({ initMagnetic: () => {} }));
-vi.mock('./loader', () => ({
-  runLoader: async () => { calls.runLoader += 1; },
-  setLoaderFormat: () => {}, setLoaderExit: () => {},
-}));
 vi.mock('./transition', () => ({ playEnter: async () => {}, playLeave: async () => {}, setTransition: () => {} }));
 vi.mock('./env', () => ({ ease: {}, isTouch: () => false, isMobile: () => false, prefersReducedMotion: () => false }));
 
@@ -45,7 +35,7 @@ const html = { classList: { add: () => {}, remove: () => {}, contains: () => fal
 
 beforeEach(() => {
   vi.resetModules();
-  Object.assign(calls, { initScroll: 0, runLoader: 0, mountGL: 0, unmountGL: 0, revert: 0, contexts: 0 });
+  Object.assign(calls, { initScroll: 0, revert: 0, contexts: 0 });
   liveTriggers = 0;
   vi.stubGlobal('document', { documentElement: html, querySelector: () => null });
   vi.stubGlobal('location', { pathname: '/' });
@@ -61,7 +51,6 @@ describe('engine lifecycle', () => {
     await eng.boot(setup);
     expect(setup).toHaveBeenCalledTimes(1);
     expect(calls.initScroll).toBe(1);
-    expect(calls.runLoader).toBe(1);
     expect(eng.isBooted()).toBe(true);
   });
 
@@ -83,7 +72,7 @@ describe('engine lifecycle', () => {
     expect(active).toBe(0);
   });
 
-  it('five cleanup/enter cycles keep contexts, reverts and GL mounts balanced', async () => {
+  it('five cleanup/enter cycles keep contexts and reverts balanced', async () => {
     const eng = await import('./index');
     await eng.boot();
     const base = calls.contexts;
@@ -93,7 +82,6 @@ describe('engine lifecycle', () => {
     }
     expect(calls.contexts - base).toBe(5);
     expect(calls.revert).toBe(5);
-    expect(calls.unmountGL).toBe(5);
     expect(liveTriggers).toBe(0);
   });
 

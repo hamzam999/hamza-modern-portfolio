@@ -36,19 +36,15 @@ const entryKey = Object.keys(manifest).find((k) => manifest[k] === entry);
 if (entryKey) walk(entryKey);
 check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0), BUDGET.initialJs);
 
-// Lazy chunks. GL runtime (engine/gl/runtime + ogl): 20 KB. Project route chunk: 25 KB. Any other lazy chunk: 15 KB.
+// Lazy chunks. Project route chunk: 25 KB. Any other lazy chunk: 15 KB.
 // Total JS a page can ever load (entry closure plus every lazy chunk): 300 KB.
 {
   const chunks = Object.values(manifest).filter((c) => c.file.endsWith('.js') && !seen.has(Object.keys(manifest).find((k) => manifest[k] === c)));
-  const isGl = (c) => /(^|\/)src\/engine\/gl\/runtime\.ts$/.test(c.src ?? '');
   const isProject = (c) => /(^|\/)src\/routes\/Project\.tsx$/.test(c.src ?? '');
-  const gl = chunks.find(isGl);
-  if (gl) check('GL runtime chunk', gz(gl.file), 20 * KB);
-  else fail.push('GL runtime chunk not found in the manifest');
   const project = chunks.find(isProject);
   if (project) check('Project route chunk', gz(project.file), 25 * KB);
   else rows.push('warn Project route chunk not split: the case page is bundled into the initial JS');
-  for (const c of chunks.filter((x) => !isGl(x) && !isProject(x))) check(`lazy chunk ${path.basename(c.file)}`, gz(c.file), 15 * KB);
+  for (const c of chunks.filter((x) => !isProject(x))) check(`lazy chunk ${path.basename(c.file)}`, gz(c.file), 15 * KB);
   const allJs = readdirSync(path.join(DIST, 'assets')).filter((f) => f.endsWith('.js'));
   check('total JS per page (upper bound)', allJs.reduce((n, f) => n + gz(`assets/${f}`), 0), 300 * KB);
 }
@@ -96,9 +92,11 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
   check('largest full-page desktop image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-desktop.webp')).map((f) => readFileSync(f).length)), BUDGET.fullDesktop);
   check('largest full-page mobile image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-mobile.webp')).map((f) => readFileSync(f).length)), BUDGET.fullMobile);
   check('full-page layouts total (project pages)', fulls.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.fullTotal);
-  // The home page HTML must not reference a full-page image.
+  // The home page shows four full-page captures as browser-frame mockups: only as lazy images (never preloaded, never eager), at most 4, desktop layout only.
   const homeHtml = readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  if (/full-(desktop|mobile)\.webp/.test(homeHtml)) fail.push('home page references a full-page layout image');
+  const fullTags = homeHtml.match(/<[^>]+full-(?:desktop|mobile)\.webp[^>]*>/g) ?? [];
+  if (fullTags.length > 4) fail.push('home page references more than 4 full-page layout images');
+  if (fullTags.some((t) => !/^<img\b/.test(t) || !/loading="lazy"/.test(t) || /full-mobile/.test(t))) fail.push('home page references a full-page layout image outside a lazy desktop <img>');
 }
 
 // Test hooks must not ship in a production build (the e2e build has the testHooks chunk).

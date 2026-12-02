@@ -3,12 +3,11 @@ import { waitReady } from './helpers';
 
 // Reduced-motion extras and forced colors. Only the reduced-* projects run the first block.
 test.describe('@reduced', () => {
-  test('@reduced no motion class, no loader, no GL canvas, content visible', async ({ page }, info) => {
+  test('@reduced no motion class, content visible', async ({ page }, info) => {
     test.skip(!info.project.name.startsWith('reduced'), 'reduced-motion projects only');
     await page.goto('/');
     await waitReady(page);
     expect(await page.evaluate(() => document.documentElement.classList.contains('motion'))).toBe(false);
-    await expect(page.locator('.gl-canvas')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const hidden = await page.evaluate(() =>
       [...document.querySelectorAll('main h1, main h2, main p')].filter((e) => {
