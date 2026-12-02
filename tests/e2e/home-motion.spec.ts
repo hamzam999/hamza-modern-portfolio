@@ -45,14 +45,15 @@ test.describe('@home-motion', () => {
     await page.goto('/');
     await waitReady(page);
     await expect(page.locator('#build h2')).toContainText('Four kinds of work clients hire me for');
-    await expect(page.locator('.wipe')).toHaveCount(5);
+    await expect(page.locator('.wipe')).toHaveCount(7);
     await page.evaluate(() => scrollTo(0, document.getElementById('how')!.getBoundingClientRect().top + scrollY + 200));
     await expect.poll(() => page.locator('nav[aria-label="Sections"] a[aria-current="location"]').getAttribute('aria-label')).toBe('Method');
     if ((info.project.use.viewport?.width ?? 0) > 900) {
       // 3 + 11: pinned titles and the sticky stack only exist on wide screens.
-      expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBeGreaterThanOrEqual(1);
+      expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBeGreaterThanOrEqual(3);
     } else {
-      expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBe(0);
+      // Phones pin only the hero (the zoom intro).
+      expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBe(1);
     }
   });
 

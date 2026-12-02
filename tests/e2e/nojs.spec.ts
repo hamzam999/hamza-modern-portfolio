@@ -25,7 +25,7 @@ test.describe('@nojs', () => {
       }).map((e) => `${e.tagName}:${(e as HTMLElement).innerText.slice(0, 30)}`),
     );
     expect(hidden).toEqual([]);
-    for (const id of ['hero', 'build', 'work', 'how', 'proof', 'contact']) await expect(page.locator(`#${id}`)).toBeVisible();
+    for (const id of ['hero', 'about', 'build', 'work', 'skills', 'how', 'experience', 'contact']) await expect(page.locator(`#${id}`)).toBeVisible();
   });
 
   test('@nojs home links the featured work, the index and the contact path', async ({ page }) => {

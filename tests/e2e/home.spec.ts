@@ -3,7 +3,7 @@ import { SECTIONS } from '../../src/content/site';
 import { waitReady } from './helpers';
 
 test.describe('@home', () => {
-  test('@home one h1, a focusable main, six sections in order', async ({ page }) => {
+  test('@home one h1, a focusable main, the sections in order', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.locator('main#main[tabindex="-1"]')).toHaveCount(1);

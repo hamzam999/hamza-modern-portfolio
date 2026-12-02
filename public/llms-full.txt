@@ -377,31 +377,31 @@ A website for an Islamic scholar with YouTube channel integration and YouTube AP
 
 ### Louis Cardin
 
-2026 · Shopify work. Shopify store for a UAE perfume brand launching in India: fragrance storefront with a campaign-ready homepage.
+2026 · Shopify work. Shopify store for a UAE-based perfume brand launched in India: story-led fragrance commerce with campaign-friendly homepage composition and strong promotional UX.
 
 Stack: Shopify, Liquid, theme JavaScript. No longer online.
 
 ### Sedef Anatolia
 
-2026 · Shopify work. Shopify store for an inspired-perfume brand from India, with collections built around the brand’s story and offers.
+2026 · Shopify work. Shopify store for an inspired-perfume brand from India, balancing brand storytelling with promotion-friendly collections and checkout.
 
 Stack: Shopify, Liquid, theme JavaScript. No longer online.
 
 ### Slurvo
 
-2025 · Freelance client. Next.js B2B site for a pet treat manufacturer and exporter.
+2025 · Freelance client. Next.js B2B website focused on trust-building and export lead generation for pet treat manufacturing and export partnerships.
 
 Stack: Next.js, React. No longer online.
 
 ### WanHam Leathers
 
-2025 · Freelance. Export website for leather belts, pet accessories and equestrian goods.
+2025 · Freelance. Conversion-ready export website for leather belts, pet accessories and equestrian product lines, with an inquiry-first structure for international buyers.
 
 Stack: Next.js, React. No longer online.
 
 ### Bizthon Cursor
 
-2025 · Built at ITH Technologies. VS Code extension in React for AI coding help across 10+ models, built at ITH Technologies.
+2025 · Built at ITH Technologies. VS Code extension in React enabling AI-powered coding assistance across 10+ LLMs, with in-editor UI, caching and quick model switching.
 
 Stack: React, VS Code API, DeepSeek, OpenAI. No longer online.
 
@@ -411,4 +411,4 @@ Stack: React, VS Code API, DeepSeek, OpenAI. No longer online.
 - LinkedIn: https://www.linkedin.com/in/er-mohammad-hamza/
 - GitHub: https://github.com/hamzam999
 
-Generated from the site's content files on 2026-11-25.
+Generated from the site's content files on 2026-12-02.
