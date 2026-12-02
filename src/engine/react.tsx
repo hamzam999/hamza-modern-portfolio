@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { whenHydrated } from '@/lib/hydration';
 import { bindLifecycle } from '@/lib/lifecycle';
 import { setupMotion } from '@/motion/setup';
 import { preloadRoute } from '@/routes/routes';
@@ -52,7 +53,7 @@ export function Engine() {
       scrollToHash: (hash) => { if (hash) scrollToTarget(hash); },
       scrollToTop: () => scrollToTarget(0),
     });
-    void boot(setupMotion);
+    void whenHydrated.then(() => new Promise<void>((r) => requestAnimationFrame(() => r()))).then(() => boot(setupMotion));
 
     if (import.meta.env.VITE_TEST_HOOKS === 'true') {
       (window as unknown as Record<string, unknown>).__engine = {

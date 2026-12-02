@@ -44,6 +44,7 @@ function Bar({ b }: { b: TraceBar }) {
         data-t={b.t}
         data-d={b.d}
         data-sub={b.sub}
+        data-stack={c.stackShort.join(', ')}
         aria-label={`${c.title}, ${c.year}`}
         aria-describedby={descId}
         style={vars({ '--x0r': b.x0r, '--w0r': b.w0r, '--x0z': b.x0z, '--w0z': b.w0z })}

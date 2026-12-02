@@ -4,6 +4,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Page } from '@/components/layout/Page';
 import { SkipLink } from '@/components/ui/SkipLink';
+import { HydrationGate } from '@/lib/hydration';
 import { lifecycle } from '@/lib/lifecycle';
 import { ROUTES } from '@/routes/routes';
 import { Head } from '@/seo/Head';
@@ -53,6 +54,7 @@ export function App() {
               <Route key={path} path={path} element={<Component />} />
             ))}
           </Routes>
+          <HydrationGate />
         </Suspense>
       </Page>
       <Footer />

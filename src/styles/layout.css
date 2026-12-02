@@ -40,8 +40,8 @@ html.frame-away .site-header:not(:focus-within) { translate: 0 -220%; }
 
 /* Footer finale: ink tone, the name as image. */
 .site-footer { padding: calc(var(--u) * 10) var(--gutter) calc(var(--u) * 3); }
-.site-footer__box { container-type: inline-size; max-width: 1600px; margin-inline: auto; display: grid; gap: calc(var(--u) * 3); }
-.site-footer__name { max-width: none; font-size: 9.4cqi; margin-left: -0.055em; margin-bottom: calc(var(--u) * 2); }
+.site-footer__box { container-type: inline-size; grid-template-columns: minmax(0, 1fr); max-width: 1600px; margin-inline: auto; display: grid; gap: calc(var(--u) * 3); }
+.site-footer__name { max-width: none; font-size: 8.4cqi; margin-left: -0.055em; margin-bottom: calc(var(--u) * 2); }
 .site-footer__line { display: inline; white-space: nowrap; }
 .site-footer__links { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--u) calc(var(--u) * 3); font-size: var(--t-s); }
 .site-footer__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--u) calc(var(--u) * 3); }
@@ -50,7 +50,7 @@ html.frame-away .site-header:not(:focus-within) { translate: 0 -220%; }
 .site-footer__year { text-align: right; white-space: nowrap; }
 .site-footer .util-link:hover { color: var(--c-muted); }
 @media (max-width: 767px) {
-  .site-footer__name { font-size: 15cqi; }
+  .site-footer__name { font-size: 13.4cqi; }
   .site-footer__line { display: block; }
   .site-footer__colophon { grid-template-columns: minmax(0, 1fr); }
   .site-footer__year { text-align: left; }

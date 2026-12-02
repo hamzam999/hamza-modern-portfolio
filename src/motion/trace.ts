@@ -231,7 +231,7 @@ function glTrace(wrap: HTMLElement) {
       if (line) line.textContent = desc?.firstChild?.textContent?.trim() ?? '';
       if (capRole) capRole.textContent = q(desc ?? document, '.bar__role')?.textContent?.trim() ?? '';
       if (capYear) capYear.textContent = q(b.el, '.bar__year')?.textContent ?? '';
-      // The bar markup carries no stack; show it only when data-stack exists, else drop it with its separator.
+      // data-stack is on every bar; if it is ever empty, drop it with its separator.
       const stack = b.el.dataset.stack || '';
       if (capStack) capStack.textContent = stack;
       const sep = capStack?.previousSibling;

@@ -61,7 +61,8 @@ export function traceBars(): TraceBar[] {
     ...FEATURED.map((s) => CARDS.find((c) => c.slug === s)).filter((c): c is Card => Boolean(c)),
     ...CARDS.filter((c) => featuredIndex(c.slug) < 0),
   ];
-  const spanning = (c: Card) => c.range.end - c.range.start > 1;
+  // A range that is not exactly one calendar year (GeSIM, 2025-07 to 2026-06) goes to the second sub-row.
+  const spanning = (c: Card) => c.range.end - c.range.start > 1 || c.range.start % 1 !== 0;
   const perYear = new Map<number, number>();
   for (const c of ordered) if (!spanning(c)) perYear.set(Math.floor(c.range.start), (perYear.get(Math.floor(c.range.start)) ?? 0) + 1);
   const seen = new Map<number, number>();
