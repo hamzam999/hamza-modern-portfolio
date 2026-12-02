@@ -59,7 +59,7 @@ function Bar({ b, role }: { b: TraceBar; role?: string }) {
         data-d={b.d}
         data-sub={b.sub}
         data-stack={c.stackShort.join(', ')}
-        aria-label={`${title} ${c.year}`}
+        aria-label={c.hasCapture ? `${title} ${c.year}` : `${title} ${c.year}, ${c.keyFact}, ${c.captureNote.toLowerCase()}`}
         aria-describedby={descId}
         style={vars({ '--x0r': b.x0r, '--w0r': b.w0r, '--x0z': b.x0z, '--w0z': b.w0z })}
       >
@@ -70,6 +70,8 @@ function Bar({ b, role }: { b: TraceBar; role?: string }) {
           data-focal={`${c.focal.x * 100}% ${c.focal.y * 100}%`}
           data-gl="trace"
           data-type-title={c.hasCapture ? undefined : c.title}
+          data-key-fact={c.hasCapture ? undefined : c.keyFact}
+          data-capture-note={c.hasCapture ? undefined : c.captureNote}
           data-year={c.hasCapture ? undefined : c.year}
         >
           <Picture card={c} sizes="(min-width: 1024px) 45vw, 100vw" width={1280} height={800} loading="lazy" fetchPriority="low" decorative />

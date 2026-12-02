@@ -24,8 +24,24 @@ export interface Card {
   focal: { x: number; y: number };
   alt: string;
   hasCapture: boolean;
+  /** Type-only cover for work with no public capture: one sourced fact, set large. Empty when there is a capture. */
+  keyFact: string;
+  /** Honest label for the cover: why there is no capture. */
+  captureNote: string;
   tier: 'full' | 'compact';
 }
+
+/** One fact per capture-less project, each taken from that project's own text in projects.ts (claims, highlights, one-liner). */
+const KEY_FACTS: Record<string, string> = {
+  'unified-trading-crm': '35% shorter load times',
+  'dex-cex-multisig-wallet': 'Real-time DEX and CEX trading screens',
+  'nft-marketplace': 'ERC-721 and ERC-1155 on Base',
+  'erpnext-manufacturing': 'Weekly labour vouchers, in daily use',
+  'agent-workflows': 'A person approves every output',
+  bookease: 'Free slots, confirmation emails, CSV export',
+};
+const captureNote = (l: (typeof PROJECTS)[number]['link']): string =>
+  l.kind === 'offline' ? 'Shut down, no public capture' : l.kind === 'repo' ? 'No public capture' : 'Private work, no public capture';
 
 export const CARDS: readonly Card[] = PROJECTS.map((p) => ({
   slug: p.slug,
@@ -42,6 +58,8 @@ export const CARDS: readonly Card[] = PROJECTS.map((p) => ({
   focal: p.media.focal,
   alt: p.media.alt,
   hasCapture: Boolean(media[p.slug]?.hero),
+  keyFact: media[p.slug]?.hero ? '' : (KEY_FACTS[p.slug] ?? p.cardTitle),
+  captureNote: media[p.slug]?.hero ? '' : captureNote(p.link),
   tier: p.tier,
 }));
 

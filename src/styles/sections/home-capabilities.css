@@ -1,32 +1,40 @@
 /* HOME: all-projects link row (8.3) and What I build (8.4). */
-.all-projects { padding-block: calc(var(--u) * 8); }
+.all-projects { padding-block: calc(var(--u) * 6); }
 .all-projects__link { grid-column: 1 / -1; max-width: none; }
 
-.capabilities { padding-block: calc(var(--u) * 16); }
-.capabilities__title { grid-column: 1 / -1; margin-bottom: calc(var(--u) * 6); }
+.capabilities { padding-block: calc(var(--u) * 10) calc(var(--u) * 8); }
+.capabilities__title { grid-column: 1 / -1; margin-bottom: calc(var(--u) * 2); }
+.capabilities__key { grid-column: 1 / span 6; margin-bottom: calc(var(--u) * 3); max-width: 52ch; }
 .capabilities__list { list-style: none; margin: 0; padding: 0; }
 .cap { position: relative; padding-block: calc(var(--u) * 3) calc(var(--u) * 4); }
 /* Hairline: draws from the left when the row enters (engine data-reveal="span"). */
 .rule-draw { position: absolute; inset: 0 var(--gutter) auto; display: block; height: 1px; background: var(--c-line-strong); }
 .cap__row { row-gap: calc(var(--u) * 1.5); align-items: start; }
-.cap__title { grid-column: 1 / span 4; max-width: 14ch; }
-.cap__body { grid-column: 5 / span 4; display: grid; gap: 0.75em; }
+.cap__title { grid-column: 1 / span 4; grid-row: 1; max-width: 14ch; }
+/* The budget strip: one cell per project, filled where the skill was used. Static, no JS. */
+.cap__budget { grid-column: 1 / span 4; grid-row: 2; display: grid; gap: 0.5em; align-content: start; max-width: 22rem; }
+.cap__cells { display: grid; grid-template-columns: repeat(var(--total), minmax(0, 1fr)); gap: 2px; height: 14px; }
+.cap__cells i { display: block; border: 1px solid var(--c-line-strong); }
+.cap__cells i[data-on] { background: var(--c-fg); border-color: var(--c-fg); }
+.cap__body { grid-column: 5 / span 4; grid-row: 1 / span 2; display: grid; gap: 0.75em; }
 .cap__promise { max-width: 40ch; }
 .cap__tools { max-width: 44ch; }
-.cap__seen { grid-column: 9 / -1; }
+.cap__seen { grid-column: 9 / -1; grid-row: 1 / span 2; }
 .cap__seen-label { margin-bottom: 0.4em; }
 .cap__seen-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35em; justify-items: start; }
 .cap__seen-list .link { display: inline-flex; align-items: center; min-height: 24px; padding-block: 0.15em; }
 .capabilities__foot { grid-column: 5 / -1; margin-top: calc(var(--u) * 3); max-width: 62ch; }
 @media (min-width: 768px) and (max-width: 1023px) {
-  .cap__title { grid-column: 1 / span 3; }
+  .cap__title, .cap__budget { grid-column: 1 / span 3; }
   .cap__body { grid-column: 4 / span 3; }
   .cap__seen { grid-column: 7 / -1; }
   .capabilities__foot { grid-column: 4 / -1; }
 }
 @media (max-width: 767px) {
-  .capabilities { padding-block: calc(var(--u) * 10); }
-  .cap__title, .cap__body, .cap__seen, .capabilities__foot { grid-column: 1 / -1; max-width: none; }
+  .capabilities { padding-block: calc(var(--u) * 8) calc(var(--u) * 6); }
+  .capabilities__key { grid-column: 1 / -1; }
+  .cap__title, .cap__budget, .cap__body, .cap__seen, .capabilities__foot { grid-column: 1 / -1; grid-row: auto; max-width: none; }
+  .cap__budget { max-width: 18rem; }
   .cap__seen-list { display: flex; flex-wrap: wrap; gap: 0.25em 1em; }
   .cap__seen-label { display: inline; margin-right: 0.5em; }
   .cap__seen { display: flex; flex-wrap: wrap; align-items: baseline; }

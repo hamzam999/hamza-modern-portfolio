@@ -33,6 +33,7 @@
 }
 @media (max-width: 767px) {
   .hero__positioning, .hero__support, .hero__meter, .hero__status { grid-column: 1 / -1; }
+  .hero__inner { padding-bottom: calc(var(--u) * 2); }
   .hero__ctas { flex-direction: column; align-items: stretch; }
   .hero__ctas .btn-primary { width: 100%; }
   .hero__ctas .link, .hero__ctas .util-link { align-self: flex-start; min-height: 24px; }
@@ -87,17 +88,18 @@ html:not(.gl-ok) .meter { display: none; }
   .bar--next:hover::before { scale: 1 1; }
 }
 
-/* A private tile in a link is the redaction bars only: the label names it, so the visible text of the link is
-   exactly its accessible name (title and year), never a repeat. */
-.trace .bar .type-cover__title, .trace .bar .type-cover__note, .trace .bar .type-cover__year { display: none; }
-.trace .bar .type-cover { align-content: center; }
+/* A capture-less tile inside a link: the bar label names it (title and year), so the cover drops its own title.
+   The link's accessible name carries the fact and the capture note, so no visible text is missing from it. */
+.trace .bar .type-cover__title { display: none; }
+.trace .bar .type-cover { grid-template-rows: auto 1fr; }
+.trace .bar .type-cover__year { display: none; }
 
 /* ---------- gl-ok: sticky stage and flame row ---------- */
 @media (min-width: 1024px) {
   html.gl-ok .trace-wrap { height: calc(100svh + 360svh); }
   html.gl-ok .trace-stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; }
   html.gl-ok .hero { flex: none; min-height: 52svh; }
-  html.gl-ok .hero__inner { padding-top: var(--header-h); padding-bottom: 0; row-gap: calc(var(--u) * 1.25); }
+  html.gl-ok .hero__inner { padding-top: var(--header-h); padding-bottom: 3.25rem; row-gap: calc(var(--u) * 1.25); }
   html.gl-ok .name { font-size: min(13cqi, 14.5svh); }
   html.gl-ok .hero__tail { margin-top: calc(var(--u) * 1); }
   html.gl-ok .hero__positioning, html.gl-ok .hero__support, html.gl-ok .hero__meter { margin-top: calc(var(--u) * 1); }
@@ -133,6 +135,7 @@ html:not(.gl-ok) .meter { display: none; }
   html.gl-ok .bar:not(.bar--next) .bar__label, html.gl-ok .bar__track { display: none; }
   html.gl-ok .bar--next .bar__title { font-size: var(--t-xs); font-weight: 600; line-height: 1.2; }
   html.gl-ok .bar .type-cover { padding: 6px; }
+  html.gl-ok .bar .type-cover__note, html.gl-ok .bar .type-cover__fact { display: none; }
 
   html.gl-ok .trace__flags { position: relative; }
   html.gl-ok .note--flag { visibility: hidden; }
@@ -173,6 +176,7 @@ html:not(.gl-ok) .meter { display: none; }
     width: max(calc(var(--w0z) * 100% - 2px), 4px); background: var(--c-fg); border-left: 1px solid var(--c-fg);
   }
   html:not(.gl-ok) .bar .type-cover { padding: 6px; }
+  html:not(.gl-ok) .bar .type-cover__note, html:not(.gl-ok) .bar .type-cover__fact { display: none; }
   html:not(.gl-ok) .bar:not(.bar--next):focus-visible .bar__title { text-decoration-color: currentColor; }
   html:not(.gl-ok) .bar--next { grid-template-columns: 96px calc(var(--wf-label) - 96px) minmax(0, 1fr); border: 0; }
   html:not(.gl-ok) .bar--next::before { display: none; }
@@ -189,7 +193,7 @@ html:not(.gl-ok) .meter { display: none; }
 
 /* ---------- phone: vertical rows, 6 featured, 16:10 boxes ---------- */
 @media (max-width: 767px) {
-  .trace { padding-block: calc(var(--u) * 8) calc(var(--u) * 4); }
+  .trace { padding-block: calc(var(--u) * 4) calc(var(--u) * 4); }
   .trace__title { margin-bottom: calc(var(--u) * 2); }
   .caption, .trace__ruler, .trace__note, .trace__roles, .trace__notes, .trace__flags, .trace__small, .trace__item--next { display: none; }
   .trace__item { display: none; }
@@ -206,7 +210,7 @@ html:not(.gl-ok) .meter { display: none; }
   .bar__track { display: none; }
   .bar__desc { position: static; grid-column: 2; width: auto; height: auto; margin: 0.25rem 0 0; overflow: visible; clip: auto; white-space: normal; }
   .bar__role { display: block; }
-  .trace__item[data-featured] .bar__media .type-cover { aspect-ratio: 16 / 10; }
+  .trace__item[data-featured] .bar__media .type-cover { aspect-ratio: 16 / 10; padding: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bar--next, .bar--next::before { transition: none; }

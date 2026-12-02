@@ -62,13 +62,13 @@ export function startLoader() {
     const ruler = document.querySelector<HTMLElement>('[data-trace-ruler]');
     const main = document.getElementById('main');
     const tl = gsap.timeline();
-    if (rows.length) tl.to(rows, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.15, stagger: 0.012, ease: ease.inOut }, 0);
+    if (rows.length) tl.to(rows, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.1, stagger: 0.008, ease: ease.inOut }, 0);
     if (axis) {
       const a = axis.getBoundingClientRect();
       const target = ruler ? ruler.getBoundingClientRect().bottom : main ? main.getBoundingClientRect().top : 0;
-      tl.to(axis, { y: target - a.top, duration: 0.35, ease: ease.inOut }, 0.05);
+      tl.to(axis, { y: target - a.top, duration: 0.3, ease: ease.inOut }, 0.03);
     }
-    tl.to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.3, ease: ease.inOut }, 0.25);
+    tl.to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.25, ease: ease.inOut }, 0.18);
     return tl;
   });
 }

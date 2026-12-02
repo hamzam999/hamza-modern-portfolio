@@ -36,7 +36,7 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
       </header>
 
       <section className="case-sec grid grid--cap" aria-labelledby="brief-h">
-        <h2 id="brief-h" className="t-m case-sec__h">Brief</h2>
+        <h2 id="brief-h" className="t-m case-sec__h">What it had to do</h2>
         <div className="case-sec__body c5"><p>{project.synopsis}</p></div>
       </section>
 

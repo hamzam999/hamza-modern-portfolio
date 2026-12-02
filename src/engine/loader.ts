@@ -13,9 +13,9 @@ let exit: ((root: HTMLElement) => gsap.core.Timeline) | null = null;
 export const setLoaderExit = (fn: (root: HTMLElement) => gsap.core.Timeline) => { exit = fn; };
 
 // All three are seconds on the page clock (performance.now()), so a slow boot eats into them instead of adding to them.
-const MIN = 0.55; // never faster than this: long enough to read as a designed moment
-const MAX = 1.1; // progress is forced to 100 here, whatever is still loading
-const HARD = 1.85; // wall-clock ceiling for the whole intro, exit included
+const MIN = 0.4; // never faster than this: long enough to read as a designed moment
+const MAX = 0.7; // progress is forced to 100 here, whatever is still loading
+const HARD = 1.3; // wall-clock ceiling for the whole intro, exit included
 
 function criticalAssets(): Promise<unknown>[] {
   const imgs = [...document.querySelectorAll<HTMLImageElement>('img[data-critical], [data-intro] img, [data-gl-instant] img')];
@@ -47,8 +47,8 @@ export async function runLoader(): Promise<void> {
       const elapsed = performance.now() / 1000;
       const timeCap = Math.min(100, (elapsed / MIN) * 100); // never faster than MIN
       const goal = elapsed > MAX ? 100 : Math.min(target.v, timeCap);
-      shown.v += (goal - shown.v) * 0.12;
-      if (goal === 100 && shown.v > 99.5) shown.v = 100;
+      shown.v += (goal - shown.v) * 0.25;
+      if (goal === 100 && shown.v > 97) shown.v = 100;
       if (count) count.textContent = format(shown.v);
       if (bar) gsap.set(bar, { scaleX: shown.v / 100 }); // GSAP owns the transform (no CSS transform)
       if (shown.v === 100) { gsap.ticker.remove(tick); resolve(); }

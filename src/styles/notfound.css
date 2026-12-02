@@ -1,5 +1,5 @@
 /* 404, the dropped frame (DESIGN 8.11). Red only on the real ms axis: the 6.94 ms line and the bar that misses it. */
-.nf { min-height: 100svh; padding-top: calc(var(--header-h) + var(--u) * 6); padding-bottom: calc(var(--u) * 8); }
+.nf { min-height: min(100svh, 52rem); padding-top: calc(var(--header-h) + var(--u) * 6); padding-bottom: calc(var(--u) * 8); }
 .nf__inner { row-gap: calc(var(--u) * 2); align-content: start; }
 .nf__chart { grid-column: 1 / -1; margin: 0 0 calc(var(--u) * 3); }
 .nf__axis { position: relative; height: 1.75rem; border-bottom: 1px solid var(--c-line-strong); color: var(--c-muted); }
@@ -16,6 +16,7 @@
 .nf__links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem calc(var(--u) * 3); margin-top: var(--u); }
 .nf__link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 @media (max-width: 767px) {
+  .nf { min-height: 0; padding-bottom: calc(var(--u) * 6); }
   .nf__title, .nf__body { grid-column: 1 / -1; }
   .nf__tick { font-size: 0.6875rem; }
 }

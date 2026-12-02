@@ -3,7 +3,7 @@
 @media (max-width: 767px) { .case-hero { height: 56.25vw; } }
 .case-hero picture, .case-hero .type-cover { width: 100%; height: 100%; }
 .case-hero .type-cover { aspect-ratio: auto !important; padding: var(--gutter); }
-.case-hero .type-cover__title { font-size: clamp(2rem, 9cqi, 9rem); }
+.case-hero .type-cover__fact { font-size: clamp(2rem, 8cqi, 8rem); max-width: 16ch; }
 
 .callstack { padding-block: calc(var(--u) * 3) 0; }
 .callstack__list { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
@@ -56,6 +56,17 @@ a.callstack__bar { background: linear-gradient(currentColor, currentColor) 0.75r
   position: relative; display: flex; align-items: center; justify-content: space-between; height: 96px;
   margin-top: calc(var(--u) * 6); padding-inline: var(--gutter); overflow: hidden; border-top: 1px solid var(--c-line); isolation: isolate;
 }
+/* The bar itself draws a 4 px ink rule along its top edge on hover and focus, and the arrow slides: the span verb. */
+.next-bar {
+  background: linear-gradient(var(--c-fg), var(--c-fg)) 0 0 / 0 4px no-repeat;
+  transition: background-size 0.5s var(--ease-span);
+}
+@media (hover: hover) { .next-bar:hover { background-size: 100% 4px; } }
+.next-bar:focus-visible { background-size: 100% 4px; }
+.next-bar__arrow { display: inline-block; vertical-align: -0.05em; margin-left: 0.5em; width: 0.9em; height: 0.45em; translate: 0 0; transition: translate 0.45s var(--ease-span); }
+@media (hover: hover) { .next-bar:hover .next-bar__arrow { translate: 0.5em 0; } }
+.next-bar:focus-visible .next-bar__arrow { translate: 0.5em 0; }
+html:not(.motion) .next-bar, html:not(.motion) .next-bar__arrow { transition: none; }
 .next-bar__label {
   position: relative; z-index: 1; padding: 0 0.5rem; padding-bottom: 0.1em;
   background: linear-gradient(currentColor, currentColor) 0.5rem 100% / 0 3px no-repeat var(--c-bg);
@@ -66,7 +77,7 @@ a.callstack__bar { background: linear-gradient(currentColor, currentColor) 0.75r
 .next-bar__fig { position: absolute; inset: 0 0 0 auto; width: 6px; margin: 0; z-index: 0; overflow: hidden; transition: width 0.45s var(--ease-span); }
 .next-bar__fig picture, .next-bar__fig .type-cover { width: 100%; height: 100%; }
 .next-bar__fig img { width: 100vw; max-width: none; height: 100%; object-fit: cover; margin-left: auto; }
-.next-bar__fig .type-cover__bars, .next-bar__fig .type-cover__note { display: none; }
+.next-bar__fig .type-cover__fact, .next-bar__fig .type-cover__note, .next-bar__fig .type-cover__title { display: none; }
 .next-bar__fig .type-cover { width: 100vw; aspect-ratio: auto !important; }
 @media (hover: hover) { .next-bar:hover .next-bar__fig { width: 100%; } }
 .next-bar:focus-visible .next-bar__fig { width: 100%; }
