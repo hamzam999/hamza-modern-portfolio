@@ -15,7 +15,7 @@ export const NAV = [
 export const HIRE = { logo: 'M. HAMZA', logoLabel: 'M. Hamza, home', label: 'Hire me', href: '/#contact' } as const;
 
 /** Owner-unconfirmed lines. They carry `placeholder: true` and render only in the dev server (or when this flag is set). */
-export const SHOW_PLACEHOLDERS: boolean = import.meta.env.DEV;
+export const SHOW_PLACEHOLDERS: boolean = Boolean(import.meta.env?.DEV);
 export interface Placeholder { text: string; placeholder: true }
 /** The text of a placeholder line when it may be shown, else null. */
 export const shown = (p: Placeholder): string | null => (SHOW_PLACEHOLDERS ? p.text : null);

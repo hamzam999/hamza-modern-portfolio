@@ -11,7 +11,7 @@ test.describe('@shell', () => {
       await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
     } else {
       const nav = page.getByRole('navigation', { name: 'Main' });
-      for (const n of ['Work', 'How I work', 'Contact']) await expect(nav.getByRole('link', { name: n })).toBeVisible();
+      for (const n of ['Work', 'How I work', 'Contact']) await expect(nav.getByRole('link', { name: n, exact: true })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
     }
     await expect(page.getByRole('link', { name: /^Hire me/ })).toBeVisible();
@@ -25,7 +25,7 @@ test.describe('@shell', () => {
     await trigger.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('link', { name: 'Work' })).toBeVisible();
+    await expect(dialog.getByRole('link', { name: 'Work', exact: true })).toBeVisible();
     for (let i = 0; i < 12; i++) {
       await page.keyboard.press('Tab');
       expect(await page.evaluate(() => !!document.activeElement?.closest('dialog'))).toBe(true);
@@ -40,7 +40,7 @@ test.describe('@shell', () => {
     await page.goto('/');
     await waitReady(page);
     await page.getByRole('button', { name: 'Menu' }).click();
-    await page.getByRole('dialog').getByRole('link', { name: 'Work' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Work', exact: true }).click();
     await expect(page).toHaveURL(/\/projects$/);
     await expect(page.getByRole('dialog')).toBeHidden();
     await expect(page.locator('#main')).toBeFocused();

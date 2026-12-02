@@ -34,7 +34,7 @@ test.describe('@reduced', () => {
     test.skip(!info.project.name.startsWith('reduced') || (info.project.use.viewport?.width ?? 0) < 768, 'desktop reduced only');
     await page.goto('/');
     await waitReady(page);
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work' }).click();
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work', exact: true }).click();
     await expect(page).toHaveURL(/\/projects$/);
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById('curtain')!).visibility), { timeout: 5000 }).toBe('hidden');
     await expect(page.locator('#main')).toBeFocused();
@@ -45,7 +45,7 @@ test('@forced forced-colors keeps controls visible', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop-1440', 'one project');
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('/');
-  const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work' });
+  const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work', exact: true });
   await expect(link).toBeVisible();
   await link.focus();
   const outline = await page.evaluate(() => {

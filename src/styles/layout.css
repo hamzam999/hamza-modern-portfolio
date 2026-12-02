@@ -47,6 +47,7 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
   clip-path: inset(0 100% 0 0); transition: clip-path 0.5s var(--ease-span);
 }
 .menu[data-open] { clip-path: inset(0 0 0 0); }
+.menu { pointer-events: auto; }
 .menu::backdrop { background: transparent; }
 .menu__top { display: flex; justify-content: flex-end; align-items: center; height: var(--header-h); padding-top: 0; }
 .menu__top .pill { background: transparent; color: var(--cream); border-color: var(--cream); }

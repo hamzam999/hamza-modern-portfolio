@@ -9,7 +9,7 @@ test.describe('@transition', () => {
     test.skip(!desktop(info), 'desktop motion projects');
     await page.goto('/');
     await waitReady(page);
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work' }).click();
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work', exact: true }).click();
     // Mid-transition the curtain is visible and covers the viewport.
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById('curtain')!).visibility), { timeout: 3000 }).toBe('visible');
     await expect(page).toHaveURL(/\/projects$/);
@@ -30,7 +30,7 @@ test.describe('@transition', () => {
     const nav = page.getByRole('navigation', { name: 'Main' });
     let case0 = -1;
     for (let i = 0; i < 5; i += 1) {
-      await nav.getByRole('link', { name: 'Work' }).click();
+      await nav.getByRole('link', { name: 'Work', exact: true }).click();
       await expect(page).toHaveURL(/\/projects$/);
       await settled(page);
       await page.locator('a[href="/projects/navig"]').first().click();
@@ -55,7 +55,7 @@ test.describe('@transition', () => {
     test.skip(!desktop(info), 'desktop motion projects');
     await page.goto('/');
     await waitReady(page);
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work' }).click();
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work', exact: true }).click();
     await expect(page).toHaveURL(/\/projects$/);
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById('curtain')!).visibility), { timeout: 5000 }).toBe('hidden');
     await page.evaluate(() => {

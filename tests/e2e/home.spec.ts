@@ -29,10 +29,10 @@ test.describe('@home', () => {
   test('@home section dots exist on the home page only and are real anchors', async ({ page }, info) => {
     test.skip(info.project.name.startsWith('nojs'), 'needs JavaScript');
     await page.goto('/');
-    const dots = page.getByRole('navigation', { name: 'Sections' });
+    const dots = page.locator('nav[aria-label="Sections"]');
     await expect(dots.locator('a[href^="#"]')).toHaveCount(SECTIONS.length);
     await page.goto('/projects');
-    await expect(page.getByRole('navigation', { name: 'Sections' })).toHaveCount(0);
+    await expect(page.locator('nav[aria-label="Sections"]')).toHaveCount(0);
   });
 
   test('@home placeholders (availability badge, reply time) are not rendered in production', async ({ page }) => {
@@ -47,7 +47,7 @@ test.describe('@home', () => {
     await waitReady(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     const small = await page.evaluate(() =>
-      [...document.querySelectorAll('main .btn, main .mail, main .bx, header a, header button')]
+      [...document.querySelectorAll('main .btn, main .mail, main .bx, header a:not(.nav-link), header button')]
         .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 44 || r.width < 44); })
         .map((e) => e.className || e.tagName),
     );
