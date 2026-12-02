@@ -24,8 +24,6 @@ async function observe(page: Page) {
 for (const route of ROUTES) {
   test(`@perf CLS stays under 0.05 while scrolling ${route}`, async ({ page, browserName }, info) => {
     test.skip(browserName !== 'chromium' || skipNoJs(info), 'layout-shift entries are Chromium only');
-    // KNOWN APP BUG (reported in WP8b): the first-visit loader's waterfall rows shift inside the fixed overlay; Chrome counts 0.06 to 0.13 CLS at desktop widths on /projects routes.
-    test.fixme(route !== '/' && (info.project.use.viewport?.width ?? 0) >= 1024, 'loader waterfall rows count as layout shift');
     await observe(page);
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Picture } from '@/components/media/Picture';
 import { HERO } from '@/content/site';
 import {
-  ANNOTATIONS, NOW, RULER_YEARS, ROLES, SMALL_BUILDS, ZOOM_DOMAIN, fraction, pos, spanFraction, traceBars,
+  ANNOTATIONS, NOW, RULER_YEARS, ROLES, ZOOM_DOMAIN, fraction, pos, spanFraction, traceBars,
   type Annotation, type TraceBar,
 } from '@/content/trace';
 
@@ -72,7 +72,7 @@ function Bar({ b, role }: { b: TraceBar; role?: string }) {
           data-type-title={c.hasCapture ? undefined : c.title}
           data-year={c.hasCapture ? undefined : c.year}
         >
-          <Picture card={c} sizes="(min-width: 1024px) 45vw, 100vw" width={1280} height={800} loading="lazy" fetchPriority="low" />
+          <Picture card={c} sizes="(min-width: 1024px) 45vw, 100vw" width={1280} height={800} loading="lazy" fetchPriority="low" decorative />
         </figure>
         <span className="bar__label" aria-hidden="true">
           <span className="bar__title t-m">{title}</span>{' '}
@@ -105,6 +105,7 @@ export function HeroTrace() {
                 <span className="name__line" data-intro="">{HERO.nameLines[0]}</span>{' '}
                 <span className="name__line" data-intro="">{HERO.nameLines[1]}</span>
               </span>
+              <span className="sr-only">, </span>
               <span className="hero__tail t-m">{HERO.tail}</span>
             </h1>
             <p className="hero__positioning t-l" data-split="lines">{HERO.positioning}</p>
@@ -209,7 +210,7 @@ export function HeroTrace() {
                     data-d={0.5}
                     style={vars({ '--x0r': next.x0r, '--w0r': next.w0r, '--x0z': next.x0z, '--w0z': next.w0z })}
                   >
-                    <span className="bar__label"><span className="bar__title t-m">Next: your project</span></span>
+                    <span className="bar__label"><span className="bar__title t-m"><span className="bar__long">Next: your project</span><span className="bar__short" aria-hidden="true">Next</span></span></span>
                     <span className="bar__track" aria-hidden="true"><i /></span>
                   </a>
                 </li>
@@ -223,11 +224,6 @@ export function HeroTrace() {
                 ))}
               </div>
 
-              <div className="trace__small" aria-hidden="true">
-                {SMALL_BUILDS.map((s) => (
-                  <i key={s.name} className="small-tick" data-t={s.t} style={at(s.t)} />
-                ))}
-              </div>
             </div>
           </div>
         </section>

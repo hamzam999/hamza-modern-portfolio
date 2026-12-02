@@ -12,8 +12,10 @@ let exit: ((root: HTMLElement) => gsap.core.Timeline) | null = null;
 /** Replace the exit choreography (the loader → hero handoff). Return a timeline. */
 export const setLoaderExit = (fn: (root: HTMLElement) => gsap.core.Timeline) => { exit = fn; };
 
-const MIN = 0.9; // seconds: long enough to read as a designed moment
-const MAX = 1.9; // seconds: a longer loader is a usability problem
+// All three are seconds on the page clock (performance.now()), so a slow boot eats into them instead of adding to them.
+const MIN = 0.55; // never faster than this: long enough to read as a designed moment
+const MAX = 1.1; // progress is forced to 100 here, whatever is still loading
+const HARD = 1.85; // wall-clock ceiling for the whole intro, exit included
 
 function criticalAssets(): Promise<unknown>[] {
   const imgs = [...document.querySelectorAll<HTMLImageElement>('img[data-critical], [data-intro] img, [data-gl-instant] img')];
@@ -25,8 +27,8 @@ export async function runLoader(): Promise<void> {
   if (!root) return;
   const full = document.documentElement.classList.contains('first-visit');
   if (prefersReducedMotion() || !full) {
-    await Promise.race([Promise.all(criticalAssets()), wait(MAX)]);
-    await gsap.to(root, { autoAlpha: 0, duration: 0.3 });
+    // Repeat visit, phone, reduced motion: no loader screen at all (CSS hides it); only wait briefly for the fonts.
+    await Promise.race([document.fonts.ready, wait(0.25)]);
     return finish(root);
   }
   const count = root.querySelector<HTMLElement>('[data-loader-count]');
@@ -36,11 +38,9 @@ export async function runLoader(): Promise<void> {
   const shown = { v: 0 };
   const target = { v: 0 };
   tasks.forEach((t) => t.then(() => { done++; target.v = (done / tasks.length) * 100; }));
-  const start = performance.now();
-
   await new Promise<void>((resolve) => {
     const tick = () => {
-      const elapsed = (performance.now() - start) / 1000;
+      const elapsed = performance.now() / 1000;
       const timeCap = Math.min(100, (elapsed / MIN) * 100); // never faster than MIN
       const goal = elapsed > MAX ? 100 : Math.min(target.v, timeCap);
       shown.v += (goal - shown.v) * 0.12;
@@ -53,11 +53,17 @@ export async function runLoader(): Promise<void> {
   });
 
   // Exit. Author per project with setLoaderExit(): it is the first handoff every visitor sees.
-  if (exit) { await exit(root); return finish(root); }
+  const left = () => Math.max(0, HARD * 1000 - performance.now());
+  if (exit) {
+    const tl = exit(root);
+    await Promise.race([tl, wait(left() / 1000)]);
+    tl.progress(1); // past the ceiling: jump to the end state
+    return finish(root);
+  }
   const outs = root.querySelectorAll('[data-loader-out]');
   const tl = gsap.timeline();
-  if (outs.length) tl.to(outs, { yPercent: -110, duration: 0.7, ease: ease.inOut, stagger: 0.05 });
-  await tl.to(root, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1, ease: ease.inOut }, outs.length ? '-=0.35' : 0);
+  if (outs.length) tl.to(outs, { yPercent: -110, duration: 0.4, ease: ease.inOut, stagger: 0.05 });
+  await Promise.race([tl.to(root, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.5, ease: ease.inOut }, outs.length ? '-=0.2' : 0), wait(left() / 1000)]);
   finish(root);
 }
 

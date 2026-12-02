@@ -1,13 +1,22 @@
 /* LAYOUT: header, menu, footer finale, frame-away. */
 
-/* Header: fixed band, no ground; the safe zone keeps images out of it. Steps aside on scroll down. */
+/* Header: fixed band on a paper backing, so nothing ever scrolls under the nav unreadably. Steps aside on scroll down. */
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: var(--z-header); height: var(--header-h);
+  background: var(--c-bg);
   translate: 0 0; transition: translate 0.6s var(--ease-soft);
 }
 html.frame-away .site-header:not(:focus-within) { translate: 0 -220%; }
 .site-header__bar { display: flex; align-items: center; justify-content: space-between; height: 100%; padding-inline: var(--gutter); }
-.site-header__mark { display: inline-flex; align-items: center; min-height: 44px; }
+.site-header__mark { position: relative; display: inline-flex; align-items: center; min-height: 44px; }
+/* The same timing-bar verb as the nav: a 2 px line draws under the mark. */
+.site-header__mark::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 1px; height: 2px; background: var(--c-fg);
+  scale: 0 1; transform-origin: left center; transition: scale 0.35s var(--ease-span);
+}
+@media (hover: hover) { .site-header__mark:hover::after { scale: 1 1; } }
+.site-header__mark:focus-visible::after { scale: 1 1; }
+html:not(.motion) .site-header__mark::after { transition: none; }
 .mark { --sheet: var(--c-bg); width: 40px; height: 40px; color: var(--c-fg); }
 .site-header__nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); }
 .menu-button { display: inline-flex; }
@@ -48,7 +57,6 @@ html.frame-away .site-header:not(:focus-within) { translate: 0 -220%; }
 .site-footer__colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--u) calc(var(--u) * 3); align-items: end; color: var(--c-muted); }
 .site-footer__text { display: grid; gap: 0.5em; }
 .site-footer__year { text-align: right; white-space: nowrap; }
-.site-footer .util-link:hover { color: var(--c-muted); }
 @media (max-width: 767px) {
   .site-footer__name { font-size: 13.4cqi; }
   .site-footer__line { display: block; }

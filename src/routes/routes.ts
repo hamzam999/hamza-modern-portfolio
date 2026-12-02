@@ -3,10 +3,11 @@
 import { lazy, type ComponentType } from 'react';
 import Home from './Home';
 import NotFound from './NotFound';
-import ProjectEager from './Project';
 import Work from './Work';
 
-export const Project: ComponentType = import.meta.env.SSR ? ProjectEager : lazy(() => import('./Project'));
+// The SSR build awaits the page; the client build constant-folds this branch away, so Project is its own chunk.
+const ProjectEager: ComponentType | null = import.meta.env.SSR ? (await import('./Project')).default : null;
+export const Project: ComponentType = import.meta.env.SSR && ProjectEager ? ProjectEager : lazy(() => import('./Project'));
 
 export interface AppRoute {
   path: string;

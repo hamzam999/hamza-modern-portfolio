@@ -22,6 +22,7 @@ function startWaterfall(list: HTMLElement) {
     }
   };
   const add = (e: PerformanceResourceTiming) => {
+    if (rows.length >= ROWS) return; // fixed rows: nothing in the loader ever moves
     if (e.duration <= 0 && e.responseEnd <= 0) return;
     const li = document.createElement('li');
     li.className = 'loader__row';
@@ -38,7 +39,6 @@ function startWaterfall(list: HTMLElement) {
     li.append(file, track, ms);
     list.appendChild(li);
     rows.push({ li, bar, ms, start: e.startTime, end: e.responseEnd || e.startTime + e.duration });
-    while (rows.length > ROWS) { const old = rows.shift()!; old.li.remove(); }
     layout();
     gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: ease.span });
   };
@@ -62,13 +62,13 @@ export function startLoader() {
     const ruler = document.querySelector<HTMLElement>('[data-trace-ruler]');
     const main = document.getElementById('main');
     const tl = gsap.timeline();
-    if (rows.length) tl.to(rows, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.2, stagger: 0.02, ease: ease.inOut }, 0);
+    if (rows.length) tl.to(rows, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.15, stagger: 0.012, ease: ease.inOut }, 0);
     if (axis) {
       const a = axis.getBoundingClientRect();
       const target = ruler ? ruler.getBoundingClientRect().bottom : main ? main.getBoundingClientRect().top : 0;
-      tl.to(axis, { y: target - a.top, duration: 0.45, ease: ease.inOut }, 0.1);
+      tl.to(axis, { y: target - a.top, duration: 0.35, ease: ease.inOut }, 0.05);
     }
-    tl.to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.4, ease: ease.inOut }, 0.35);
+    tl.to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.3, ease: ease.inOut }, 0.25);
     return tl;
   });
 }

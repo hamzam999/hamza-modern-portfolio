@@ -14,7 +14,7 @@ export const NAV = [
 
 export const HERO = {
   nameLines: ['Mohammad', 'Hamza'],
-  tail: ', senior frontend engineer',
+  tail: 'Senior frontend engineer',
   positioning: 'I build 3D websites, Shopify checkouts and web apps that keep working offline.',
   support: '6+ years with brands, startups and product teams. Freelance since January 2026, based in India, working remotely.',
   /** placeholder: owner has not confirmed availability yet. */

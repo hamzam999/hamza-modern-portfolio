@@ -3,7 +3,7 @@ import type { Card } from '@/content/cards';
 import { Picture } from '@/components/media/Picture';
 
 /** One index row: a single link to the case page; the slit figure is the shared-element source (DESIGN 8.9, 11.3). */
-export function WorkRow({ card, hidden }: { card: Card; hidden?: boolean }) {
+export function WorkRow({ card, hidden, priority }: { card: Card; hidden?: boolean; priority?: boolean }) {
   const flip = card.hasCapture
     ? { 'data-flip-img': `/projects/${card.slug}/hero-1280.webp`, 'data-focal': `${card.focal.x * 100}% ${card.focal.y * 100}%` }
     : { 'data-type-title': card.title, 'data-year': card.year };
@@ -18,7 +18,7 @@ export function WorkRow({ card, hidden }: { card: Card; hidden?: boolean }) {
         <span className="work-row__year num">{card.year}</span>
         <span className="work-row__kind t-xs">{card.linkLabel}</span>
         <figure className="work-row__fig" data-flip-src={card.slug} {...flip} aria-hidden="true">
-          <Picture card={card} sizes="(min-width: 768px) 120px, 100vw" width={1280} height={800} />
+          <Picture card={card} sizes="(min-width: 768px) 120px, 100vw" width={1280} height={800} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'low'} />
         </figure>
       </Link>
     </li>

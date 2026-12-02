@@ -18,13 +18,14 @@ let current: Transition = {
     .set(c, { autoAlpha: 0 }),
 };
 
+// Reduced motion (or the footer toggle): no curtain at all, the page just swaps.
 const reduced: Transition = {
-  leave: (c) => gsap.timeline().set(c, { autoAlpha: 1 }).fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }),
-  enter: (c) => gsap.to(c, { autoAlpha: 0, duration: 0.2 }),
+  leave: (c) => gsap.set(c, { autoAlpha: 0 }),
+  enter: (c) => gsap.set(c, { autoAlpha: 0 }),
 };
 
 export const setTransition = (t: Transition) => { current = t; };
-const pick = () => (prefersReducedMotion() ? reduced : current);
+const pick = () => (prefersReducedMotion() || !document.documentElement.classList.contains('motion') ? reduced : current);
 const curtain = () => document.getElementById('curtain') as HTMLElement;
 
 export const playLeave = () => Promise.resolve(pick().leave(curtain()));

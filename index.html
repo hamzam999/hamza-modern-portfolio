@@ -15,7 +15,11 @@
   var off = false; try { off = localStorage.getItem('motion:v1') === 'off'; } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!off && !reduce) c.add('motion');
-  try { if (!sessionStorage.getItem('loader:v1')) c.add('first-visit'); } catch (e) {}
+  // The loader screen is for the first desktop visit of a session only; phones and repeat visits never see it.
+  var phone = window.matchMedia && matchMedia('(max-width: 767px)').matches;
+  try { if (!phone && !sessionStorage.getItem('loader:v1')) c.add('first-visit'); } catch (e) {}
+  // Wall-clock ceiling, independent of the bundle: the loader is gone 1.9 s after navigation start, whatever the CPU does.
+  setTimeout(function () { var l = document.getElementById('loader'); if (l) l.hidden = true; c.add('is-loaded'); }, Math.max(0, 1900 - (window.performance ? performance.now() : 0)));
   if (c.contains('motion') && matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) {
     var save = navigator.connection && navigator.connection.saveData;
     var gl = false; try { gl = !!document.createElement('canvas').getContext('webgl'); } catch (e) {}

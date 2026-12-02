@@ -104,8 +104,7 @@ void main() {
   vec2 r = vec2(min((uPlane.x / uPlane.y) / (uImage.x / uImage.y), 1.0), min((uPlane.y / uPlane.x) / (uImage.y / uImage.x), 1.0));
   vec2 c = clamp(uFocal, r * 0.5, 1.0 - r * 0.5);
   vec2 t = (uv - 0.5) * r + c;
-  float o = clamp((uPlane.x - uSlitPx) / (uPlane.y * 1.6 - uSlitPx), 0.0, 1.0);
-  t.x = mix(uFocal.x, t.x, o);
+  // No slit-scan collapse: a narrow slice is an honest crop of the capture at its focal point, never a smeared column.
   vec3 rgb = texture2D(tMap, t).rgb;
   float lum = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
   vec3 duo = mix(uInk, uPaper, smoothstep(0.08, 0.92, lum));

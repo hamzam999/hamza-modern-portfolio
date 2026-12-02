@@ -24,6 +24,13 @@
   html.gl-ok .trace .bar__label .bar__year { display: none; }
   html.gl-ok .trace .bar__title { font-size: var(--t-xs); line-height: 1.2; }
 
+  /* The GeSIM lane runs across two years under the main row: it is labelled above its own span line, always. */
+  html.gl-ok .trace .bar[data-sub='1']::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--c-fg); }
+  html.gl-ok .trace .bar[data-sub='1'] .bar__label {
+    bottom: auto; top: -1.7em; visibility: visible; opacity: 1; background: none; color: var(--c-fg); padding: 0; font-weight: 600;
+  }
+  html.gl-ok .trace .bar[data-sub='1'] .bar__label .bar__year { display: inline; }
+
   /* Focus ring around a transformed bar: an outline on the element itself. */
   html.gl-ok .bar:not(.bar--next):focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: 0; }
 

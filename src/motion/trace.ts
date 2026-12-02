@@ -15,7 +15,7 @@ type BarRef = TraceInput & {
 type Placed = { el: HTMLElement; t: number; d: number; L: number; B: number };
 
 const GAP = 2;
-const SLIT = 6;
+const SLIT = 24; // a slice is never narrower than a 24 px target (WCAG 2.5.8); the layout pushes neighbours right to keep it
 const REST_LENS = 0.35;
 const q = <T extends HTMLElement>(root: ParentNode, sel: string) => root.querySelector<T>(sel);
 const qa = <T extends HTMLElement>(root: ParentNode, sel: string) => [...root.querySelectorAll<T>(sel)];
@@ -65,6 +65,9 @@ function glTrace(wrap: HTMLElement) {
     L: 0, B: 1, labelW: 80, wide: false, lastFocus: 0,
   }));
   if (!bars.length) return;
+  // Main-row slices in time order (the GeSIM sub-row is its own lane and is not pushed).
+  const order = bars.map((_, i) => i).filter((i) => num(bars[i]!.el.dataset.sub) === 0).sort((a, b) => bars[a]!.t - bars[b]!.t || a - b);
+  let lastEdge = 0;
   const chapters = bars.filter((b) => b.chapter >= 0).sort((a, b) => a.chapter - b.chapter);
   const centre = (b: TraceInput) => b.t + b.d / 2;
   const nextT = num(next.dataset.t);
@@ -73,7 +76,6 @@ function glTrace(wrap: HTMLElement) {
   const ticksDesc = [...ticks].sort((a, b) => b.t - a.t);
   const roles: Placed[] = qa(wrap, '.role').map((el) => ({ el, t: num(el.dataset.t), d: num(el.dataset.d), L: 0, B: 1 }));
   const notes: Placed[] = qa(wrap, '.note').map((el) => ({ el, t: num(el.dataset.t), d: 0, L: 0, B: 0 }));
-  const smalls: Placed[] = qa(wrap, '.small-tick').map((el) => ({ el, t: num(el.dataset.t), d: 0, L: 0, B: 0 }));
   const nextP: Placed = { el: next, t: nextT, d: num(next.dataset.d), L: 0, B: 1 };
   const flags = qa(wrap, '.note--flag');
   const cap = q(wrap, '[data-caption]');
@@ -100,7 +102,7 @@ function glTrace(wrap: HTMLElement) {
       b.labelW = (b.label?.scrollWidth ?? 80) + 12;
     }
     riseDist = Math.max(0, offsetIn(box, stage) - 0.22 * innerHeight);
-    for (const p of [...ticks, ...roles, ...notes, ...smalls, nextP]) { p.L = p.el.offsetLeft; p.B = p.el.offsetWidth || 1; }
+    for (const p of [...ticks, ...roles, ...notes, nextP]) { p.L = p.el.offsetLeft; p.B = p.el.offsetWidth || 1; }
   };
 
   // ---- state -------------------------------------------------------------------------------
@@ -167,7 +169,7 @@ function glTrace(wrap: HTMLElement) {
     cur.focusT += (tgtT - cur.focusT) * k;
     cur.lens += (tgtLens - cur.lens) * k;
     // Idle: after 2 s without pointer the focus and the lens breathe a little.
-    const idleOn = kb < 0 && ptr.w < 0.01 && now - ptr.lastMove > 2000;
+    const idleOn = kb < 0 && ptr.w < 0.01 && now - ptr.lastMove > 2000 && p > 0.02; // the first screen holds still
     idleAmt += ((idleOn ? 1 : 0) - idleAmt) * (instant ? 0 : 0.03 * dr);
     const focusT = cur.focusT + 0.06 * Math.sin(idle.t * 0.35) * idleAmt;
     const lens = clamp(cur.lens + 0.08 * Math.sin(idle.t * 0.5) * idleAmt, 0, 1);
@@ -176,10 +178,21 @@ function glTrace(wrap: HTMLElement) {
     const target = lens * Math.min(rowH * 1.6, 0.45 * W);
     const span = Math.max(1, target - SLIT);
 
+    // Place every slice: time position from the fisheye, then a left-to-right pass so that no main-row slice is
+    // narrower than SLIT and none overlaps its neighbour (dense stretches push later slices right a little).
+    const xs = bars.map((b) => map(b.t));
+    const ws = bars.map((b, i) => Math.max(SLIT, map(b.t + b.d) - xs[i]! - GAP));
+    let edge = -Infinity;
+    for (const i of order) {
+      const x = Math.max(xs[i]!, edge);
+      xs[i] = x;
+      edge = x + ws[i]! + GAP;
+    }
+    lastEdge = edge;
     for (let i = 0; i < bars.length; i++) {
       const b = bars[i]!;
-      const x = map(b.t);
-      const w = Math.max(SLIT, map(b.t + b.d) - x - GAP);
+      const x = xs[i]!;
+      const w = ws[i]!;
       placed[i]!.x = x; placed[i]!.w = w;
       const sx = w / b.B;
       b.el.style.translate = `${x - b.L}px 0`;
@@ -196,7 +209,7 @@ function glTrace(wrap: HTMLElement) {
       r.el.style.translate = `${x - r.L}px 0`;
       r.el.style.width = `${Math.max(0, map(r.t + r.d) - x - GAP)}px`;
     }
-    { const x = map(nextP.t); next.style.translate = `${x - nextP.L}px 0`; next.style.width = `${Math.max(3, map(nextP.t + nextP.d) - x)}px`; }
+    { const x = Math.max(map(nextP.t), lastEdge); next.style.translate = `${x - nextP.L}px 0`; next.style.width = `${Math.max(SLIT, map(nextP.t + nextP.d) - x, Math.min(W - x, 150))}px`; }
     let lastX = Infinity; // thin the ruler: a year label is dropped when it would sit on its right neighbour
     for (const n of ticksDesc) {
       const x = map(n.t);
@@ -206,7 +219,6 @@ function glTrace(wrap: HTMLElement) {
       if (show) lastX = x;
     }
     for (const n of notes) { const x = map(n.t); n.el.style.translate = `${x - n.L}px 0`; n.el.style.visibility = x < 0 || x > W - 20 ? 'hidden' : ''; }
-    for (const n of smalls) { const x = map(n.t); n.el.style.translate = `${x - n.L}px 0`; n.el.style.visibility = x < 0 ? 'hidden' : ''; }
 
     // Hero scroll-out (p 0 to 0.18): the block retracts upward and the trace box rises to fill.
     const h = clamp(p / 0.18, 0, 1);

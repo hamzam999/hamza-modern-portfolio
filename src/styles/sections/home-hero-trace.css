@@ -17,7 +17,9 @@
   display: block; height: 0.86em; width: 100%; overflow: clip; contain: layout paint;
   font-variation-settings: 'wdth' var(--wdth), 'wght' 800; white-space: nowrap;
 }
-.hero__tail { display: block; margin-top: calc(var(--u) * 1.5); }
+.hero__tail { display: flex; align-items: center; gap: 0.75em; margin-top: calc(var(--u) * 1.5); }
+/* One visual unit with the name: a red budget rule leads into the role, no stray comma. */
+.hero__tail::before { content: ''; flex: none; width: 2.5em; height: 2px; background: var(--c-budget); }
 .hero__positioning { grid-column: 1 / span 7; max-width: none; margin-top: calc(var(--u) * 2); }
 .hero__support { grid-column: 8 / span 3; margin-top: calc(var(--u) * 2.5); }
 .hero__meter { grid-column: 11 / span 2; margin-top: calc(var(--u) * 2.5); }
@@ -63,14 +65,19 @@ html:not(.gl-ok) .meter { display: none; }
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .tick { position: absolute; top: 0; padding-left: 4px; border-left: 1px solid var(--c-line-strong); line-height: 1.4; white-space: nowrap; }
-.role { position: absolute; display: flex; align-items: baseline; justify-content: space-between; gap: 0.75em; padding: 0.3em 0.6em; border: 1px solid var(--c-fg); overflow: clip; white-space: nowrap; }
-.role__label { font-weight: 600; }
+.role { container-type: inline-size; position: absolute; display: flex; align-items: baseline; justify-content: space-between; gap: 0.75em; padding: 0.3em 0.6em; border: 1px solid var(--c-fg); overflow: clip; white-space: nowrap; }
+.role__label { font-weight: 600; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* A lane label never runs under its neighbours: the years and the note drop out when the lane is narrow. */
+@container (max-width: 230px) { .role__years, .role__note { display: none; } }
 .role__years { color: var(--c-muted); }
 .role__note { color: var(--c-muted); }
 .note { position: absolute; top: 0; padding-left: 6px; border-left: 1px solid var(--c-fg); white-space: nowrap; line-height: 1.35; }
 .small-tick { position: absolute; top: 0; width: 2px; height: 100%; background: var(--c-fg); }
 .bar--next { border: 1px dashed var(--c-line-strong); }
 .bar--next .bar__label { padding: 0.4em 0.6em; }
+.bar__short { display: none; }
+.bar--next { container-type: inline-size; }
+@container (max-width: 150px) { .bar__long { display: none; } .bar__short { display: inline; } }
 .bar--next::before { content: ''; position: absolute; inset: -1px; z-index: -1; background: var(--c-fg); scale: 0 1; transform-origin: left; transition: scale 0.45s var(--ease-span); }
 .bar--next { isolation: isolate; transition: color 0.45s var(--ease-span); }
 .bar--next:focus-visible { color: var(--c-bg); border-style: solid; }
@@ -184,25 +191,20 @@ html:not(.gl-ok) .meter { display: none; }
   .trace__title { margin-bottom: calc(var(--u) * 2); }
   .caption, .trace__ruler, .trace__note, .trace__roles, .trace__notes, .trace__flags, .trace__small, .trace__item--next { display: none; }
   .trace__item { display: none; }
-  .trace__item[data-featured] { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 0.75rem; padding-block: calc(var(--u) * 1.5); }
+  .trace__item[data-featured] { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 0.75rem; padding-block: calc(var(--u) * 1.5); }
   /* Spine: year in mono, then the role name, set horizontal and wrapped, on the row where the role starts. The column is
      wider than DESIGN's 2.25rem because "ITH Technologies" and "Freelance" do not fit 36 px at t-xs. */
   .trace__spine { grid-column: 1; grid-row: 1 / span 2; display: block; border-right: 1px solid var(--c-line); padding-top: 0.2rem; padding-right: 0.5rem; }
   .trace__spine-year { display: block; }
-  .trace__spine-role { display: block; margin-top: 0.4rem; font-weight: 600; line-height: 1.25; font-size: 0.75rem; overflow-wrap: break-word; }
+  .trace__spine-role { display: block; margin-top: 0.4rem; font-weight: 600; line-height: 1.25; font-size: 0.6875rem; overflow-wrap: break-word; hyphens: manual; }
   .bar { grid-column: 2; display: block; }
+  /* Phones: every row shows its capture at rest. No slit state, so no empty boxes and no dead gaps. */
   .bar__media { aspect-ratio: 16 / 10; width: 100%; }
   .bar__label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 0.6rem; }
   .bar__track { display: none; }
   .bar__desc { position: static; grid-column: 2; width: auto; height: auto; margin: 0.25rem 0 0; overflow: visible; clip: auto; white-space: normal; }
   .bar__role { display: block; }
   .trace__item[data-featured] .bar__media .type-cover { aspect-ratio: 16 / 10; }
-  html.motion .bar:not(.is-open) .bar__media { clip-path: inset(47% 0 47% 0); }
-  html.motion .bar .bar__media { transition: clip-path 0.6s var(--ease-span); }
-  html.motion .bar .bar__label { transition: clip-path 0.6s var(--ease-span); }
-  html.motion .bar:not(.is-open) .bar__label { clip-path: inset(0 100% 0 0); }
-  html.motion .bar.is-open .bar__label { clip-path: inset(0 0 0 0); }
-  html.motion .bar.is-open .bar__media { clip-path: inset(0 0 0 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .bar--next, .bar--next::before { transition: none; }

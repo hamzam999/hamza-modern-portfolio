@@ -14,3 +14,17 @@ picture img { width: 100%; height: 100%; object-fit: cover; }
 .type-cover__note { color: var(--c-muted); }
 .type-cover__year { position: absolute; right: calc(var(--u) * 2); bottom: calc(var(--u) * 2); }
 .type-cover__note { align-self: end; }
+
+/* Private work: a redacted capture. Ink ground, a faint ruled grid, redaction bars, one red stripe. */
+.type-cover {
+  background-color: var(--c-bg); /* data-tone=ink flips the tokens, so this is the ink ground */
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2.5rem - 1px), rgb(243 244 242 / 0.07) calc(2.5rem - 1px) 2.5rem);
+  border-top: 3px solid var(--c-budget);
+}
+.type-cover__bars { display: grid; gap: 0.5rem; align-content: center; padding-block: 0.75rem; }
+.type-cover__bars i { display: block; height: 0.6rem; background: rgb(243 244 242 / 0.16); }
+.type-cover__bars i:nth-child(1) { width: 88%; } .type-cover__bars i:nth-child(2) { width: 64%; }
+.type-cover__bars i:nth-child(3) { width: 76%; } .type-cover__bars i:nth-child(4) { width: 42%; }
+.type-cover__bars i:nth-child(5) { width: 58%; }
+.type-cover { grid-template-rows: auto 1fr auto; }
+.type-cover__note { text-transform: uppercase; letter-spacing: 0.08em; }

@@ -139,31 +139,33 @@ function loadTrace(el: HTMLElement, program: Program) {
     return;
   }
   const draw = () => {
+    // Private work: a redacted capture. Ink ground, a fine ruled grid, and bars where the screen would be.
+    // No title in the canvas: a narrow slice would crop it; the DOM label names the slice when it is wide enough.
     const gl = renderer!.gl;
     const cv = document.createElement('canvas');
     cv.width = 1024; cv.height = 640;
     const ctx = cv.getContext('2d')!;
     ctx.fillStyle = '#0C0D10';
     ctx.fillRect(0, 0, 1024, 640);
-    ctx.textBaseline = 'alphabetic';
-    (ctx as CanvasRenderingContext2D & { fontStretch?: string }).fontStretch = 'expanded';
-    ctx.fillStyle = '#F3F4F2';
-    ctx.font = '800 96px Archivo, sans-serif';
-    const words = (el.dataset.typeTitle || '').split(' ');
-    const lines: string[] = [];
-    let line = '';
-    for (const w of words) {
-      const next = line ? `${line} ${w}` : w;
-      if (ctx.measureText(next).width > 900 && line) { lines.push(line); line = w; } else line = next;
+    ctx.fillStyle = '#1A1C22';
+    for (let y = 40; y < 640; y += 40) ctx.fillRect(0, y, 1024, 1);
+    // Seeded from the title so every private project gets its own, stable pattern.
+    let seed = 0;
+    for (const ch of el.dataset.typeTitle || 'x') seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    ctx.fillStyle = '#2A2D35';
+    let y = 96;
+    for (let i = 0; i < 6; i++) {
+      const w = 380 + rnd() * 580;
+      ctx.fillRect(0, y, w, 34);
+      y += 34 + 30 + rnd() * 30;
     }
-    lines.push(line);
-    lines.forEach((l, i) => ctx.fillText(l, 56, 150 + i * 104));
+    ctx.fillStyle = '#E2321D';
+    ctx.fillRect(0, 0, 1024, 4); // the one red: a redaction stripe on top
     ctx.fillStyle = '#9AA0A8';
-    ctx.font = '500 28px Archivo, sans-serif';
-    ctx.fillText('Private: no capture', 56, 560);
-    ctx.font = '400 28px "Martian Mono", monospace';
-    ctx.textAlign = 'right';
-    ctx.fillText(el.dataset.year || '', 968, 560);
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = '500 30px Archivo, sans-serif';
+    ctx.fillText('Private client work', 40, 596);
     const tex = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR });
     tex.image = cv;
     applyTex(program, tex);

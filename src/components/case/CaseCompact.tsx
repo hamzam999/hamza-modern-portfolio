@@ -27,15 +27,15 @@ export function CaseCompact({ project, card, next }: { project: Project; card: C
         </div>
       </section>
 
-      <section className="case-sec grid grid--cap" aria-labelledby="did-h">
-        <h2 id="did-h" className="t-m case-sec__h">What I did</h2>
-        <div className="case-sec__body c5">
-          <p>{project.roleLine}</p>
-          {project.highlights && project.highlights.length > 0 && (
+      {/* The role already sits in the header meta; this section appears only when there is more to say than that. */}
+      {project.highlights && project.highlights.length > 0 && (
+        <section className="case-sec grid grid--cap" aria-labelledby="did-h">
+          <h2 id="did-h" className="t-m case-sec__h">What I did</h2>
+          <div className="case-sec__body c5">
             <ul className="case-list">{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       <section className="case-sec case-sec--captures grid grid--cap" aria-labelledby="captures-h">
         <h2 id="captures-h" className="t-m case-sec__h">Captures</h2>

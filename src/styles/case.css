@@ -56,10 +56,17 @@ a.callstack__bar { background: linear-gradient(currentColor, currentColor) 0.75r
   position: relative; display: flex; align-items: center; justify-content: space-between; height: 96px;
   margin-top: calc(var(--u) * 6); padding-inline: var(--gutter); overflow: hidden; border-top: 1px solid var(--c-line); isolation: isolate;
 }
-.next-bar__label { position: relative; z-index: 1; padding: 0 0.5rem; background: var(--c-bg); transition: background-color 0.3s var(--ease-soft); }
+.next-bar__label {
+  position: relative; z-index: 1; padding: 0 0.5rem; padding-bottom: 0.1em;
+  background: linear-gradient(currentColor, currentColor) 0.5rem 100% / 0 3px no-repeat var(--c-bg);
+  transition: background-size 0.45s var(--ease-span);
+}
+@media (hover: hover) { .next-bar:hover .next-bar__label { background-size: calc(100% - 1rem) 3px; } }
+.next-bar:focus-visible .next-bar__label { background-size: calc(100% - 1rem) 3px; }
 .next-bar__fig { position: absolute; inset: 0 0 0 auto; width: 6px; margin: 0; z-index: 0; overflow: hidden; transition: width 0.45s var(--ease-span); }
 .next-bar__fig picture, .next-bar__fig .type-cover { width: 100%; height: 100%; }
 .next-bar__fig img { width: 100vw; max-width: none; height: 100%; object-fit: cover; margin-left: auto; }
+.next-bar__fig .type-cover__bars, .next-bar__fig .type-cover__note { display: none; }
 .next-bar__fig .type-cover { width: 100vw; aspect-ratio: auto !important; }
 @media (hover: hover) { .next-bar:hover .next-bar__fig { width: 100%; } }
 .next-bar:focus-visible .next-bar__fig { width: 100%; }

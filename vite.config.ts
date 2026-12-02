@@ -68,7 +68,7 @@ function serveSeoText(roots: string[]) {
   };
 }
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   server: {
     port: 3000,
     host: '0.0.0.0',
@@ -94,6 +94,7 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     manifest: true,
+    ...(isSsrBuild ? { target: "es2022" } : {}), // the SSR bundle awaits the Project route (top-level await)
   },
   define: {
     __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),

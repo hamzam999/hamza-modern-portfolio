@@ -46,8 +46,8 @@ export default function Work() {
         </p>
       </div>
       <ul className="work__list">
-        {ORDERED.map((c) => (
-          <WorkRow key={c.slug} card={c} hidden={filter !== 'all' && c.category !== filter} />
+        {ORDERED.map((c, i) => (
+          <WorkRow key={c.slug} card={c} priority={i === 0} hidden={filter !== 'all' && c.category !== filter} />
         ))}
       </ul>
       <EarlierWork />

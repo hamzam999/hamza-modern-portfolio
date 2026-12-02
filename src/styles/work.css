@@ -14,6 +14,9 @@
 @media (hover: hover) { .filter-btn:hover { background-size: calc(100% - 2rem) 2px; } }
 .filter-btn:focus-visible { background-size: calc(100% - 2rem) 2px; }
 .filter-btn[aria-pressed='true'] { background-color: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); background-size: 0 2px; }
+/* The selected chip is inverted: its bar is paper on ink, and draws on hover and focus like the others. */
+@media (hover: hover) { .filter-btn[aria-pressed='true']:hover { background-size: calc(100% - 2rem) 2px; } }
+.filter-btn[aria-pressed='true']:focus-visible { background-size: calc(100% - 2rem) 2px; }
 
 .work__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-line); }
 .work-row { border-bottom: 1px solid var(--c-line); }
@@ -32,10 +35,11 @@
 .work-row__fig picture, .work-row__fig .type-cover { width: 100%; height: 100%; }
 .work-row__fig .type-cover { padding: 0.5rem; }
 .work-row__fig .type-cover__title { font-size: 0.6875rem; }
-.work-row__fig .type-cover__note { display: none; }
+.work-row__fig .type-cover__note, .work-row__fig .type-cover__bars { display: none; }
 .work-row__fig .type-cover__year { right: 0.5rem; bottom: 0.5rem; font-size: 0.625rem; }
 @media (hover: hover) {
-  .work-row__link:hover .work-row__name { background-size: 100% 2px; }
+  .work-row__link:hover { background-color: rgb(12 13 16 / 0.04); }
+  .work-row__link:hover .work-row__name { background-size: 100% 3px; }
   .work-row__link:hover .work-row__fig { clip-path: inset(0); }
 }
 .work-row__link:focus-visible .work-row__name { background-size: 100% 2px; }
@@ -48,8 +52,7 @@
 }
 @media (max-width: 767px) {
   .work__h1, .work__count { grid-column: 1 / -1; justify-self: start; }
-  .work__filter-bar { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-  .filter-btn { flex: none; scroll-snap-align: start; }
+  .work__filter { min-height: 0; }
   .work-row__link { row-gap: 0.5rem; }
   .work-row__fig { grid-column: 1 / -1; grid-row: 1; width: 100%; justify-self: stretch; clip-path: none; }
   .work-row__title, .work-row__text { grid-column: 1 / -1; }

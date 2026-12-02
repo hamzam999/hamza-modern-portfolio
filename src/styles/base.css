@@ -34,10 +34,18 @@ p { max-width: 62ch; }
 @media (hover: hover) { .link:hover { background-size: 100% 0.35em, 100% 1px; } }
 .link:focus-visible { background-size: 100% 0.35em, 100% 1px; }
 
-/* Utility links (social, footer, legal): underline at rest, muted and plain on hover. */
-.util-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.3s var(--ease-soft); }
-@media (hover: hover) { .util-link:hover { color: var(--c-muted); text-decoration-color: transparent; } }
+/* Utility links (social, footer, legal): 1px underline at rest; on hover a 2px timing bar draws over it from the left.
+   24 px minimum hit area (WCAG 2.5.8). */
+.util-link {
+  display: inline-flex; align-items: center; min-height: 24px;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.78em) / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease-span);
+}
+@media (hover: hover) { .util-link:hover { background-size: 100% 2px; } }
+.util-link:focus-visible { background-size: 100% 2px; }
 button.util-link { padding: 0; }
+html:not(.motion) .util-link { transition: none; }
 
 /* Nav links: a 2px ink timing bar draws under the label from the left. */
 .nav-link {
@@ -48,6 +56,8 @@ button.util-link { padding: 0; }
 }
 @media (hover: hover) { .nav-link:hover { background-size: 100% 2px; } }
 .nav-link:focus-visible, .nav-link[aria-current='page'], .nav-link[aria-expanded='true'] { background-size: 100% 2px; }
+/* The current page already shows the bar: hovering it thickens the bar, so there is still a visible reaction. */
+@media (hover: hover) { .nav-link[aria-current='page']:hover { background-size: 100% 4px; } }
 
 /* Primary CTA: dashed outline; an ink fill extends from the left on hover and focus. */
 .btn-primary {
