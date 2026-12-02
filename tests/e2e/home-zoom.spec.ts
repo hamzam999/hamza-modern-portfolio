@@ -17,7 +17,10 @@ test.describe('@home-zoom', () => {
     expect(await h1Width(page)).toBeGreaterThan(vw * 1.3);
     expect(await restOpacity(page)).toBeLessThan(0.05);
     await expect(page.locator('.s1__strip')).toBeVisible();
-    await expect(page.locator('.s1__strip .btn')).toBeInViewport();
+    await expect(page.locator('.s1__strip .btn').first()).toBeInViewport();
+    await expect(page.locator('.s1__strip .btn').nth(1)).toBeInViewport();
+    expect(await page.locator('.s1__strip').evaluate((e) => parseFloat(getComputedStyle(e.querySelector('.s1__slead')!).fontSize))).toBeGreaterThanOrEqual(vw > 900 ? 20 : 17);
+    await expect(page.locator('.s1__strip')).toHaveAttribute('aria-hidden', 'true');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     const pin = vh * (vw > 900 ? 1.2 : 0.9);
     await page.evaluate((y) => scrollTo(0, y * 0.5), pin);
@@ -53,6 +56,10 @@ test.describe('@home-zoom', () => {
     await page.goto('/');
     await waitReady(page);
     await page.waitForTimeout(1200);
+    // The rail stays out of the way of the huge name: it appears once the zoom has resolved.
+    await expect(page.locator('nav[aria-label="Sections"]')).toBeHidden();
+    await page.evaluate(() => scrollTo(0, innerHeight * 1.4));
+    await expect(page.locator('nav[aria-label="Sections"]')).toBeVisible();
     await page.locator('nav[aria-label="Sections"] a[href="#work"]').click();
     await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById('work')!.getBoundingClientRect().top)), { timeout: 6000 }).toBeLessThan(200);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

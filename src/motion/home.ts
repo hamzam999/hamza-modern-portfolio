@@ -52,7 +52,7 @@ export function initHome(intro: Intro): Undo | void {
 /**
  * 0. Hero zoom-out. The h1 starts huge (bottom-left anchored, cropped like a poster) and scales down to its normal size while the
  * stage stays pinned for about 1.2 screens (0.9 on phones). The rest of the hero fades and rises over the last part, the photos slide
- * in from the right. A strip (role, place, button, scroll cue) stays pinned at the bottom from the first frame and hands over to the real ones at the end. The h1 is real text and only gets transforms from GSAP (no CSS transform on it). If the hero
+ * in from the right. A cream offer panel (the lead and both buttons) stays pinned at the bottom from the first frame and hands over to the real ones at the end (the name stays behind it). The h1 is real text and only gets transforms from GSAP (no CSS transform on it). If the hero
  * content does not fit one screen, nothing is pinned or scaled and the page shows the plain hero (.zoom-off).
  * A focus move into the hero controls finishes the zoom; there is no snapping, scroll stays native.
  */
@@ -89,8 +89,11 @@ function zoomIntro(main: HTMLElement, mm: gsap.MatchMedia, undo: Undo[]) {
       const H = stage.clientHeight;
       const w = 7.22 * parseFloat(getComputedStyle(h1).fontSize); // 7.22 em: same constant as src/motion/pose.ts
       const h = h1.offsetHeight;
-      const by = H - (strip?.offsetHeight ?? 0) - 38; // the name sits just above the persistent strip
-      pose.s = Math.max(2.4, Math.min(wide ? 6 : 7, (by - 64) / h, ((wide ? 3.1 : 5.6) * W) / w));
+      const top = 70; // below the header
+      let by = H - (strip?.offsetHeight ?? 0) - 22; // the name sits just above the persistent offer panel
+      // phones: about 1.8 screen widths, so MOHA / HAMZ read in full; wide: the poster crop
+      pose.s = Math.max(wide ? 2.4 : 1.5, Math.min(wide ? 6 : 7, (by - top) / h, ((wide ? 3.1 : 1.8) * W) / w));
+      by = Math.min(by, top + (by - top + h * pose.s) / 2); // centred in the free area when the name is shorter than it
       pose.x = Math.min(40, W * 0.05) - h1.offsetLeft;
       pose.y = by - (h1.offsetTop + h);
     };
@@ -107,7 +110,8 @@ function zoomIntro(main: HTMLElement, mm: gsap.MatchMedia, undo: Undo[]) {
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: hero, start: 'top top', end: () => `+=${dist()}`, pin: stage, scrub: true, invalidateOnRefresh: true, anticipatePin: 1 },
+      scrollTrigger: { trigger: hero, start: 'top top', end: () => `+=${dist()}`, pin: stage, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: (self) => root.toggle('zooming', self.progress < 1), onRefresh: (self) => root.toggle('zooming', self.progress < 1) },
     });
     const st = tl.scrollTrigger!;
     root.add('pin-ready'); // the pin's spacer now takes over the room the stylesheet reserved
@@ -125,7 +129,7 @@ function zoomIntro(main: HTMLElement, mm: gsap.MatchMedia, undo: Undo[]) {
     const finish = () => { if (st.progress < 1) { scrollTo({ top: st.end + 1, behavior: 'instant' }); ScrollTrigger.update(); } };
     const onFocus = (e: FocusEvent) => { if (rest.contains(e.target as Node)) finish(); };
     stage.addEventListener('focusin', onFocus);
-    return () => { stage.removeEventListener('focusin', onFocus); };
+    return () => { stage.removeEventListener('focusin', onFocus); root.remove('zooming'); };
   });
 }
 
@@ -141,8 +145,12 @@ function rail() {
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => set(self.progress) });
   }
   if (!dots.length) return;
-  const setCurrent = (i: number) =>
+  const nav = document.querySelector<HTMLElement>('.dots');
+  const end = document.getElementById('contact') ?? document.querySelector<HTMLElement>('footer');
+  const setCurrent = (i: number) => {
     dots.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  };
+  if (end) ScrollTrigger.create({ trigger: end, start: 'top 60%', end: 'max', onToggle: (self) => nav?.classList.toggle('at-end', self.isActive) });
   secs.forEach((el, i) => {
     if (!el) return;
     const st = ScrollTrigger.create({ trigger: el, start: 'top 50%', end: 'bottom 50%', onToggle: (self) => { if (self.isActive) setCurrent(i); } });

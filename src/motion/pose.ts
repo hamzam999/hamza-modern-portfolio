@@ -11,8 +11,9 @@ export const POSE_SCRIPT = `/* Hero zoom pose, set before first paint so the hug
   if (!st || !h || !inn) return;
   var W = st.clientWidth, H = st.clientHeight, hh = h.offsetHeight, w = 7.22 * parseFloat(getComputedStyle(h).fontSize), wide = W > 900;
   if (!w || !hh || inn.offsetHeight > H - 16) { d.classList.add('zoom-off'); return; }
-  var by = H - (sp ? sp.offsetHeight : 0) - 38;
-  var s = Math.max(2.4, Math.min(wide ? 6 : 7, (by - 64) / hh, (wide ? 3.1 : 5.6) * W / w));
+  var by = H - (sp ? sp.offsetHeight : 0) - 22, tp = 70;
+  var s = Math.max(wide ? 2.4 : 1.5, Math.min(wide ? 6 : 7, (by - tp) / hh, (wide ? 3.1 : 1.8) * W / w));
+  by = Math.min(by, tp + (by - tp + hh * s) / 2);
   d.style.setProperty('--zs', String(s));
   d.style.setProperty('--zx', Math.min(40, W * 0.05) - h.offsetLeft + 'px');
   d.style.setProperty('--zy', by - (h.offsetTop + hh) + 'px');

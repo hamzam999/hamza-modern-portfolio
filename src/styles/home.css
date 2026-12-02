@@ -73,27 +73,27 @@ html.zoom-pose:not(.anim-off):not(.zoom-off) .s1__name { translate: var(--zx) va
 }
 .badge::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #2fb36d; }
 .ph { color: #7a4b00; background: #fff3cd; border: 1px dashed #b88100; padding: 0 0.4em; border-radius: 6px; font-size: 0.8em; font-weight: 700; }
-/* The persistent strip (role, place, cue, button) only exists while the name zooms out (motion on, script ran). */
+/* The persistent offer panel (lead, both calls to action) only exists while the name zooms out (motion on, script ran): a cream backing
+   at the bottom of the stage, the huge name stays behind and above it. */
 .s1__strip {
-  display: none; position: absolute; z-index: 4; left: 0; right: 0; bottom: 16px; padding-inline: clamp(20px, 4vw, 56px); max-width: 1400px; margin-inline: auto;
-  align-items: center; justify-content: space-between; gap: 10px 18px;
+  display: none; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; background: var(--cream); border-top: var(--bd) solid var(--ink);
+  padding: 16px 0 20px;
 }
-.s1__srole { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1rem; font-weight: 800; }
+.s1__sin { max-width: 1400px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 14px 40px; }
+.s1__stxt { min-width: 0; max-width: 860px; }
+.s1__srole { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; font-weight: 800; }
 .s1__srole b { font-weight: 900; }
 .s1__srole > ::before { content: attr(data-t); } /* painted from data-t: a decorative copy of the real role line, not repeated page text */
-.s1__srole span { border: var(--bd) solid var(--ink); border-radius: 99px; padding: 3px 14px; background: var(--mint); letter-spacing: 0.06em; }
-.s1__cue {
-  display: flex; margin: 0; flex-direction: column; align-items: center; gap: 4px;
-  background: var(--cream); border: var(--bd) solid var(--ink); border-radius: 99px; padding: 4px 16px 6px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.85rem;
-}
-.s1__cue i { width: 2px; height: 12px; background: var(--ink); display: block; }
-.s1__strip .btn { min-height: 48px; padding: 10px 24px; }
+.s1__srole span { border: var(--bd) solid var(--ink); border-radius: 99px; padding: 2px 12px; background: var(--mint); letter-spacing: 0.06em; }
+.s1__slead { margin: 0; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.16; font-weight: 700; letter-spacing: -0.02em; }
+.s1__sact { display: flex; gap: 12px; flex: none; }
+.s1__strip .btn { min-height: 52px; padding: 10px 26px; }
 /* Zoom intro (motion on): the stage is exactly one screen tall so pinning it never shifts anything; the rest of the hero, the
    photos and the cue wait in their hidden state until the script (or its failure, .anim-off / .zoom-off) says otherwise. */
 html.motion:not(.anim-off):not(.zoom-off) .s1__stage { height: 100svh; min-height: 0; padding-block: 0; align-content: center; }
 html.motion:not(.anim-off):not(.zoom-off) .s1__in { padding-top: 70px; }
 html.motion:not(.anim-off):not(.zoom-off) .s1__rest, html.motion:not(.anim-off):not(.zoom-off) .float { opacity: 0; }
-html.motion:not(.anim-off):not(.zoom-off) .s1__strip { display: flex; }
+html.motion:not(.anim-off):not(.zoom-off) .s1__strip { display: block; }
 html.motion:not(.anim-off):not(.zoom-off) .s1__name { will-change: transform; }
 
 .mq {
@@ -108,7 +108,7 @@ html.motion:not(.anim-off):not(.zoom-off) .s1__name { will-change: transform; }
 .s2 { background: var(--blue); --prev: var(--rose); }
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 56px; }
 .bx {
-  grid-column: span 2; border: var(--bd) solid var(--ink); border-radius: var(--r); padding: clamp(22px, 2.4vw, 38px); min-height: 330px;
+  grid-column: span 2; border: var(--bd) solid var(--ink); border-radius: var(--r); padding: clamp(22px, 2.4vw, 38px); min-height: 380px;
   display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; cursor: pointer;
   background: var(--cream); text-align: left; font: inherit; color: inherit;
 }
@@ -130,8 +130,16 @@ html.motion:not(.anim-off):not(.zoom-off) .s1__name { will-change: transform; }
 .bx.open .bx__plus::after { rotate: 0deg; }
 .alt {
   position: absolute; inset: 0; background: var(--ink); color: #fff; padding: clamp(22px, 2.4vw, 38px); display: flex;
-  flex-direction: column; justify-content: center; transform: translateY(101%); font-size: clamp(19px, 1.5vw, 25px); line-height: 1.3; font-weight: 500;
+  flex-direction: column; justify-content: flex-start; transform: translateY(101%); font-size: clamp(19px, 1.5vw, 25px); line-height: 1.3; font-weight: 500;
 }
+/* The back face ends in a capture of the project it talks about (decorative; the case study links sit in the work section). */
+.alt__t { flex: none; display: block; }
+.alt__fig { position: relative; flex: 1 1 64px; min-height: 64px; margin-top: 14px; overflow: hidden; border: 2px solid var(--cream); border-radius: 12px; background: #1d1c25; }
+.alt__fig picture { position: absolute; inset: 0; display: block; }
+.alt__fig img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.alt__ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center; font-family: var(--f-num, monospace); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream); }
+.alt__tag { position: absolute; left: 8px; bottom: 8px; background: var(--cream); color: var(--ink); border-radius: 99px; padding: 2px 10px; font-size: 0.8rem; font-weight: 800; line-height: 1.3; }
+.float__card picture { display: block; width: 100%; height: 100%; }
 .alt mark { background: none; color: var(--hi); font-weight: 800; padding: 0; }
 .bx.open .alt, .bx:focus-visible .alt { transform: none; }
 @media (hover: hover) { .bx:hover .alt { transform: none; } }
@@ -316,7 +324,7 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
 
 @media (max-width: 900px) {
   .bento { grid-template-columns: 1fr 1fr; }
-  .bx, .bx[data-span='3'] { grid-column: span 2; min-height: 260px; }
+  .bx, .bx[data-span='3'] { grid-column: span 2; min-height: 310px; }
   .card { grid-template-columns: 1fr; position: relative; top: 0; min-height: 0; }
   .mt, .two, .ab, .grp, .ew { grid-template-columns: 1fr; }
   .pf, .sk { grid-template-columns: 1fr; }
@@ -326,12 +334,14 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
   .ab__facts > div { grid-template-columns: 1fr; gap: 2px; }
   .float { display: none; }
   .s1__stage { min-height: 0; padding-top: 120px; }
-  .s1__strip { bottom: 14px; flex-wrap: wrap; gap: 10px 12px; }
-  .s1__srole { flex: 1 0 100%; font-size: 0.8125rem; gap: 4px 8px; }
-  .s1__srole span { padding: 2px 10px; }
-  .s1__strip .btn { flex: 1 1 auto; }
+  .s1__strip { padding: 12px 0 14px; }
+  .s1__sin { flex-direction: column; align-items: stretch; gap: 10px; }
+  .s1__srole { display: none; }
+  .s1__slead { font-size: 17px; line-height: 1.22; }
+  .s1__sact { gap: 10px; }
+  .s1__strip .btn { flex: 1 1 0; min-height: 48px; padding: 10px 12px; font-size: 1rem; gap: 8px; white-space: nowrap; }
   html.motion:not(.anim-off):not(.zoom-off) .s1__in { padding-top: 56px; }
-  html.motion:not(.anim-off):not(.zoom-off) .s1__strip { display: flex; }
+  html.motion:not(.anim-off):not(.zoom-off) .s1__strip { display: block; }
   .m { grid-template-columns: 1fr; gap: 12px; }
   .mt__line { left: -14px; width: 8px; }
   .mt__line::before { width: 4px; }
@@ -359,7 +369,11 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
   font-size: 0.9rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; pointer-events: none;
 }
 .dots a:hover::after, .dots a:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
-@media (min-width: 1200px) { .dots a[aria-current='location']::after { opacity: 1; transform: translate(0, -50%); } }
+/* The label of the active dot stays on only where the gutter beside the 1400 px content column can hold it (about 150 px); below that, dots only and labels on hover or focus. */
+@media (min-width: 1700px) { .dots a[aria-current='location']::after { opacity: 1; transform: translate(0, -50%); } }
+/* Hidden while the name zooms (it would sit on the huge letters) and once the contact block or the footer is on screen. */
+.dots { transition: opacity 0.3s; }
+html.zooming .dots, html.zoom-pose:not(.anim-off):not(.zoom-off) .dots, .dots.at-end { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
 html.motion .dots a::before { transition: transform 0.3s, background-color 0.3s; }
 html.motion .dots a::after { transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (max-width: 900px) { .dots { display: none; } }

@@ -48,24 +48,33 @@ export function Hero() {
           {HERO.floats.map((f, i) => (
             <div key={f.slug} className={`float f${i + 1}`} aria-hidden="true">
               <div className="float__card">
-                <img src={f.src} alt="" width={640} height={480} loading="lazy" decoding="async" />
+                <picture>
+                  <source type="image/avif" srcSet={f.src.replace(/\.webp$/, '.avif')} />
+                  <img src={f.src} alt="" width={640} height={400} loading="lazy" decoding="async" />
+                </picture>
               </div>
             </div>
           ))}
-          {/* Persistent strip (motion hero only): role, place, call to action and scroll cue visible from the first frame while the name zooms.
-              A decorative copy of the real role line and button that appear in the hero as the zoom resolves, so it is hidden from assistive tech. */}
+          {/* Persistent offer panel (motion hero only): the positioning line and both calls to action sit on a cream backing from the first
+              frame while the name zooms behind it. A decorative copy of the real lead and buttons that the zoom hands over to, so it is hidden from assistive tech. */}
           <div className="s1__strip" aria-hidden="true">
-            <p className="s1__srole">
-              <b data-t={HERO.roleLine.role} />
-              <span data-t={HERO.roleLine.place} />
-            </p>
-            <p className="s1__cue">
-              {HERO.scrollCue}
-              <i />
-            </p>
-            <a className="btn" href={HERO.ctaPrimary.href} tabIndex={-1}>
-              {HERO.ctaPrimary.label} <i aria-hidden="true">{ARROW}</i>
-            </a>
+            <div className="s1__sin">
+              <div className="s1__stxt">
+                <p className="s1__srole">
+                  <b data-t={HERO.roleLine.role} />
+                  <span data-t={HERO.roleLine.place} />
+                </p>
+                <p className="s1__slead">
+                  <Rich text={HERO.lead} />
+                </p>
+              </div>
+              <div className="s1__sact">
+                <a className="btn" href={HERO.ctaPrimary.href} tabIndex={-1}>
+                  {HERO.ctaPrimary.label} <i aria-hidden="true">{ARROW}</i>
+                </a>
+                <a className="btn ghost" href={HERO.ctaSecondary.href} tabIndex={-1}>{HERO.ctaSecondary.label}</a>
+              </div>
+            </div>
           </div>
           <script dangerouslySetInnerHTML={{ __html: POSE_SCRIPT }} suppressHydrationWarning />
         </div>
