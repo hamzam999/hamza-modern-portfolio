@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { MotionToggle } from '@/components/ui/MotionToggle';
 import { PROFILE } from '@/content/profile';
 import { FOOTER } from '@/content/site';
@@ -14,13 +15,18 @@ export function Footer() {
           <span className="site-footer__line">Mohammad</span>{' '}
           <span className="site-footer__line">Hamza</span>
         </p>
+        <p className="site-footer__role">{FOOTER.roleLine}</p>
         <div className="site-footer__links">
           <ul className="site-footer__list">
             {FOOTER.links.map((l) => (
               <li key={l.label}>
-                <a className="util-link" href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                  {l.label}
-                </a>
+                {'internal' in l && l.internal ? (
+                  <Link className="util-link" to={l.href}>{l.label}</Link>
+                ) : (
+                  <a className="util-link" href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {l.label}
+                  </a>
+                )}
               </li>
             ))}
             {PROFILE.resumePdf && (

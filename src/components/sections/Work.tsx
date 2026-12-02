@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
-import { PROJECT_COUNT } from '@/content/cards';
+import { CARDS, PROJECT_COUNT } from '@/content/cards';
+import { EARLIER_WORK } from '@/content/projects';
+import { CATEGORY_LABEL, type ProjectCategory } from '@/types/content';
 import { WORK } from '@/content/site';
 import { Rich } from './Rich';
+
+const CATEGORIES = Object.keys(CATEGORY_LABEL) as ProjectCategory[];
 
 /** Selected work: a sticky stack of browser-frame mockups (the full-page captures), then chips to the rest. */
 export function Work() {
@@ -40,15 +44,43 @@ export function Work() {
           ))}
         </div>
         <h3 className="more-h">{WORK.moreLabel}</h3>
-        <ul className="chipbar">
-          {WORK.more.map((m) => (
-            <li key={m.slug}>
-              <Link to={`/projects/${m.slug}`}>{m.label}</Link>
+        <div className="grp">
+          {CATEGORIES.map((cat) => {
+            const items = CARDS.filter((c) => c.category === cat);
+            if (!items.length) return null;
+            return (
+              <div key={cat} className="grp__c">
+                <h4>{CATEGORY_LABEL[cat]}</h4>
+                <ul className="chipbar">
+                  {items.map((c) => (
+                    <li key={c.slug}>
+                      <Link to={`/projects/${c.slug}`}>{c.cardTitle}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+        <p className="all-row">
+          <Link className="chipbar__all" to={WORK.all.href}>{WORK.all.label(PROJECT_COUNT)}</Link>
+        </p>
+        <h3 className="more-h">{WORK.earlierLabel}</h3>
+        <ul className="ew">
+          {EARLIER_WORK.map((w) => (
+            <li key={w.name}>
+              <p className="ew__t">
+                <b>{w.name}</b>
+                <span>{w.year}, {w.context}</span>
+              </p>
+              <p>{w.description}</p>
+              <ul className="tg">
+                {w.stack.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
             </li>
           ))}
-          <li>
-            <Link className="chipbar__all" to={WORK.all.href}>{WORK.all.label(PROJECT_COUNT)}</Link>
-          </li>
         </ul>
       </div>
     </section>

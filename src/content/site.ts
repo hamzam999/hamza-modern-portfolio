@@ -23,10 +23,12 @@ export const shown = (p: Placeholder): string | null => (SHOW_PLACEHOLDERS ? p.t
 /** Section anchors, in page order: the dots nav and the top bar read this list. */
 export const SECTIONS = [
   { id: 'hero', label: 'Intro' },
+  { id: 'about', label: 'About' },
   { id: 'build', label: 'What I build' },
   { id: 'work', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
   { id: 'how', label: 'Method' },
-  { id: 'proof', label: 'Proof' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -37,6 +39,8 @@ export const HERO = {
   nameLines: ['Mohammad', 'Hamza'],
   /** Heard by screen readers after the name, so the one h1 says who and what. */
   role: 'Senior frontend engineer',
+  /** The visible role line under the name (sourced: PROFILE.title, PROFILE.location, resume "Remote"). */
+  roleLine: { role: PROFILE.title, place: `${PROFILE.location} · Remote` },
   lead: ['I build ', { mark: '3D websites' }, ', ', { mark: 'Shopify checkouts' }, ' and ', { mark: 'web apps that keep working offline' }, '.'] as Rich,
   accent: 'Six years, one developer, brief to production.',
   chips: ['React', 'Next.js', 'Three.js / GLSL', 'Shopify', 'Web3'],
@@ -49,7 +53,12 @@ export const HERO = {
     { slug: 'navig', src: '/projects/navig/hero-640.webp' },
     { slug: 'codeslytic-budget', src: '/projects/codeslytic-budget/hero-640.webp' },
   ],
-  marquee: ['Shaders', 'Shopify', 'Offline-first', 'Web3', 'Next.js', '144 FPS'],
+  /** The ticker from the previous site: 13 terms. */
+  marquee: [
+    'Shopify Functions', 'Checkout Extensions', 'React', 'Next.js', 'TypeScript', 'Three.js', 'WebGL', 'Solana', 'Wagmi', 'ERPNext', 'Frappe', 'GLSL',
+    'Online Store 2.0',
+  ],
+  scrollCue: 'Scroll',
 } as const;
 
 export interface BuildCard {
@@ -116,19 +125,8 @@ export const WORK = {
     { slug: 'lammles', big: 'Live', unit: 'in production', title: 'Lammle’s checkout', text: 'Checkout changes that validate details and adjust delivery and payment options before the customer pays.', tags: ['Shopify Functions', 'Checkout UI'], alt: 'Lammle’s checkout, full page', w: 1200, h: 5833 },
     { slug: 'gesim', big: '190+', unit: 'countries of eSIM data', title: 'GeSIM', text: 'The first web MVP of a Web3 eSIM app: wallet connection, purchases and transaction status.', tags: ['React', 'Web3'], alt: 'GeSIM, full page', w: 1200, h: 5833 },
   ] as readonly WorkCard[],
-  moreLabel: 'More work',
-  more: [
-    { slug: 'studio-solyn', label: 'Studio Solyn' },
-    { slug: 'berbanto-atelier', label: 'Berbanto Atelier' },
-    { slug: 'hefashion', label: 'HE Fashion' },
-    { slug: 'downtowns-fashion', label: 'Downtowns Fashion' },
-    { slug: 'unified-trading-crm', label: 'Unified Trading CRM, 35% faster' },
-    { slug: 'erpnext-manufacturing', label: 'ERPNext for manufacturing' },
-    { slug: 'dex-cex-multisig-wallet', label: 'Trading Desk and multi-sig' },
-    { slug: 'motiongrid', label: 'MotionGrid' },
-    { slug: 'bookease', label: 'BookEase' },
-    { slug: 'promenade-medulin', label: 'Promenade Medulin' },
-  ],
+  moreLabel: 'Every project, by kind of work',
+  earlierLabel: 'Earlier work',
   all: { href: '/projects', label: (count: number) => `See all ${count} projects` },
   caseLabel: 'Read the case study',
 } as const;
@@ -145,26 +143,56 @@ export const HOW = {
   ],
 } as const;
 
-export const PROOF = {
-  kicker: 'Proof',
-  title: ['Numbers, ', { mark: 'not adjectives' }] as Rich,
-  stats: [
-    { value: 6, suffix: '+', text: 'years building e-commerce, Web3 and interactive web' },
-    { value: 35, suffix: '%', text: 'shorter load times after merging trading tools into one Next.js CRM' },
-    { value: 30, suffix: '%', text: 'more organic traffic from technical SEO at House of THL' },
-  ],
-  timeline: [
-    { when: '2026 to now', what: 'Frontend and ERP developer, freelance' },
-    { when: '2023 to 2025', what: 'Frontend and Web3 engineer, ITH Technologies. Awarded “Promising Newcomer”.' },
-    { when: '2022 to 2023', what: 'Shopify and frontend developer, House of THL' },
-    { when: '2020 to 2022', what: 'Founder of a Shopify and WooCommerce D2C business' },
-  ],
+export const ABOUT = {
+  kicker: 'About',
+  title: ['From running a D2C store to building ', { mark: 'Web3, ERP and 3D interfaces' }] as Rich,
+  statsLabel: 'Highlights',
+  factsLabel: 'Quick facts',
+  /** Phrases set in bold inside the three summary paragraphs. */
+  bold: ['6+ years', 'React, Next.js, TypeScript and Shopify', 'Shopify Store 2.0, Shopify Functions, Shopify Extensions', '30 to 50% gains', 'offline-first apps', 'Currently learning backend development (Node.js, Express, PostgreSQL).'],
+  facts: [
+    ['Role', `${PROFILE.title} (current title: ${PROFILE.currentRole.replace(' (Freelance)', ', freelance')})`],
+    ['Experience', '6+ years, since January 2020'],
+    ['Focus', 'React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, custom apps), Web3 (Solana, Ethers.js, Wagmi), ERPNext/Frappe, Three.js and GLSL'],
+    ['Education', `${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.city}, ${PROFILE.education.year}`],
+    ['Recognition', '“Promising Newcomer” at ITH Technologies, for quickly ramping up on complex Web3 systems and delivering high-impact frontend solutions'],
+    ['Based in', PROFILE.location],
+    ['Works', 'Remote'],
+    ['Email', PROFILE.email],
+  ] as readonly (readonly [string, string])[],
+} as const;
+
+export const SKILLS = {
+  kicker: 'Skills',
+  title: ['Every tool, ', { mark: 'and where I used it' }] as Rich,
+  intro: 'Skills as listed on my resume, linked to the projects where they were used.',
+  legend: 'Highlighted skills are my core ones. Logos are shown where a technology has one.',
+  seenIn: 'Seen in',
+  coreLabel: 'core',
+  learningLabel: 'learning',
+  /** Career-anchor evidence ids from skills.ts: id to link text. */
+  experience: { ith: 'Career at ITH Technologies', freelance: 'Freelance career' } as Record<string, string>,
+} as const;
+
+export const EXPERIENCE = {
+  kicker: 'Experience',
+  title: ['Four roles, ', { mark: 'six years' }] as Rich,
+  nowLabel: 'Now',
+  relatedLabel: 'Related projects',
+  educationLabel: 'Education',
+  awardLabel: 'Recognition',
 } as const;
 
 export const CONTACT = {
   kicker: 'Contact',
   title: ['Got a build?', 'Say '] as const,
   titleMark: 'hello.',
+  lead: 'Whether it’s a storefront, a dashboard, a 3D landing page, an ERP or anything else, let’s connect and talk it through.',
+  copyLabel: 'Copy email',
+  copied: 'Email address copied',
+  copyFailed: 'Email address selected. Press copy to finish.',
+  /** placeholder: availability is an owner confirm (the old site said "Available for collaborations, remote"). */
+  availability: { text: 'Available for collaborations, remote', placeholder: true } as Placeholder,
   email: PROFILE.email,
   mailto: MAILTO,
   project: {
@@ -180,13 +208,16 @@ export const CONTACT = {
     middle: ', code on ',
     github: { label: 'GitHub', href: PROFILE.links.github },
     after: '.',
+    all: { label: 'All projects', href: '/projects' },
   },
 } as const;
 
 export const FOOTER = {
   name: 'Mohammad Hamza',
+  roleLine: `${PROFILE.title}, ${PROFILE.location}, remote.`,
   backToTop: 'Back to top',
   links: [
+    { label: 'All projects', href: '/projects', external: false, internal: true },
     { label: PROFILE.email, href: `mailto:${PROFILE.email}`, external: false },
     { label: 'LinkedIn', href: PROFILE.links.linkedin, external: true },
     { label: 'GitHub', href: PROFILE.links.github, external: true },

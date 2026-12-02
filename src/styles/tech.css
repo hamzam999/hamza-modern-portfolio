@@ -1,0 +1,14 @@
+/* Technology icon tiles. Monochrome ink by default, the brand colour on hover and keyboard focus; the name is always visible text. */
+@import './tech-icons.css';
+.tech {
+  --size: 24px;
+  position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: calc(var(--size) + 6px); height: calc(var(--size) + 6px); box-sizing: border-box;
+  color: var(--ink); background: transparent; border-radius: 50%;
+}
+.tech__svg { display: block; width: var(--size); height: var(--size); fill: currentColor; }
+.tech--chip { font-size: calc(var(--size) * 0.5); font-weight: 800; line-height: 1; border: 2px solid var(--ink); }
+:where(li, .tech-host):focus-within .tech[data-i] { color: var(--brand, var(--accent)); }
+@media (hover: hover) {
+  :where(li, .tech-host):hover > .tech[data-i] { color: var(--brand, var(--accent)); }
+}

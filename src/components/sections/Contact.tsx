@@ -1,9 +1,30 @@
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CONTACT, shown } from '@/content/site';
 
 /** Contact: the address as a big pill, then one card for a project and one for a team. */
 export function Contact() {
   const c = CONTACT;
   const reply = shown(c.project.reply);
+  const available = shown(c.availability);
+  const [status, setStatus] = useState('');
+  const mailRef = useRef<HTMLAnchorElement | null>(null);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(c.email);
+      setStatus(c.copied);
+    } catch {
+      const el = mailRef.current;
+      if (el) {
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(r);
+      }
+      setStatus(c.copyFailed);
+    }
+  };
   return (
     <section className="sec s6" id="contact" aria-labelledby="contact-title">
       <div className="wrap">
@@ -13,7 +34,17 @@ export function Contact() {
           {c.title[1]}
           <mark>{c.titleMark}</mark>
         </h2>
-        <a className="mail" href={c.mailto}>{c.email}</a>
+        <p className="s6__lead">{c.lead}</p>
+        {available && (
+          <p className="badge">
+            {available} <span className="ph">confirm availability</span>
+          </p>
+        )}
+        <div className="mailrow">
+          <a ref={mailRef} className="mail" href={c.mailto}>{c.email}</a>
+          <button type="button" className="btn ghost copy" onClick={copy}>{c.copyLabel}</button>
+          <p className="copy__st" role="status" aria-live="polite">{status}</p>
+        </div>
         <div className="two">
           <div>
             <h3>{c.project.title}</h3>
@@ -34,7 +65,8 @@ export function Contact() {
               <a href={c.team.linkedin.href} target="_blank" rel="noopener noreferrer">{c.team.linkedin.label}</a>
               {c.team.middle}
               <a href={c.team.github.href} target="_blank" rel="noopener noreferrer">{c.team.github.label}</a>
-              {c.team.after}
+              {c.team.after}{' '}
+              <Link to={c.team.all.href}>{c.team.all.label}</Link>.
             </p>
           </div>
         </div>

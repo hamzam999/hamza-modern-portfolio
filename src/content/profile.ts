@@ -56,4 +56,4 @@ export const ABOUT_STATS = [
 ] as const;
 
 /** ISO date for sitemap lastmod and JSON-LD dateModified; bump by hand when this file's content changes (plan 9.7). */
-export const PROFILE_UPDATED = '2026-11-25' as const;
+export const PROFILE_UPDATED = '2026-12-02' as const;

@@ -628,7 +628,7 @@ export const EARLIER_WORK = [
     year: '2026',
     context: 'Shopify work',
     description:
-      'Shopify store for a UAE perfume brand launching in India: fragrance storefront with a campaign-ready homepage.',
+      'Shopify store for a UAE-based perfume brand launched in India: story-led fragrance commerce with campaign-friendly homepage composition and strong promotional UX.',
     stack: ['Shopify', 'Liquid', 'theme JavaScript'],
     source: 'owner-answer+previous-site',
   },
@@ -637,7 +637,7 @@ export const EARLIER_WORK = [
     year: '2026',
     context: 'Shopify work',
     description:
-      'Shopify store for an inspired-perfume brand from India, with collections built around the brand’s story and offers.',
+      'Shopify store for an inspired-perfume brand from India, balancing brand storytelling with promotion-friendly collections and checkout.',
     stack: ['Shopify', 'Liquid', 'theme JavaScript'],
     source: 'owner-answer+previous-site',
   },
@@ -646,7 +646,7 @@ export const EARLIER_WORK = [
     year: '2025',
     context: 'Freelance client',
     description:
-      'Next.js B2B site for a pet treat manufacturer and exporter.',
+      'Next.js B2B website focused on trust-building and export lead generation for pet treat manufacturing and export partnerships.',
     stack: ['Next.js', 'React'],
     source: 'previous-site',
   },
@@ -655,7 +655,7 @@ export const EARLIER_WORK = [
     year: '2025',
     context: 'Freelance',
     description:
-      'Export website for leather belts, pet accessories and equestrian goods.',
+      'Conversion-ready export website for leather belts, pet accessories and equestrian product lines, with an inquiry-first structure for international buyers.',
     stack: ['Next.js', 'React'],
     source: 'previous-site',
   },
@@ -664,7 +664,7 @@ export const EARLIER_WORK = [
     year: '2025',
     context: 'Built at ITH Technologies',
     description:
-      'VS Code extension in React for AI coding help across 10+ models, built at ITH Technologies.',
+      'VS Code extension in React enabling AI-powered coding assistance across 10+ LLMs, with in-editor UI, caching and quick model switching.',
     stack: ['React', 'VS Code API', 'DeepSeek', 'OpenAI'],
     source: 'previous-site',
   },
