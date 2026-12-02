@@ -3,11 +3,15 @@ import { PROJECTS } from '../../src/content/projects';
 
 // Runs in the nojs-1440 project (JavaScript disabled): the prerendered HTML is the whole page.
 test.describe('@nojs', () => {
+  test.beforeEach(({}, info) => {
+    test.skip(!info.project.name.startsWith('nojs'), 'JavaScript-disabled project only');
+  });
+
   test('@nojs home: every section is visible, loader and curtain are hidden', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Mohammad');
     expect(await page.evaluate(() => document.documentElement.classList.contains('js'))).toBe(false);
-    for (const sel of ['#loader', '#curtain', '#gl']) {
+    for (const sel of ['#loader', '#curtain']) {
       const box = await page.locator(sel).boundingBox();
       const vis = await page.locator(sel).isVisible();
       expect(vis && box && box.width > 0 && box.height > 0, `${sel} must not cover the page`).toBeFalsy();

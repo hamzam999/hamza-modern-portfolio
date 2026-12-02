@@ -31,13 +31,14 @@ test.describe('@reduced', () => {
     expect(running).toEqual([]);
   });
 
-  test('@reduced navigation shows no curtain', async ({ page }, info) => {
+  test('@reduced navigation under reduced motion settles with the curtain hidden', async ({ page }, info) => {
     test.skip(!info.project.name.startsWith('reduced') || (info.project.use.viewport?.width ?? 0) < 768, 'desktop reduced only');
     await page.goto('/');
     await waitReady(page);
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work' }).click();
     await expect(page).toHaveURL(/\/projects$/);
-    expect(await page.evaluate(() => getComputedStyle(document.getElementById('curtain')!).visibility)).toBe('hidden');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById('curtain')!).visibility), { timeout: 5000 }).toBe('hidden');
+    await expect(page.locator('#main')).toBeFocused();
   });
 });
 
