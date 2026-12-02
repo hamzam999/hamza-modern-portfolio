@@ -1,5 +1,6 @@
 // Font subsets (npm run fonts). Outputs are committed source files; the build does not re-run this.
-//   src/assets/fonts/archivo-var.woff2      Archivo variable, wdth 75..125, wght 400..800, Latin subset
+//   src/assets/fonts/archivo-var.woff2      Archivo variable, wdth 75..125, wght 400..900, Latin subset
+//   src/assets/fonts/newsreader-600i.woff2  Newsreader italic 600, ASCII subset (the one accent phrase on the home page)
 //   src/assets/fonts/martian-mono-400.woff2 Martian Mono 400, digits and the units that travel with them
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -21,18 +22,21 @@ let archivo;
 try {
   archivo = await subsetFont(archivoSrc, archivoText, {
     targetFormat: 'woff2',
-    variationAxes: { wdth: { min: 75, max: 125 }, wght: { min: 400, max: 800 } },
+    variationAxes: { wdth: { min: 75, max: 125 }, wght: { min: 400, max: 900 } },
   });
   console.log('fonts: Archivo subset with narrowed axes');
 } catch (e) {
   console.warn(`fonts: variationAxes rejected (${e.message}); subsetting glyphs only`);
   archivo = await subsetFont(archivoSrc, archivoText, { targetFormat: 'woff2' });
 }
+const newsSrc = readFileSync(resolve(root, 'node_modules/@fontsource/newsreader/files/newsreader-latin-600-italic.woff2'));
+const news = await subsetFont(newsSrc, archivoText, { targetFormat: 'woff2' });
 const mono = await subsetFont(monoSrc, monoText, { targetFormat: 'woff2' });
 
 writeFileSync(resolve(out, 'archivo-var.woff2'), archivo);
 writeFileSync(resolve(out, 'martian-mono-400.woff2'), mono);
-console.log(`fonts: archivo-var.woff2 ${archivo.length} bytes, martian-mono-400.woff2 ${mono.length} bytes`);
+writeFileSync(resolve(out, 'newsreader-600i.woff2'), news);
+console.log(`fonts: archivo-var.woff2 ${archivo.length} bytes, martian-mono-400.woff2 ${mono.length} bytes, newsreader-600i.woff2 ${news.length} bytes`);
 if (archivo.length > 92000) {
   console.error('fonts: Archivo subset is over 92,000 bytes');
   process.exit(1);

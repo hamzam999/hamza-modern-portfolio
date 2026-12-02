@@ -81,6 +81,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
     FontaineTransform.vite({
       fallbacks: {
         Archivo: ['Arial'],
+        Newsreader: ['Georgia'],
         'Martian Mono': ['Courier New'],
       },
       fallbackName: (name) => `${name} Fallback`,

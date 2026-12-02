@@ -15,16 +15,20 @@ else if (existsSync(savedTemplate)) template = readFileSync(savedTemplate, 'utf8
 else throw new Error('dist/index.html is already prerendered and no template copy exists. Run the client build first.');
 
 const manifest = JSON.parse(readFileSync(join(dist, '.vite', 'manifest.json'), 'utf8'));
-if (/ScrollTrigger|from "(?:gsap|lenis|ogl)[/"]/.test(readFileSync(join(ssrDir, 'entry-server.js'), 'utf8'))) {
+if (/ScrollTrigger|from "(?:gsap|lenis)[/"]/.test(readFileSync(join(ssrDir, 'entry-server.js'), 'utf8'))) {
   throw new Error('SSR bundle contains motion code');
 }
 const { render, getAllRoutes, getRouteMeta, getJsonLd } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
-/** Preload exactly one font (Archivo variable) (plan 3.7). */
+/** Preload the two first-view fonts: Archivo variable (everything) and Newsreader italic (the hero accent line). */
 const fontFiles = Object.values(manifest)
   .map((e) => e.file)
-  .filter((f) => /archivo-var-.*\.woff2$/.test(f));
-const preloads = fontFiles.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${f}">`);
+  .filter((f) => /(archivo-var|newsreader-600i)-.*\.woff2$/.test(f));
+// Only the home page sets type in Newsreader, so only it preloads that file.
+const preloadsFor = (route) =>
+  fontFiles
+    .filter((f) => route === '/' || !/newsreader/.test(f))
+    .map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${f}">`);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -57,7 +61,7 @@ function headFor(meta, route) {
   const ld = getJsonLd(route);
   // `<` is escaped so a stray "</script>" in content can never close the block.
   if (ld) tags.push(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
-  return [...tags, ...preloads].join('\n    ');
+  return [...tags, ...preloadsFor(route)].join('\n    ');
 }
 
 const problems = [];

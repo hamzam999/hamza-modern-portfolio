@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Page } from '@/components/layout/Page';
+import { SectionDots } from '@/components/layout/SectionDots';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { HydrationGate } from '@/lib/hydration';
 import { lifecycle } from '@/lib/lifecycle';
@@ -24,7 +25,7 @@ function ConsentLoader() {
   ) : null;
 }
 
-/** Hash-only changes (back and forward between #about and #contact) scroll; Page and the engine are not involved. */
+/** Hash-only changes (back and forward between #work and #contact) scroll; Page and the engine are not involved. */
 function useHashScroll() {
   const { pathname, hash } = useLocation();
   const last = useRef({ pathname, hash });
@@ -47,6 +48,7 @@ export function App() {
       <Head />
       <SkipLink />
       <Header />
+      {pathname === '/' && <SectionDots />}
       <Page key={pathname}>
         <Suspense fallback={null}>
           <Routes>

@@ -103,7 +103,7 @@ export function Menu({ id, open, onClose }: Props) {
       }}
     >
       <div className="menu__top">
-        <button type="button" className="menu-button nav-link" onClick={onClose}>
+        <button type="button" className="pill" onClick={onClose}>
           {MENU.close}
         </button>
       </div>

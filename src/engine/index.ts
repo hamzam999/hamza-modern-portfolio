@@ -1,6 +1,6 @@
 // Engine core: framework-agnostic page lifecycle. No DOM access at import time (SSR-safe).
 // A framework adapter calls:
-//   boot(setup)            once, on first load: setup → loader → page init → intro
+//   boot(setup)            once, on first load: setup → page init → intro
 //   leave() → cleanup()    before the route swaps (leave can run in parallel with the fetch)
 //   enter()                after the new page is in the DOM: init → enter animation → intro
 // Project code hooks in with onPage(fn): fn runs on every page load inside a gsap.context, so the
@@ -9,15 +9,11 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScroll, resetScroll, startScroll, stopScroll } from './scroll';
 import { initReveals } from './reveal';
-import { initGL, mountGL, unmountGL } from './gl'; // GL facade (no ogl import)
 import { initMagnetic } from './interactions';
-import { runLoader } from './loader';
 import { playEnter, playLeave } from './transition';
 
 export { onScroll, scrollState, scrollToTarget, stopScroll, startScroll } from './scroll';
 export { setTransition } from './transition';
-export { setLoaderFormat, setLoaderExit } from './loader';
-export { hideGL, setBackground, clearBackground, glSupported, glUniform, onGLReady } from './gl'; // GL
 export { ease, isTouch, isMobile, prefersReducedMotion } from './env';
 
 export type PageFn = (page: { intro: gsap.core.Timeline; path: string }) => void | (() => void);
@@ -47,7 +43,6 @@ function runPageFn(fn: PageFn) {
 export function syncFlags() {
   const h = document.documentElement.classList;
   h.add('js', 'is-booted');
-  if (document.querySelector('.gl-canvas:not([data-lost])')) h.add('gl-on');
 }
 
 function initPage() {
@@ -56,7 +51,6 @@ function initPage() {
     intro = initReveals(document);
     initMagnetic(document);
   });
-  mountGL(document);
   ready = true;
   pageFns.forEach(runPageFn);
   requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -64,23 +58,18 @@ function initPage() {
 
 export const isBooted = () => booted;
 
-/** First load. `setup` runs once on the client after scroll/GL init and before the first page:
- *  register setTransition, setLoaderFormat, setLoaderExit, setBackground and driver modules there. */
+/** First load. `setup` runs once on the client after scroll init and before the first page:
+ *  register setTransition and driver modules there. */
 export async function boot(setup?: () => void) {
   if (booted) return;
   booted = true;
   syncFlags();
   initScroll();
-  let loaded!: () => void;
-  initGL(new Promise<void>((r) => { loaded = r; })); // GL starts after the loader resolves
   setup?.();
   stopScroll();
   initPage();
-  try {
-    await runLoader();
-  } finally {
-    loaded();
-  }
+  await new Promise<void>((r) => requestAnimationFrame(() => r()));
+  document.documentElement.classList.add('is-loaded');
   startScroll();
   intro?.play();
 }
@@ -91,14 +80,13 @@ export async function leave() {
   await playLeave();
 }
 
-/** Tear down the current page: reverts every tween, ScrollTrigger and split; removes GL planes. */
+/** Tear down the current page: reverts every tween, ScrollTrigger and split. */
 export function cleanup() {
   if (!ready) return;
   ready = false;
   cleanups.splice(0).forEach((c) => c());
   ctx?.revert();
   ctx = null;
-  unmountGL();
 }
 
 /** Init the new page. `transition: false` for back/forward, where no leave ran. */

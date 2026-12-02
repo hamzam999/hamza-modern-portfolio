@@ -4,13 +4,13 @@ import { FOOTER } from '@/content/site';
 import { lifecycle } from '@/lib/lifecycle';
 import { CONTENT_UPDATED } from '@/seo/dates';
 
-/** Footer finale (DESIGN 8.8), ink tone. The year comes from CONTENT_UPDATED, never `new Date()` (hydration). */
+/** Footer: ink tone, the name set large, link pills, colophon. The year comes from CONTENT_UPDATED, never `new Date()` (hydration). */
 export function Footer() {
   const year = CONTENT_UPDATED.slice(0, 4);
   return (
     <footer className="site-footer" data-tone="ink" data-layer="content">
       <div className="site-footer__box">
-        <p className="site-footer__name t-name">
+        <p className="site-footer__name">
           <span className="site-footer__line">Mohammad</span>{' '}
           <span className="site-footer__line">Hamza</span>
         </p>
@@ -25,7 +25,7 @@ export function Footer() {
             ))}
             {PROFILE.resumePdf && (
               <li>
-                <a className="util-link" href={PROFILE.resumePdf}>Résumé (PDF)</a>
+                <a className="util-link" href={PROFILE.resumePdf}>Resume (PDF)</a>
               </li>
             )}
           </ul>
@@ -36,12 +36,12 @@ export function Footer() {
         <div className="site-footer__colophon">
           <div className="site-footer__text">
             {FOOTER.colophon.map((t) => (
-              <p key={t} className="t-xs">{t}</p>
+              <p key={t}>{t}</p>
             ))}
-            <p className="t-xs">{FOOTER.credit}</p>
+            <p>{FOOTER.credit}</p>
           </div>
-          <p className="t-xs site-footer__year">
-            {PROFILE.name}, <span className="num">{year}</span>
+          <p className="site-footer__year">
+            © {PROFILE.name} {year}
           </p>
           <div data-motion-toggle-slot>
             <MotionToggle />

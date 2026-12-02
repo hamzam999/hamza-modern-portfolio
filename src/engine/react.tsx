@@ -7,7 +7,7 @@ import { whenHydrated } from '@/lib/hydration';
 import { bindLifecycle } from '@/lib/lifecycle';
 import { setupMotion } from '@/motion/setup';
 import { preloadRoute } from '@/routes/routes';
-import { boot, cleanup, enter, isBooted, leave, onPage, onScroll, startScroll, stopScroll } from './index';
+import { boot, cleanup, enter, isBooted, leave, onPage, startScroll, stopScroll } from './index';
 import { scrollToTarget } from './scroll';
 
 let navigating = false; // true while the engine click handler runs leave() and navigates
@@ -63,14 +63,6 @@ export function Engine() {
       };
     }
 
-    // Header steps aside on scroll down past 160 px and returns on scroll up (html.frame-away, see layout.css).
-    const root = document.documentElement;
-    const offScroll = onScroll((st) => {
-      if (st.y < 160) root.classList.remove('frame-away');
-      else if (st.velocity > 0.5) root.classList.add('frame-away');
-      else if (st.velocity < -0.5) root.classList.remove('frame-away');
-    });
-
     const onClick = async (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a || shouldSkip(e, a)) return;
@@ -98,7 +90,6 @@ export function Engine() {
     document.addEventListener('click', onClick, true);
     return () => {
       document.removeEventListener('click', onClick, true);
-      offScroll();
     };
   }, [navigate]);
 

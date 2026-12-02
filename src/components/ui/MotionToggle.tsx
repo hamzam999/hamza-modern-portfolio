@@ -4,7 +4,7 @@ const KEY = 'motion:v1';
 
 /**
  * Footer toggle for motion (DESIGN 12). It renders after hydration only (the state lives in the head script's `html.motion`
- * flag, which the server cannot know). A change is written to localStorage and the page reloads so Lenis, GL and the idle
+ * flag, which the server cannot know). A change is written to localStorage and the page reloads so Lenis and the idle
  * loop are torn down or started cleanly. When the system asks for reduced motion the toggle shows that and stays off.
  */
 export function MotionToggle() {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#F3F4F2" />
+    <meta name="theme-color" content="#f7f3ea" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -15,29 +15,12 @@
   var off = false; try { off = localStorage.getItem('motion:v1') === 'off'; } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!off && !reduce) c.add('motion');
-  // The loader screen is for the first desktop visit of a session only; phones and repeat visits never see it.
-  var phone = window.matchMedia && matchMedia('(max-width: 767px)').matches;
-  try { if (!phone && c.contains('motion') && !sessionStorage.getItem('loader:v1')) c.add('first-visit'); } catch (e) {}
-  // Wall-clock ceiling, independent of the bundle: the loader is gone 1.9 s after navigation start, whatever the CPU does.
-  setTimeout(function () { var l = document.getElementById('loader'); if (l) l.hidden = true; c.add('is-loaded'); }, Math.max(0, 1900 - (window.performance ? performance.now() : 0)));
-  if (c.contains('motion') && matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) {
-    var save = navigator.connection && navigator.connection.saveData;
-    var gl = false; try { gl = !!document.createElement('canvas').getContext('webgl'); } catch (e) {}
-    if (!save && gl) c.add('gl-ok');
-  }
 })();
     </script>
     <!--app-head-->
   </head>
   <body>
-    <div id="gl" aria-hidden="true"></div>
     <div id="curtain" aria-hidden="true"><div class="curtain__panel"></div><p class="curtain__label"></p></div>
-    <div id="loader" role="status" aria-label="Loading" data-tone="ink">
-      <p class="loader__head"><span class="loader__name">Mohammad Hamza</span> <span class="loader__count" data-loader-count>0 ms</span></p>
-      <ol class="loader__rows" data-waterfall aria-hidden="true"></ol>
-      <div class="loader__axis" data-loader-bar></div>
-    </div>
-    <script>(function () { var l = document.getElementById('loader'); if (l && !document.documentElement.classList.contains('first-visit')) l.remove(); })();</script>
     <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>

@@ -1,18 +1,18 @@
-import { About } from '@/components/sections/About';
-import { AllProjectsLink } from '@/components/sections/AllProjectsLink';
-import { Capabilities } from '@/components/sections/Capabilities';
+import { Build } from '@/components/sections/Build';
 import { Contact } from '@/components/sections/Contact';
-import { Experience } from '@/components/sections/Experience';
-import { HeroTrace } from '@/components/sections/HeroTrace';
+import { Hero } from '@/components/sections/Hero';
+import { How } from '@/components/sections/How';
+import { Proof } from '@/components/sections/Proof';
+import { Work } from '@/components/sections/Work';
 
 export default function Home() {
   return (
-    <main id="main" tabIndex={-1}>
-      <HeroTrace />
-      <AllProjectsLink />
-      <Capabilities />
-      <About />
-      <Experience />
+    <main id="main" tabIndex={-1} className="home">
+      <Hero />
+      <Build />
+      <Work />
+      <How />
+      <Proof />
       <Contact />
     </main>
   );

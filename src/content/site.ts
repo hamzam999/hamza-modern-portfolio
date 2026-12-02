@@ -8,216 +8,178 @@ export const LLMS_PATH = '/llms.txt';
 
 export const NAV = [
   { label: 'Work', href: '/projects' },
-  { label: 'About', href: '/#about' },
+  { label: 'How I work', href: '/#how' },
   { label: 'Contact', href: '/#contact' },
 ] as const;
 
+export const HIRE = { logo: 'M. HAMZA', logoLabel: 'M. Hamza, home', label: 'Hire me', href: '/#contact' } as const;
+
+/** Owner-unconfirmed lines. They carry `placeholder: true` and render only in the dev server (or when this flag is set). */
+export const SHOW_PLACEHOLDERS: boolean = import.meta.env.DEV;
+export interface Placeholder { text: string; placeholder: true }
+/** The text of a placeholder line when it may be shown, else null. */
+export const shown = (p: Placeholder): string | null => (SHOW_PLACEHOLDERS ? p.text : null);
+
+/** Section anchors, in page order: the dots nav and the top bar read this list. */
+export const SECTIONS = [
+  { id: 'hero', label: 'Intro' },
+  { id: 'build', label: 'What I build' },
+  { id: 'work', label: 'Work' },
+  { id: 'how', label: 'Method' },
+  { id: 'proof', label: 'Proof' },
+  { id: 'contact', label: 'Contact' },
+] as const;
+
+/** A line of text with highlighted phrases: plain strings and { mark } runs. */
+export type Rich = readonly (string | { readonly mark: string })[];
+
 export const HERO = {
   nameLines: ['Mohammad', 'Hamza'],
-  tail: 'Senior frontend engineer',
-  positioning: 'I build 3D websites, Shopify checkouts and web apps that keep working offline.',
-  support: '6+ years with brands, startups and product teams. Freelance since January 2026, based in India, working remotely.',
-  /** placeholder: owner has not confirmed availability yet. */
-  status: { text: 'Taking on freelance projects. Open to full-time frontend roles.', placeholder: true },
-  ctaPrimary: { label: 'Start a project', href: MAILTO },
-  ctaSecondary: { label: 'Selected work', href: '#work' },
-  hiring: RESUME_AVAILABLE
-    ? { label: 'Hiring? Read the résumé', href: '/resume.pdf' }
-    : { label: 'Hiring? See my LinkedIn', href: PROFILE.links.linkedin },
+  /** Heard by screen readers after the name, so the one h1 says who and what. */
+  role: 'Senior frontend engineer',
+  lead: ['I build ', { mark: '3D websites' }, ', ', { mark: 'Shopify checkouts' }, ' and ', { mark: 'web apps that keep working offline' }, '.'] as Rich,
+  accent: 'Six years, one developer, brief to production.',
+  chips: ['React', 'Next.js', 'Three.js / GLSL', 'Shopify', 'Web3'],
+  ctaPrimary: { label: 'Start a project', href: '#contact' },
+  ctaSecondary: { label: 'See the work', href: '#work' },
+  /** placeholder: the owner has not confirmed availability yet. */
+  badge: { text: 'Open for freelance', placeholder: true } as Placeholder,
+  /** Two project captures floating beside the hero on wide screens (decorative). */
+  floats: [
+    { slug: 'navig', src: '/projects/navig/hero-640.webp' },
+    { slug: 'codeslytic-budget', src: '/projects/codeslytic-budget/hero-640.webp' },
+  ],
+  marquee: ['Shaders', 'Shopify', 'Offline-first', 'Web3', 'Next.js', '144 FPS'],
 } as const;
 
-export interface CapabilityGroup {
+export interface BuildCard {
   id: string;
+  big: string;
   title: string;
-  promise: string;
-  tools: string;
-  seenIn: readonly string[]; // project slugs
+  line: string;
+  detail: Rich;
+  tone: 'mint' | 'rose' | 'butter' | 'cream' | 'lilac';
+  span: 2 | 3;
 }
-
-export const CAPABILITIES_TITLE = 'What I build';
-export const CAPABILITIES: readonly CapabilityGroup[] = [
-  {
-    id: 'web-3d',
-    title: '3D and interactive websites',
-    promise: 'Scroll scenes, particle systems and motion that run smoothly in the browser.',
-    tools: 'Three.js, WebGL, GLSL, GSAP, Framer.',
-    seenIn: ['navig', 'studio-solyn', 'motiongrid'],
-  },
-  {
-    id: 'shopify',
-    title: 'Shopify stores and checkouts',
-    promise: 'Full store builds, theme features your team can edit, and checkout logic that runs before payment.',
-    tools:
-      'Online Store 2.0, Dawn and Atelier themes, Liquid, Checkout Extensions, Shopify Functions, custom apps with Remix and Polaris, Admin and Storefront APIs.',
-    seenIn: ['lammles', 'berbanto-atelier', 'nighat-ahmad-official', 'hefashion', 'downtowns-fashion'],
-  },
-  {
-    id: 'web-apps',
-    title: 'Web apps and product frontends',
-    promise: 'Apps that work offline, keep each customer’s data separate, and ship with tests.',
-    tools: 'React, Next.js, TypeScript, TanStack Query, Tailwind CSS, IndexedDB and PWA, Playwright, Docker, GitHub Actions, AWS EC2.',
-    seenIn: ['codeslytic-budget', 'unified-trading-crm', 'muftimaaz'],
-  },
-  {
-    id: 'web3',
-    title: 'Web3 frontends',
-    promise: 'Wallet connection, purchases, transaction status and live trading screens.',
-    tools: 'Ethers.js, Wagmi, Web3.js, Solana Web3.js, SPL tokens, Raydium SDK.',
-    seenIn: ['gesim', 'dex-cex-multisig-wallet', 'nft-marketplace'],
-  },
-  {
-    id: 'erp-wp',
-    title: 'ERP, WordPress and automation',
-    promise: 'Business tools that replace manual work, booking plugins, multilingual sites and AI agent workflows with a person approving every output.',
-    tools: 'ERPNext and Frappe, Python, WordPress and PHP, n8n.',
-    seenIn: ['erpnext-manufacturing', 'bookease', 'promenade-medulin', 'agent-workflows'],
-  },
-];
-export const CAPABILITIES_FOOTNOTE =
-  'Also fluent in accessibility to WCAG 2.2, responsive layouts and performance work (SSR, SSG, code splitting).';
-
-export const ALL_PROJECTS_LINK = { href: '/projects', label: (count: number) => `See all ${count} projects` };
-
-export const ABOUT = {
-  title: 'About',
-  statement: 'Code is my material: shaders for the visuals, Liquid for the store, TypeScript for the rest.',
-  bio:
-    'I started in 2020 by building and running my own D2C store on Shopify and WooCommerce. Then I built Shopify themes from Figma designs at House of THL, and trading dashboards, wallet integrations and a multi-signature wallet at ITH Technologies, where I was named Promising Newcomer. Since January 2026 I work freelance, on projects that range from a particle website to an ERPNext app a factory uses every day. I studied computer science at CSJM University, Kanpur.',
-  howIWorkTitle: 'How I work',
-  howIWork: [
+export const BUILD = {
+  kicker: 'What I build',
+  title: ['Four kinds of work ', { mark: 'clients hire me for' }] as Rich,
+  hint: 'Hover or tap for detail',
+  cards: [
     {
-      lead: 'Vague briefs are fine.',
-      text: 'Many projects reach me with no design direction. I define the interface, the motion and the frontend architecture, then ship it.',
+      id: 'web-3d', big: '25K+', title: '3D and WebGL sites', line: 'Particles that reshape as you scroll, at 144 FPS.',
+      detail: [{ mark: 'NAVIG' }, ': a crypto and AI product site. 25,000+ GPU particles turn into ocean waves, waterfalls and data streams. Three.js, GLSL, GSAP. I was the sole frontend developer.'],
+      tone: 'mint', span: 3,
     },
     {
-      lead: 'I check the numbers.',
-      text: 'Frame rate on the NAVIG particle scene, load time on the trading CRM, 1,500+ unit and integration tests on CodesLytic Budget.',
+      id: 'shopify', big: '11', title: 'Shopify, end to end', line: 'Themes, Functions and checkout extensions.',
+      detail: [{ mark: 'Berbanto' }, ' got 11 new store features, all editable in the theme editor. ', { mark: 'Lammle’s' }, ' checkout validates customers and adjusts delivery and payment before they pay.'],
+      tone: 'rose', span: 3,
     },
     {
-      lead: 'You keep control after launch.',
-      text: 'Store features you can edit in Shopify’s theme editor, bookings your staff can export, and code in your repository with CI already set up.',
+      id: 'offline', big: '1.5K', title: 'Offline-first apps', line: 'Works with no signal. Syncs when back.',
+      detail: [{ mark: 'CodesLytic Budget' }, ': many currencies, shared expenses, UPI settle-up. 1,500+ unit and integration tests, 160+ E2E.'],
+      tone: 'butter', span: 2,
     },
+    {
+      id: 'web3', big: '190+', title: 'Web3 interfaces', line: 'Wallets, trading screens, eSIM data.',
+      detail: [{ mark: 'GeSIM' }, ' sells eSIM data across 190+ countries. Also trading dashboards and a multi-signature wallet in the style of Safe.'],
+      tone: 'cream', span: 2,
+    },
+    {
+      id: 'erp', big: 'Daily', title: 'ERP for factories', line: 'A custom ERPNext app in daily use.',
+      detail: ['Replaced manual production tracking and creates weekly ', { mark: 'labour vouchers' }, ' automatically. Private project, in daily use at the factory.'],
+      tone: 'lilac', span: 2,
+    },
+  ] as readonly BuildCard[],
+} as const;
+
+export interface WorkCard {
+  slug: string;
+  /** Large figure and its caption. */
+  big: string;
+  unit: string;
+  title: string;
+  text: string;
+  tags: readonly string[];
+  alt: string;
+  /** Intrinsic size of the full-page capture, so the image box is known before it loads. */
+  w: number;
+  h: number;
+}
+export const WORK = {
+  kicker: 'Selected work',
+  title: ['Real products. ', { mark: 'Real numbers.' }] as Rich,
+  cards: [
+    { slug: 'navig', big: '144', unit: 'frames per second', title: 'NAVIG', text: 'A crypto and AI product site where 25,000+ glowing particles reshape as you scroll. Sole frontend developer.', tags: ['Three.js', 'GLSL', 'GSAP'], alt: 'NAVIG website, full page', w: 860, h: 4181 },
+    { slug: 'codeslytic-budget', big: '1,500+', unit: 'automated tests', title: 'CodesLytic Budget', text: 'Budgeting that works offline, tracks many currencies and splits shared expenses. Built end to end.', tags: ['Next.js', 'PostgreSQL', 'IndexedDB'], alt: 'CodesLytic Budget, full page', w: 1200, h: 5833 },
+    { slug: 'lammles', big: 'Live', unit: 'in production', title: 'Lammle’s checkout', text: 'Checkout changes that validate details and adjust delivery and payment options before the customer pays.', tags: ['Shopify Functions', 'Checkout UI'], alt: 'Lammle’s checkout, full page', w: 1200, h: 5833 },
+    { slug: 'gesim', big: '190+', unit: 'countries of eSIM data', title: 'GeSIM', text: 'The first web MVP of a Web3 eSIM app: wallet connection, purchases and transaction status.', tags: ['React', 'Web3'], alt: 'GeSIM, full page', w: 1200, h: 5833 },
+  ] as readonly WorkCard[],
+  moreLabel: 'More work',
+  more: [
+    { slug: 'studio-solyn', label: 'Studio Solyn' },
+    { slug: 'berbanto-atelier', label: 'Berbanto Atelier' },
+    { slug: 'hefashion', label: 'HE Fashion' },
+    { slug: 'downtowns-fashion', label: 'Downtowns Fashion' },
+    { slug: 'unified-trading-crm', label: 'Unified Trading CRM, 35% faster' },
+    { slug: 'erpnext-manufacturing', label: 'ERPNext for manufacturing' },
+    { slug: 'dex-cex-multisig-wallet', label: 'Trading Desk and multi-sig' },
+    { slug: 'motiongrid', label: 'MotionGrid' },
+    { slug: 'bookease', label: 'BookEase' },
+    { slug: 'promenade-medulin', label: 'Promenade Medulin' },
   ],
-  /** Measured results already stated elsewhere in this content (NAVIG claim, CRM claim, bio, experience). Nothing new. */
-  readoutsTitle: 'Measured',
-  readouts: [
-    { value: '144', unit: 'FPS', label: 'on the NAVIG particle scene' },
-    { value: '35%', unit: '', label: 'shorter load times on the trading CRM' },
-    { value: '1,500+', unit: '', label: 'unit and integration tests on CodesLytic Budget' },
-    { value: '30%', unit: '', label: 'more organic traffic at House of THL' },
-  ],
-  quickFactsTitle: 'Quick facts',
-  quickFacts: [
-    { label: 'Based in', value: 'India' },
-    { label: 'Works', value: 'remotely' },
-    { label: 'Education', value: 'Bachelor of Computer Science, CSJM University, 2020' },
-    { label: 'Recognition', value: 'Promising Newcomer, ITH Technologies' },
-    { label: 'Learning now', value: 'backend with Node.js, Express and PostgreSQL' },
+  all: { href: '/projects', label: (count: number) => `See all ${count} projects` },
+  caseLabel: 'Read the case study',
+} as const;
+
+/** Approved wording: do not edit without the owner. */
+export const HOW = {
+  kicker: 'How I work',
+  title: ['Four rules ', { mark: 'I do not break' }] as Rich,
+  rules: [
+    { title: 'Measure first', text: ['Set the number, then prove it. SSR, SSG and code splitting made projects ', { mark: '30 to 50% faster' }, '.'] as Rich },
+    { title: 'One owner', text: ['Brief to launch with ', { mark: 'one developer' }, '. No hand-offs, no lost context, one person to call.'] as Rich },
+    { title: 'Test the risky parts', text: ['Money, checkout and sync get ', { mark: 'real test suites' }, ': 1,500+ cases on CodesLytic.'] as Rich },
+    { title: 'Hand it over editable', text: ['Your team changes it in the ', { mark: 'theme editor' }, ' without calling me.'] as Rich },
   ],
 } as const;
 
-export interface ExperienceEntry {
-  id: string;
-  dates: string;
-  title: string;
-  place: string;
-  paragraphs: readonly string[];
-  /** Decimal years for the waterfall bar; end is the present for a current role. */
-  start: number;
-  end: number;
-  kind: 'role' | 'education';
-  /** Length label for the waterfall bar, counted from the dates in `dates` (months inclusive). Roles only. */
-  duration?: string;
-}
-
-export const EXPERIENCE_TITLE = 'Experience';
-export const EXPERIENCE_COPY: readonly ExperienceEntry[] = [
-  {
-    id: 'freelance',
-    dates: 'Jan 2026 to now',
-    title: 'Frontend and ERP developer, freelance',
-    place: 'Remote',
-    paragraphs: [
-      'Built CodesLytic Budget end to end as a solo developer. Customised ERPNext for a manufacturer, replacing manual processes. Built custom Shopify apps, checkout extensions and Shopify Functions, plus Online Store 2.0 storefronts and 3D websites with Three.js and GSAP. Built n8n automations for lead generation and social content.',
-    ],
-    start: 2026,
-    end: 2026.9,
-    kind: 'role',
-    duration: 'ongoing',
-  },
-  {
-    id: 'ith',
-    dates: 'Feb 2023 to Dec 2025',
-    title: 'Frontend and Web3 engineer, ITH Technologies',
-    place: 'Kanpur',
-    paragraphs: [
-      'Merged several trading platforms into one Next.js CRM with multi-tenant access control, cutting load times by 35%. Improved performance by 30 to 50% with SSR, SSG and code splitting. Built DEX and CEX trading dashboards with real-time data, integrated Solana exchanges, and developed a multi-signature wallet. Named Promising Newcomer.',
-    ],
-    start: 2023.1,
-    end: 2025.95,
-    kind: 'role',
-    duration: '2 yrs 11 mos',
-  },
-  {
-    id: 'thl',
-    dates: 'Mar 2022 to Jan 2023',
-    title: 'Shopify and frontend developer, House of THL',
-    place: 'Kanpur',
-    paragraphs: [
-      'Built responsive Shopify themes from Figma and XD designs. Grew organic traffic by 30% through technical SEO, structured data and performance work. Built cart features that lifted average order value.',
-    ],
-    start: 2022.2,
-    end: 2023.05,
-    kind: 'role',
-    duration: '11 mos',
-  },
-  {
-    id: 'founder',
-    dates: 'Jan 2020 to Jan 2022',
-    title: 'Founder, Shopify and WordPress developer, self-employed',
-    place: '',
-    paragraphs: [
-      'Built and grew my own D2C store on Shopify and WooCommerce, with custom themes, custom checkout logic and SEO.',
-    ],
-    start: 2020,
-    end: 2022.05,
-    kind: 'role',
-    duration: '2 yrs',
-  },
-  {
-    id: 'education',
-    dates: '2020',
-    title: 'Bachelor of Computer Science, CSJM University',
-    place: 'Kanpur',
-    paragraphs: [],
-    start: 2020,
-    end: 2020.9,
-    kind: 'education',
-  },
-];
-/** Waterfall axis: 2020 to now. */
-export const EXPERIENCE_AXIS = { start: 2020, end: 2027, ticks: [2020, 2021, 2022, 2023, 2024, 2025, 2026] } as const;
+export const PROOF = {
+  kicker: 'Proof',
+  title: ['Numbers, ', { mark: 'not adjectives' }] as Rich,
+  stats: [
+    { value: 6, suffix: '+', text: 'years building e-commerce, Web3 and interactive web' },
+    { value: 35, suffix: '%', text: 'shorter load times after merging trading tools into one Next.js CRM' },
+    { value: 30, suffix: '%', text: 'more organic traffic from technical SEO at House of THL' },
+  ],
+  timeline: [
+    { when: '2026 to now', what: 'Frontend and ERP developer, freelance' },
+    { when: '2023 to 2025', what: 'Frontend and Web3 engineer, ITH Technologies. Awarded “Promising Newcomer”.' },
+    { when: '2022 to 2023', what: 'Shopify and frontend developer, House of THL' },
+    { when: '2020 to 2022', what: 'Founder of a Shopify and WooCommerce D2C business' },
+  ],
+} as const;
 
 export const CONTACT = {
-  title: 'Let’s work together',
-  clients: {
-    title: 'For clients',
-    // placeholder: reply time and hours overlap are owner confirms (03-content section 5)
-    body: 'Have a site, store or app in mind? Send me a few lines: what it is, who it is for, and when you need it.',
-    reply: { text: 'I reply within two working days.', placeholder: true },
-    remote: 'I work remotely from India with clients abroad.',
-    cta: { label: 'Start a project', href: MAILTO },
-    next: 'Next: your project',
-    laneLabel: 'Freelance',
+  kicker: 'Contact',
+  title: ['Got a build?', 'Say '] as const,
+  titleMark: 'hello.',
+  email: PROFILE.email,
+  mailto: MAILTO,
+  project: {
+    title: 'For a project',
+    body: 'Send the goal, the deadline and a link. I reply with a plan.',
+    /** placeholder: the reply time is an owner confirm. */
+    reply: { text: 'I reply within two working days.', placeholder: true } as Placeholder,
   },
-  hiring: {
-    title: 'For hiring teams',
-    body: 'Looking for a senior frontend engineer for React, Next.js, Shopify or Web3? Here is the short version.',
-    resume: RESUME_AVAILABLE ? { label: 'Hiring? Read the résumé', href: '/resume.pdf' } : null,
+  team: {
+    title: 'For a team',
+    before: 'Work history on ',
     linkedin: { label: 'LinkedIn', href: PROFILE.links.linkedin },
+    middle: ', code on ',
     github: { label: 'GitHub', href: PROFILE.links.github },
-    fallback: { label: 'Hiring? See my LinkedIn', href: PROFILE.links.linkedin },
-    email: PROFILE.email,
+    after: '.',
   },
 } as const;
 
@@ -231,8 +193,7 @@ export const FOOTER = {
     { label: 'llms.txt', href: LLMS_PATH, external: false },
   ],
   colophon: [
-    'Set in Archivo and Martian Mono. Built with React, GSAP, Lenis and OGL. The meter at the top measures the work in this page’s last frame on your device.',
-    'Drawn by your GPU, with a still version when motion is off.',
+    'Set in Archivo and Newsreader. Built with React, GSAP and Lenis.',
   ],
   credit: 'Technology icons: Simple Icons (CC0), Devicon (MIT); logos are trademarks of their owners.',
 } as const;

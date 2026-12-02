@@ -1,0 +1,51 @@
+import { useState } from 'react';
+import { BUILD, type BuildCard } from '@/content/site';
+import { Rich } from './Rich';
+
+/**
+ * One flip card, a real button: hover or focus slides the detail panel up, a tap or Enter toggles it and
+ * aria-expanded follows. The detail text is always in the DOM. With no JS the panel is shown below the face.
+ */
+function Card({ c }: { c: BuildCard }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <button
+      type="button"
+      className={`bx b-${c.id}${open ? ' open' : ''}`}
+      data-tone={c.tone}
+      data-span={c.span}
+      aria-expanded={open}
+      onClick={() => setOpen((o) => !o)}
+    >
+      <span className="bx__top">
+        <span className="hint">{BUILD.hint}</span>
+        <span className="big">{c.big}</span>
+      </span>
+      <span className="bx__face">
+        <span className="bx__title">{c.title}</span>
+        <span className="bx__line">{c.line}</span>
+      </span>
+      <span className="alt">
+        <span>
+          <Rich text={c.detail} />
+        </span>
+      </span>
+    </button>
+  );
+}
+
+export function Build() {
+  return (
+    <section className="sec s2" id="build" aria-labelledby="build-title">
+      <div className="wrap">
+        <p className="kick" data-reveal="up">{BUILD.kicker}</p>
+        <h2 id="build-title" data-reveal="up"><Rich text={BUILD.title} /></h2>
+        <div className="bento">
+          {BUILD.cards.map((c) => (
+            <Card key={c.id} c={c} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

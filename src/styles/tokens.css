@@ -4,21 +4,34 @@
 :root {
   color-scheme: light;
 
-  /* Color, named by role */
-  --c-bg: #F3F4F2;
-  --c-fg: #0C0D10;
-  --c-muted: #4C535C;
-  --c-line: rgb(12 13 16 / 0.12);
-  --c-line-strong: rgb(12 13 16 / 0.24);
-  --c-budget: #E2321D;
-  --c-budget-text: #C42A17;
-  --c-curtain: #0C0D10;
-  --c-muted-inv: #9AA0A8;
-  --c-accent: var(--c-budget); /* engine focus ring uses --c-accent */
+  /* Palette: cream paper, ink, one highlighter, six pastels; the accent is for focus rings and progress only. */
+  --cream: #f7f3ea;
+  --ink: #14131a;
+  --hi: #ffe27a;
+  --blue: #cfdcff;
+  --peach: #ffdcc4;
+  --mint: #d2efdf;
+  --butter: #fff0b8;
+  --lilac: #e6d9f5;
+  --rose: #f8d4e2;
+  --accent: #e8472b;
+
+  /* Roles (the engine and the inner pages read these names) */
+  --c-bg: var(--cream);
+  --c-fg: var(--ink);
+  --c-muted: #4d4b55;
+  --c-line: rgb(20 19 26 / 0.14);
+  --c-line-strong: rgb(20 19 26 / 0.3);
+  --c-budget: var(--accent);
+  --c-budget-text: #b8321a;
+  --c-curtain: var(--ink);
+  --c-muted-inv: #a9a7b0;
+  --c-accent: var(--accent); /* engine focus ring uses --c-accent */
 
   /* Type families */
   --f-display: 'Archivo', 'Archivo Fallback', Arial, sans-serif;
   --f-body: 'Archivo', 'Archivo Fallback', Arial, sans-serif;
+  --f-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
   --f-num: 'Martian Mono', 'Martian Mono Fallback', 'Courier New', monospace;
 
   /* Fluid type scale (min at 375 px, max at 1440 px) */
@@ -36,6 +49,8 @@
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
   --cols: 12;
   --header-h: 64px;
+  --bd: 2.5px;
+  --r: 28px;
 
   /* Shape: spans are rectangles */
   --radius: 0px;
@@ -46,27 +61,26 @@
   --ease-soft: cubic-bezier(0.165, 0.84, 0.44, 1);
 
   /* Layers */
-  --z-gl: 0;
-  --z-content: 1;
+    --z-content: 1;
   --z-header: 50;
   --z-consent: 60;
   --z-cursor: 80;
   --z-curtain: 90;
-  --z-loader: 100;
+  --z-skip: 100;
 }
 
 @media (max-width: 767px) {
-  :root { --header-h: 56px; --cols: 4; }
+  :root { --cols: 4; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   :root { --cols: 8; }
 }
 
 [data-tone='ink'] {
-  --c-bg: #0C0D10;
-  --c-fg: #F3F4F2;
-  --c-muted: #9AA0A8;
-  --c-line: rgb(243 244 242 / 0.14);
+  --c-bg: var(--ink);
+  --c-fg: var(--cream);
+  --c-muted: var(--c-muted-inv);
+  --c-line: rgb(247 243 234 / 0.16);
   background: var(--c-bg);
   color: var(--c-fg);
 }

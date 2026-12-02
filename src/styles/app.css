@@ -4,15 +4,9 @@
 @import './base.css';
 @import './layout.css';
 @import './media.css';
-@import './sections/home-hero-trace.css';
-@import './sections/home-capabilities.css';
-@import './sections/home-about.css';
-@import './sections/home-experience.css';
-@import './sections/home-contact.css';
-@import './trace-motion.css';
+@import './home.css';
 @import './work.css';
 @import './case.css';
-@import './loader.css';
 @import './curtain.css';
 @import './notfound.css';
 @import './consent.css';
