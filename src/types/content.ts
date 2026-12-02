@@ -146,6 +146,8 @@ export interface MediaManifestEntry {
   hero: { widths: readonly number[]; ratio: number } | null;
   focal: { x: number; y: number };
   full?: { desktop?: FullPageImage; mobile?: FullPageImage } | null;
+  /** AVIF variant of the desktop layout for the home page browser frames (960 px wide). */
+  frame?: { file: string; width: number; height: number; bytes: number; quality: number } | null;
   dominant: string;
   sourceHash: string;
 }

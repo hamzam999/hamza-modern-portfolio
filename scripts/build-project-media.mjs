@@ -31,6 +31,8 @@ const FULL = {
   mobile: { cssWidth: 390, capCssHeight: 9000, outWidth: 585, budget: 300 * 1024, file: 'full-mobile.webp' },
 };
 const PIPELINE = 'v6-trace';
+// The home page shows the desktop layout in a browser frame about 650 px wide: it gets its own AVIF at 960 px (1.5x), never the 1200 px WebP.
+const FRAME = { file: 'frame-desktop.avif', width: 960, quality: 44, minQuality: 26, budget: 140 * 1024 };
 
 /** Reads slug and media.focal from src/content/projects.ts without a build step. */
 async function loadProjects() {
@@ -108,6 +110,24 @@ async function fullPage(src, cfg, dir, warnings, slug) {
   return { file: cfg.file, width: w, height: h, cropped, bytes: buf.length, quality: q };
 }
 
+/** AVIF frame variant of full-desktop.webp for the home page cards (written from the capped full layout, so it has the same crop). Returns the manifest entry. */
+async function frameVariant(dir) {
+  const src = path.join(dir, 'full-desktop.webp');
+  if (!existsSync(src)) return null;
+  const meta = await sharp(src, { limitInputPixels: false }).metadata();
+  const w = Math.min(FRAME.width, meta.width);
+  const base = await sharp(src, { limitInputPixels: false }).resize({ width: w, kernel: 'lanczos3' }).toBuffer();
+  // Highest quality that fits the byte budget (noisy particle pages take a lower one).
+  let q = FRAME.quality;
+  let out = await sharp(base).avif({ quality: q, effort: 6 }).toBuffer();
+  while (out.length > FRAME.budget && q > FRAME.minQuality) {
+    q -= 6;
+    out = await sharp(base).avif({ quality: q, effort: 6 }).toBuffer();
+  }
+  writeFileSync(path.join(dir, FRAME.file), out);
+  return { file: FRAME.file, width: w, height: Math.round((meta.height * w) / meta.width), bytes: out.length, quality: q };
+}
+
 /** Optional owner portrait, true colour. Absent source writes { portrait: null }. */
 async function profilePortrait(warnings) {
   let src = null;
@@ -155,6 +175,10 @@ async function main() {
     if (existsSync(dir)) for (const f of readdirSync(dir)) if (/^(cover|print)-/.test(f)) rmSync(path.join(dir, f), { force: true });
     if (prev?.sourceHash === hash && prev.focal && JSON.stringify(prev.focal) === JSON.stringify(p.focal) && existsSync(path.join(dir, 'hero-640.webp')) && (!prev.full || Object.values(prev.full).every((f) => existsSync(path.join(dir, f.file))))) {
       manifest[p.slug] = prev;
+      if (prev.full?.desktop && !(prev.frame && existsSync(path.join(dir, prev.frame.file)))) {
+        prev.frame = await frameVariant(dir);
+        console.log(`media: ${p.slug} frame ${Math.round(prev.frame.bytes / 1024)} KB`);
+      }
       continue;
     }
     mkdirSync(dir, { recursive: true });
@@ -181,6 +205,7 @@ async function main() {
       hero: { widths: heroW, ratio: HERO_ASPECT },
       focal: p.focal,
       full: Object.keys(full).length ? full : null,
+      frame: full.desktop ? await frameVariant(dir) : null,
       dominant: toHex([stats.dominant.r, stats.dominant.g, stats.dominant.b]),
       sourceHash: hash,
     };

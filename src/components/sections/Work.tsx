@@ -20,7 +20,10 @@ export function Work() {
               <div className="fr">
                 <div className="bar" aria-hidden="true"><i /><i /><i /></div>
                 <div className="vp">
-                  <img src={`/projects/${c.slug}/full-desktop.webp`} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
+                  <picture>
+                    <source type="image/avif" srcSet={`/projects/${c.slug}/frame-desktop.avif`} />
+                    <img src={`/projects/${c.slug}/full-desktop.webp`} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
+                  </picture>
                 </div>
               </div>
               <div className="pr">
