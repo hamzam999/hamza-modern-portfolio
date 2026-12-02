@@ -13,6 +13,16 @@ const at = (t: number, d = 0) => {
   const p = pos(t, d);
   return vars({ '--x0r': p.x0r, '--w0r': p.w0r, '--x0z': p.x0z, '--w0z': p.w0z });
 };
+/** Phone spine: the role name shows on the first featured row (in the phone's DOM order) of each lane. */
+const ROLE_START = (() => {
+  const m = new Map<string, string>();
+  let prev = '';
+  for (const b of BARS.filter((x) => x.chapter >= 0)) {
+    if (b.card.lane !== prev) m.set(b.card.slug, ROLES.find((r) => r.id === b.card.lane)?.label ?? '');
+    prev = b.card.lane;
+  }
+  return m;
+})();
 const NAVIG = (BARS.find((b) => b.chapter === 0) ?? BARS[0]) as TraceBar;
 
 function Parts({ parts }: { parts: Annotation['parts'] }) {
@@ -29,12 +39,16 @@ function Parts({ parts }: { parts: Annotation['parts'] }) {
   );
 }
 
-function Bar({ b }: { b: TraceBar }) {
+function Bar({ b, role }: { b: TraceBar; role?: string }) {
   const c = b.card;
   const descId = `bar-${c.slug}-desc`;
   const title = c.cardTitle || c.title;
   return (
     <li className="trace__item" data-slug={c.slug} data-year={c.year.slice(0, 4)} data-featured={b.chapter >= 0 ? '' : undefined} style={vars({ '--order': b.chrono })}>
+      <span className="trace__spine" aria-hidden="true">
+        <span className="trace__spine-year num">{c.year.slice(0, 4)}</span>
+        {role && <span className="trace__spine-role t-xs">{role}</span>}
+      </span>
       <Link
         to={`/projects/${c.slug}`}
         className="bar"
@@ -45,7 +59,7 @@ function Bar({ b }: { b: TraceBar }) {
         data-d={b.d}
         data-sub={b.sub}
         data-stack={c.stackShort.join(', ')}
-        aria-label={`${c.title}, ${c.year}`}
+        aria-label={`${title} ${c.year}`}
         aria-describedby={descId}
         style={vars({ '--x0r': b.x0r, '--w0r': b.w0r, '--x0z': b.x0z, '--w0z': b.w0z })}
       >
@@ -61,7 +75,7 @@ function Bar({ b }: { b: TraceBar }) {
           <Picture card={c} sizes="(min-width: 1024px) 45vw, 100vw" width={1280} height={800} loading="lazy" fetchPriority="low" />
         </figure>
         <span className="bar__label" aria-hidden="true">
-          <span className="bar__title t-m">{title}</span>
+          <span className="bar__title t-m">{title}</span>{' '}
           <span className="bar__year num">{c.year}</span>
         </span>
         <span className="bar__track" aria-hidden="true"><i /></span>
@@ -186,7 +200,7 @@ export function HeroTrace() {
               </div>
 
               <ul className="trace__bars" data-trace-bars>
-                {BARS.map((b) => <Bar key={b.card.slug} b={b} />)}
+                {BARS.map((b) => <Bar key={b.card.slug} b={b} role={ROLE_START.get(b.card.slug)} />)}
                 <li className="trace__item trace__item--next">
                   <a
                     className="bar bar--next"

@@ -175,18 +175,21 @@ html:not(.gl-ok) .meter { display: none; }
   html:not(.gl-ok) .bar:not(.bar--next):hover .bar__title { text-decoration-color: currentColor; }
 }
 
+/* The spine only exists on phones. */
+.trace__spine { display: none; }
+
 /* ---------- phone: vertical rows, 6 featured, 16:10 boxes ---------- */
 @media (max-width: 767px) {
   .trace { padding-block: calc(var(--u) * 8) calc(var(--u) * 4); }
   .trace__title { margin-bottom: calc(var(--u) * 2); }
   .caption, .trace__ruler, .trace__note, .trace__roles, .trace__notes, .trace__flags, .trace__small, .trace__item--next { display: none; }
   .trace__item { display: none; }
-  .trace__item[data-featured] { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.75rem; padding-block: calc(var(--u) * 1.5); }
-  .trace__item[data-featured]::before {
-    content: attr(data-year); grid-column: 1; grid-row: 1 / span 2;
-    font-family: var(--f-num); font-size: var(--t-num); font-variant-numeric: tabular-nums; line-height: 1.3;
-    border-right: 1px solid var(--c-line); padding-top: 0.2rem;
-  }
+  .trace__item[data-featured] { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 0.75rem; padding-block: calc(var(--u) * 1.5); }
+  /* Spine: year in mono, then the role name, set horizontal and wrapped, on the row where the role starts. The column is
+     wider than DESIGN's 2.25rem because "ITH Technologies" and "Freelance" do not fit 36 px at t-xs. */
+  .trace__spine { grid-column: 1; grid-row: 1 / span 2; display: block; border-right: 1px solid var(--c-line); padding-top: 0.2rem; padding-right: 0.5rem; }
+  .trace__spine-year { display: block; }
+  .trace__spine-role { display: block; margin-top: 0.4rem; font-weight: 600; line-height: 1.25; font-size: 0.75rem; overflow-wrap: break-word; }
   .bar { grid-column: 2; display: block; }
   .bar__media { aspect-ratio: 16 / 10; width: 100%; }
   .bar__label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 0.6rem; }

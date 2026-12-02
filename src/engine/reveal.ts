@@ -26,6 +26,8 @@ function splitTween(el: HTMLElement, isIntro: boolean) {
     type: byLine ? 'lines' : `lines,${type}`,
     mask: byLine ? undefined : 'lines',
     autoSplit: true,
+    // A split line block keeps the real text; an aria-label on a plain <p> is prohibited ARIA, so lines opt out.
+    aria: byLine ? 'none' : 'auto',
     linesClass: 'split-line',
     onSplit(self) {
       gsap.set(el, { visibility: 'visible' });

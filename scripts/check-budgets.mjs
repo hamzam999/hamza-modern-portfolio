@@ -36,6 +36,13 @@ const entryKey = Object.keys(manifest).find((k) => manifest[k] === entry);
 if (entryKey) walk(entryKey);
 check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0), BUDGET.initialJs);
 
+// GL runtime chunk (lazy, loaded on idle after the loader): at most 20 KB gzip.
+{
+  const gl = Object.values(manifest).find((c) => /(^|\/)src\/engine\/gl\/runtime\.ts$/.test(c.src ?? ''));
+  if (gl) check('GL runtime chunk', gz(gl.file), 20 * KB);
+  else fail.push('GL runtime chunk not found in the manifest');
+}
+
 // CSS total.
 const assets = path.join(DIST, 'assets');
 const css = readdirSync(assets).filter((f) => f.endsWith('.css'));
@@ -80,7 +87,7 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
 
 // Test hooks must not ship in a production build (the e2e build has the testHooks chunk).
 const e2e = readdirSync(assets).some((f) => f.startsWith('testHooks'));
-if (!e2e && readdirSync(assets).some((f) => f.endsWith('.js') && readFileSync(path.join(assets, f), 'utf8').includes('__aq'))) fail.push('__aq test hooks found in a production build');
+if (!e2e && readdirSync(assets).some((f) => f.endsWith('.js') && readFileSync(path.join(assets, f), 'utf8').includes('__engine'))) fail.push('__engine test hooks found in a production build');
 
 // SEO and content guards (plan 9.7, Phase 5): no phone number, no removed projects, required generated files.
 const TEXT = /\.(html|txt|xml|md|json|js|css|svg|webmanifest)$/;

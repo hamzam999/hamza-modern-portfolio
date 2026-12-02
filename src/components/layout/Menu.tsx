@@ -111,7 +111,7 @@ export function Menu({ id, open, onClose }: Props) {
         <ul>
           {NAV.map((n) => (
             <li key={n.href} className="menu__item">
-              <Link to={n.href} className="menu__link t-xl">
+              <Link to={n.href} className="menu__link t-xl" aria-current={n.href === '/projects' && pathname.startsWith('/projects') ? 'page' : undefined}>
                 <span>{n.label}</span>
               </Link>
             </li>

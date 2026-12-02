@@ -4,7 +4,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { CustomEase } from 'gsap/CustomEase';
-import { startIdle } from './idle';
+import { onPage } from '@/engine';
+import { idle, startIdle } from './idle';
 import { startLoader } from './loader';
 import { initTransition } from './transition';
 import { startName } from './name';
@@ -18,4 +19,16 @@ export function setupMotion() {
   initTransition();
   startName();
   startConcept();
+  startDroppedFrame();
+}
+
+/** 404: the end edge of the dropped-frame bar breathes 2 px from the idle clock. Off under reduced motion. */
+function startDroppedFrame() {
+  onPage(() => {
+    const cap = document.querySelector<HTMLElement>('[data-dropped-frame] [data-dropped-end]');
+    if (!cap || !document.documentElement.classList.contains('motion')) return;
+    const tick = () => { cap.style.scale = String(1 + 0.25 * Math.sin(idle.t * 1.6)) + ' 1'; };
+    gsap.ticker.add(tick);
+    return () => { gsap.ticker.remove(tick); cap.style.scale = ''; };
+  });
 }

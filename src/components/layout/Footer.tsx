@@ -1,3 +1,4 @@
+import { MotionToggle } from '@/components/ui/MotionToggle';
 import { PROFILE } from '@/content/profile';
 import { FOOTER } from '@/content/site';
 import { lifecycle } from '@/lib/lifecycle';
@@ -9,9 +10,9 @@ export function Footer() {
   return (
     <footer className="site-footer" data-tone="ink" data-layer="content">
       <div className="site-footer__box">
-        <p className="site-footer__name t-name" aria-label={FOOTER.name}>
-          <span className="site-footer__line" aria-hidden="true">Mohammad</span>{' '}
-          <span className="site-footer__line" aria-hidden="true">Hamza</span>
+        <p className="site-footer__name t-name">
+          <span className="site-footer__line">Mohammad</span>{' '}
+          <span className="site-footer__line">Hamza</span>
         </p>
         <div className="site-footer__links">
           <ul className="site-footer__list">
@@ -42,7 +43,9 @@ export function Footer() {
           <p className="t-xs site-footer__year">
             {PROFILE.name}, <span className="num">{year}</span>
           </p>
-          <div data-motion-toggle-slot />
+          <div data-motion-toggle-slot>
+            <MotionToggle />
+          </div>
         </div>
       </div>
     </footer>
