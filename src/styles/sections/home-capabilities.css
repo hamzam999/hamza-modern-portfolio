@@ -16,7 +16,7 @@
 .cap__seen { grid-column: 9 / -1; }
 .cap__seen-label { margin-bottom: 0.4em; }
 .cap__seen-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35em; justify-items: start; }
-.cap__seen-list .link { display: inline-block; padding-block: 0.15em; }
+.cap__seen-list .link { display: inline-flex; align-items: center; min-height: 24px; padding-block: 0.15em; }
 .capabilities__foot { grid-column: 5 / -1; margin-top: calc(var(--u) * 3); max-width: 62ch; }
 @media (min-width: 768px) and (max-width: 1023px) {
   .cap__title { grid-column: 1 / span 3; }

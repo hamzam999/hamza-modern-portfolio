@@ -39,9 +39,9 @@ test.describe('@transition', () => {
       await settled(page);
       await page.waitForTimeout(800);
       const n = await scrollTriggers(page);
-      // The first visit of a case page in a session reports 0 triggers (lazy chunk; see report); the count must be stable from the second visit on.
-      if (i === 1) case0 = n;
-      if (i > 1) expect(n, `case page after trip ${i + 1}`).toBe(case0);
+      // The case-page trigger count must be the same on every visit, the first included.
+      if (i === 0) case0 = n;
+      if (i > 0) expect(n, `case page after trip ${i + 1}`).toBe(case0);
       await page.getByRole('link', { name: 'Mohammad Hamza, home' }).click();
       await expect(page).toHaveURL(/\/$/);
       await settled(page);
