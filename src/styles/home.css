@@ -230,7 +230,7 @@ html.motion .dots a::after { transition: opacity 0.3s, transform 0.4s cubic-bezi
 /* ---- Scroll animations (src/motion/home.ts) ----
    Hidden starting states live under html.motion:not(.anim-off): no script, reduced motion or a failed init (the
    script adds .anim-off) all see the final, fully visible page. */
-html.motion:not(.anim-off) [data-lines], html.motion:not(.anim-off) [data-type], html.motion:not(.anim-off) [data-words] { visibility: hidden; }
+html.motion:not(.anim-off) [data-lines], html.motion:not(.anim-off) [data-type] { visibility: hidden; }
 html.motion:not(.anim-off) .home h2, html.motion:not(.anim-off) .lead mark { --hw: 0; }
 html.motion:not(.anim-off) .m b { --k: 0; }
 .split-mask { padding: 0.08em 0 0.1em; margin: -0.08em 0 -0.1em; }

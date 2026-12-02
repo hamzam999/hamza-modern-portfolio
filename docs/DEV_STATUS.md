@@ -168,3 +168,12 @@ Not committed by the developer agent.
 **Part 4 tech icons**: `npm run icons` (`scripts/build-icons.mjs`) extracts 56 icons from Simple Icons (CC0) and Devicon (MIT; css3, aws, playwright, vscode, react native) into `public/art/tech-sprite.svg` (72 KB, referenced with `<use>`, so no icon data in JS), plus `src/styles/tech-icons.css` (brand colour on hover where it has 3:1 on the sheet) and `src/content/tech-icons.json`. `src/content/tech.ts` maps names to ids; Antigravity, GLSL and "multi-agent workflows (Paperclip, Hermes)" get a neutral initial chip; concepts (Responsive Design, CRM...) are text only (explicit list, unit-tested). Used in the hero focus list, the ticker and L3 chips. Footer and README carry the attribution; licences in `docs/ICON_LICENSES.md`.
 
 Budgets: initial JS 109.5 KB of 110 (almost no headroom), CSS 26.2 of 34, image cap raised 3400 to 3800 KB (18th project, 72 KB sprite). Deviations: WebKit and Firefox visual baselines still not run here; Web3 in the hero list uses the Ethereum icon; Hermes is not matched to the Simple Icons "hermes" brand (different product).
+
+## H2: home scroll animations
+
+All in `src/motion/home.ts`, registered from `setupMotion()` through `onPage()` (reverted on navigation; `window.__engine.scrollTriggers()` is asserted stable in `tests/e2e/home-motion.spec.ts` and `transition.spec.ts`). Hidden starting states are CSS under `html.motion:not(.anim-off)`; a throw during init adds `.anim-off` and the plain page shows. Reduced motion runs only the rail and top bar; no-JS shows the server HTML.
+
+- Headings: SplitText line mask (`data-lines`), highlighter wipe via the `--hw` custom property (marks), pinned "What I build" / "How I work" titles (desktop only, `pinSpacing: false`, the title fades as the cards cover it).
+- Text: hero lead words on the intro, card summaries scrubbed word by word (floor opacity .62, not .18: the lowest value that keeps AA contrast), `[data-count]` count-up, `.m b` weight/ink via `--k` with the bold width reserved by a hidden `::after` clone, typewriter on the contact h2 (`aria-label` keeps the full text).
+- Sections: `.wipe` element per section (previous colour in the top 70svh, clip-path rises), rail line + active label, marquee on `gsap.ticker` with scroll velocity, sticky stack scale-down + dim (desktop), frame scroll in each browser frame (all sizes, hover scroll removed), process line + number pops.
+- Phones (<= 900 px): no pin, no sticky stack, shorter wipe zone.
