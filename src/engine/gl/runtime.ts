@@ -7,16 +7,17 @@
 // Disabled under reduced motion, without WebGL, or with Save-Data; DOM images then show as-is.
 import { Renderer, Camera, Transform, Plane, Program, Mesh, Texture, Vec2, Triangle } from 'ogl';
 import { gsap } from 'gsap';
-import { vertex, imageFragment, proceduralFragment } from './shaders';
+import { vertex, imageFragment, proceduralFragment, traceFragment } from './shaders';
 import { scrollState } from '../scroll';
 import { prefersReducedMotion } from '../env';
 
-type Item = { el: HTMLElement; mesh: Mesh; program: Program; hover: { v: number }; revealed: boolean; scrub: boolean; io?: IntersectionObserver; off: () => void };
+type Item = { trace?: boolean; el: HTMLElement; mesh: Mesh; program: Program; hover: { v: number }; revealed: boolean; scrub: boolean; io?: IntersectionObserver; off: () => void };
 
 let renderer: Renderer | null = null;
 let camera: Camera;
 let scene: Transform;
 let geometry: Plane;
+let traceGeometry: Plane;
 const items: Item[] = [];
 const byEl = new Map<HTMLElement, Item>();
 let lost = false;
@@ -56,6 +57,7 @@ export function initGL() {
   camera.position.z = 1;
   scene = new Transform();
   geometry = new Plane(gl, { widthSegments: 24, heightSegments: 24 });
+  traceGeometry = new Plane(gl, { widthSegments: 2, heightSegments: 1 });
   document.documentElement.classList.add('gl-on');
   resize();
   addEventListener('resize', resize);
@@ -97,29 +99,84 @@ function resize() {
   camera.orthographic({ left: -vw / 2, right: vw / 2, top: vh / 2, bottom: -vh / 2, near: -10, far: 10 });
 }
 
-function loadTexture(img: HTMLImageElement, program: Program) {
-  const src = img.currentSrc || img.src;
+function applyTex(program: Program, t: Texture) {
+  program.uniforms.tMap.value = t;
+  const im = t.image as HTMLImageElement | HTMLCanvasElement;
+  const w = (im as HTMLImageElement).naturalWidth || im.width || 1;
+  const h = (im as HTMLImageElement).naturalHeight || im.height || 1;
+  program.uniforms.uImage.value.set(w, h);
+}
+
+/** Load `src` into a cached texture and bind it to `program`. Resolves once bound. */
+function loadSrc(src: string, program: Program): Promise<void> {
   const gl = renderer!.gl;
-  let tex = textures.get(src);
-  const apply = (t: Texture) => {
-    program.uniforms.tMap.value = t;
-    const im = t.image as HTMLImageElement;
-    program.uniforms.uImage.value.set(im.naturalWidth || 1, im.naturalHeight || 1);
-  };
-  if (tex) return apply(tex);
-  tex = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR });
+  const hit = textures.get(src);
+  if (hit) { if (hit.image) applyTex(program, hit); return Promise.resolve(); }
+  const tex = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR });
   textures.set(src, tex);
-  const im = new Image();
-  im.crossOrigin = 'anonymous';
-  im.decoding = 'async';
-  im.onload = () => { tex!.image = im; apply(tex!); };
-  im.src = src;
+  return new Promise((resolve) => {
+    const im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.decoding = 'async';
+    im.onload = () => { tex.image = im; applyTex(program, tex); resolve(); };
+    im.onerror = () => resolve();
+    im.src = src;
+  });
+}
+
+function loadTexture(img: HTMLImageElement, program: Program) {
+  void loadSrc(img.currentSrc || img.src, program);
+}
+
+// Trace bars: hero-640 first, then the sharp hero-1280 on idle. Type covers are drawn to a canvas.
+function loadTrace(el: HTMLElement, program: Program) {
+  const full = el.dataset.flipImg;
+  if (full) {
+    void loadSrc(full.replace('-1280.', '-640.'), program).then(() => {
+      const up = () => void loadSrc(full, program);
+      if ('requestIdleCallback' in window) window.requestIdleCallback(up, { timeout: 3000 }); else setTimeout(up, 1200);
+    });
+    return;
+  }
+  const draw = () => {
+    const gl = renderer!.gl;
+    const cv = document.createElement('canvas');
+    cv.width = 1024; cv.height = 640;
+    const ctx = cv.getContext('2d')!;
+    ctx.fillStyle = '#0C0D10';
+    ctx.fillRect(0, 0, 1024, 640);
+    ctx.textBaseline = 'alphabetic';
+    (ctx as CanvasRenderingContext2D & { fontStretch?: string }).fontStretch = 'expanded';
+    ctx.fillStyle = '#F3F4F2';
+    ctx.font = '800 96px Archivo, sans-serif';
+    const words = (el.dataset.typeTitle || '').split(' ');
+    const lines: string[] = [];
+    let line = '';
+    for (const w of words) {
+      const next = line ? `${line} ${w}` : w;
+      if (ctx.measureText(next).width > 900 && line) { lines.push(line); line = w; } else line = next;
+    }
+    lines.push(line);
+    lines.forEach((l, i) => ctx.fillText(l, 56, 150 + i * 104));
+    ctx.fillStyle = '#9AA0A8';
+    ctx.font = '500 28px Archivo, sans-serif';
+    ctx.fillText('Private: no capture', 56, 560);
+    ctx.font = '400 28px "Martian Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(el.dataset.year || '', 968, 560);
+    const tex = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR });
+    tex.image = cv;
+    applyTex(program, tex);
+  };
+  void document.fonts.ready.then(draw);
 }
 
 function add(el: HTMLElement) {
   if (!renderer) return;
   const gl = renderer.gl;
+  if (byEl.has(el)) return; // the runtime may load after the first page init
   const procedural = el.dataset.gl === 'procedural';
+  const trace = el.dataset.gl === 'trace';
   const uniforms: Record<string, { value: unknown }> = {
     uPlane: { value: new Vec2(1, 1) },
     uTime: { value: 0 },
@@ -135,11 +192,22 @@ function add(el: HTMLElement) {
     const blank = new Texture(gl, { image: new Uint8Array([0, 0, 0, 0]), width: 1, height: 1 });
     Object.assign(uniforms, { tMap: { value: blank }, uImage: { value: new Vec2(1, 1) } });
   }
-  const program = new Program(gl, { vertex, fragment: procedural ? proceduralFragment : imageFragment, uniforms, transparent: true });
-  const mesh = new Mesh(gl, { geometry, program });
+  if (trace) {
+    const [fx = '50%', fy = '50%'] = (el.dataset.focal || '50% 50%').split(' ');
+    Object.assign(uniforms, {
+      uFocal: { value: new Vec2(parseFloat(fx) / 100, 1 - parseFloat(fy) / 100) },
+      uFocus: { value: 0 },
+      uInk: { value: [0.047, 0.051, 0.063] },
+      uPaper: { value: [0.953, 0.957, 0.949] },
+      uSlitPx: { value: 6 }, // uPlane is in CSS px
+    });
+  }
+  const program = new Program(gl, { vertex, fragment: trace ? traceFragment : procedural ? proceduralFragment : imageFragment, uniforms, transparent: true });
+  const mesh = new Mesh(gl, { geometry: trace ? traceGeometry : geometry, program });
   mesh.setParent(scene);
   const img = el.querySelector('img');
-  if (img && !procedural) {
+  if (trace) loadTrace(el, program);
+  else if (img && !procedural) {
     if (img.complete && img.naturalWidth) loadTexture(img, program);
     else img.addEventListener('load', () => loadTexture(img, program), { once: true });
   }
@@ -155,14 +223,14 @@ function add(el: HTMLElement) {
   el.addEventListener('pointermove', move);
   const scrub = el.hasAttribute('data-gl-scrub');
   const item: Item = {
-    el, mesh, program, hover, revealed: false, scrub,
+    trace, el, mesh, program, hover, revealed: false, scrub,
     off: () => {
       el.removeEventListener('pointerenter', enter);
       el.removeEventListener('pointerleave', leave);
       el.removeEventListener('pointermove', move);
     },
   };
-  if (!el.hasAttribute('data-gl-instant') && !scrub) {
+  if (!trace && !el.hasAttribute('data-gl-instant') && !scrub) {
     item.io = new IntersectionObserver(([e]) => {
       if (e?.isIntersecting && !item.revealed) {
         item.revealed = true;
@@ -179,7 +247,12 @@ function add(el: HTMLElement) {
 /** Scan a page for [data-gl] elements. Call on every page load. */
 export function mountGL(root: ParentNode = document) {
   if (!renderer) return;
+  const before = items.length;
   root.querySelectorAll<HTMLElement>('[data-gl]').forEach(add);
+  // Trace bars extend from their start edge in time order (DESIGN 10.5), not on intersection.
+  const tOf = (i: Item) => parseFloat(i.el.closest<HTMLElement>('[data-t]')?.dataset.t || '0');
+  const fresh = items.slice(before).filter((i) => i.trace).sort((a, b) => tOf(a) - tOf(b));
+  if (fresh.length) gsap.to(fresh.map((i) => i.program.uniforms.uReveal), { value: 1, duration: 1.2, ease: 'span', stagger: 0.04, delay: 0.1 });
 }
 
 /** Remove all planes (before a page swap). Textures stay cached for back-navigation. */
@@ -217,7 +290,7 @@ function render(t: number) {
     u.uPlane.value.set(r.width, r.height);
     u.uTime.value = time;
     u.uHover.value = it.hover.v;
-    u.uVelocity.value = velocity * 0.05;
+    u.uVelocity.value = it.trace ? 0 : velocity * 0.05;
     // data-gl-scrub: reveal follows position: 0 when the top enters the viewport, 1 at 25% from the top.
     if (it.scrub) u.uReveal.value = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
   }

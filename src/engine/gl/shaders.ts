@@ -85,3 +85,32 @@ void main() {
   col += (hash(uv * uPlane + fract(uTime)) - 0.5) * 0.045; // film grain
   gl_FragColor = vec4(col, 1.0) * revealMask(vUv);
 }`;
+
+// Trace bar (DESIGN 10.5): slit scan that opens into the screenshot, ink/paper duotone that turns
+// to color with openness, a start-edge tick, and a left-to-right span reveal. Plane size is CSS px.
+export const traceFragment = /* glsl */ `
+${common}
+uniform sampler2D tMap;
+uniform vec2 uImage;
+uniform vec2 uFocal;
+uniform float uFocus;
+uniform vec3 uInk;
+uniform vec3 uPaper;
+uniform float uSlitPx;
+void main() {
+  vec2 uv = vUv;
+  float lens = -0.035 * uHover * uFocus * (1.0 - abs(uv.x - uMouse.x));
+  uv.x += (uv.x - uMouse.x) * lens;
+  vec2 r = vec2(min((uPlane.x / uPlane.y) / (uImage.x / uImage.y), 1.0), min((uPlane.y / uPlane.x) / (uImage.y / uImage.x), 1.0));
+  vec2 c = clamp(uFocal, r * 0.5, 1.0 - r * 0.5);
+  vec2 t = (uv - 0.5) * r + c;
+  float o = clamp((uPlane.x - uSlitPx) / (uPlane.y * 1.6 - uSlitPx), 0.0, 1.0);
+  t.x = mix(uFocal.x, t.x, o);
+  vec3 rgb = texture2D(tMap, t).rgb;
+  float lum = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+  vec3 duo = mix(uInk, uPaper, smoothstep(0.08, 0.92, lum));
+  vec3 col = mix(duo, rgb, smoothstep(0.15, 0.85, uFocus));
+  if (vUv.x * uPlane.x < 1.0) col = uInk;
+  float mask = 1.0 - smoothstep(uReveal * 1.02 - 0.02, uReveal * 1.02, vUv.x);
+  gl_FragColor = vec4(col, 1.0) * mask;
+}`;
