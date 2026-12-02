@@ -73,3 +73,5 @@ a.callstack__bar { background: linear-gradient(currentColor, currentColor) 0.75r
 html:not(.motion) .next-bar__fig { width: 100%; transition: none; }
 html:not(.motion) .next-bar__label { text-decoration: underline; }
 @media (max-width: 767px) { .next-bar { height: 80px; } }
+
+.case-meta .link { display: inline-flex; align-items: center; min-height: 24px; }

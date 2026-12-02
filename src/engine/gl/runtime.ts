@@ -254,7 +254,7 @@ export function mountGL(root: ParentNode = document) {
   // Trace bars extend from their start edge in time order (DESIGN 10.5), not on intersection.
   const tOf = (i: Item) => parseFloat(i.el.closest<HTMLElement>('[data-t]')?.dataset.t || '0');
   const fresh = items.slice(before).filter((i) => i.trace).sort((a, b) => tOf(a) - tOf(b));
-  if (fresh.length) gsap.to(fresh.map((i) => i.program.uniforms.uReveal), { value: 1, duration: 1.2, ease: 'span', stagger: 0.04, delay: 0.1 });
+  if (fresh.length) gsap.to(fresh.map((i) => i.program.uniforms.uReveal), { value: 1, duration: 0.7, ease: 'span', stagger: 0.02, delay: 0.05 });
 }
 
 /** Remove all planes (before a page swap). Textures stay cached for back-navigation. */

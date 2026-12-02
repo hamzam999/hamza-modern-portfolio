@@ -24,7 +24,11 @@ function criticalAssets(): Promise<unknown>[] {
 
 export async function runLoader(): Promise<void> {
   const root = document.getElementById('loader');
-  if (!root) return;
+  if (!root) { // phones and repeat visits: index.html already removed it
+    document.documentElement.classList.add('is-loaded');
+    try { sessionStorage.setItem('loader:v1', '1'); } catch { /* storage blocked */ }
+    return;
+  }
   const full = document.documentElement.classList.contains('first-visit');
   if (prefersReducedMotion() || !full) {
     // Repeat visit, phone, reduced motion: no loader screen at all (CSS hides it); only wait briefly for the fonts.

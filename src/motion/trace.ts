@@ -16,7 +16,7 @@ type Placed = { el: HTMLElement; t: number; d: number; L: number; B: number };
 
 const GAP = 2;
 const SLIT = 24; // a slice is never narrower than a 24 px target (WCAG 2.5.8); the layout pushes neighbours right to keep it
-const REST_LENS = 0.35;
+const REST_LENS = 0; // at rest the timeline is linear: even year ticks, no fisheye bunching
 const q = <T extends HTMLElement>(root: ParentNode, sel: string) => root.querySelector<T>(sel);
 const qa = <T extends HTMLElement>(root: ParentNode, sel: string) => [...root.querySelectorAll<T>(sel)];
 const num = (v: string | undefined) => parseFloat(v || '0');
@@ -117,6 +117,8 @@ function glTrace(wrap: HTMLElement) {
   let booting = true;
 
   const domainT0 = () => lerp(2020, 2024, easeInOut(smoothstep(0.18, 0.40, p)));
+  // The rest domain ends 1.5 yr after the zoom domain (REST_DOMAIN in content/trace.ts) and eases to it with the start.
+  const domainT1 = () => lerp(T1 + 1.5, T1, easeInOut(smoothstep(0.18, 0.40, p)));
 
   function scrollTarget() {
     const c = clamp((p - 0.40) / 0.1 - 0.5, 0, chapters.length - 1);
@@ -174,7 +176,7 @@ function glTrace(wrap: HTMLElement) {
     const focusT = cur.focusT + 0.06 * Math.sin(idle.t * 0.35) * idleAmt;
     const lens = clamp(cur.lens + 0.08 * Math.sin(idle.t * 0.5) * idleAmt, 0, 1);
 
-    const { map, focusIndex } = buildMap(bars, { t0, t1: T1, W, rowH, focusT, lens, gap: GAP, slit: SLIT, focus: focusBar });
+    const { map, focusIndex } = buildMap(bars, { t0, t1: domainT1(), W, rowH, focusT, lens, gap: GAP, slit: SLIT, focus: focusBar });
     const target = lens * Math.min(rowH * 1.6, 0.45 * W);
     const span = Math.max(1, target - SLIT);
 

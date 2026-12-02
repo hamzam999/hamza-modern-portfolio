@@ -10,7 +10,7 @@ export function decimalYear(iso: string): number {
 }
 
 export const NOW = decimalYear(CONTENT_UPDATED);
-export const REST_DOMAIN = [2020, NOW + 0.5] as const;
+export const REST_DOMAIN = [2020, NOW + 2.0] as const; // room after "now" for the slices that are pushed apart to stay 24 px wide
 export const ZOOM_DOMAIN = [2024, NOW + 0.5] as const;
 
 export type Domain = readonly [number, number];

@@ -22,7 +22,7 @@ describe('trace data', () => {
       expect(b.x0r + b.w0r, b.card.slug).toBeLessThanOrEqual(1.0001);
     }
     expect(ZOOM_DOMAIN[0]).toBeGreaterThan(r0);
-    expect(ZOOM_DOMAIN[1]).toBe(r1);
+    expect(ZOOM_DOMAIN[1]).toBeLessThanOrEqual(r1); // the rest domain keeps room after "now"
   });
 
   it('puts GeSIM on the second sub-row with its range', () => {

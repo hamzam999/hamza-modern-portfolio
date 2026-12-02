@@ -36,7 +36,7 @@ export function startName() {
 
     intro.add(() => gsap.ticker.add(sample), 0);
     intro.fromTo(lines, { '--wdth': 75 }, {
-      '--wdth': 125, duration: 1.1, ease: 'span',
+      '--wdth': 125, duration: 0.7, ease: 'span',
       onComplete: () => {
         gsap.ticker.remove(sample);
         const sorted = [...samples].sort((a, b) => a - b);

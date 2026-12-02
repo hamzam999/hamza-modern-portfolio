@@ -77,7 +77,7 @@ html:not(.gl-ok) .meter { display: none; }
 .bar--next .bar__label { padding: 0.4em 0.6em; }
 .bar__short { display: none; }
 .bar--next { container-type: inline-size; }
-@container (max-width: 150px) { .bar__long { display: none; } .bar__short { display: inline; } }
+@container (max-width: 120px) { .bar__long { display: none; } .bar__short { display: inline; } }
 .bar--next::before { content: ''; position: absolute; inset: -1px; z-index: -1; background: var(--c-fg); scale: 0 1; transform-origin: left; transition: scale 0.45s var(--ease-span); }
 .bar--next { isolation: isolate; transition: color 0.45s var(--ease-span); }
 .bar--next:focus-visible { color: var(--c-bg); border-style: solid; }
@@ -86,6 +86,11 @@ html:not(.gl-ok) .meter { display: none; }
   .bar--next:hover { color: var(--c-bg); border-style: solid; }
   .bar--next:hover::before { scale: 1 1; }
 }
+
+/* A private tile in a link is the redaction bars only: the label names it, so the visible text of the link is
+   exactly its accessible name (title and year), never a repeat. */
+.trace .bar .type-cover__title, .trace .bar .type-cover__note, .trace .bar .type-cover__year { display: none; }
+.trace .bar .type-cover { align-content: center; }
 
 /* ---------- gl-ok: sticky stage and flame row ---------- */
 @media (min-width: 1024px) {
@@ -128,8 +133,7 @@ html:not(.gl-ok) .meter { display: none; }
   html.gl-ok .bar:not(.bar--next) .bar__label, html.gl-ok .bar__track { display: none; }
   html.gl-ok .bar--next .bar__title { font-size: var(--t-xs); font-weight: 600; line-height: 1.2; }
   html.gl-ok .bar .type-cover { padding: 6px; }
-  html.gl-ok .bar .type-cover__title { font-size: 0.75rem; }
-  html.gl-ok .bar .type-cover__note, html.gl-ok .bar .type-cover__year { display: none; }
+
   html.gl-ok .trace__flags { position: relative; }
   html.gl-ok .note--flag { visibility: hidden; }
   html.gl-ok .note--flag.is-on { visibility: visible; }
@@ -169,8 +173,6 @@ html:not(.gl-ok) .meter { display: none; }
     width: max(calc(var(--w0z) * 100% - 2px), 4px); background: var(--c-fg); border-left: 1px solid var(--c-fg);
   }
   html:not(.gl-ok) .bar .type-cover { padding: 6px; }
-  html:not(.gl-ok) .bar .type-cover__title { font-size: 0.75rem; }
-  html:not(.gl-ok) .bar .type-cover__note, html:not(.gl-ok) .bar .type-cover__year { display: none; }
   html:not(.gl-ok) .bar:not(.bar--next):focus-visible .bar__title { text-decoration-color: currentColor; }
   html:not(.gl-ok) .bar--next { grid-template-columns: 96px calc(var(--wf-label) - 96px) minmax(0, 1fr); border: 0; }
   html:not(.gl-ok) .bar--next::before { display: none; }
