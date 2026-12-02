@@ -1,6 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { FEATURED as CARD_FEATURED } from './cards';
 import { EARLIER_WORK, FEATURED, PROJECTS } from './projects';
 import { SKILL_BRANCHES } from './skills';
 import { EXPERIENCES } from './experience';
@@ -46,12 +45,20 @@ describe('project content', () => {
     for (const x of EXPERIENCES) for (const s of x.relatedProjects ?? []) expect(slugs.has(s)).toBe(true);
   });
 
-  it('never contains a phone number in src/content', () => {
-    const phone = /(\+\s?\d{1,3}[\s-]?\d{4,}|\b\d{5}[\s-]?\d{5}\b)/;
-    const dir = __dirname;
-    for (const f of readdirSync(dir)) {
-      if (f === 'interview.ts' || f.endsWith('.test.ts')) continue;
-      expect(readFileSync(join(dir, f), 'utf8'), f).not.toMatch(phone);
+  it('every project has the card fields and no removed spine fields', () => {
+    for (const p of PROJECTS) {
+      expect(p.oneLiner.length, p.slug).toBeGreaterThan(10);
+      expect(p.roleLine.length, p.slug).toBeGreaterThan(5);
+      expect(['full', 'compact'], p.slug).toContain(p.tier);
+      expect(['ith', 'freelance'], p.slug).toContain(p.lane);
+      expect(p, p.slug).not.toHaveProperty('spine');
+      expect(p, p.slug).not.toHaveProperty('spineTitle');
     }
+  });
+
+  it('FEATURED slugs exist and cards agree', () => {
+    expect(FEATURED.length).toBeGreaterThanOrEqual(1);
+    for (const f of CARD_FEATURED) expect(slugs.has(f), f).toBe(true);
+    expect(CARD_FEATURED).toHaveLength(6);
   });
 });

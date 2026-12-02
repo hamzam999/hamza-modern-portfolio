@@ -1,5 +1,5 @@
-// Byte budgets (plan 9.10) read from dist/.vite/manifest.json. Run after a build: `npm run budgets`.
-// WP8b extends this with engine/gl/route chunk checks.
+// Byte budgets read from dist/.vite/manifest.json. Run after a production build: `npm run budgets`.
+// (An e2e build ships the window.__engine hooks, so it fails the hook guard below by design.)
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
 const KB = 1024;
-const BUDGET = { initialJs: 170 * KB, css: 30 * KB, fonts: 2, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB };
+const BUDGET = { initialJs: 170 * KB, css: 30 * KB, fonts: 2, fontFilesTotal: 4, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB };
 
 const manifestPath = path.join(DIST, '.vite/manifest.json');
 if (!existsSync(manifestPath)) {
@@ -36,11 +36,21 @@ const entryKey = Object.keys(manifest).find((k) => manifest[k] === entry);
 if (entryKey) walk(entryKey);
 check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0), BUDGET.initialJs);
 
-// GL runtime chunk (lazy, loaded on idle after the loader): at most 20 KB gzip.
+// Lazy chunks. GL runtime (engine/gl/runtime + ogl): 20 KB. Project route chunk: 25 KB. Any other lazy chunk: 15 KB.
+// Total JS a page can ever load (entry closure plus every lazy chunk): 300 KB.
 {
-  const gl = Object.values(manifest).find((c) => /(^|\/)src\/engine\/gl\/runtime\.ts$/.test(c.src ?? ''));
+  const chunks = Object.values(manifest).filter((c) => c.file.endsWith('.js') && !seen.has(Object.keys(manifest).find((k) => manifest[k] === c)));
+  const isGl = (c) => /(^|\/)src\/engine\/gl\/runtime\.ts$/.test(c.src ?? '');
+  const isProject = (c) => /(^|\/)src\/routes\/Project\.tsx$/.test(c.src ?? '');
+  const gl = chunks.find(isGl);
   if (gl) check('GL runtime chunk', gz(gl.file), 20 * KB);
   else fail.push('GL runtime chunk not found in the manifest');
+  const project = chunks.find(isProject);
+  if (project) check('Project route chunk', gz(project.file), 25 * KB);
+  else rows.push('warn Project route chunk not split: the case page is bundled into the initial JS');
+  for (const c of chunks.filter((x) => !isGl(x) && !isProject(x))) check(`lazy chunk ${path.basename(c.file)}`, gz(c.file), 15 * KB);
+  const allJs = readdirSync(path.join(DIST, 'assets')).filter((f) => f.endsWith('.js'));
+  check('total JS per page (upper bound)', allJs.reduce((n, f) => n + gz(`assets/${f}`), 0), 300 * KB);
 }
 
 // CSS total.
@@ -59,6 +69,12 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
     if (!ok) fail.push('first-view font files (count)');
   }
   check('first-view font bytes', fontBytes, 100 * KB);
+  {
+    const total = readdirSync(assets).filter((f) => /\.(woff2?|ttf|otf)$/.test(f)).length;
+    const ok = total <= BUDGET.fontFilesTotal;
+    rows.push(`${ok ? 'ok  ' : 'FAIL'} ${'font files total'.padEnd(34)} ${String(total).padStart(7)} files / ${BUDGET.fontFilesTotal} files`);
+    if (!ok) fail.push('font files total');
+  }
   const htmlGz = gzipSync(readFileSync(path.join(DIST, 'index.html'))).length;
   const jsGz = [...seen].reduce((n, k) => n + gz(manifest[k].file), 0);
   const cssGz = css.reduce((n, f) => n + gz(`assets/${f}`), 0);
@@ -100,7 +116,7 @@ for (const f of files.filter((x) => TEXT.test(x))) {
   if (/Valerie|SkyAI/i.test(text)) fail.push(`removed project name in dist/${rel}`);
   if (/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/.test(text)) fail.push(`Japanese or CJK character in dist/${rel}`);
   if (/Final Boss|boss defeated|door opened/i.test(text)) fail.push(`old wording in dist/${rel}`);
-  if (/\.(html|txt|md|xml)$/.test(rel) && /\bXP\b|Pass(?:port)|level-(?:origin|contact)/.test(text)) fail.push(`game wording in dist/${rel}`);
+  if (/\.(html|txt|md|xml)$/.test(rel) && /\bXP\b|Passport|level-(?:origin|contact)|aq:v1|Archive Quest/.test(text)) fail.push(`game wording in dist/${rel}`);
   if (/cobalt/i.test(text) && !/\.(js|css)$/.test(rel)) fail.push(`old accent name in dist/${rel}`);
 }
 for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og/default.png', 'og/projects.png', '404.html', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png']) {
@@ -121,6 +137,14 @@ for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og/d
 }
 for (const f of files.filter((x) => x.includes(`${path.sep}og${path.sep}`) && x.endsWith('.png'))) {
   if (readFileSync(f).length > 300 * KB) fail.push(`OG image over 300 KB: ${path.relative(DIST, f)}`);
+}
+
+// Removed game: its OG cards must be gone, and the SSR bundle must stay free of browser-only motion libraries.
+for (const f of ['og/arcade.png', 'og/interview.png']) if (existsSync(path.join(DIST, f))) fail.push(`dist/${f} must not exist`);
+{
+  const ssr = path.join(ROOT, 'dist-ssr/entry-server.js');
+  if (!existsSync(ssr)) fail.push('dist-ssr/entry-server.js missing (run the SSR build)');
+  else if (/ScrollTrigger|registerPlugin|(?:from|import|require)\s*\(?\s*["'](?:gsap|lenis)/.test(readFileSync(ssr, 'utf8'))) fail.push('dist-ssr/entry-server.js imports ScrollTrigger, lenis or gsap (copy that names them is fine)');
 }
 
 console.log(rows.join('\n'));

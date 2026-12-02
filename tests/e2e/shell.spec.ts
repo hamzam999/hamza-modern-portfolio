@@ -1,73 +1,59 @@
 import { expect, test } from '@playwright/test';
+import { waitReady } from './helpers';
+
+const narrow = (info: { project: { use: { viewport?: { width: number } | null } } }) => (info.project.use.viewport?.width ?? 0) < 768;
 
 test.describe('@shell', () => {
-  test('@shell ruler jump moves scroll and focus and updates aria-current', async ({ page }) => {
+  test('@shell header shows the mark and the nav (Menu button on phones)', async ({ page }, info) => {
     await page.goto('/');
-    const link = page.getByRole('navigation', { name: 'Levels' }).getByRole('link', { name: /Level 4: Archive/ });
-    await link.click();
-    await expect(page.locator('#level-archive-heading')).toBeFocused();
-    await expect(link).toHaveAttribute('aria-current', 'location');
-    const top = await page.locator('#level-archive').evaluate((el) => el.getBoundingClientRect().top);
-    expect(Math.abs(top)).toBeLessThan(120);
-    expect(page.url()).toContain('#level-archive');
+    await expect(page.getByRole('link', { name: 'Mohammad Hamza, home' })).toBeVisible();
+    if (narrow(info)) {
+      await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
+    } else {
+      const nav = page.getByRole('navigation', { name: 'Main' });
+      for (const n of ['Work', 'About', 'Contact']) await expect(nav.getByRole('link', { name: n })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
+    }
   });
 
-  test('@shell passport dialog traps focus, closes on Escape and returns focus', async ({ page }) => {
+  test('@shell menu dialog opens, traps focus, closes on Escape and restores focus', async ({ page }, info) => {
+    test.skip(!narrow(info), 'Menu button is below 768 px only');
     await page.goto('/');
-    const trigger = page.getByRole('button', { name: /^Open passport/ });
+    await waitReady(page);
+    const trigger = page.getByRole('button', { name: 'Menu' });
     await trigger.click();
-    const dialog = page.getByRole('dialog', { name: 'Passport' });
+    const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    for (let i = 0; i < 25; i++) {
+    await expect(dialog.getByRole('link', { name: 'Work' })).toBeVisible();
+    for (let i = 0; i < 12; i++) {
       await page.keyboard.press('Tab');
-      const inside = await page.evaluate(() => !!document.activeElement?.closest('dialog'));
-      expect(inside).toBe(true);
+      expect(await page.evaluate(() => !!document.activeElement?.closest('dialog'))).toBe(true);
     }
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
   });
 
-  test('@shell menu dialog opens, lists the pages and closes on Escape', async ({ page }, info) => {
-    test.skip((info.project.use.viewport?.width ?? 0) >= 1024, 'Menu button is below 1024 px only');
+  test('@shell menu link navigates after closing and focuses main', async ({ page }, info) => {
+    test.skip(!narrow(info), 'Menu button is below 768 px only');
     await page.goto('/');
-    const trigger = page.getByRole('button', { name: 'Menu' });
-    await trigger.click();
-    const dialog = page.getByRole('dialog', { name: 'Menu' });
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('link', { name: 'All projects' })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(dialog).toBeHidden();
-    await expect(trigger).toBeFocused();
-  });
-
-  test('@shell menu link navigates after closing', async ({ page }, info) => {
-    test.skip((info.project.use.viewport?.width ?? 0) >= 1024, 'Menu button is below 1024 px only');
-    await page.goto('/');
+    await waitReady(page);
     await page.getByRole('button', { name: 'Menu' }).click();
-    await page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: 'All projects' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Work' }).click();
     await expect(page).toHaveURL(/\/projects$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Project archive' })).toBeFocused();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(page.locator('#main')).toBeFocused();
   });
 
-  test('@shell settings persist across reload', async ({ page }) => {
+  test('@shell footer links are present and the email is mailto', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: /^Open passport/ }).click();
-    const dialog = page.getByRole('dialog', { name: 'Passport' });
-    await dialog.getByText('Classic cursor').click();
-    await expect(dialog.getByRole('switch', { name: 'Classic cursor' })).toBeChecked();
-    await page.reload();
-    await page.getByRole('button', { name: /^Open passport/ }).click();
-    await expect(page.getByRole('dialog', { name: 'Passport' }).getByRole('switch', { name: 'Classic cursor' })).toBeChecked();
-  });
-
-  test('@shell XP survives a reload', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForFunction(() => '__aq' in window);
-    await page.evaluate(() => (window as unknown as { __aq: { grant: (id: string) => number } }).__aq.grant('door:contact'));
-    await expect(page.getByRole('button', { name: 'Open passport, 100 frames' })).toBeVisible();
-    await page.reload();
-    await expect(page.getByRole('button', { name: 'Open passport, 100 frames' })).toBeVisible();
+    const footer = page.locator('footer');
+    await expect(footer).toHaveCount(1);
+    const hrefs = await footer.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href') ?? ''));
+    expect(hrefs.some((h) => h.startsWith('mailto:'))).toBe(true);
+    expect(hrefs.some((h) => h.includes('linkedin.com'))).toBe(true);
+    expect(hrefs.some((h) => h.includes('github.com'))).toBe(true);
+    expect(hrefs.some((h) => h === '/llms.txt')).toBe(true);
   });
 
   test('@shell app works when localStorage throws', async ({ page }) => {
@@ -83,25 +69,15 @@ test.describe('@shell', () => {
     });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await page.getByRole('button', { name: /^Open passport/ }).click();
-    await expect(page.getByRole('dialog', { name: 'Passport' })).toBeVisible();
+    await page.waitForTimeout(1500);
     expect(errors).toEqual([]);
-  });
-
-  test('@shell Play mode off hides the XP counter', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByRole('button', { name: /^Open passport/ })).toBeVisible();
-    await page.getByRole('button', { name: /^Open passport/ }).click();
-    await page.getByRole('dialog', { name: 'Passport' }).getByText('Play mode').click();
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: /^Open passport/ })).toHaveCount(0);
   });
 
   test('@shell skip link moves focus to main', async ({ page }) => {
     await page.goto('/projects');
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+    await expect(page.getByRole('link', { name: /Skip to/ })).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page.locator('main')).toBeFocused();
+    await expect(page.locator('#main')).toBeFocused();
   });
 });
