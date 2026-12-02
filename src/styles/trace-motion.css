@@ -21,6 +21,17 @@
     visibility: hidden; opacity: 0; transition: opacity 0.2s var(--ease-soft);
   }
   html.gl-ok .trace .bar.is-wide .bar__label { visibility: visible; opacity: 1; }
+  /* Collapsed slats: solid ink and one vertical mono label. No squeezed capture, no wrapped text. */
+  html.gl-ok .trace .bar.is-slit { background: var(--c-fg); overflow: clip; }
+  html.gl-ok .trace .bar.is-slit .bar__media { visibility: hidden; }
+  html.gl-ok .trace .bar.is-slit .bar__label {
+    visibility: visible; opacity: 1; top: 12px; bottom: auto; height: calc(100% - 20px); padding: 0; overflow: hidden;
+    background: none; color: var(--c-bg); writing-mode: vertical-rl; text-overflow: ellipsis; font-family: var(--f-num); letter-spacing: 0.04em;
+  }
+  html.gl-ok .trace .bar:not(.bar--next) .bar__media { overflow: clip; }
+  html.gl-ok .bar .type-cover > * { max-width: 100%; overflow: hidden; }
+  /* The parallel GeSIM lane sits on its own hairline rail across the plot, so it reads as a lane, not a floating card. */
+  html.gl-ok .trace__bars::after { content: ''; position: absolute; left: 0; right: 0; top: calc(60% - 1px); height: 1px; background: var(--c-line-strong); pointer-events: none; }
   html.gl-ok .trace .bar__label .bar__year { display: none; }
   html.gl-ok .trace .bar__title { font-size: var(--t-xs); line-height: 1.2; }
 

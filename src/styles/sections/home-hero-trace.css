@@ -98,9 +98,10 @@ html:not(.gl-ok) .meter { display: none; }
 @media (min-width: 1024px) {
   html.gl-ok .trace-wrap { height: calc(100svh + 360svh); }
   html.gl-ok .trace-stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; }
-  html.gl-ok .hero { flex: none; min-height: 52svh; }
-  html.gl-ok .hero__inner { padding-top: var(--header-h); padding-bottom: 3.25rem; row-gap: calc(var(--u) * 1.25); }
-  html.gl-ok .name { font-size: min(13cqi, 14.5svh); }
+  html.gl-ok .hero { flex: none; min-height: 100svh; display: flex; flex-direction: column; }
+  html.gl-ok .hero__inner { flex: 1; align-content: space-between; }
+  html.gl-ok .hero__inner { padding-top: var(--header-h); padding-bottom: 2.5rem; row-gap: calc(var(--u) * 1.25); }
+  html.gl-ok .name { font-size: min(13cqi, 17svh); }
   html.gl-ok .hero__tail { margin-top: calc(var(--u) * 1); }
   html.gl-ok .hero__positioning, html.gl-ok .hero__support, html.gl-ok .hero__meter { margin-top: calc(var(--u) * 1); }
   html.gl-ok .trace { flex: none; height: 78svh; }

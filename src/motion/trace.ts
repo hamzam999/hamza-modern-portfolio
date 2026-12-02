@@ -10,12 +10,14 @@ import { buildMap, clamp, easeInOut, lerp, smoothstep, type TraceInput } from '.
 
 type BarRef = TraceInput & {
   el: HTMLElement; fig: HTMLElement | null; label: HTMLElement | null; cover: HTMLElement[]; slug: string; chapter: number;
-  L: number; B: number; labelW: number; wide: boolean; lastFocus: number;
+  L: number; B: number; labelW: number; wide: boolean; slit: boolean; lastFocus: number;
 };
 type Placed = { el: HTMLElement; t: number; d: number; L: number; B: number };
 
 const GAP = 2;
 const COVER_PAD = 12; // visible left inset of a type-only cover inside a bar (its own inline padding is 0 in home-hero-trace.css)
+const SLAT_MIN = 110; // narrower than this a slat is solid ink with one vertical label
+const SLIT_LABEL = 16; // vertical label thickness in px
 const SLIT = 24; // a slice is never narrower than a 24 px target (WCAG 2.5.8); the layout pushes neighbours right to keep it
 const REST_LENS = 0; // at rest the timeline is linear: even year ticks, no fisheye bunching
 const q = <T extends HTMLElement>(root: ParentNode, sel: string) => root.querySelector<T>(sel);
@@ -63,7 +65,7 @@ function glTrace(wrap: HTMLElement) {
   const bars: BarRef[] = qa(barsEl, 'a.bar:not(.bar--next)').map((el) => ({
     el, fig: q(el, '[data-flip-src]'), label: q(el, '.bar__label'), cover: qa(el, '.type-cover > *'), slug: el.dataset.slug || '',
     chapter: Math.round(num(el.dataset.chapter)), t: num(el.dataset.t), d: num(el.dataset.d),
-    L: 0, B: 1, labelW: 80, wide: false, lastFocus: 0,
+    L: 0, B: 1, labelW: 80, wide: false, slit: false, lastFocus: 0,
   }));
   if (!bars.length) return;
   // Main-row slices in time order (the GeSIM sub-row is its own lane and is not pushed).
@@ -207,8 +209,11 @@ function glTrace(wrap: HTMLElement) {
       }
       if (b.label) {
         b.label.style.scale = `${1 / sx} 1`;
-        const wide = w > Math.max(56, b.labelW);
+        const slit = num(b.el.dataset.sub) === 0 && w < SLAT_MIN;
+        const wide = !slit && w > Math.max(56, b.labelW);
         if (wide !== b.wide) { b.wide = wide; b.el.classList.toggle('is-wide', wide); }
+        if (slit !== b.slit) { b.slit = slit; b.el.classList.toggle('is-slit', slit); if (!slit) b.label.style.left = ''; }
+        if (slit) b.label.style.left = `${(b.B - SLIT_LABEL / sx) / 2}px`;
       }
       if (b.fig) glUniform(b.fig, 'uFocus', clamp((w - SLIT) / span, 0, 1));
     }
