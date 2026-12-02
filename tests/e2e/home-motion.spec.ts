@@ -46,9 +46,9 @@ test.describe('@home-motion', () => {
     await waitReady(page);
     await expect(page.locator('#build h2')).toContainText('Four kinds of work clients hire me for');
     await expect(page.locator('.wipe')).toHaveCount(5);
-    await page.evaluate(() => scrollTo(0, document.getElementById('how')!.getBoundingClientRect().top + scrollY + 500));
+    await page.evaluate(() => scrollTo(0, document.getElementById('how')!.getBoundingClientRect().top + scrollY + 200));
     await expect.poll(() => page.locator('nav[aria-label="Sections"] a[aria-current="location"]').getAttribute('aria-label')).toBe('Method');
-    if (info.project.name.includes('1440')) {
+    if ((info.project.use.viewport?.width ?? 0) > 900) {
       // 3 + 11: pinned titles and the sticky stack only exist on wide screens.
       expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBeGreaterThanOrEqual(1);
     } else {
