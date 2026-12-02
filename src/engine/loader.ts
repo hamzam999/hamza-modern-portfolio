@@ -13,8 +13,8 @@ let exit: ((root: HTMLElement) => gsap.core.Timeline) | null = null;
 export const setLoaderExit = (fn: (root: HTMLElement) => gsap.core.Timeline) => { exit = fn; };
 
 // All three are seconds on the page clock (performance.now()), so a slow boot eats into them instead of adding to them.
-const MIN = 0.3; // never faster than this: long enough to read as a designed moment
-const MAX = 0.5; // progress is forced to 100 here, whatever is still loading
+const MIN = 0.2; // never faster than this: long enough to read as a designed moment
+const MAX = 0.38; // progress is forced to 100 here, whatever is still loading
 const HARD = 1.1; // wall-clock ceiling for the whole intro, exit included
 
 function criticalAssets(): Promise<unknown>[] {

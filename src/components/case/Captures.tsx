@@ -17,15 +17,15 @@ export function Captures({ project }: { project: Pick<Project, 'slug' | 'title' 
   const { desktop, mobile } = full;
   const img = (kind: 'desktop' | 'mobile', f: typeof desktop) => !f ? null : (
     <figure className={`case-captures__${kind}`}>
-      <img
+      <div className={kind === 'desktop' && f.height / f.width > 1.6 ? 'case-captures__win case-captures__win--skip' : 'case-captures__win'}><img
         src={`/projects/${project.slug}/${f.file}`}
         width={f.width}
         height={f.height}
         loading="lazy"
         decoding="async"
         alt={`${project.title}, full-page ${kind} capture`}
-      />
-      {f.cropped && <figcaption className="t-xs muted">Continues on the live site</figcaption>}
+      /></div>
+      <figcaption className="t-xs muted case-captures__cap">{kind === 'desktop' ? 'Desktop capture' : 'Mobile capture'}{f.cropped ? '. Continues on the live site' : ''}</figcaption>
     </figure>
   );
   return (

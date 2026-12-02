@@ -29,6 +29,8 @@ export interface Card {
   /** Honest label for the cover: why there is no capture. */
   captureNote: string;
   tier: 'full' | 'compact';
+  /** One sourced figure for the index meter (claims, highlights or product scope in projects.ts); null when the project has none. */
+  metric: { value: string; unit: string } | null;
 }
 
 /** One fact per capture-less project, each taken from that project's own text in projects.ts (claims, highlights, one-liner). */
@@ -39,6 +41,14 @@ const KEY_FACTS: Record<string, string> = {
   'erpnext-manufacturing': 'Weekly labour vouchers, in daily use',
   'agent-workflows': 'A person approves every output',
   bookease: 'Free slots, confirmation emails, CSV export',
+};
+/** Index metrics. Each repeats a number already printed in that project's own text in projects.ts. */
+const METRICS: Record<string, { value: string; unit: string }> = {
+  navig: { value: '144', unit: 'FPS' },
+  'codeslytic-budget': { value: '1,500+', unit: 'tests' },
+  'unified-trading-crm': { value: '35%', unit: 'shorter loads' },
+  gesim: { value: '190+', unit: 'countries' },
+  'berbanto-atelier': { value: '11', unit: 'new features' },
 };
 const captureNote = (l: (typeof PROJECTS)[number]['link']): string =>
   l.kind === 'offline' ? 'Shut down, no public capture' : l.kind === 'repo' ? 'No public capture' : 'Private work, no public capture';
@@ -61,6 +71,7 @@ export const CARDS: readonly Card[] = PROJECTS.map((p) => ({
   keyFact: media[p.slug]?.hero ? '' : (KEY_FACTS[p.slug] ?? p.cardTitle),
   captureNote: media[p.slug]?.hero ? '' : captureNote(p.link),
   tier: p.tier,
+  metric: METRICS[p.slug] ?? null,
 }));
 
 export const FEATURED = ['navig', 'codeslytic-budget', 'lammles', 'studio-solyn', 'unified-trading-crm', 'gesim'] as const;

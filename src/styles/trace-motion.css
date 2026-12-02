@@ -26,7 +26,7 @@
   html.gl-ok .trace .bar.is-slit .bar__media { visibility: hidden; }
   html.gl-ok .trace .bar.is-slit .bar__label {
     visibility: visible; opacity: 1; top: 12px; bottom: auto; height: calc(100% - 20px); padding: 0; overflow: hidden;
-    background: none; color: var(--c-bg); writing-mode: vertical-rl; text-overflow: ellipsis; font-family: var(--f-num); letter-spacing: 0.04em;
+    background: none; color: var(--c-bg); writing-mode: vertical-rl; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.6875rem; font-weight: 600;
   }
   html.gl-ok .trace .bar:not(.bar--next) .bar__media { overflow: clip; }
   html.gl-ok .bar .type-cover > * { max-width: 100%; overflow: hidden; }

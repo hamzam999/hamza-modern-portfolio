@@ -42,8 +42,8 @@ a.callstack__bar { background: linear-gradient(currentColor, currentColor) 0.75r
 .case-captures figure { margin: 0; }
 .case-captures img { width: 100%; height: auto; display: block; border: 1px solid var(--c-line); }
 .case-captures figcaption { margin-top: 0.5rem; }
-.case-captures__desktop { grid-column: 1 / span 8; position: sticky; top: calc(var(--header-h) + var(--u) * 2); }
-.case-captures__mobile { grid-column: 9 / span 3; }
+.case-captures__desktop { grid-column: 1 / span 9; position: sticky; top: calc(var(--header-h) + var(--u) * 2); }
+.case-captures__mobile { grid-column: 10 / span 3; }
 .case-captures__none { grid-column: 1 / -1; }
 .case-captures__none { padding-block: var(--u); }
 @media (max-width: 1023px) {
@@ -87,3 +87,18 @@ html:not(.motion) .next-bar__label { text-decoration: underline; }
 @media (max-width: 767px) { .next-bar { height: 80px; } }
 
 .case-meta .link { display: inline-flex; align-items: center; min-height: 24px; }
+
+/* Problem / Idea / Decisions / Result: four blocks in a two-column grid, all text from sourced fields. */
+.case-blocks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 5) var(--gutter); }
+.case-block { display: grid; gap: 0.75rem; align-content: start; border-top: 2px solid var(--c-fg); padding-top: 0.75rem; }
+.case-block__k { color: var(--c-muted); font-size: 0.6875rem; }
+.case-block__t { max-width: 62ch; }
+.case-block__own { margin-top: 0.25rem; }
+.case-block--placeholder { border-top-style: dashed; color: var(--c-muted); }
+@media (max-width: 767px) { .case-blocks { grid-template-columns: 1fr; } }
+.case-captures figcaption.case-captures__cap { margin-top: 0.5rem; }
+.next-bar { margin-bottom: calc(var(--u) * 6); border-bottom: 1px solid var(--c-line); }
+/* The hero above already shows the top of the desktop page, so the tall capture starts below it. */
+.case-captures__win { overflow: hidden; border: 1px solid var(--c-line); }
+.case-captures__win img { border: 0; }
+.case-captures__win--skip img { margin-top: -38%; }

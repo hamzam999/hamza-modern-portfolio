@@ -12,7 +12,7 @@ import { ease, prefersReducedMotion } from './env';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const durations = { lines: 0.7, words: 0.8, chars: 0.7 } as const;
+const durations = { lines: 0.55, words: 0.65, chars: 0.55 } as const;
 const staggers = { lines: 0.05, words: 0.03, chars: 0.015 } as const;
 
 // autoSplit re-splits after font load / resize. A text that already revealed must stay revealed,

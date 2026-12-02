@@ -7,6 +7,7 @@ import { CaseMeta } from './CaseMeta';
 import { Captures } from './Captures';
 import { NextBar } from './NextBar';
 import { Num } from './Num';
+import { CASE_IDEAS } from '@/content/caseNotes';
 
 /** NAVIG only: ms axis 0 to 16.7 with the red line at 6.94. Decorative; the sentence beside it carries the fact. */
 function FrameAxis() {
@@ -23,6 +24,8 @@ function FrameAxis() {
 export function CaseFull({ project, card, next }: { project: Project; card: Card; next: Card }) {
   const year = formatRange(project.year ?? '');
   const scope = project.productScope;
+  const note = CASE_IDEAS[project.slug];
+  const idea = note && (!note.placeholder || import.meta.env.DEV) ? note : null;
   return (
     <main id="main" tabIndex={-1} className="case case--full">
       <CaseHero card={card} />
@@ -35,45 +38,47 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
         <CaseMeta project={project} />
       </header>
 
-      <section className="case-sec grid grid--cap" aria-labelledby="brief-h">
-        <h2 id="brief-h" className="t-m case-sec__h">What it had to do</h2>
-        <div className="case-sec__body c5"><p>{project.synopsis}</p></div>
-      </section>
-
-      {project.highlights && project.highlights.length > 0 && (
-        <section className="case-sec grid grid--cap" aria-labelledby="built-h">
-          <h2 id="built-h" className="t-m case-sec__h">What I built</h2>
-          <ul className="case-sec__body c5 case-list">
-            {project.highlights.map((h) => <li key={h}>{h}</li>)}
-          </ul>
-        </section>
-      )}
-
-      <section className="case-sec case-sec--stack grid grid--cap" aria-labelledby="how-h">
-        <h2 id="how-h" className="t-m case-sec__h">How it was built</h2>
-        <div className="case-sec__body case-frame">
-          <p><span className="muted">Stack </span>{project.stack.join(', ')}</p>
-          {project.tools && project.tools.length > 0 && <p><span className="muted">Tools </span>{project.tools.join(', ')}</p>}
-          <p>{project.role}</p>
+      <section className="case-sec case-sec--blocks grid grid--cap" aria-labelledby="story-h">
+        <h2 id="story-h" className="sr-only">The case in four parts</h2>
+        <div className="case-blocks">
+          <section className="case-block" aria-labelledby="problem-h">
+            <p className="case-block__k num" aria-hidden="true">01</p>
+            <h3 id="problem-h" className="t-m case-block__h">Problem</h3>
+            <p className="case-block__t">{project.synopsis}</p>
+          </section>
+          {idea && (
+            <section className={`case-block${idea.placeholder ? ' case-block--placeholder' : ''}`} aria-labelledby="idea-h">
+              <p className="case-block__k num" aria-hidden="true">02</p>
+              <h3 id="idea-h" className="t-m case-block__h">Idea</h3>
+              <p className="case-block__t">{idea.text}</p>
+            </section>
+          )}
+          {project.highlights && project.highlights.length > 0 && (
+            <section className="case-block" aria-labelledby="decisions-h">
+              <p className="case-block__k num" aria-hidden="true">03</p>
+              <h3 id="decisions-h" className="t-m case-block__h">Decisions</h3>
+              <ul className="case-list">{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+              <p className="case-block__t case-block__own"><span className="muted">My part </span>{project.role}</p>
+              <p className="case-block__t t-s"><span className="muted">Stack </span>{project.stack.join(', ')}{project.tools && project.tools.length > 0 ? <><span className="muted"> | Tools </span>{project.tools.join(', ')}</> : null}</p>
+            </section>
+          )}
+          {project.claims && project.claims.length > 0 && (
+            <section className="case-block" aria-labelledby="outcome-h">
+              <p className="case-block__k num" aria-hidden="true">04</p>
+              <h3 id="outcome-h" className="t-m case-block__h">Result</h3>
+              <ul className="case-list">
+                {project.claims.map((c) => <li key={c.text}><Num text={c.text} /></li>)}
+              </ul>
+              {project.slug === 'navig' && (
+                <>
+                  <FrameAxis />
+                  <p className="t-s">At <span className="num">144</span> FPS each frame has <span className="num">6.94</span> ms.</p>
+                </>
+              )}
+            </section>
+          )}
         </div>
       </section>
-
-      {project.claims && project.claims.length > 0 && (
-        <section className="case-sec grid grid--cap" aria-labelledby="outcome-h">
-          <h2 id="outcome-h" className="t-m case-sec__h">Outcome</h2>
-          <div className="case-sec__body c5">
-            <ul className="case-list">
-              {project.claims.map((c) => <li key={c.text}><Num text={c.text} /></li>)}
-            </ul>
-            {project.slug === 'navig' && (
-              <>
-                <FrameAxis />
-                <p className="t-s">At <span className="num">144</span> FPS each frame has <span className="num">6.94</span> ms.</p>
-              </>
-            )}
-          </div>
-        </section>
-      )}
 
       {scope && scope.length > 0 && (
         <section className="case-sec grid grid--cap" aria-labelledby="scope-h">
