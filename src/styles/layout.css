@@ -70,11 +70,11 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
 .site-footer__line { display: inline; white-space: nowrap; }
 .site-footer__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--u) calc(var(--u) * 3); font-size: 1rem; }
 .site-footer__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.site-footer .site-footer__list .util-link, .site-footer__top {
+.site-footer .site-footer__list .util-link, .site-footer .site-footer__top {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: var(--bd) solid var(--cream); border-radius: 99px;
   font-weight: 800; text-decoration: none; background-image: none; color: var(--cream);
 }
-@media (hover: hover) { .site-footer .site-footer__list .util-link:hover, .site-footer__top:hover { background: var(--hi); color: var(--ink); border-color: var(--hi); } }
+@media (hover: hover) { .site-footer .site-footer__list .util-link:hover, .site-footer .site-footer__top:hover { background: var(--hi); color: var(--ink); border-color: var(--hi); } }
 .site-footer__colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--u) calc(var(--u) * 3); align-items: end; color: var(--c-muted); font-size: 0.9375rem; line-height: 1.4; }
 .site-footer__text { display: grid; gap: 0.5em; }
 .site-footer__year { text-align: right; white-space: nowrap; }
