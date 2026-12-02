@@ -19,7 +19,8 @@ function Nums({ text, pattern }: { text: string; pattern: RegExp }): ReactNode {
   return <>{out}</>;
 }
 const ALL_DIGITS = /\d[\d,.+]*%?/g;
-const METRICS = /\d+(?: to \d+)?%/g;
+/** Each number in its own mono run, so '30 to 50%' keeps its words in the body face. */
+const METRICS = /\d+%|\d+(?= to \d+%)/g;
 
 /** Experience (DESIGN 8.6): a network waterfall on a 2020 to now axis, newest first. */
 export function Experience() {
@@ -47,6 +48,15 @@ export function Experience() {
               </div>
               {e.kind === 'role' && (
                 <div className="exp__bar c9" aria-hidden="true">
+                  {e.duration && (
+                    <span
+                      className="exp__len num"
+                      data-side={(e.start - A0) / (A1 - A0) > 0.25 ? 'before' : 'after'}
+                      style={vars({ '--x': r4((e.start - A0) / (A1 - A0)), '--w': r4((e.end - e.start) / (A1 - A0)) })}
+                    >
+                      {e.duration}
+                    </span>
+                  )}
                   <span
                     className="exp__span"
                     data-reveal="span"

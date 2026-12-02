@@ -67,7 +67,7 @@ the work come only from the screenshots inside the bars.
 |---|---|---|---|
 | `--c-bg` (trace paper) | `#F3F4F2` | ground of every page | |
 | `--c-fg` (ink) | `#0C0D10` | all text, bars outlines, CTA fill | 17.61:1 on paper |
-| `--c-muted` | `#596069` | secondary text, meta, ruler labels | 5.76:1 on paper (AA body) |
+| `--c-muted` | `#4C535C` | secondary text, meta, ruler labels | 7.1:1 on paper (AA body) |
 | `--c-line` | `rgb(12 13 16 / 0.12)` | hairlines, year grid, lane separators | decorative |
 | `--c-line-strong` | `rgb(12 13 16 / 0.24)` | dashed "next" bar outline, inline-link band | decorative, 3:1 not required |
 | `--c-budget` (red) | `#E2321D` | 6.94 ms line and tick, 404 bar, **focus ring** | 4.04:1 on paper, 4.36:1 on ink (non-text 3:1 passes) |
@@ -864,7 +864,7 @@ composition on their own.
 ## 13. Accessibility and contrast decisions
 
 - Contrast table in section 3. Red text only in `--c-budget-text` (5.16:1). Muted text only on
-  paper (5.76:1) or `--c-muted-inv` on ink (7.37:1). No text on images; no text over the GL
+  paper (7.1:1) or `--c-muted-inv` on ink (7.37:1). No text on images; no text over the GL
   canvas without a DOM ground (the caption band sits on paper).
 - One `h1` per page: home h1 = "Mohammad Hamza, senior frontend engineer" (name lines + tail in
   one heading). Order h1 > h2 (sections) > h3.

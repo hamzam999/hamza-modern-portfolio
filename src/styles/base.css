@@ -55,9 +55,11 @@ html:not(.motion) .util-link { transition: none; }
   transition: background-size 0.35s var(--ease-span);
 }
 @media (hover: hover) { .nav-link:hover { background-size: 100% 2px; } }
-.nav-link:focus-visible, .nav-link[aria-current='page'], .nav-link[aria-expanded='true'] { background-size: 100% 2px; }
+.nav-link:focus-visible, .nav-link[aria-expanded='true'] { background-size: 100% 2px; }
+/* The current page carries a heavier bar than a hovered or stale-hovered link. */
+.nav-link[aria-current='page'] { background-size: 100% 4px; }
 /* The current page already shows the bar: hovering it thickens the bar, so there is still a visible reaction. */
-@media (hover: hover) { .nav-link[aria-current='page']:hover { background-size: 100% 4px; } }
+@media (hover: hover) { .nav-link[aria-current='page']:hover { background-size: 100% 6px; } }
 
 /* Primary CTA: dashed outline; an ink fill extends from the left on hover and focus. */
 .btn-primary {

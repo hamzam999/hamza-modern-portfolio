@@ -139,33 +139,34 @@ function loadTrace(el: HTMLElement, program: Program) {
     return;
   }
   const draw = () => {
-    // Private work: a redacted capture. Ink ground, a fine ruled grid, and bars where the screen would be.
-    // No title in the canvas: a narrow slice would crop it; the DOM label names the slice when it is wide enough.
+    // Work with no public capture: a type-only card on ink. One sourced fact set large, an honest label, no fake screen.
     const gl = renderer!.gl;
     const cv = document.createElement('canvas');
     cv.width = 1024; cv.height = 640;
     const ctx = cv.getContext('2d')!;
     ctx.fillStyle = '#0C0D10';
     ctx.fillRect(0, 0, 1024, 640);
-    ctx.fillStyle = '#1A1C22';
-    for (let y = 40; y < 640; y += 40) ctx.fillRect(0, y, 1024, 1);
-    // Seeded from the title so every private project gets its own, stable pattern.
-    let seed = 0;
-    for (const ch of el.dataset.typeTitle || 'x') seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-    ctx.fillStyle = '#2A2D35';
-    let y = 96;
-    for (let i = 0; i < 6; i++) {
-      const w = 380 + rnd() * 580;
-      ctx.fillRect(0, y, w, 34);
-      y += 34 + 30 + rnd() * 30;
-    }
     ctx.fillStyle = '#E2321D';
-    ctx.fillRect(0, 0, 1024, 4); // the one red: a redaction stripe on top
-    ctx.fillStyle = '#9AA0A8';
+    ctx.fillRect(0, 0, 1024, 6); // the one red: the budget stripe
     ctx.textBaseline = 'alphabetic';
-    ctx.font = '500 30px Archivo, sans-serif';
-    ctx.fillText('Private client work', 40, 596);
+    ctx.fillStyle = '#9AA0A8';
+    // The plane is cropped to its own aspect around the centre, so the type sits in the middle 42% of the card.
+    const L = 296;
+    ctx.font = '600 22px "Martian Mono", monospace';
+    const note = (el.dataset.captureNote || 'Private work, no public capture').toUpperCase();
+    ctx.fillText(note.length > 22 ? note.slice(0, note.lastIndexOf(' ', 22)) : note, L, 82);
+    if (note.length > 22) ctx.fillText(note.slice(note.lastIndexOf(' ', 22) + 1), L, 112);
+    ctx.fillStyle = '#F3F4F2';
+    ctx.font = '800 78px Archivo, sans-serif';
+    const words = (el.dataset.keyFact || el.dataset.typeTitle || '').split(' ');
+    const lines: string[] = [];
+    let cur = '';
+    for (const w of words) {
+      const t = cur ? `${cur} ${w}` : w;
+      if (cur && ctx.measureText(t).width > 432) { lines.push(cur); cur = w; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    lines.slice(0, 5).forEach((l, i) => ctx.fillText(l, L, 220 + i * 84));
     const tex = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR });
     tex.image = cv;
     applyTex(program, tex);
@@ -254,7 +255,7 @@ export function mountGL(root: ParentNode = document) {
   // Trace bars extend from their start edge in time order (DESIGN 10.5), not on intersection.
   const tOf = (i: Item) => parseFloat(i.el.closest<HTMLElement>('[data-t]')?.dataset.t || '0');
   const fresh = items.slice(before).filter((i) => i.trace).sort((a, b) => tOf(a) - tOf(b));
-  if (fresh.length) gsap.to(fresh.map((i) => i.program.uniforms.uReveal), { value: 1, duration: 0.7, ease: 'span', stagger: 0.02, delay: 0.05 });
+  if (fresh.length) gsap.to(fresh.map((i) => i.program.uniforms.uReveal), { value: 1, duration: 0.5, ease: 'span', stagger: 0.012, delay: 0.03 });
 }
 
 /** Remove all planes (before a page swap). Textures stay cached for back-navigation. */

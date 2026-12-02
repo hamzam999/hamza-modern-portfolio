@@ -17,7 +17,10 @@ html.frame-away .site-header:not(:focus-within) { translate: 0 -220%; }
 @media (hover: hover) { .site-header__mark:hover::after { scale: 1 1; } }
 .site-header__mark:focus-visible::after { scale: 1 1; }
 html:not(.motion) .site-header__mark::after { transition: none; }
-.mark { --sheet: var(--c-bg); width: 40px; height: 40px; color: var(--c-fg); }
+.mark { --sheet: var(--c-bg); width: 40px; height: 40px; color: var(--c-fg); rotate: 0deg; transition: rotate 0.45s var(--ease-span); }
+@media (hover: hover) { .site-header__mark:hover .mark { rotate: -8deg; } }
+.site-header__mark:focus-visible .mark { rotate: -8deg; }
+html:not(.motion) .mark { transition: none; }
 .site-header__nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); }
 .menu-button { display: inline-flex; }
 @media (min-width: 768px) { .site-header__bar > .menu-button { display: none; } }

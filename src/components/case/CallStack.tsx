@@ -10,7 +10,7 @@ export function CallStack({ lane, year, title }: { lane: 'ith' | 'freelance'; ye
           <Link to="/" className="callstack__bar t-s">Career</Link>
         </li>
         <li className="callstack__frame" style={{ ['--depth' as string]: 1 }} data-reveal="span">
-          <Link to="/projects" className="callstack__bar t-s">{laneLabel}, <span className="num">{year}</span></Link>
+          <Link to="/projects" className="callstack__bar t-s">{`${laneLabel},\u00a0`}<span className="num">{year}</span></Link>
         </li>
         <li className="callstack__frame" style={{ ['--depth' as string]: 2 }} data-reveal="span">
           <span className="callstack__bar t-s" aria-current="page">{title}</span>

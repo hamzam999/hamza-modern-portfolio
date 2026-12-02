@@ -9,7 +9,12 @@ export function NextBar({ card }: { card: Card }) {
     : { 'data-type-title': card.title, 'data-year': card.year };
   return (
     <Link to={`/projects/${card.slug}`} className="next-bar">
-      <span className="next-bar__label t-l">Next: {card.title}</span>
+      <span className="next-bar__label t-l">
+        Next: {card.title}
+        <svg className="next-bar__arrow" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" focusable="false">
+          <path d="M0 8h29M22 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </span>
       <figure className="next-bar__fig" data-flip-src={card.slug} {...flip} aria-hidden="true">
         <Picture card={card} sizes="100vw" width={1280} height={800} />
       </figure>

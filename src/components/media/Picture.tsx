@@ -1,6 +1,6 @@
 import type { Card } from '@/content/cards';
 
-type CardImage = Pick<Card, 'slug' | 'title' | 'year' | 'focal' | 'alt' | 'hasCapture'>;
+type CardImage = Pick<Card, 'slug' | 'title' | 'year' | 'focal' | 'alt' | 'hasCapture' | 'keyFact' | 'captureNote'>;
 
 interface Props {
   card: CardImage;
@@ -27,12 +27,12 @@ export function Picture({ card, sizes, width = 1280, height = 800, loading = 'la
       <div
         className={['type-cover', className].filter(Boolean).join(' ')}
         data-tone="ink"
-        {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': `${card.title}, private project, no screenshot` })}
+        {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': `${card.title}, ${card.captureNote.toLowerCase()}: ${card.keyFact}` })}
         style={{ aspectRatio: `${width} / ${height}` }}
       >
-        <span className="type-cover__title" aria-hidden="true">{card.title}</span>
-        <span className="type-cover__bars" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-        <span className="type-cover__note t-xs" aria-hidden="true">Private client work</span>
+        <span className="type-cover__note t-xs" aria-hidden="true">{card.captureNote}</span>
+        <span className="type-cover__fact" aria-hidden="true">{card.keyFact}</span>
+        <span className="type-cover__title t-xs" aria-hidden="true">{card.title}</span>
         <span className="type-cover__year num" aria-hidden="true">{card.year}</span>
       </div>
     );

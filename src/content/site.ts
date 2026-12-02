@@ -98,6 +98,14 @@ export const ABOUT = {
       text: 'Store features you can edit in Shopify’s theme editor, bookings your staff can export, and code in your repository with CI already set up.',
     },
   ],
+  /** Measured results already stated elsewhere in this content (NAVIG claim, CRM claim, bio, experience). Nothing new. */
+  readoutsTitle: 'Measured',
+  readouts: [
+    { value: '144', unit: 'FPS', label: 'on the NAVIG particle scene' },
+    { value: '35%', unit: '', label: 'shorter load times on the trading CRM' },
+    { value: '1,500+', unit: '', label: 'unit and integration tests on CodesLytic Budget' },
+    { value: '30%', unit: '', label: 'more organic traffic at House of THL' },
+  ],
   quickFactsTitle: 'Quick facts',
   quickFacts: [
     { label: 'Based in', value: 'India' },
@@ -118,6 +126,8 @@ export interface ExperienceEntry {
   start: number;
   end: number;
   kind: 'role' | 'education';
+  /** Length label for the waterfall bar, counted from the dates in `dates` (months inclusive). Roles only. */
+  duration?: string;
 }
 
 export const EXPERIENCE_TITLE = 'Experience';
@@ -133,6 +143,7 @@ export const EXPERIENCE_COPY: readonly ExperienceEntry[] = [
     start: 2026,
     end: 2026.9,
     kind: 'role',
+    duration: 'ongoing',
   },
   {
     id: 'ith',
@@ -145,6 +156,7 @@ export const EXPERIENCE_COPY: readonly ExperienceEntry[] = [
     start: 2023.1,
     end: 2025.95,
     kind: 'role',
+    duration: '2 yrs 11 mos',
   },
   {
     id: 'thl',
@@ -157,6 +169,7 @@ export const EXPERIENCE_COPY: readonly ExperienceEntry[] = [
     start: 2022.2,
     end: 2023.05,
     kind: 'role',
+    duration: '11 mos',
   },
   {
     id: 'founder',
@@ -169,6 +182,7 @@ export const EXPERIENCE_COPY: readonly ExperienceEntry[] = [
     start: 2020,
     end: 2022.05,
     kind: 'role',
+    duration: '2 yrs',
   },
   {
     id: 'education',
