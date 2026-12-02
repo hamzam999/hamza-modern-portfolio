@@ -11,18 +11,13 @@ let ghost: HTMLElement | null = null;
 const CASE = /^\/projects\/[^/]+\/?$/;
 const pretty = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
 
+/** The destination page name only, whole: the label never shows a path or a cut-off fragment. */
 function stackLabel(p: Pending | null): string {
   const path = p?.path ?? location.pathname;
-  if (path === '/') return 'Career';
+  if (path === '/') return 'Home';
   const parts = path.split('/').filter(Boolean);
-  const out = ['Career'];
-  if (parts[0] === 'projects') {
-    out.push('Work');
-    if (parts[1]) out.push(p?.title || pretty(parts[1]));
-  } else {
-    parts.forEach((s) => out.push(pretty(s)));
-  }
-  return out.join(' > ');
+  if (parts[0] === 'projects') return parts[1] ? p?.title || pretty(parts[1]) : 'Work';
+  return pretty(parts[parts.length - 1] ?? 'Home');
 }
 
 function record(e: MouseEvent) {
@@ -100,10 +95,11 @@ function leave(c: HTMLElement) {
   origin = (p?.x ?? innerWidth) < innerWidth / 2 ? 'left' : 'right';
   label.textContent = stackLabel(p);
   gsap.set(panel, { scaleX: 0, transformOrigin: `${origin} center`, autoAlpha: 1 });
-  gsap.set(label, { clipPath: 'inset(0 100% 0 0)', autoAlpha: 1 });
+  gsap.set(label, { clipPath: 'none', autoAlpha: 0 });
+  // The label fades in whole once the panel has covered the screen, so it is never cut.
   return gsap.timeline().set(c, { autoAlpha: 1 })
     .to(panel, { scaleX: 1, duration: 0.8, ease: ease.inOut }, 0)
-    .to(label, { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: ease.span }, 0.15);
+    .to(label, { autoAlpha: 1, duration: 0.2, ease: 'none' }, 0.62);
 }
 
 async function enter(c: HTMLElement) {
@@ -128,7 +124,7 @@ async function enter(c: HTMLElement) {
   const flip = origin === 'left' ? 'right' : 'left';
   gsap.set(panel, { transformOrigin: `${flip} center` });
   return gsap.timeline()
-    .to(label, { clipPath: 'inset(0 0 0 100%)', duration: 0.25, ease: ease.inOut }, 0)
+    .to(label, { autoAlpha: 0, duration: 0.2, ease: 'none' }, 0)
     .to(panel, { scaleX: 0, duration: 0.8, ease: ease.inOut }, 0.1)
     .add(reset);
 }

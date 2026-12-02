@@ -1,5 +1,6 @@
 /* BASE: type roles, grid, links, buttons, focus. Values from DESIGN.md sections 4, 5, 9. */
 
+html { scroll-padding-top: calc(var(--header-h) + 12px); }
 body { line-height: 1.55; font-stretch: 100%; font-weight: 400; }
 p { max-width: 62ch; }
 

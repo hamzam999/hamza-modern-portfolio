@@ -6,17 +6,13 @@
 
 .work__filter { min-height: 5.75rem; align-content: start; padding-bottom: var(--u); }
 .work__filter-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 0.25rem; }
+/* Filter chips: the home pills (2.5px outline, fully rounded, bold label), yellow when active. */
 .filter-btn {
-  min-height: 44px; padding: 0 1rem; border: 1px solid var(--c-line-strong); color: var(--c-fg);
-  background: linear-gradient(currentColor, currentColor) 1rem calc(50% + 0.85em) / 0 2px no-repeat;
-  transition: background-size 0.35s var(--ease-span), color 0.3s var(--ease-soft), background-color 0.3s var(--ease-soft);
+  min-height: 44px; padding: 0 1.15rem; border: var(--bd) solid var(--ink); border-radius: 99px; color: var(--ink); background: #fff; font-weight: 800;
+  transition: background-color 0.25s, transform 0.25s;
 }
-@media (hover: hover) { .filter-btn:hover { background-size: calc(100% - 2rem) 2px; } }
-.filter-btn:focus-visible { background-size: calc(100% - 2rem) 2px; }
-.filter-btn[aria-pressed='true'] { background-color: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); background-size: 0 2px; }
-/* The selected chip is inverted: its bar is paper on ink, and draws on hover and focus like the others. */
-@media (hover: hover) { .filter-btn[aria-pressed='true']:hover { background-size: calc(100% - 2rem) 2px; } }
-.filter-btn[aria-pressed='true']:focus-visible { background-size: calc(100% - 2rem) 2px; }
+@media (hover: hover) { .filter-btn:hover { background-color: var(--c-line); } html.motion .filter-btn:hover { transform: rotate(-1.5deg); } }
+.filter-btn[aria-pressed='true'] { background-color: var(--hi); }
 
 .work__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-line); }
 .work-row { border-bottom: 1px solid var(--c-line); }
@@ -80,6 +76,9 @@
 }
 html:not(.motion) .work-row__fig, html:not(.motion) .work-row__fig picture { transition: none; }
 html:not(.motion) .work-row__name, html:not(.motion) .filter-btn { transition: none; }
+/* Project names and page titles in the display weight, like the home cards. */
+.work__h1, .case__title h1 { font-weight: 900; }
+.work-row__title { font-weight: 800; letter-spacing: -0.03em; }
 
 .earlier { padding-block: calc(var(--u) * 8) calc(var(--u) * 10); row-gap: var(--u); }
 .earlier__h { grid-column: 1 / span 4; }

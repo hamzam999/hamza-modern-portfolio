@@ -18,7 +18,7 @@ function Card({ c }: { c: BuildCard }) {
       onClick={() => setOpen((o) => !o)}
     >
       <span className="bx__top">
-        <span className="hint">{BUILD.hint}</span>
+        <span className="bx__plus" aria-hidden="true" />
         <span className="big">{c.big}</span>
       </span>
       <span className="bx__face">
@@ -40,6 +40,7 @@ export function Build() {
       <div className="wrap">
         <p className="kick" data-reveal="up">{BUILD.kicker}</p>
         <h2 id="build-title" data-lines><Rich text={BUILD.title} /></h2>
+        <p className="bento-hint" aria-hidden="true">{BUILD.hint}</p>
         <div className="bento">
           {BUILD.cards.map((c) => (
             <Card key={c.id} c={c} />

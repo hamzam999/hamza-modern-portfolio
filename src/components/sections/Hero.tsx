@@ -1,5 +1,6 @@
 import { TechIcon } from '@/components/ui/TechIcon';
 import { HERO, shown } from '@/content/site';
+import { POSE_SCRIPT } from '@/motion/pose';
 import { Rich } from './Rich';
 
 /** Home hero: the one h1, the positioning line, chips, calls to action and two decorative captures. */
@@ -51,10 +52,22 @@ export function Hero() {
               </div>
             </div>
           ))}
-          <p className="s1__cue" aria-hidden="true">
-            {HERO.scrollCue}
-            <i />
-          </p>
+          {/* Persistent strip (motion hero only): role, place, call to action and scroll cue visible from the first frame while the name zooms.
+              A decorative copy of the real role line and button that appear in the hero as the zoom resolves, so it is hidden from assistive tech. */}
+          <div className="s1__strip" aria-hidden="true">
+            <p className="s1__srole">
+              <b data-t={HERO.roleLine.role} />
+              <span data-t={HERO.roleLine.place} />
+            </p>
+            <p className="s1__cue">
+              {HERO.scrollCue}
+              <i />
+            </p>
+            <a className="btn" href={HERO.ctaPrimary.href} tabIndex={-1}>
+              {HERO.ctaPrimary.label} <i aria-hidden="true">{ARROW}</i>
+            </a>
+          </div>
+          <script dangerouslySetInnerHTML={{ __html: POSE_SCRIPT }} suppressHydrationWarning />
         </div>
       </section>
       <div className="mq" aria-hidden="true">

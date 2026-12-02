@@ -16,7 +16,8 @@ test.describe('@home-zoom', () => {
     const vh = page.viewportSize()!.height;
     expect(await h1Width(page)).toBeGreaterThan(vw * 1.3);
     expect(await restOpacity(page)).toBeLessThan(0.05);
-    await expect(page.locator('.s1__cue')).toBeVisible();
+    await expect(page.locator('.s1__strip')).toBeVisible();
+    await expect(page.locator('.s1__strip .btn')).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     const pin = vh * (vw > 900 ? 1.2 : 0.9);
     await page.evaluate((y) => scrollTo(0, y * 0.5), pin);
@@ -28,7 +29,7 @@ test.describe('@home-zoom', () => {
     expect(end).toBeLessThan(vw * 0.95);
     expect(mid).toBeGreaterThan(end);
     expect(await restOpacity(page)).toBeGreaterThan(0.95);
-    expect(Number(await page.locator('.s1__cue').evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(0.05);
+    await expect(page.locator('.s1__strip')).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 
@@ -86,7 +87,7 @@ test.describe('@home-zoom', () => {
     expect(await h1Width(page)).toBeLessThan(vw * 0.95);
     expect(await restOpacity(page)).toBe(1);
     expect(await page.locator('.pin-spacer').count()).toBe(0);
-    await expect(page.locator('.s1__cue')).toBeHidden();
+    await expect(page.locator('.s1__strip')).toBeHidden();
     await expect(page.locator('#hero .btn').first()).toBeInViewport();
   });
 });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { HIRE, MENU, NAV } from '@/content/site';
 import { Menu } from './Menu';
@@ -10,9 +10,17 @@ import { Menu } from './Menu';
 export function Header() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  // A cream backing bar fades in once the page has scrolled, so running text never collides with the pills.
+  useEffect(() => {
+    const on = () => setScrolled(scrollY > 40);
+    on();
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, [pathname]);
   const onWork = pathname.startsWith('/projects');
   return (
-    <header className="site-header" data-header>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} data-header>
       <div className="site-header__bar">
         <Link to="/" className="site-header__logo" aria-label={HIRE.logoLabel}>
           {HIRE.logo}

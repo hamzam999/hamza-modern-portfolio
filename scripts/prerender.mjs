@@ -30,6 +30,24 @@ const preloadsFor = (route) =>
     .filter((f) => route === '/' || !/newsreader/.test(f))
     .map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${f}">`);
 
+/**
+ * First-view loading: the stylesheet is inlined (no extra round trip before the first paint) and the app bundle is injected
+ * once the load event has fired, so the huge hero name paints from HTML + CSS + fonts alone and the bundle never delays
+ * first paint or the load event. The page is complete without script; the bundle only adds motion and navigation.
+ */
+function optimizeTemplate(t) {
+  const css = t.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+  if (css) t = t.replace(css[0], () => `<style>${readFileSync(join(dist, css[1]), 'utf8')}</style>`);
+  const entry = t.match(/<script type="module"[^>]*src="(\/assets\/[^"]+\.js)"[^>]*><\/script>/);
+  if (!entry) return t;
+  const pre = [...t.matchAll(/<link rel="modulepreload"[^>]*href="(\/assets\/[^"]+\.js)"[^>]*>/g)];
+  for (const m of pre) t = t.replace(m[0], '');
+  t = t.replace(entry[0], '');
+  const loader = `<script>(function(){var P=${JSON.stringify(pre.map((m) => m[1]))};function go(){P.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)});var s=document.createElement('script');s.type='module';s.src=${JSON.stringify(entry[1])};document.body.appendChild(s)}if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',function(){setTimeout(go,0)})})()</script>`;
+  return t.replace('</body>', () => `${loader}\n  </body>`);
+}
+template = optimizeTemplate(template);
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function headFor(meta, route) {

@@ -80,9 +80,10 @@ html:not(.motion) .next-bar, html:not(.motion) .next-bar__arrow { transition: no
 .next-bar__fig img { width: 100cqi; max-width: none; height: 100%; object-fit: cover; margin-left: auto; }
 .next-bar__fig .type-cover__fact, .next-bar__fig .type-cover__note, .next-bar__fig .type-cover__title { display: none; }
 .next-bar__fig .type-cover { width: 100cqi; aspect-ratio: auto !important; }
-@media (hover: hover) { .next-bar:hover .next-bar__fig { width: 100%; } }
-.next-bar:focus-visible .next-bar__fig { width: 100%; }
-html:not(.motion) .next-bar__fig { width: 100%; transition: none; }
+/* The preview opens into the right half of the bar only, so the link text stays clear of it. */
+@media (hover: hover) { .next-bar:hover .next-bar__fig { width: 46%; } }
+.next-bar:focus-visible .next-bar__fig { width: 46%; }
+html:not(.motion) .next-bar__fig { width: 46%; transition: none; }
 html:not(.motion) .next-bar__label { text-decoration: underline; }
 @media (max-width: 767px) { .next-bar { height: 80px; } }
 
