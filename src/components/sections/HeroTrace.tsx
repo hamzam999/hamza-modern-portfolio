@@ -74,7 +74,7 @@ function Bar({ b, role }: { b: TraceBar; role?: string }) {
           data-capture-note={c.hasCapture ? undefined : c.captureNote}
           data-year={c.hasCapture ? undefined : c.year}
         >
-          <Picture card={c} sizes="(min-width: 1024px) 45vw, 100vw" width={1280} height={800} loading="lazy" fetchPriority="low" decorative />
+          <Picture card={c} sizes="(min-width: 1024px) 45vw, 100vw" width={1280} height={800} loading={b.chapter === 0 ? 'eager' : 'lazy'} fetchPriority={b.chapter === 0 ? 'high' : 'low'} decorative />
         </figure>
         <span className="bar__label" aria-hidden="true">
           <span className="bar__title t-m">{title}</span>{' '}

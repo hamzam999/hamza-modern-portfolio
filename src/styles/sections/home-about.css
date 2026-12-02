@@ -2,7 +2,7 @@
 .about { padding-block: calc(var(--u) * 10); }
 .about__grid { row-gap: calc(var(--u) * 5); align-items: start; }
 .about__title { grid-column: 1 / -1; font-weight: 600; margin-bottom: calc(var(--u) * -2); }
-.about__statement { grid-column: 1 / span 7; max-width: 16em; }
+.about__statement { grid-column: 1 / span 8; max-width: 18em; font-size: min(var(--t-xl), 4.75rem); }
 .about__bio { grid-column: 9 / -1; align-self: end; }
 .about__sub { grid-column: 1 / -1; font-weight: 600; margin-bottom: calc(var(--u) * 1.5); }
 .about__readouts, .about__how, .about__facts { grid-column: 1 / -1; }

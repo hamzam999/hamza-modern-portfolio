@@ -150,22 +150,23 @@ function loadTrace(el: HTMLElement, program: Program) {
     ctx.fillRect(0, 0, 1024, 6); // the one red: the budget stripe
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#9AA0A8';
-    ctx.font = '600 30px "Martian Mono", monospace';
-    ctx.fillText((el.dataset.captureNote || 'Private work, no public capture').toUpperCase(), 48, 82);
+    // The plane is cropped to its own aspect around the centre, so the type sits in the middle 42% of the card.
+    const L = 296;
+    ctx.font = '600 22px "Martian Mono", monospace';
+    const note = (el.dataset.captureNote || 'Private work, no public capture').toUpperCase();
+    ctx.fillText(note.length > 22 ? note.slice(0, note.lastIndexOf(' ', 22)) : note, L, 82);
+    if (note.length > 22) ctx.fillText(note.slice(note.lastIndexOf(' ', 22) + 1), L, 112);
     ctx.fillStyle = '#F3F4F2';
-    ctx.font = '800 104px Archivo, sans-serif';
+    ctx.font = '800 78px Archivo, sans-serif';
     const words = (el.dataset.keyFact || el.dataset.typeTitle || '').split(' ');
     const lines: string[] = [];
     let cur = '';
     for (const w of words) {
       const t = cur ? `${cur} ${w}` : w;
-      if (cur && ctx.measureText(t).width > 928) { lines.push(cur); cur = w; } else cur = t;
+      if (cur && ctx.measureText(t).width > 432) { lines.push(cur); cur = w; } else cur = t;
     }
     if (cur) lines.push(cur);
-    lines.slice(0, 4).forEach((l, i) => ctx.fillText(l, 48, 230 + i * 112));
-    ctx.fillStyle = '#9AA0A8';
-    ctx.font = '500 32px Archivo, sans-serif';
-    ctx.fillText(el.dataset.typeTitle || '', 48, 600);
+    lines.slice(0, 5).forEach((l, i) => ctx.fillText(l, L, 220 + i * 84));
     const tex = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR });
     tex.image = cv;
     applyTex(program, tex);
@@ -254,7 +255,7 @@ export function mountGL(root: ParentNode = document) {
   // Trace bars extend from their start edge in time order (DESIGN 10.5), not on intersection.
   const tOf = (i: Item) => parseFloat(i.el.closest<HTMLElement>('[data-t]')?.dataset.t || '0');
   const fresh = items.slice(before).filter((i) => i.trace).sort((a, b) => tOf(a) - tOf(b));
-  if (fresh.length) gsap.to(fresh.map((i) => i.program.uniforms.uReveal), { value: 1, duration: 0.7, ease: 'span', stagger: 0.02, delay: 0.05 });
+  if (fresh.length) gsap.to(fresh.map((i) => i.program.uniforms.uReveal), { value: 1, duration: 0.5, ease: 'span', stagger: 0.012, delay: 0.03 });
 }
 
 /** Remove all planes (before a page swap). Textures stay cached for back-navigation. */

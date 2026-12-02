@@ -134,8 +134,9 @@ html:not(.gl-ok) .meter { display: none; }
   html.gl-ok .bar:not(.bar--next) .bar__media { position: absolute; inset: 0; }
   html.gl-ok .bar:not(.bar--next) .bar__label, html.gl-ok .bar__track { display: none; }
   html.gl-ok .bar--next .bar__title { font-size: var(--t-xs); font-weight: 600; line-height: 1.2; }
-  html.gl-ok .bar .type-cover { padding: 6px; }
-  html.gl-ok .bar .type-cover__note, html.gl-ok .bar .type-cover__fact { display: none; }
+  html.gl-ok .bar .type-cover { padding: 10px 12px; }
+  html.gl-ok .bar .type-cover__note { font-size: 0.6875rem; line-height: 1.3; letter-spacing: 0.05em; }
+  html.gl-ok .bar .type-cover__fact { font-size: clamp(1rem, 10cqi, 2.25rem); font-stretch: 100%; font-weight: 750; line-height: 1.02; align-self: start; padding-top: 0.6em; overflow-wrap: anywhere; }
 
   html.gl-ok .trace__flags { position: relative; }
   html.gl-ok .note--flag { visibility: hidden; }

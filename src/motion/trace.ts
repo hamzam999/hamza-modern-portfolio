@@ -9,12 +9,13 @@ import { startMeter } from './meter';
 import { buildMap, clamp, easeInOut, lerp, smoothstep, type TraceInput } from './traceLayout';
 
 type BarRef = TraceInput & {
-  el: HTMLElement; fig: HTMLElement | null; label: HTMLElement | null; slug: string; chapter: number;
+  el: HTMLElement; fig: HTMLElement | null; label: HTMLElement | null; cover: HTMLElement[]; slug: string; chapter: number;
   L: number; B: number; labelW: number; wide: boolean; lastFocus: number;
 };
 type Placed = { el: HTMLElement; t: number; d: number; L: number; B: number };
 
 const GAP = 2;
+const COVER_PAD = 12; // left padding of a type-only cover inside a bar (home-hero-trace.css)
 const SLIT = 24; // a slice is never narrower than a 24 px target (WCAG 2.5.8); the layout pushes neighbours right to keep it
 const REST_LENS = 0; // at rest the timeline is linear: even year ticks, no fisheye bunching
 const q = <T extends HTMLElement>(root: ParentNode, sel: string) => root.querySelector<T>(sel);
@@ -60,7 +61,7 @@ function glTrace(wrap: HTMLElement) {
   const root = document.documentElement;
 
   const bars: BarRef[] = qa(barsEl, 'a.bar:not(.bar--next)').map((el) => ({
-    el, fig: q(el, '[data-flip-src]'), label: q(el, '.bar__label'), slug: el.dataset.slug || '',
+    el, fig: q(el, '[data-flip-src]'), label: q(el, '.bar__label'), cover: qa(el, '.type-cover > *'), slug: el.dataset.slug || '',
     chapter: Math.round(num(el.dataset.chapter)), t: num(el.dataset.t), d: num(el.dataset.d),
     L: 0, B: 1, labelW: 80, wide: false, lastFocus: 0,
   }));
@@ -199,6 +200,11 @@ function glTrace(wrap: HTMLElement) {
       const sx = w / b.B;
       b.el.style.translate = `${x - b.L}px 0`;
       b.el.style.scale = `${sx} 1`;
+      // Type-only covers keep their natural proportions: the slice is a crop of the card, never a stretched one.
+      for (const c of b.cover) {
+        c.style.scale = `${1 / sx} 1`;
+        c.style.translate = `${COVER_PAD * (1 / sx - 1)}px 0`; // keeps the 12 px inset visible while the bar is scaled
+      }
       if (b.label) {
         b.label.style.scale = `${1 / sx} 1`;
         const wide = w > Math.max(56, b.labelW);
