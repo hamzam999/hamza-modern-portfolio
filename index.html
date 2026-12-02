@@ -23,6 +23,22 @@
     <div id="curtain" aria-hidden="true"><div class="curtain__panel"></div><p class="curtain__label"></p></div>
     <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     <div id="root"><!--app-html--></div>
+    <script>
+/* Hero zoom pose, set before first paint so the huge name is the LCP: same formula as zoomIntro() in src/motion/home.ts. */
+(function () {
+  var d = document.documentElement;
+  if (!d.classList.contains('motion')) return;
+  var st = document.querySelector('.s1__stage'), h = document.querySelector('.s1__name'), inn = document.querySelector('.s1__in');
+  if (!st || !h || !inn) return;
+  var W = st.clientWidth, H = st.clientHeight, w = h.offsetWidth, hh = h.offsetHeight, wide = W > 900;
+  if (!w || !hh || inn.offsetHeight > H - 16) { d.classList.add('zoom-off'); return; }
+  var s = Math.max(2.4, Math.min(wide ? 6 : 4.6, (0.955 * H - 64) / hh, (wide ? 3.1 : 4) * W / w));
+  d.style.setProperty('--zs', String(s));
+  d.style.setProperty('--zx', Math.min(40, W * 0.05) - h.offsetLeft + 'px');
+  d.style.setProperty('--zy', H * (wide ? 0.955 : 0.78) - (h.offsetTop + hh) + 'px');
+  d.classList.add('zoom-pose');
+})();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

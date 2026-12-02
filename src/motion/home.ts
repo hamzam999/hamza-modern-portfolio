@@ -22,10 +22,13 @@ export function initHome(intro: Intro): Undo | void {
   const root = document.documentElement.classList;
   const motion = !prefersReducedMotion();
   try {
-    rail();
-    if (motion) {
-      const mm = gsap.matchMedia();
+    const mm = motion ? gsap.matchMedia() : null;
+    if (mm) {
       undo.push(() => mm.revert());
+      zoomIntro(main, mm, undo); // first: the hero pin must exist before the rail's triggers measure the page
+    }
+    rail();
+    if (mm) {
       headings(main, intro);
       words(main, intro);
       counts(main, undo);
@@ -43,6 +46,83 @@ export function initHome(intro: Intro): Undo | void {
     if (import.meta.env.DEV) console.warn('home motion failed, showing the plain page', e);
   }
   return () => undo.splice(0).reverse().forEach((u) => u());
+}
+
+/**
+ * 0. Hero zoom-out. The h1 starts huge (bottom-left anchored, cropped like a poster) and scales down to its normal size while the
+ * stage stays pinned for about 1.2 screens (0.9 on phones). The rest of the hero fades and rises over the last part, the photos slide
+ * in from the right, the cue fades first. The h1 is real text and only gets transforms from GSAP (no CSS transform on it). If the hero
+ * content does not fit one screen, nothing is pinned or scaled and the page shows the plain hero (.zoom-off).
+ * A focus move into the hero controls finishes the zoom; there is no snapping, scroll stays native.
+ */
+function zoomIntro(main: HTMLElement, mm: gsap.MatchMedia, undo: Undo[]) {
+  const stage = main.querySelector<HTMLElement>('.s1__stage');
+  const hero = main.querySelector<HTMLElement>('#hero');
+  const h1 = stage?.querySelector<HTMLElement>('.s1__name');
+  const inner = stage?.querySelector<HTMLElement>('.s1__in');
+  const rest = stage?.querySelector<HTMLElement>('.s1__rest');
+  if (!stage || !hero || !h1 || !inner || !rest) return;
+  const root = document.documentElement.classList;
+  const parts = $$(':scope > p:not(.badge), :scope > ul, :scope > .cta', rest);
+  const badge = rest.querySelector<HTMLElement>('.badge');
+  const floats = $$('.float', stage);
+  const cue = stage.querySelector<HTMLElement>('.s1__cue');
+  const marks = $$('.lead mark', rest);
+  let fonts = true;
+  void document.fonts?.ready.then(() => { if (fonts) ScrollTrigger.refresh(); });
+  undo.push(() => { fonts = false; });
+
+  mm.add({ wide: '(min-width: 901px)', narrow: '(max-width: 900px)' }, (ctx) => {
+    const wide = Boolean(ctx.conditions?.wide);
+    // Does the whole hero fit one screen? If not, skip the effect (small landscape phones).
+    if (inner.offsetHeight > stage.clientHeight - 16) {
+      root.add('zoom-off');
+      root.remove('zoom-pose');
+      return () => root.remove('zoom-off');
+    }
+    const dist = () => innerHeight * (wide ? 1.2 : 0.9);
+    // Pose at progress 0: the h1's bottom-left point sits near the bottom of the screen, scaled so the name is cropped like a poster.
+    const pose = { s: 4, x: 0, y: 0 };
+    const measure = () => {
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      const w = h1.offsetWidth;
+      const h = h1.offsetHeight;
+      pose.s = Math.max(2.4, Math.min(wide ? 6 : 4.6, (0.955 * H - 64) / h, ((wide ? 3.1 : 4) * W) / w));
+      pose.x = Math.min(40, W * 0.05) - h1.offsetLeft;
+      pose.y = H * (wide ? 0.955 : 0.78) - (h1.offsetTop + h);
+    };
+    const zoomEase = (p: number) => (Math.pow(pose.s, 1 - p) - pose.s) / (1 - pose.s); // exponential: constant perceived zoom speed
+    const slide = gsap.parseEase('power2.inOut');
+    const moveEase = (p: number) => slide(Math.min(1, p / 0.7));
+
+    gsap.set(h1, { transformOrigin: '0% 100%' });
+    root.remove('zoom-pose'); // GSAP owns the h1 from here: the tween below sets the same pose in the same frame
+    gsap.set([rest, ...floats], { opacity: 1 });
+    if (cue) gsap.set(cue, { opacity: 1 });
+    gsap.set([...parts, ...(badge ? [badge] : [])], { opacity: 0, y: 36 });
+    gsap.set(floats, { opacity: 0, x: () => innerWidth * 0.4 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: hero, start: 'top top', end: () => `+=${dist()}`, pin: stage, scrub: true, invalidateOnRefresh: true, anticipatePin: 1 },
+    });
+    const st = tl.scrollTrigger!;
+    tl.fromTo(h1, { scale: () => { measure(); return pose.s; } }, { scale: 1, ease: zoomEase, duration: 1 }, 0)
+      .fromTo(h1, { x: () => pose.x, y: () => pose.y }, { x: 0, y: 0, ease: moveEase, duration: 1 }, 0);
+    if (cue) tl.fromTo(cue, { opacity: 1 }, { opacity: 0, duration: 0.14 }, 0);
+    const at = [0.52, 0.6, 0.68, 0.78];
+    parts.forEach((el, i) => tl.to(el, { opacity: 1, y: 0, duration: 0.24 }, at[Math.min(i, at.length - 1)]));
+    if (badge) tl.to(badge, { opacity: 1, y: 0, duration: 0.2 }, 0.8);
+    floats.forEach((el, i) => tl.to(el, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, 0.38 + i * 0.12));
+    if (marks.length) tl.fromTo(marks, { '--hw': 0 }, { '--hw': 1, duration: 0.2, stagger: 0.06 }, 0.8);
+
+    // Keyboard: a focus move into the hero controls while the zoom is unfinished jumps to its end, so nothing stays hidden.
+    const finish = () => { if (st.progress < 1) { scrollTo({ top: st.end + 1, behavior: 'instant' }); ScrollTrigger.update(); } };
+    const onFocus = (e: FocusEvent) => { if (rest.contains(e.target as Node)) finish(); };
+    stage.addEventListener('focusin', onFocus);
+    return () => { stage.removeEventListener('focusin', onFocus); };
+  });
 }
 
 /** 9. Side rail: aria-current follows the section, the line fills between dots, the top bar follows page progress. */
@@ -91,7 +171,7 @@ function headings(main: HTMLElement, intro: Intro) {
         gsap.set(el, { visibility: 'visible' });
         if (s.done) return;
         s.tween = gsap.fromTo(self.lines, { yPercent: 110 }, {
-          yPercent: 0, duration: 1.1, stagger: 0.08, delay, ease: ease.out, paused: hero && !s.req,
+          yPercent: 0, duration: hero ? 0.8 : 1.1, stagger: 0.08, delay, ease: ease.out, paused: hero && !s.req,
           onComplete: () => { s.done = true; },
           scrollTrigger: hero ? undefined : { trigger: el, start: 'top 88%', once: true },
         });

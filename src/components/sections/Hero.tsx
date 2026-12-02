@@ -1,3 +1,4 @@
+import { TechIcon } from '@/components/ui/TechIcon';
 import { HERO, shown } from '@/content/site';
 import { Rich } from './Rich';
 
@@ -7,37 +8,54 @@ export function Hero() {
   return (
     <>
       <section className="sec s1" id="hero" aria-labelledby="hero-title">
-        <div className="wrap">
-          <h1 id="hero-title" className="s1__name">
-            <span data-lines>{HERO.nameLines[0]}</span>{' '}
-            <span className="l2" data-lines>{HERO.nameLines[1]}</span>
-            <span className="sr-only">, {HERO.role}</span>
-          </h1>
-          <p className="lead" data-words="intro">
-            <Rich text={HERO.lead} /> <em>{HERO.accent}</em>
+        <div className="s1__stage">
+          <div className="wrap s1__in">
+            <h1 id="hero-title" className="s1__name">
+              <span className="ln"><span>{HERO.nameLines[0]}</span></span>{' '}
+              <span className="ln l2"><span>{HERO.nameLines[1]}</span></span>
+              <span className="sr-only">, {HERO.role}</span>
+            </h1>
+            <div className="s1__rest">
+              <p className="s1__role">
+                <b aria-hidden="true">{HERO.roleLine.role}</b>
+                <span>{HERO.roleLine.place}</span>
+              </p>
+              <p className="lead">
+                <Rich text={HERO.lead} /> <em>{HERO.accent}</em>
+              </p>
+              <ul className="chips" aria-label="Main tools">
+                {HERO.chips.map((c) => (
+                  <li key={c}>
+                    <TechIcon name={c} size={24} />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+              <div className="cta">
+                <a className="btn" href={HERO.ctaPrimary.href}>
+                  {HERO.ctaPrimary.label} <i aria-hidden="true">{ARROW}</i>
+                </a>
+                <a className="btn ghost" href={HERO.ctaSecondary.href}>{HERO.ctaSecondary.label}</a>
+              </div>
+              {badge && (
+                <p className="badge">
+                  {badge} <span className="ph">confirm availability</span>
+                </p>
+              )}
+            </div>
+          </div>
+          {HERO.floats.map((f, i) => (
+            <div key={f.slug} className={`float f${i + 1}`} aria-hidden="true">
+              <div className="float__card">
+                <img src={f.src} alt="" width={640} height={480} loading="lazy" decoding="async" />
+              </div>
+            </div>
+          ))}
+          <p className="s1__cue" aria-hidden="true">
+            {HERO.scrollCue}
+            <i />
           </p>
-          <ul className="chips" aria-label="Main tools">
-            {HERO.chips.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-          <div className="cta">
-            <a className="btn" href={HERO.ctaPrimary.href}>
-              {HERO.ctaPrimary.label} <i aria-hidden="true">{ARROW}</i>
-            </a>
-            <a className="btn ghost" href={HERO.ctaSecondary.href}>{HERO.ctaSecondary.label}</a>
-          </div>
-          {badge && (
-            <p className="badge">
-              {badge} <span className="ph">confirm availability</span>
-            </p>
-          )}
         </div>
-        {HERO.floats.map((f, i) => (
-          <div key={f.slug} className={`float f${i + 1}`} aria-hidden="true">
-            <img src={f.src} alt="" width={640} height={480} loading="lazy" decoding="async" />
-          </div>
-        ))}
       </section>
       <div className="mq" aria-hidden="true">
         <div>
