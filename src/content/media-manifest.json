@@ -7,17 +7,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -38,7 +30,7 @@
       }
     },
     "dominant": "#080808",
-    "sourceHash": "24ecdbe561cd73bb6f17eb9fca57e4e474b260da"
+    "sourceHash": "f9df8912bcf3f60280eef1feeb330a0cc24ddc4f"
   },
   "codeslytic-budget": {
     "hero": {
@@ -48,17 +40,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -79,7 +63,7 @@
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "07c65de7ef8ce36cf52ed109b45fa40b6c07d099"
+    "sourceHash": "07afe740fd4d65319333cd9cf4948af9b8d8838f"
   },
   "downtowns-fashion": {
     "hero": {
@@ -89,17 +73,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -120,7 +96,7 @@
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "f2c527ac48031ca371e915549b8116961c1e56e1"
+    "sourceHash": "9595e525821ae7c95223fb425096cbe1481b37d4"
   },
   "gesim": {
     "hero": {
@@ -130,17 +106,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -161,7 +129,7 @@
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "e1171cd81a13aeec744c05d08c736cba6a84df94"
+    "sourceHash": "eecf2fb82ae2c1cb473ec9c359031a977adaaffc"
   },
   "hefashion": {
     "hero": {
@@ -171,17 +139,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -202,7 +162,7 @@
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "95442ab383972310ba290ad98d193445b889c0f8"
+    "sourceHash": "35be933785c98a98f70ccb5e6a6b168838596e23"
   },
   "lammles": {
     "hero": {
@@ -212,17 +172,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -243,7 +195,7 @@
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "0dad3d01364436aa128b46cb70a79b4c2029f920"
+    "sourceHash": "ec913ced669a5c4b65503fff39e786a8e638bc95"
   },
   "motiongrid": {
     "hero": {
@@ -253,17 +205,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -284,7 +228,7 @@
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "33d0cc4b52810b5f30a0aebb36ca31bb0800c2c7"
+    "sourceHash": "b4f5755d3146b566845451330b2b79b644d6664c"
   },
   "muftimaaz": {
     "hero": {
@@ -294,17 +238,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -325,7 +261,7 @@
       }
     },
     "dominant": "#184838",
-    "sourceHash": "867792101530bab104f25690236d54a838fb9dc1"
+    "sourceHash": "0f605e7ebf0d7139941030ea26253cb9bc6d6f9f"
   },
   "navig": {
     "hero": {
@@ -335,17 +271,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -366,7 +294,7 @@
       }
     },
     "dominant": "#080808",
-    "sourceHash": "d0638b2c03adf683748e7130fe077e027884ac5e"
+    "sourceHash": "9752576376bb36135fd0ac74d8ba4b479c48cbc4"
   },
   "nighat-ahmad-official": {
     "hero": {
@@ -376,17 +304,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -407,7 +327,7 @@
       }
     },
     "dominant": "#181818",
-    "sourceHash": "de79fade0a4945afdee4a7b7febaccf64351351d"
+    "sourceHash": "821fa2fe8ea0a8995be18ef86f53063dcb785870"
   },
   "promenade-medulin": {
     "hero": {
@@ -417,17 +337,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
     "full": {
       "desktop": {
@@ -448,7 +360,7 @@
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "86bb4d502c4fb8995e3a61bc8dcc049093bc4e1a"
+    "sourceHash": "a6a3a11e6b0fa12fcc401bb59679f47ec437d07e"
   },
   "studio-solyn": {
     "hero": {
@@ -458,17 +370,9 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
-    },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.5
     },
     "full": {
       "desktop": {
@@ -489,6 +393,6 @@
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "90df94c564d13690c933fa60b5de85d5f6e7609c"
+    "sourceHash": "b2aeb327aeb041f76f7e5422b6046d74b7d332e3"
   }
 }

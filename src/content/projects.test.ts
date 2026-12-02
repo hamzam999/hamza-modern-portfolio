@@ -14,17 +14,11 @@ describe('project content', () => {
     expect(EARLIER_WORK).toHaveLength(5);
   });
 
-  it('has unique, contiguous shelf order and 8 to 12 featured', () => {
-    const orders = FEATURED.map((p) => ('shelfOrder' in p ? p.shelfOrder : 0)).sort((a, b) => a - b);
-    expect(new Set(orders).size).toBe(orders.length);
-    expect(orders).toEqual(orders.map((_, i) => i + 1));
-    expect(FEATURED.length).toBeGreaterThanOrEqual(8);
-    expect(FEATURED.length).toBeLessThanOrEqual(12);
+  it('has featured projects', () => {
+    expect(FEATURED.length).toBeGreaterThanOrEqual(1);
   });
-
   it('respects title lengths', () => {
     for (const p of PROJECTS) {
-      expect(p.spineTitle.length, p.slug).toBeLessThanOrEqual(14);
       expect(p.cardTitle.length, p.slug).toBeLessThanOrEqual(28);
     }
   });

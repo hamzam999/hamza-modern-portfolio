@@ -1,10 +1,9 @@
-// Media pipeline (plan 6.11, round 2). Run: `npm run media [-- --strict]`.
+// Media pipeline (WP8a). Run: `npm run media [-- --strict]`.
 // media-src/projects/<slug>/desktop-full.(png|webp|jpg) [+ mobile-full.*]  (written by `npm run shots:projects`; legacy screenshot.* still read)
-//   ->  public/projects/<slug>/hero-*.avif|webp (16:10 top crop of the desktop capture), cover-*.avif|webp (duotone, top crop of the mobile capture),
-//       print-360/720.webp (hero collage), full-desktop.webp / full-mobile.webp (capped full-page layouts for the project page, see FULL below)
-//   and src/content/media-manifest.json. Missing sources are reported and skipped (exit 0 unless --strict).
-// media-src/archive/<name>.png (the owner's earlier work)           ->  public/archive/<name>-360|720.webp, src/content/archive-media.json
-// media-src/profile/hamza.(jpg|png|webp) (optional portrait)        ->  public/profile/portrait-480|800.webp (duotone), src/content/profile-media.json
+//   ->  public/projects/<slug>/hero-640|1280[|1920].avif|webp (16:10 top crop of the desktop capture; 1920 only when the source is >= 1920 px wide),
+//       full-desktop.webp / full-mobile.webp (capped full-page layouts for the case page, see FULL below)
+//   and src/content/media-manifest.json (hero widths, ratio, focal, full layouts, dominant colour, source hash). Missing sources are reported and skipped (exit 0 unless --strict).
+// media-src/profile/hamza.(jpg|png|webp) (optional portrait)        ->  public/profile/portrait-480|800.webp (true colour), src/content/profile-media.json
 import sharp from 'sharp';
 import ts from 'typescript';
 import { createHash } from 'node:crypto';
@@ -18,46 +17,27 @@ const MANIFEST = path.join(ROOT, 'src/content/media-manifest.json');
 const strict = process.argv.includes('--strict');
 
 const HERO_W = [640, 1280, 1920];
-const COVER_W = [300, 600];
-const MOBILE_W = [390, 780];
-const COVER_ASPECT = 0.823;
-const PRINT_W = [360, 720];
-const PRINT_ASPECT = 4 / 3;
-const ARCHIVE_SRC = path.join(ROOT, 'media-src/archive');
-const ARCHIVE_OUT = path.join(ROOT, 'public/archive');
-const ARCHIVE_MANIFEST = path.join(ROOT, 'src/content/archive-media.json');
-const ARCHIVE_W = [360, 720];
-const ARCHIVE_ASPECT = 0.8;
 const PROFILE_SRC = path.join(ROOT, 'media-src/profile');
 const PROFILE_OUT = path.join(ROOT, 'public/profile');
 const PROFILE_MANIFEST = path.join(ROOT, 'src/content/profile-media.json');
 const PROFILE_W = [480, 800];
 const PROFILE_ASPECT = 0.8;
 const HERO_ASPECT = 1.6;
+const toHex = ([r, g, b]) => `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
 // Full-page layouts shown inside the browser and phone frames on project pages. Source heights are capped (the frame says "Continues on the live site"),
 // then resized to the delivered width and encoded at the highest WebP quality that fits the byte budget (WebP max side is 16383 px).
 const FULL = {
   desktop: { cssWidth: 1440, capCssHeight: 7000, outWidth: 1200, budget: 350 * 1024, file: 'full-desktop.webp' },
   mobile: { cssWidth: 390, capCssHeight: 9000, outWidth: 585, budget: 300 * 1024, file: 'full-mobile.webp' },
 };
-const PIPELINE = 'v5-green-accent';
+const PIPELINE = 'v6-trace';
 
-/** Duotone ramps by spine swatch (plan 6.11 table). */
-const DUOTONE = {
-  accent: ['#17603F', '#ECE8E0'],
-  ink: ['#141414', '#ECE8E0'],
-  graphite: ['#2A2A2A', '#F3F0EA'],
-  paper: ['#17603F', '#F3F0EA'],
-};
-const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-const toHex = ([r, g, b]) => `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
-
-/** Reads slug, spine and media.focal from src/content/projects.ts without a build step. */
+/** Reads slug and media.focal from src/content/projects.ts without a build step. */
 async function loadProjects() {
   const code = readFileSync(path.join(ROOT, 'src/content/projects.ts'), 'utf8');
   const js = ts.transpileModule(code, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   const mod = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
-  return mod.PROJECTS.map((p) => ({ slug: p.slug, spine: p.spine, focal: p.media?.focal ?? { x: 0.5, y: 0.3 }, alt: p.media?.alt, altStatus: p.media?.altStatus }));
+  return mod.PROJECTS.map((p) => ({ slug: p.slug, focal: p.media?.focal ?? { x: 0.5, y: 0.3 }, alt: p.media?.alt, altStatus: p.media?.altStatus }));
 }
 
 function findSource(slug, base) {
@@ -128,49 +108,7 @@ async function fullPage(src, cfg, dir, warnings, slug) {
   return { file: cfg.file, width: w, height: h, cropped, bytes: buf.length, quality: q };
 }
 
-async function duotone(img, [shadow, highlight], width) {
-  const { data, info } = await img
-    .clone()
-    .resize({ width, height: Math.round(width / COVER_ASPECT), fit: 'cover' })
-    .grayscale()
-    .linear(1.15, -12)
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const [sr, sg, sb] = rgb(shadow);
-  const [hr, hg, hb] = rgb(highlight);
-  const out = Buffer.alloc(info.width * info.height * 3);
-  for (let i = 0, j = 0; i < data.length; i += info.channels, j += 3) {
-    const l = data[i] / 255;
-    out[j] = sr + (hr - sr) * l;
-    out[j + 1] = sg + (hg - sg) * l;
-    out[j + 2] = sb + (hb - sb) * l;
-  }
-  return sharp(out, { raw: { width: info.width, height: info.height, channels: 3 } });
-}
-
-/** Earlier-work screenshots become small framed prints: 4:5 from the top-left of the capture, color kept, webp only. */
-async function archivePrints(warnings) {
-  const manifest = {};
-  if (existsSync(ARCHIVE_SRC)) {
-    mkdirSync(ARCHIVE_OUT, { recursive: true });
-    for (const f of readdirSync(ARCHIVE_SRC).filter((x) => /\.(png|jpe?g|webp)$/i.test(x)).sort()) {
-      const name = f.replace(/\.[^.]+$/, '');
-      const file = path.join(ARCHIVE_SRC, f);
-      const hash = sha1(file);
-      const base = sharp(file);
-      const meta = await base.metadata();
-      for (const w of ARCHIVE_W) {
-        await sharp(file).resize({ width: w, height: Math.round(w / ARCHIVE_ASPECT), fit: 'cover', position: 'left top' }).webp({ quality: 72 }).toFile(path.join(ARCHIVE_OUT, `${name}-${w}.webp`));
-      }
-      if ((meta.width ?? 0) < 720) warnings.push(`archive/${name}: source is narrower than 720 px`);
-      manifest[name] = { widths: ARCHIVE_W, ratio: ARCHIVE_ASPECT, sourceHash: hash };
-    }
-  }
-  writeFileSync(ARCHIVE_MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
-  console.log(`media: archive prints ${Object.keys(manifest).length}`);
-}
-
-/** Optional owner portrait: duotone (ink to paper) so it sits with the print look. Absent source writes { portrait: null } and the page shows the stamp placeholder. */
+/** Optional owner portrait, true colour. Absent source writes { portrait: null }. */
 async function profilePortrait(warnings) {
   let src = null;
   for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
@@ -189,15 +127,7 @@ async function profilePortrait(warnings) {
   const oriented = await sharp(src).rotate().toBuffer();
   const sizes = [];
   for (const w of PROFILE_W) {
-    const { data, info } = await sharp(oriented).resize({ width: w, height: Math.round(w / PROFILE_ASPECT), fit: 'cover', position: 'attention' }).grayscale().normalise().raw().toBuffer({ resolveWithObject: true });
-    const [sr, sg, sb] = rgb('#10261C');
-    const [hr, hg, hb] = rgb('#F3F0EA');
-    const out = Buffer.alloc(info.width * info.height * 3);
-    for (let i = 0, j = 0; i < data.length; i += info.channels, j += 3) {
-      const l = data[i] / 255;
-      out[j] = sr + (hr - sr) * l; out[j + 1] = sg + (hg - sg) * l; out[j + 2] = sb + (hb - sb) * l;
-    }
-    await sharp(out, { raw: { width: info.width, height: info.height, channels: 3 } }).webp({ quality: 78 }).toFile(path.join(PROFILE_OUT, `portrait-${w}.webp`));
+    await sharp(oriented).resize({ width: w, height: Math.round(w / PROFILE_ASPECT), fit: 'cover', position: 'attention' }).webp({ quality: 78 }).toFile(path.join(PROFILE_OUT, `portrait-${w}.webp`));
     sizes.push(w);
   }
   writeFileSync(PROFILE_MANIFEST, `${JSON.stringify({ portrait: { widths: sizes, ratio: PROFILE_ASPECT, sourceHash: sha1(src) } }, null, 2)}\n`);
@@ -221,7 +151,9 @@ async function main() {
     const hash = sha1(shot, mobileSrc);
     const dir = path.join(OUT, p.slug);
     const prev = old[p.slug];
-    if (prev?.sourceHash === hash && existsSync(path.join(dir, 'cover-300.webp')) && existsSync(path.join(dir, 'print-360.webp')) && (!prev.full || Object.values(prev.full).every((f) => existsSync(path.join(dir, f.file))))) {
+    // Retired aspects (covers, prints) never ship: drop any left from earlier pipeline versions.
+    if (existsSync(dir)) for (const f of readdirSync(dir)) if (/^(cover|print)-/.test(f)) rmSync(path.join(dir, f), { force: true });
+    if (prev?.sourceHash === hash && prev.focal && JSON.stringify(prev.focal) === JSON.stringify(p.focal) && existsSync(path.join(dir, 'hero-640.webp')) && (!prev.full || Object.values(prev.full).every((f) => existsSync(path.join(dir, f.file))))) {
       manifest[p.slug] = prev;
       continue;
     }
@@ -238,18 +170,6 @@ async function main() {
       await writePair(sharp(heroBase).resize({ width: w, withoutEnlargement: true }), path.join(dir, `hero-${w}`));
     }
 
-    // Collage print (hero): 4:3 from the top of the capture, webp only.
-    for (const w of PRINT_W.filter((x) => x <= (meta.width ?? 0))) {
-      await sharp(heroBase).resize({ width: Math.round(w), height: Math.round(w / PRINT_ASPECT), fit: 'cover', position: 'top' }).webp({ quality: 74 }).toFile(path.join(dir, `print-${w}.webp`));
-    }
-
-    // Cover art: portrait crop of mobile.* when present, otherwise of the 16:10 hero crop, around media.focal.
-    const coverBase = mobileSrc ? mobileSrc : heroBase;
-    const cropped = await cropAspect(coverBase, COVER_ASPECT, mobileSrc ? { x: 0.5, y: 0 } : p.focal); // full-page mobile captures: top of the page
-    const croppedBuf = await cropped.png().toBuffer();
-    const ramp = DUOTONE[p.spine] ?? DUOTONE.ink;
-    for (const w of COVER_W) await writePair(await duotone(sharp(croppedBuf), ramp, w), path.join(dir, `cover-${w}`));
-
     const full = {};
     if (path.basename(shot).startsWith('desktop-full')) full.desktop = await fullPage(shot, FULL.desktop, dir, warnings, p.slug);
     if (mobileSrc && path.basename(mobileSrc).startsWith('mobile-full')) full.mobile = await fullPage(mobileSrc, FULL.mobile, dir, warnings, p.slug);
@@ -259,8 +179,7 @@ async function main() {
     const stats = await sharp(heroBase).resize(64).stats();
     manifest[p.slug] = {
       hero: { widths: heroW, ratio: HERO_ASPECT },
-      print: { widths: PRINT_W },
-      cover: { widths: COVER_W },
+      focal: p.focal,
       full: Object.keys(full).length ? full : null,
       dominant: toHex([stats.dominant.r, stats.dominant.g, stats.dominant.b]),
       sourceHash: hash,
@@ -275,7 +194,6 @@ async function main() {
     }
   }
 
-  await archivePrints(warnings);
   await profilePortrait(warnings);
 
   const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));

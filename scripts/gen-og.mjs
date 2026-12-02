@@ -73,7 +73,7 @@ for (const p of PROJECTS) {
     continue;
   }
   const summary = p.seo.llmsSummary.length > 120 ? `${p.seo.llmsSummary.slice(0, 117).replace(/\s+\S*$/, '')}…` : p.seo.llmsSummary;
-  const tree = projectCard({ eyebrow: CATEGORY_LABEL[p.category], title: p.title, summary, imageUri, swatch: p.spine, spine: p.spineTitle, logo });
+  const tree = projectCard({ eyebrow: CATEGORY_LABEL[p.category], title: p.title, summary, imageUri, year: p.year, logo });
   sizes.push([`projects/${p.slug}.png`, await emit(`projects/${p.slug}.png`, tree)]);
 }
 const total = sizes.reduce((n, [, s]) => n + s, 0);

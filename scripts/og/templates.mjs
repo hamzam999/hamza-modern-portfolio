@@ -1,6 +1,5 @@
 // Open Graph card templates (plan 9.9) as plain satori element trees (no JSX runtime needed in a .mjs script).
 export const COLORS = { paper: '#F3F4F2', ink: '#0C0D10', accent: '#0C0D10', graphite: '#2A2A2A', muted: '#596069' };
-const SWATCH = { accent: COLORS.accent, ink: COLORS.ink, graphite: COLORS.graphite, paper: '#D9DBD6' };
 const h = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children: children.flat().filter((c) => c !== null) } });
 const text = (style, s) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children: s } });
 
@@ -26,11 +25,11 @@ export function siteCard({ title, line, focus, logo }) {
   );
 }
 
-/** Project card: hero crop (or swatch poster) on the left, text on paper on the right. */
-export function projectCard({ eyebrow, title, summary, imageUri, swatch, spine, logo }) {
+/** Project card: hero crop (or an ink type cover) on the left, text on paper on the right. */
+export function projectCard({ eyebrow, title, summary, imageUri, year, logo }) {
   const left = imageUri
     ? h('div', { width: 600, height: 630, flexShrink: 0 }, { type: 'img', props: { src: imageUri, width: 600, height: 630 } })
-    : h('div', { width: 600, height: 630, flexShrink: 0, background: SWATCH[swatch] ?? COLORS.ink, alignItems: 'center', justifyContent: 'center', padding: 40 }, text({ fontSize: 76, fontWeight: 600, color: swatch === 'paper' ? COLORS.ink : COLORS.paper, letterSpacing: 2, textAlign: 'center' }, spine));
+    : h('div', { width: 600, height: 630, flexShrink: 0, flexDirection: 'column', justifyContent: 'space-between', background: COLORS.ink, padding: 40 }, text({ fontSize: title.length > 18 ? 64 : 84, fontWeight: 700, color: COLORS.paper, lineHeight: 1, letterSpacing: -2 }, title), text({ fontSize: 24, fontWeight: 400, color: '#9AA0A8' }, `Private: no capture${year ? ` · ${year}` : ''}`));
   return h(
     'div',
     { width: 1200, height: 630, background: COLORS.paper, fontFamily: 'Archivo', color: COLORS.ink, position: 'relative' },

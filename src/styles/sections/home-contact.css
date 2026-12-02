@@ -1,1 +1,28 @@
-/* sections/home-contact.css: filled by WP4. Imported by app.css; nothing else edits app.css. */
+/* HOME: Contact (8.7), split frame with a strong vertical rule at column 8. */
+.contact { padding-block: calc(var(--u) * 28) calc(var(--u) * 16); }
+.contact__title { grid-column: 1 / -1; margin-bottom: calc(var(--u) * 6); }
+.contact__frame { position: relative; align-items: start; row-gap: calc(var(--u) * 5); }
+.contact__frame::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--gutter) + (100% - var(--gutter) * 2 + var(--gutter)) * 7 / 12 - var(--gutter) / 2); width: 1px; background: var(--c-fg); }
+.contact__clients { grid-column: 1 / span 6; display: grid; gap: calc(var(--u) * 1.5); justify-items: start; }
+.contact__hiring { grid-column: 9 / -1; display: grid; gap: calc(var(--u) * 1.5); justify-items: start; }
+.contact__clients h3, .contact__hiring h3 { font-weight: 600; }
+.contact__clients .btn-primary { margin-top: 0.25em; }
+.contact__axis { display: grid; gap: 0.35em; width: min(100%, 36rem); margin-top: calc(var(--u) * 1.5); }
+.contact__years { display: flex; justify-content: space-between; color: var(--c-muted); }
+.contact__lane { display: block; width: calc(var(--lane-w) * 100%); border: 1px solid var(--c-fg); padding: 0.3em 0.6em; font-weight: 600; white-space: nowrap; }
+.contact__next { margin-top: -0.25em; }
+.btn-primary--dashed { border-style: dashed; }
+.contact__links { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
+.contact__links .util-link, .contact__hiring .util-link { display: inline-block; padding-block: 0.25em; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contact__frame::before { left: calc(var(--gutter) + (100% - var(--gutter) * 2 + var(--gutter)) * 4 / 8 - var(--gutter) / 2); }
+  .contact__clients { grid-column: 1 / span 4; }
+  .contact__hiring { grid-column: 5 / -1; padding-left: var(--gutter); }
+}
+@media (max-width: 767px) {
+  .contact { padding-block: calc(var(--u) * 14) calc(var(--u) * 10); }
+  .contact__frame::before { display: none; }
+  .contact__clients, .contact__hiring { grid-column: 1 / -1; }
+  .contact__clients { padding-bottom: calc(var(--u) * 5); border-bottom: 1px solid var(--c-fg); }
+  .contact__clients .btn-primary { width: 100%; }
+}

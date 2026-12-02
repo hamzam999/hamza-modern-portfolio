@@ -1,19 +1,23 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { PROJECTS } from '@/content/projects';
+import { CARDS, FEATURED } from '@/content/cards';
+import { CaseFull } from '@/components/case/CaseFull';
+import { CaseCompact } from '@/components/case/CaseCompact';
 import NotFound from './NotFound';
 
-/** WP1 stub. WP6 replaces this with the two-tier case page. */
+const featured = FEATURED as readonly string[];
+const ORDER = [...featured, ...CARDS.map((c) => c.slug).filter((s) => !featured.includes(s))];
+
 export default function Project() {
   const { slug } = useParams();
   const project = PROJECTS.find((p) => p.slug === slug);
-  if (!project) return <NotFound />;
-  return (
-    <main id="main" tabIndex={-1}>
-      <h1>{project.title}</h1>
-      <p>{project.synopsis}</p>
-      <p>
-        <Link to="/projects">Back to work</Link>
-      </p>
-    </main>
+  const card = CARDS.find((c) => c.slug === slug);
+  if (!project || !card) return <NotFound />;
+  const nextSlug = ORDER[(ORDER.indexOf(project.slug) + 1) % ORDER.length];
+  const next = CARDS.find((c) => c.slug === nextSlug) ?? card;
+  return project.tier === 'full' ? (
+    <CaseFull project={project} card={card} next={next} />
+  ) : (
+    <CaseCompact project={project} card={card} next={next} />
   );
 }

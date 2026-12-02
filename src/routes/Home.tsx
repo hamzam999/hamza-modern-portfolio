@@ -1,13 +1,19 @@
-import { Link } from 'react-router-dom';
+import { About } from '@/components/sections/About';
+import { AllProjectsLink } from '@/components/sections/AllProjectsLink';
+import { Capabilities } from '@/components/sections/Capabilities';
+import { Contact } from '@/components/sections/Contact';
+import { Experience } from '@/components/sections/Experience';
+import { HeroTrace } from '@/components/sections/HeroTrace';
 
-/** WP1 stub. WP4 replaces this with the home sections. */
 export default function Home() {
   return (
     <main id="main" tabIndex={-1}>
-      <h1>Mohammad Hamza, senior frontend engineer</h1>
-      <p>
-        Senior frontend engineer building React, Next.js, Shopify and WebGL interfaces. <Link to="/projects">See the work</Link>.
-      </p>
+      <HeroTrace />
+      <AllProjectsLink />
+      <Capabilities />
+      <About />
+      <Experience />
+      <Contact />
     </main>
   );
 }

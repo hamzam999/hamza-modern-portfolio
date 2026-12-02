@@ -15,7 +15,6 @@ export const CATEGORY_LABEL: Record<ProjectCategory, string> = {
   wordpress: 'WordPress and Client',
 };
 
-export type SpineSwatch = 'accent' | 'ink' | 'graphite' | 'paper';
 
 export type ProjectLink =
   | { kind: 'live'; url: `https://${string}`; note?: string }
@@ -52,7 +51,6 @@ export interface Project {
   slug: string;                      // narrowed to ProjectSlug by `as const`
   title: string;                     // full title for H1
   cardTitle: string;                 // caption and cards, <= 28 characters
-  spineTitle: string;                // uppercase on spine, <= 14 characters
   category: ProjectCategory;
   secondaryCategories?: readonly ProjectCategory[];
   oneLiner: string;                  // one sentence for index rows and cards (03-content, Work index)
@@ -64,7 +62,6 @@ export interface Project {
   yearStatus: 'confirmed' | 'inferred' | 'tbc'; // 'inferred' = derived from resume role dates; UI shows e.g. "2023–2025 (approx.)"
   yearSource?: string;               // e.g. 'resume: ITH Technologies, Feb 2023 – Dec 2025'
   featured: boolean;
-  shelfOrder?: number;               // 1..N for featured items
   synopsis: string;                  // plain-language, faithful to the CSV
   /** Who the work was for and how (owner's answer), for example 'Employer: ITH Technologies'. */
   engagement: string;
@@ -75,7 +72,6 @@ export interface Project {
   claims?: readonly OwnerClaim[];
   productScope?: readonly string[];           // facts about the product, shown under "Product scope", never as the owner's work
   link: ProjectLink;
-  spine: SpineSwatch;
   media: ProjectMedia;
   seo: ProjectSeo;
   flags?: readonly string[];                  // open questions, rendered nowhere in production
@@ -148,7 +144,7 @@ export interface FullPageImage {
 }
 export interface MediaManifestEntry {
   hero: { widths: readonly number[]; ratio: number } | null;
-  cover: { widths: readonly number[] } | null;
+  focal: { x: number; y: number };
   full?: { desktop?: FullPageImage; mobile?: FullPageImage } | null;
   dominant: string;
   sourceHash: string;

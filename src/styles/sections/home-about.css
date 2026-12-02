@@ -1,1 +1,27 @@
-/* sections/home-about.css: filled by WP4. Imported by app.css; nothing else edits app.css. */
+/* HOME: About (8.5), asymmetric pair, airy rhythm. */
+.about { padding-block: calc(var(--u) * 28); }
+.about__grid { row-gap: calc(var(--u) * 3); align-items: start; }
+.about__title { grid-column: 1 / -1; grid-row: 1; font-weight: 600; }
+.about__statement { grid-column: 1 / span 7; grid-row: 2; max-width: 16em; }
+.about__facts { grid-column: 1 / span 4; grid-row: 3; }
+.about__text { grid-column: 9 / -1; grid-row: 2 / span 2; display: grid; gap: calc(var(--u) * 1.5); align-content: start; }
+.facts { display: grid; gap: 0; margin: 0; }
+.facts__row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.6em; border-top: 1px solid var(--c-line); }
+.facts__row dd { margin: 0; }
+.about__how-title { margin-top: calc(var(--u) * 1.5); font-weight: 600; }
+.about__how { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 1.25); }
+.about__how strong { font-weight: 700; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .about { padding-block: calc(var(--u) * 16); }
+  .about__statement { grid-column: 1 / -1; }
+  .about__facts { grid-column: 1 / span 3; grid-row: 4; }
+  .about__text { grid-column: 4 / -1; grid-row: 3 / span 2; }
+}
+@media (max-width: 767px) {
+  .about { padding-block: calc(var(--u) * 14); }
+  .about__grid { row-gap: calc(var(--u) * 2.5); }
+  .about__statement { grid-column: 1 / -1; grid-row: 2; font-size: var(--t-l); font-stretch: 100%; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+  .about__text { grid-column: 1 / -1; grid-row: 3; }
+  .about__facts { grid-column: 1 / -1; grid-row: 4; }
+  .facts__row { grid-template-columns: 6.5rem minmax(0, 1fr); }
+}

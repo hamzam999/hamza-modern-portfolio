@@ -17,13 +17,11 @@ export const PROJECTS = [
     roleLine: 'Sole frontend developer, owned architecture and design direction',
     tier: 'full',
     lane: 'freelance',
-    spineTitle: 'NAVIG',
     category: 'interactive',
     genre: 'THREE.JS · GLSL',
     year: '2026',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 1,
     synopsis:
       'A visually rich website for a crypto and AI intelligence product. As you scroll, a 3D scene of 25,000+ glowing particles reshapes itself into ocean waves, waterfalls and data streams, and it runs at 144 frames per second.',
     engagement: 'Freelance client project',
@@ -35,7 +33,6 @@ export const PROJECTS = [
     ],
     claims: [{ text: '25,000+ GPU-driven particles at 144 FPS', source: 'resume' }],
     link: { kind: 'live', url: 'https://navig-app.vercel.app/' },
-    spine: 'ink',
     media: { focal: FOCAL, alt: 'NAVIG homepage: the headline “The truth layer for crypto narratives” over a field of glowing particles', altStatus: 'final' },
     seo: {
       title: 'NAVIG: Three.js and GLSL particle website | Mohammad Hamza',
@@ -54,13 +51,11 @@ export const PROJECTS = [
     roleLine: 'Built end to end as sole developer, for a client',
     tier: 'full',
     lane: 'freelance',
-    spineTitle: 'CODESLYTIC',
     category: 'product',
     genre: 'NEXT.JS · OFFLINE-FIRST',
     year: '2026',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 2,
     synopsis:
       'A budgeting app that keeps working without internet and syncs when you are back online. It tracks money in many currencies, repeats monthly bills on its own, and splits shared expenses between friends, including paying each other back through UPI.',
     engagement: 'Built for a client',
@@ -76,7 +71,6 @@ export const PROJECTS = [
     ],
     claims: [{ text: '1,500+ unit/integration and 160+ E2E test cases', source: 'resume' }],
     link: { kind: 'live', url: 'https://app.codeslytic.com' },
-    spine: 'accent',
     media: {
       focal: FOCAL,
       alt: 'CodesLytic Budget homepage: “Your money, sorted. Even offline.” next to a phone showing the app’s home screen',
@@ -101,13 +95,11 @@ export const PROJECTS = [
     roleLine: 'Sole developer for the checkout work',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'LAMMLE’S',
     category: 'ecommerce',
     genre: 'SHOPIFY · CHECKOUT',
     year: '2026',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 3,
     synopsis:
       'Changes to the checkout of Lammle’s Shopify store. It checks the customer’s details before they pay and adjusts which delivery and payment options show up.',
     engagement: 'Client: Lammle’s',
@@ -118,7 +110,6 @@ export const PROJECTS = [
       'Delivery and payment options customised via Shopify Functions',
     ],
     link: { kind: 'live', url: 'https://www.lammles.com/', note: 'The checkout changes are visible during checkout.' },
-    spine: 'paper',
     media: {
       focal: FOCAL,
       alt: 'Lammle’s Western Wear storefront homepage with the “Fits you’ll love” banner and main navigation',
@@ -141,13 +132,11 @@ export const PROJECTS = [
     roleLine: 'Built the React web MVP, mainly blockchain integration; worked on the React Native app’s integration',
     tier: 'full',
     lane: 'freelance',
-    spineTitle: 'GESIM',
     category: 'web3',
     genre: 'WEB3 · ESIM',
     year: '2025–2026',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 4,
     synopsis:
       'The first MVP of GeSIM, a Web3 app for global eSIM mobile data. I built the web app in React, mainly the blockchain integration: wallet connection, purchases, transactions and their status. I also worked on blockchain integration in the React Native mobile app. The web app is live; the mobile app is not published.',
     engagement: 'Freelance for the GeSIM team',
@@ -159,7 +148,6 @@ export const PROJECTS = [
       'Built-in VPN, virtual numbers, global spending cards, and access to global and tokenized markets',
     ],
     link: { kind: 'live', url: 'https://gesim.xyz' },
-    spine: 'graphite',
     media: { focal: FOCAL, alt: 'GeSIM homepage: “Live anywhere. Explain yourself to no one.” above a phone showing the app', altStatus: 'final' },
     seo: {
       title: 'GeSIM: Web3 eSIM web MVP in React | Mohammad Hamza',
@@ -180,13 +168,11 @@ export const PROJECTS = [
     roleLine: 'Designed and built all mobile screens in Framer',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'STUDIO SOLYN',
     category: 'interactive',
     genre: 'FRAMER',
     year: '2026',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 5,
     synopsis:
       'The website of Studio Solyn, a contemporary product design studio for furniture, lighting and functional objects, was first built for desktop only. I designed and built all the mobile screens for the whole website in Framer.',
     engagement: 'Client',
@@ -196,7 +182,6 @@ export const PROJECTS = [
       'The studio’s work blends material experimentation, geometric forms and craftsmanship',
     ],
     link: { kind: 'live', url: 'https://studiosolyn.com/' },
-    spine: 'accent',
     media: { focal: { x: 0.5, y: 0.5 }, alt: 'Studio Solyn homepage: a grid of small material and process photographs on a white page', altStatus: 'final' },
     seo: {
       title: 'Studio Solyn: mobile design for a Framer site | Mohammad Hamza',
@@ -215,13 +200,11 @@ export const PROJECTS = [
     roleLine: 'Frontend developer in a team, ITH Technologies',
     tier: 'full',
     lane: 'ith',
-    spineTitle: 'DEX · MULTISIG',
     category: 'web3',
     genre: 'TRADING · WALLET',
     year: '2024',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 6,
     synopsis:
       'Live trading screens for crypto exchanges that show prices as they change, and a multi-signature smart-contract wallet in the style of Safe (formerly Gnosis Safe) that requires approvals from a set minimum number of owners (such as 2 of 3) before any transaction runs. It removes single points of failure for individuals, teams and DAOs managing digital assets on Ethereum and compatible chains.',
     engagement: 'Employer: ITH Technologies',
@@ -234,7 +217,6 @@ export const PROJECTS = [
       'A multi-signature wallet with secure transaction workflows',
     ],
     link: { kind: 'private', reason: 'client-internal' },
-    spine: 'ink',
     media: {
       focal: FOCAL,
       alt: 'Poster for Trading Desk and Multi-sig, a private project: the title in large type on a black background',
@@ -257,20 +239,17 @@ export const PROJECTS = [
     roleLine: 'Customised the theme and added features',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'NIGHAT AHMAD',
     category: 'ecommerce',
     genre: 'SHOPIFY · THEME',
     year: '2026',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 7,
     synopsis:
       'An online store for an external fashion brand that sells to customers in India and abroad. I customised the Shopify theme and added features, keeping it fast and right on a phone.',
     engagement: 'Client: an external fashion brand',
     role: 'Customised the Shopify theme and added features',
     stack: ['Shopify Online Store 2.0', 'Dawn', 'Liquid', 'Meta Pixel'],
     link: { kind: 'live', url: 'https://nighatahmadofficial.com' },
-    spine: 'paper',
     media: { focal: FOCAL, alt: 'Nighat Ahmad Official storefront homepage with a fashion photography slider and the main navigation', altStatus: 'final' },
     seo: {
       title: 'Nighat Ahmad Official: Shopify fashion store | Mohammad Hamza',
@@ -289,14 +268,12 @@ export const PROJECTS = [
     roleLine: 'Developer in a team, ITH Technologies',
     tier: 'full',
     lane: 'ith',
-    spineTitle: 'TRADING CRM',
     category: 'product',
     secondaryCategories: ['web3'],
     genre: 'NEXT.JS · CRM',
     year: '2025',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 8,
     synopsis:
       'Several separate trading tools built on Angular were merged into one Next.js CRM, with multi-tenant access control so each client account sees only what it should. Load times dropped by 35%, and performance improved by 30 to 50% with SSR/SSG and code splitting.',
     engagement: 'Employer: ITH Technologies',
@@ -307,7 +284,6 @@ export const PROJECTS = [
       { text: 'Improved performance by 30-50% using SSR/SSG and code splitting', source: 'resume' },
     ],
     link: { kind: 'private', reason: 'client-internal' },
-    spine: 'graphite',
     media: { focal: FOCAL, alt: 'Poster for Unified Trading CRM, a private project: the title in large type on a dark grey background', altStatus: 'final' },
     seo: {
       title: 'Angular to Next.js trading CRM | Mohammad Hamza',
@@ -326,13 +302,11 @@ export const PROJECTS = [
     roleLine: 'Main frontend developer, led integration of contracts written by others, ITH Technologies',
     tier: 'full',
     lane: 'ith',
-    spineTitle: 'NFT MARKET',
     category: 'web3',
     genre: 'MARKETPLACE',
     year: '2024',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 9,
     synopsis:
       'A marketplace, similar to OpenSea, where creators make, buy and sell digital collectibles. It used ERC-721 and ERC-1155 contracts on Base, with Sui and Solana supported alongside. It had minting and trading flows, lazy minting (listing an item before it is minted), auctions and fixed-price sales, and creator dashboards, and the platform covered the network fee when creators minted. I was the main frontend developer and led the blockchain integration of the smart contracts, which were written by others. The project has since shut down.',
     engagement: 'Employer: ITH Technologies',
@@ -343,7 +317,6 @@ export const PROJECTS = [
       'Lazy minting, auctions and creator dashboards',
     ],
     link: { kind: 'offline', reason: 'shut-down' },
-    spine: 'paper',
     media: { focal: FOCAL, alt: 'Poster for NFT Marketplace, a project that has shut down: the title in large type on an off-white background', altStatus: 'final' },
     seo: {
       title: 'NFT marketplace on Base, Sui and Solana | Mohammad Hamza',
@@ -363,13 +336,11 @@ export const PROJECTS = [
     roleLine: 'Built all eleven features',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'BERBANTO',
     category: 'ecommerce',
     genre: 'SHOPIFY · THEME',
     year: '2026',
     yearStatus: 'confirmed',
     featured: true,
-    shelfOrder: 10,
     synopsis:
       'Eleven new features for a client’s online store, such as category carousels, popups and a tilted scrolling banner. The store owner can edit all of them from Shopify’s visual editor.',
     engagement: 'Client',
@@ -377,7 +348,6 @@ export const PROJECTS = [
     stack: ['Shopify Atelier theme', 'Liquid'],
     claims: [{ text: 'Eleven new features', source: 'csv' }],
     link: { kind: 'live', url: 'https://berbanto.com' },
-    spine: 'accent',
     media: { focal: FOCAL, alt: 'Berbanto storefront homepage with the Berbanto Utsav 2026 offer over a photograph of a leather belt', altStatus: 'final' },
     seo: {
       title: 'Shopify Atelier theme customization | Mohammad Hamza',
@@ -396,7 +366,6 @@ export const PROJECTS = [
     roleLine: 'Full store build',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'HE FASHION',
     category: 'ecommerce',
     genre: 'SHOPIFY · STORE',
     year: '2026',
@@ -409,7 +378,6 @@ export const PROJECTS = [
     stack: ['Shopify', 'Liquid', 'GraphQL'],
     tools: ['Shopify MCP'],
     link: { kind: 'live', url: 'https://hefashion.in' },
-    spine: 'ink',
     media: { focal: FOCAL, alt: 'HE Fashion storefront homepage with a yellow header, a row of product videos and a High End Fashion banner', altStatus: 'final' },
     seo: {
       title: 'HE Fashion: Shopify fashion store build | Mohammad Hamza',
@@ -428,7 +396,6 @@ export const PROJECTS = [
     roleLine: 'Full store build',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'DOWNTOWNS',
     category: 'ecommerce',
     genre: 'SHOPIFY · STORE',
     year: '2026',
@@ -440,7 +407,6 @@ export const PROJECTS = [
     role: 'Full store build on Shopify',
     stack: ['Shopify'],
     link: { kind: 'live', url: 'https://downtownsfashion.com' },
-    spine: 'paper',
     media: { focal: FOCAL, alt: 'Poster for Downtowns Fashion: the title in large type on an off-white background', altStatus: 'final' },
     seo: {
       title: 'Downtowns Fashion: Shopify store build | Mohammad Hamza',
@@ -459,7 +425,6 @@ export const PROJECTS = [
     roleLine: 'Sole developer',
     tier: 'full',
     lane: 'freelance',
-    spineTitle: 'ERPNEXT MFG',
     category: 'product',
     genre: 'ERPNEXT',
     year: '2026',
@@ -476,7 +441,6 @@ export const PROJECTS = [
       'Docker-based ERPNext environment with GitHub Actions CI/CD',
     ],
     link: { kind: 'private', reason: 'client' },
-    spine: 'graphite',
     media: { focal: FOCAL, alt: 'Poster for ERPNext for Manufacturing, a private client project: the title in large type on a dark grey background', altStatus: 'final' },
     seo: {
       title: 'ERPNext customization for manufacturing | Mohammad Hamza',
@@ -496,7 +460,6 @@ export const PROJECTS = [
     roleLine: 'Owner: designed, built and runs it',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'AGENT FLOWS',
     category: 'ai',
     genre: 'AI AGENTS',
     year: '2026',
@@ -518,7 +481,6 @@ export const PROJECTS = [
     ],
     tools: ['Claude Code'],
     link: { kind: 'private', reason: 'private-repo' },
-    spine: 'accent',
     media: { focal: FOCAL, alt: 'Poster for Agent Workflows, a private project: the title in large type on a green background', altStatus: 'final' },
     seo: {
       title: 'Agent Workflows: AI agents for marketing | Mohammad Hamza',
@@ -537,7 +499,6 @@ export const PROJECTS = [
     roleLine: 'Built the whole site: child theme, plugin, post types, translations',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'PROMENADE',
     category: 'wordpress',
     genre: 'WORDPRESS',
     year: '2026',
@@ -556,7 +517,6 @@ export const PROJECTS = [
       'JSON translations',
     ],
     link: { kind: 'live', url: 'https://promenade-medulin.com' },
-    spine: 'paper',
     media: { focal: FOCAL, alt: 'Promenade Medulin homepage: the waterfront restaurant and rooms with Book a room and Reserve a table buttons', altStatus: 'final' },
     seo: {
       title: 'Promenade Medulin: multilingual WordPress site | Mohammad Hamza',
@@ -575,7 +535,6 @@ export const PROJECTS = [
     roleLine: 'Built for a client',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'BOOKEASE',
     category: 'wordpress',
     genre: 'WP PLUGIN',
     year: '2026',
@@ -587,7 +546,6 @@ export const PROJECTS = [
     role: 'Built for a client',
     stack: ['PHP 8', 'WordPress', 'object-oriented PHP', 'WordPress REST API'],
     link: { kind: 'repo', url: 'https://github.com/hamzam999/bookEase' },
-    spine: 'ink',
     media: { focal: FOCAL, alt: 'Poster for BookEase, a WordPress booking plugin: the title in large type on a black background', altStatus: 'final' },
     seo: {
       title: 'BookEase: WordPress booking plugin | Mohammad Hamza',
@@ -608,7 +566,6 @@ export const PROJECTS = [
     roleLine: 'Built the page, paid agency job',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'MOTIONGRID',
     category: 'interactive',
     genre: 'REACT · SHOWCASE',
     year: '2026',
@@ -619,7 +576,6 @@ export const PROJECTS = [
     role: 'Built the page',
     stack: ['React', 'CSS animations (marquee)'],
     link: { kind: 'live', url: 'https://motiongrid.vercel.app/' },
-    spine: 'accent',
     media: { focal: FOCAL, alt: 'MotionGrid homepage: “Clarity, execution, and collaboration.” with a services overview', altStatus: 'final' },
     seo: {
       title: 'MotionGrid: agency showcase page in React | Mohammad Hamza',
@@ -638,7 +594,6 @@ export const PROJECTS = [
     roleLine: 'Built the site, volunteer work',
     tier: 'compact',
     lane: 'freelance',
-    spineTitle: 'MUFTIMAAZ',
     category: 'product',
     genre: 'NEXT.JS',
     year: '2026',
@@ -650,7 +605,6 @@ export const PROJECTS = [
     role: 'Built the website',
     stack: ['Next.js', 'YouTube Data API', 'Cloudflare R2'],
     link: { kind: 'live', url: 'https://muftimaaz.com' },
-    spine: 'graphite',
     media: { focal: FOCAL, alt: 'Muftimaaz.com homepage with a green hero introducing Mufti Muhammad Maaz Qasmi', altStatus: 'final' },
     seo: {
       title: 'Muftimaaz.com: Next.js site with YouTube API | Mohammad Hamza',
@@ -665,9 +619,7 @@ export const PROJECTS = [
 
 export type ProjectSlug = (typeof PROJECTS)[number]['slug'];
 
-export const FEATURED = PROJECTS.filter((p) => p.featured).sort(
-  (a, b) => (('shelfOrder' in a ? a.shelfOrder : 99) ?? 99) - (('shelfOrder' in b ? b.shelfOrder : 99) ?? 99),
-);
+export const FEATURED = PROJECTS.filter((p) => p.featured);
 
 /** Earlier work (plan 5.4a): plain list entries, no page, no link, no media. */
 export const EARLIER_WORK = [
