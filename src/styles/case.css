@@ -6,13 +6,16 @@
 .case-hero .type-cover__fact { font-size: clamp(2rem, 8cqi, 8rem); max-width: 16ch; }
 
 .callstack { padding-block: calc(var(--u) * 3) 0; }
-.callstack__list { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
-.callstack__frame { padding-left: calc(var(--depth, 0) * 2 * (100% / var(--cols))); }
-.callstack__bar { display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.75rem; border-left: 2px solid var(--c-fg); }
-a.callstack__bar { background: linear-gradient(currentColor, currentColor) 0.75rem calc(100% - 4px) / 0 1px no-repeat; transition: background-size 0.35s var(--ease-span); }
-@media (hover: hover) { a.callstack__bar:hover { background-size: calc(100% - 1.5rem) 1px; } }
-.callstack__bar[aria-current='page'] { font-weight: 700; }
-@media (max-width: 767px) { .callstack__frame { padding-left: calc(var(--depth, 0) * 1rem); } }
+.callstack__list { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* The call stack reads as one flat row of pills (no staircase): Career, lane and year, then the current project filled in ink. */
+.callstack__bar {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.95rem; border: var(--bd) solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink);
+  font-weight: 700; transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+a.callstack__bar:focus-visible { background: var(--hi); }
+@media (hover: hover) { a.callstack__bar:hover { background: var(--hi); } html.motion a.callstack__bar:hover { transform: rotate(-1.5deg) scale(1.04); } }
+.callstack__bar[aria-current='page'] { background: var(--ink); color: var(--cream); font-weight: 800; }
+html:not(.motion) .callstack__bar { transition: none; }
 
 .case__head { padding-block: calc(var(--u) * 6) calc(var(--u) * 6); row-gap: calc(var(--u) * 3); }
 .case__title { grid-column: 1 / span 8; display: grid; gap: calc(var(--u) * 2); align-content: start; }
@@ -87,7 +90,12 @@ html:not(.motion) .next-bar__fig { width: 46%; transition: none; }
 html:not(.motion) .next-bar__label { text-decoration: underline; }
 @media (max-width: 767px) { .next-bar { height: 80px; } }
 
-.case-meta .link { display: inline-flex; align-items: center; min-height: 24px; }
+.case-meta .link {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 2px 0.9rem; border: var(--bd) solid var(--ink); border-radius: 99px; background: #fff; font-weight: 700;
+  transition: background-color 0.25s, transform 0.25s;
+}
+.case-meta .link:focus-visible { background: var(--hi); }
+@media (hover: hover) { .case-meta .link:hover { background: var(--hi); } html.motion .case-meta .link:hover { transform: rotate(-1.5deg) scale(1.04); } }
 
 /* Problem / Idea / Decisions / Result: four blocks in a two-column grid, all text from sourced fields. */
 .case-blocks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 5) var(--gutter); }
@@ -103,3 +111,6 @@ html:not(.motion) .next-bar__label { text-decoration: underline; }
 .case-captures__win { overflow: hidden; border: 1px solid var(--c-line); }
 .case-captures__win img { border: 0; }
 .case-captures__win--skip img { margin-top: -38%; }
+
+/* Result and the other block lists at reading size. */
+.case-block .case-list li { font-size: var(--t-m); line-height: 1.3; max-width: 52ch; }

@@ -1,7 +1,7 @@
 /* CURTAIN (DESIGN 11.2, 11.3): ink panel wipe with a call-stack label, or a paper ground under a flying ghost. */
 .curtain__label {
   position: absolute; left: var(--gutter); bottom: var(--gutter); max-width: calc(100% - var(--gutter) * 2);
-  margin: 0; color: var(--c-bg); font-size: var(--t-l); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em;
+  margin: 0; color: var(--cream); font-size: var(--t-l); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0;
 }
 #curtain.is-flip .curtain__panel { background: var(--c-bg); }
