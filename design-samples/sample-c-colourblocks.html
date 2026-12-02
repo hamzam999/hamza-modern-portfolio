@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample C: Colour blocks and bento | Mohammad Hamza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Unbounded:wght@500..900&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#2330ff;--tang:#ff7a2f;--mint:#bff0d8;--cream:#fff6e5;--ink:#0b0b14;--pink:#ff9ad1;--r:28px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(18px,1.3vw,22px);line-height:1.5;color:var(--ink);background:var(--cream)}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.u{font-family:Unbounded,sans-serif;letter-spacing:-.04em}
+/* side dots nav */
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:grid;gap:12px}
+.dots a{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:block;transition:.3s;position:relative}
+.dots a.on{background:var(--ink);transform:scale(1.5)}
+.dots a:hover:after{content:attr(data-l);position:absolute;right:26px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:.8rem;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.top{position:fixed;top:14px;left:14px;right:14px;z-index:60;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700}
+.hire{background:#fff;border:2px solid var(--ink);padding:10px 20px;border-radius:99px;font-weight:700;text-decoration:none;transition:.25s}
+.hire:hover{background:var(--tang);transform:rotate(-3deg) scale(1.05)}
+.rv{opacity:0;transform:translateY(40px) scale(.97);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+b.k{background:var(--ink);color:#fff;padding:0 .3em;border-radius:8px;font-weight:700}
+.sec{padding:clamp(70px,9vw,140px) 0;position:relative}
+/* hero */
+.s1{background:var(--cobalt);color:#fff;min-height:100svh;padding-bottom:50px;display:grid;align-items:center;padding-top:110px;overflow:hidden}
+.s1 h1{font-size:clamp(36px,6.3vw,108px);line-height:1.08;font-weight:800}
+.s1 h1{max-width:min(1100px,76vw)}.s1 h1 em{font-style:normal;background:var(--tang);color:var(--ink);padding:0 .12em;border-radius:.18em;display:inline-block;transform:rotate(-2deg)}
+.s1 h1 .pk{background:var(--pink);color:var(--ink);padding:0 .12em;border-radius:.18em;display:inline-block;transform:rotate(1.5deg)}
+.s1 p.sub{font-size:clamp(22px,2.3vw,36px);line-height:1.2;max-width:900px;margin-top:28px;font-weight:500}
+.s1 .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;background:var(--tang);color:var(--ink);font-weight:700;padding:20px 30px;border-radius:99px;text-decoration:none;font-size:1.1rem;transition:.3s;border:2px solid var(--ink)}
+.btn:hover{transform:translateY(-5px) rotate(-1.5deg);box-shadow:0 10px 0 var(--ink)}
+.btn.w{background:#fff}
+.float{position:absolute;border-radius:22px;overflow:hidden;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);width:clamp(130px,16vw,260px);aspect-ratio:4/3;transition:.4s}
+.float img{width:100%;height:100%;object-fit:cover;object-position:top}
+.f1{right:3vw;top:12vh;transform:rotate(6deg)}.f2{right:14vw;bottom:9vh;transform:rotate(-5deg)}
+.float:hover{transform:rotate(0) scale(1.1);z-index:5}
+/* bento */
+.s2{background:var(--cream)}
+h2{font-size:clamp(36px,6.2vw,104px);line-height:.98;font-weight:800;max-width:1200px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.bx{border:3px solid var(--ink);border-radius:var(--r);padding:clamp(22px,2.4vw,38px);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:.35s;position:relative;overflow:hidden}
+.bx:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 14px 0 var(--ink)}
+.bx .big{font-size:clamp(60px,8.4vw,140px);line-height:.85;font-weight:900}
+.bx h3{font-size:clamp(26px,2.6vw,42px);line-height:1;font-weight:700;letter-spacing:-.03em;margin-bottom:10px}
+.bx p{font-size:clamp(18px,1.4vw,23px);line-height:1.3}
+.bx .ico{font-size:clamp(40px,4vw,64px);line-height:1}
+.b1{grid-column:span 3;background:var(--mint)}.b2{grid-column:span 3;background:var(--pink)}.b3{grid-column:span 2;background:var(--tang)}.b4{grid-column:span 2;background:#fff}.b5{grid-column:span 2;background:var(--cobalt);color:#fff}
+.bx.flip{perspective:900px;cursor:pointer}
+.hint{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.alt{position:absolute;inset:0;background:var(--ink);color:#fff;padding:clamp(22px,2.4vw,38px);display:flex;flex-direction:column;justify-content:center;transform:translateY(101%);transition:.45s cubic-bezier(.2,.8,.2,1);font-size:clamp(18px,1.4vw,23px)}
+.bx:hover .alt,.bx.open .alt{transform:none}
+.alt b{color:var(--tang)}
+/* work */
+.s3{background:var(--mint)}
+.proj{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;margin-top:64px}
+.proj:nth-child(even){grid-template-columns:1fr 1.2fr}.proj:nth-child(even) .fr{order:2}
+.fr{border:3px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transition:.4s}
+.fr:hover{transform:translate(-4px,-4px);box-shadow:16px 16px 0 var(--ink)}
+.fr .bar{display:flex;gap:7px;padding:10px 14px;border-bottom:3px solid var(--ink);background:var(--cream)}
+.fr .bar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.fr .vp{aspect-ratio:16/10;overflow:hidden;position:relative}
+.fr .vp img{width:100%;position:absolute;top:0;left:0;transition:transform 4.5s ease-in-out}
+.fr:hover .vp img{transform:translateY(calc(-100% + 100cqw*.625))}
+.fr .vp{container-type:inline-size}
+.pr .n{font-size:clamp(70px,10vw,170px);line-height:.85;font-weight:900}
+.pr .n small{display:block;font-size:.17em;letter-spacing:0;font-weight:700;margin-top:8px}
+.pr h3{font-size:clamp(28px,3vw,48px);line-height:1;font-weight:800;margin:20px 0 10px;letter-spacing:-.03em}
+.pr p{font-size:clamp(19px,1.5vw,25px);line-height:1.3}
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tg span{border:2px solid var(--ink);padding:3px 12px;border-radius:99px;font-weight:700;font-size:.85rem;background:#fff}
+.chipbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:70px}
+.chipbar span{background:#fff;border:2px solid var(--ink);padding:10px 18px;border-radius:99px;font-weight:700;transition:.25s}
+.chipbar span:hover{background:var(--ink);color:#fff;transform:rotate(-3deg) scale(1.08)}
+/* method */
+.s4{background:var(--tang)}
+.mt{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
+.m{background:var(--cream);border:3px solid var(--ink);border-radius:var(--r);padding:clamp(24px,3vw,46px);display:grid;grid-template-columns:auto 1fr;gap:24px;transition:.35s}
+.m:hover{transform:translateY(-8px);box-shadow:0 12px 0 var(--ink);background:#fff}
+.m .n{font-size:clamp(60px,7vw,110px);font-weight:900;line-height:.8}
+.m h3{font-size:clamp(26px,2.6vw,42px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.m p{font-size:clamp(18px,1.45vw,24px);line-height:1.3}
+/* proof */
+.s5{background:var(--ink);color:#fff}
+.pf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.pf div{border:3px solid #fff;border-radius:var(--r);padding:30px;transition:.3s}
+.pf div:hover{background:var(--pink);color:var(--ink);transform:rotate(-1.5deg)}
+.pf b{font-size:clamp(60px,9vw,150px);line-height:.85;font-weight:900;display:block}
+.pf span{font-size:clamp(17px,1.3vw,22px);display:block;margin-top:10px}
+.xp{margin-top:50px;display:grid;gap:12px}
+.xp div{display:grid;grid-template-columns:200px 1fr;gap:20px;border-bottom:2px solid #ffffff44;padding:16px 0;font-size:clamp(18px,1.4vw,24px)}
+.xp b{color:var(--tang)}
+/* contact */
+.s6{background:var(--pink);min-height:90svh;display:grid;align-items:center}
+.s6 h2{font-size:clamp(50px,10vw,170px)}
+.s6 .mail{display:inline-block;margin-top:30px;background:var(--ink);color:#fff;padding:20px 34px;border-radius:99px;font-size:clamp(22px,3.2vw,50px);font-weight:700;text-decoration:none;transition:.3s;word-break:break-all}
+.s6 .mail:hover{background:var(--cobalt);transform:scale(1.04) rotate(-1deg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:900px}
+.two div{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:24px}
+.two h4{text-transform:uppercase;font-size:.8rem;letter-spacing:.12em;margin-bottom:8px}
+footer{background:var(--ink);color:#fff;padding:22px clamp(20px,4vw,56px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.b1,.b2{grid-column:span 2}.b3,.b4,.b5{grid-column:span 2}.proj,.proj:nth-child(even){grid-template-columns:1fr}.proj:nth-child(even) .fr{order:0}.mt{grid-template-columns:1fr}.pf{grid-template-columns:1fr}.xp div{grid-template-columns:1fr}.two{grid-template-columns:1fr}.float{display:none}.dots{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo u">M. HAMZA</span><a class="hire" href="#contact">Hire me ↗</a></div>
+<nav class="dots" id="dots"><a href="#hero" data-l="Intro"></a><a href="#build" data-l="What I build"></a><a href="#work" data-l="Work"></a><a href="#how" data-l="Method"></a><a href="#proof" data-l="Proof"></a><a href="#contact" data-l="Contact"></a></nav>
+
+<section class="sec s1" id="hero">
+ <div class="wrap">
+  <h1 class="u rv in">I build <em>3D websites</em>, <span class="pk">Shopify checkouts</span> and apps that <u>work offline.</u></h1>
+  <p class="sub rv in" style="transition-delay:.15s">Mohammad Hamza. Senior frontend engineer, six years in. <b class="k">One developer from brief to production.</b></p>
+  <div class="row rv in" style="transition-delay:.3s"><a class="btn" href="#contact">Start a project →</a><a class="btn w" href="#work">See the work</a></div>
+ </div>
+ <div class="float f1"><img src="../public/projects/navig/hero-1280.webp" alt="NAVIG"></div>
+ <div class="float f2"><img src="../public/projects/codeslytic-budget/hero-1280.webp" alt="CodesLytic Budget"></div>
+</section>
+
+<section class="sec s2" id="build"><div class="wrap">
+ <h2 class="u rv">What I build, <br>in <b class="k">four</b> flavours</h2>
+ <div class="bento">
+  <div class="bx b1 flip rv"><div><span class="hint">hover or tap</span><div class="big u">25K+</div></div><div><h3>3D and WebGL sites</h3><p>Particles that reshape on scroll, at 144 FPS.</p></div><div class="alt"><p><b>NAVIG</b>: a crypto and AI product site. 25,000+ GPU particles turn into ocean waves, waterfalls and data streams. Three.js, GLSL, GSAP.</p></div></div>
+  <div class="bx b2 flip rv" style="transition-delay:.08s"><div><span class="hint">hover or tap</span><div class="big u">11</div></div><div><h3>Shopify, end to end</h3><p>Themes, Functions, checkout extensions.</p></div><div class="alt"><p><b>Berbanto</b> got 11 new store features, all editable in the theme editor. <b>Lammle's</b> checkout validates customers before payment.</p></div></div>
+  <div class="bx b3 flip rv"><div><span class="hint">hover or tap</span><div class="big u">1.5K</div></div><div><h3>Offline-first apps</h3><p>Works with no signal. Syncs later.</p></div><div class="alt"><p><b>CodesLytic Budget</b>: many currencies, shared expenses, UPI settle-up. 1,500+ tests and 160+ E2E cases.</p></div></div>
+  <div class="bx b4 flip rv" style="transition-delay:.08s"><div><span class="hint">hover or tap</span><div class="big u">190+</div></div><div><h3>Web3 interfaces</h3><p>Wallets, trading, eSIM data.</p></div><div class="alt"><p><b>GeSIM</b> eSIM data across 190+ countries. Plus trading dashboards and a Safe-style multi-sig wallet.</p></div></div>
+  <div class="bx b5 flip rv" style="transition-delay:.16s"><div><span class="hint">hover or tap</span><div class="big u">Daily</div></div><div><h3>ERP for factories</h3><p>A custom ERPNext app in use every day.</p></div><div class="alt"><p>Replaced manual production tracking and creates weekly <b>labour vouchers</b> on its own.</p></div></div>
+ </div>
+</div></section>
+
+<section class="sec s3" id="work"><div class="wrap">
+ <h2 class="u rv">Work you can <b class="k">open</b> right now</h2>
+ <div class="proj rv"><div class="fr"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="../public/projects/navig/full-desktop.webp" alt="NAVIG full page"></div></div><div class="pr"><div class="n u">144<small>FRAMES PER SECOND</small></div><h3>NAVIG</h3><p>A crypto and AI product site where 25,000+ glowing particles reshape as you scroll. Sole frontend developer.</p><div class="tg"><span>Three.js</span><span>GLSL</span><span>GSAP</span></div></div></div>
+ <div class="proj rv"><div class="fr"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="../public/projects/codeslytic-budget/full-desktop.webp" alt="CodesLytic full page"></div></div><div class="pr"><div class="n u">1,500+<small>AUTOMATED TESTS</small></div><h3>CodesLytic Budget</h3><p>Budgeting that works offline, tracks many currencies and splits shared expenses. Built end to end.</p><div class="tg"><span>Next.js</span><span>PostgreSQL</span><span>IndexedDB</span></div></div></div>
+ <div class="proj rv"><div class="fr"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="../public/projects/lammles/full-desktop.webp" alt="Lammle's full page"></div></div><div class="pr"><div class="n u">Live<small>IN PRODUCTION</small></div><h3>Lammle's checkout</h3><p>Checkout changes that validate details and adjust delivery and payment options before the customer pays.</p><div class="tg"><span>Shopify Functions</span><span>Checkout UI</span></div></div></div>
+ <div class="chipbar rv"><span>GeSIM</span><span>Studio Solyn</span><span>Berbanto</span><span>HE Fashion</span><span>Downtowns Fashion</span><span>Unified Trading CRM (35% faster)</span><span>ERPNext</span><span>MotionGrid</span><span>BookEase</span><span>Promenade Medulin</span></div>
+</div></section>
+
+<section class="sec s4" id="how"><div class="wrap">
+ <h2 class="u rv">How I work: <b class="k">four</b> rules</h2>
+ <div class="mt">
+  <div class="m rv"><div class="n u">1</div><div><h3>Measure first</h3><p>Set the number, then prove it. SSR, SSG and code splitting gave <b>30 to 50%</b> faster projects.</p></div></div>
+  <div class="m rv" style="transition-delay:.08s"><div class="n u">2</div><div><h3>One owner</h3><p>Brief to launch with <b>one developer</b>. No hand-offs, no lost context.</p></div></div>
+  <div class="m rv"><div class="n u">3</div><div><h3>Test the risky parts</h3><p>Money, checkout and sync get <b>real test suites</b>, not hope.</p></div></div>
+  <div class="m rv" style="transition-delay:.08s"><div class="n u">4</div><div><h3>Hand over editable</h3><p>Your team changes it in the <b>theme editor</b> without calling me.</p></div></div>
+ </div>
+</div></section>
+
+<section class="sec s5" id="proof"><div class="wrap">
+ <h2 class="u rv">Proof, <b class="k" style="background:var(--tang);color:var(--ink)">not adjectives</b></h2>
+ <div class="pf">
+  <div class="rv"><b class="u" data-count="6" data-suffix="+">6+</b><span>years building e-commerce, Web3 and interactive web</span></div>
+  <div class="rv"><b class="u" data-count="35" data-suffix="%">35%</b><span>shorter load times after merging trading tools into one Next.js CRM</span></div>
+  <div class="rv"><b class="u" data-count="30" data-suffix="%">30%</b><span>more organic traffic from technical SEO at House of THL</span></div>
+ </div>
+ <div class="xp">
+  <div class="rv"><b>2026 to now</b><span>Frontend and ERP developer, freelance</span></div>
+  <div class="rv"><b>2023 to 2025</b><span>Frontend and Web3 engineer, ITH Technologies. Awarded "Promising Newcomer".</span></div>
+  <div class="rv"><b>2022 to 2023</b><span>Shopify and frontend developer, House of THL</span></div>
+  <div class="rv"><b>2020 to 2022</b><span>Founder of a Shopify and WooCommerce D2C business</span></div>
+ </div>
+</div></section>
+
+<section class="sec s6" id="contact"><div class="wrap">
+ <h2 class="u rv">Got a build? <br>Say <b class="k">hello.</b></h2>
+ <a class="mail rv" href="mailto:erhamza.dev@gmail.com">erhamza.dev@gmail.com</a>
+ <div class="two rv"><div><h4>For a project</h4><p>Send the goal, the deadline and a link. I reply with a plan.</p></div><div><h4>For a team</h4><p><a href="https://www.linkedin.com/in/er-mohammad-hamza/">LinkedIn</a> and <a href="https://github.com/hamzam999">GitHub</a> have the full history.</p></div></div>
+</div></section>
+<footer><span>© Mohammad Hamza</span><span>Design sample C: colour blocks and bento</span></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.count,s=el.dataset.suffix||'';let st=null;const f=ts=>{st??=ts;const p=Math.min((ts-st)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);co.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+document.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('open')));
+const dl=[...document.querySelectorAll('#dots a')],ds=dl.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let c=0;ds.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)c=i});dl.forEach((a,i)=>a.classList.toggle('on',i===c))},{passive:true});
+</script>
+</body>
+</html>
