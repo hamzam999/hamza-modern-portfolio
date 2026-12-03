@@ -1,14 +1,14 @@
 # Nighat Ahmad Official
 
-- Category: E-commerce and Shopify
+- Kategorie: E-Commerce und Shopify
 - Status: live
-- Year: 2026
-- Engagement: Client: an external fashion brand
-- Role: Customised the Shopify theme and added features
+- Jahr: 2026
+- Auftragsart: Kunde: eine externe Modemarke
+- Rolle: Shopify-Theme angepasst und Funktionen ergänzt
 - Stack: Shopify Online Store 2.0, Dawn, Liquid, Meta Pixel
 - Link: https://nighatahmadofficial.com
-- Page: https://erhamza.tech/de/projects/nighat-ahmad-official
+- Seite: https://erhamza.tech/de/projects/nighat-ahmad-official
 
-An online store for an external fashion brand that sells to customers in India and abroad. I customised the Shopify theme and added features, keeping it fast and right on a phone.
+Ein Online-Shop für eine externe Modemarke, die Kundschaft in Indien und im Ausland beliefert. Ich habe das Shopify-Theme angepasst und Funktionen ergänzt, sodass der Shop schnell bleibt und am Smartphone gut funktioniert.
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

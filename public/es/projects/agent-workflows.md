@@ -1,15 +1,15 @@
 # Agent Workflows
 
-- Category: AI and Automation
-- Status: private (not linked)
-- Year: 2026
-- Engagement: Own work
-- Role: Owner: designed, built and operate it
+- Categoría: IA y automatización
+- Estado: privado (sin enlace)
+- Año: 2026
+- Tipo de encargo: Trabajo propio
+- Rol: Propietario: lo diseñé, lo construí y lo opero
 - Stack: Paperclip, Hermes, n8n, Postiz, ERPNext CRM, Cloudflare Tunnel and Access, NVIDIA NIM, Ubuntu 24.04
-- Tools used: Claude Code
-- Link: none
-- Page: https://erhamza.tech/es/projects/agent-workflows
+- Herramientas usadas: Claude Code
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/agent-workflows
 
-A team of AI assistants for marketing chores: finding leads, drafting social posts and scouting jobs. A control panel runs them, customer details live in a self-hosted ERPNext CRM, and every output is approved by a person before it goes out. Still in testing, for internal use.
+Un equipo de asistentes de IA para tareas de marketing: encontrar clientes potenciales, redactar publicaciones para redes sociales y buscar empleos. Un panel de control los gestiona, los datos de los clientes viven en un CRM de ERPNext autoalojado, y una persona aprueba cada resultado antes de que salga. Todavía en pruebas, para uso interno.
 
-By Mohammad Hamza: https://erhamza.tech/es
+Por Mohammad Hamza: https://erhamza.tech/es

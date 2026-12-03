@@ -1,23 +1,23 @@
 # NAVIG
 
-- Category: Interactive web
+- Kategorie: Interaktives Web
 - Status: live
-- Year: 2026
-- Engagement: Freelance client project
-- Role: Sole frontend developer. Owned the frontend architecture and design direction from an abstract product brief.
+- Jahr: 2026
+- Auftragsart: Freiberufliches Kundenprojekt
+- Rolle: Alleiniger Frontend-Entwickler. Ich verantwortete die Frontend-Architektur und die Designrichtung, ausgehend von einem abstrakten Produktbriefing.
 - Stack: React, Three.js, GLSL, GSAP
 - Link: https://navig-app.vercel.app/
-- Page: https://erhamza.tech/de/projects/navig
+- Seite: https://erhamza.tech/de/projects/navig
 
-A visually rich website for a crypto and AI intelligence product. As you scroll, a 3D scene of 25,000+ glowing particles reshapes itself into ocean waves, waterfalls and data streams, and it runs at 144 frames per second.
+Eine visuell eindrucksvolle Website für ein Krypto- und KI-Intelligence-Produkt. Beim Scrollen formt sich eine 3D-Szene aus über 25.000 leuchtenden Partikeln zu Meereswellen, Wasserfällen und Datenströmen um, und das mit 144 Bildern pro Sekunde.
 
 ## Highlights
 
-- Cinematic 3D scroll-driven web experience, built around a GPU-driven particle scene
-- Procedural shader-based visual states and WebGL blending work
+- Filmisches, scrollgesteuertes 3D-Web-Erlebnis rund um eine GPU-gesteuerte Partikelszene
+- Prozedurale, Shader-basierte visuelle Zustände und WebGL-Blending
 
-## Results
+## Ergebnisse
 
-- 25,000+ GPU-driven particles at 144 FPS (owner-reported)
+- Über 25.000 GPU-gesteuerte Partikel bei 144 FPS (vom Inhaber angegeben)
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

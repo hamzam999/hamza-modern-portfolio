@@ -1,18 +1,18 @@
 # Berbanto Atelier
 
-- Category: E-commerce and Shopify
+- Kategorie: E-Commerce und Shopify
 - Status: live
-- Year: 2026
-- Engagement: Client
-- Role: Built eleven features for the store, all editable in Shopify’s theme editor
+- Jahr: 2026
+- Auftragsart: Kunde
+- Rolle: Elf Funktionen für den Shop gebaut, alle im Theme-Editor von Shopify bearbeitbar
 - Stack: Shopify Atelier theme, Liquid
 - Link: https://berbanto.com
-- Page: https://erhamza.tech/de/projects/berbanto-atelier
+- Seite: https://erhamza.tech/de/projects/berbanto-atelier
 
-Eleven new features for a client’s online store, such as category carousels, popups and a tilted scrolling banner. The store owner can edit all of them from Shopify’s visual editor.
+Elf neue Funktionen für den Online-Shop eines Kunden, etwa Kategorie-Karussells, Popups und ein schräg laufendes Banner. Der Shop-Inhaber kann alle im visuellen Editor von Shopify bearbeiten.
 
-## Results
+## Ergebnisse
 
-- Eleven new features (owner-reported)
+- Elf neue Funktionen (vom Inhaber angegeben)
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

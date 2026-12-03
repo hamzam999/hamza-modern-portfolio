@@ -57,9 +57,28 @@ check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0
   const arcadeFiles = new Set([...arcadeSet].map((k) => manifest[k].file));
   if (project) check('Project route chunk', gz(project.file), 25 * KB);
   else rows.push('warn Project route chunk not split: the case page is bundled into the initial JS');
-  for (const c of chunks.filter((x) => !isProject(x) && !arcadeFiles.has(x.file))) check(`lazy chunk ${path.basename(c.file)}`, gz(c.file), 15 * KB);
+  // Language packs (src/content/i18n/pack.<lang>.ts): a page loads only its own language's pack, so each pack has its own cap
+  // and the initial JS of every non-English page (entry closure plus its pack closure) stays under 195 KB.
+  const packKeys = Object.keys(manifest).filter((k) => /(^|\/)src\/content\/i18n\/pack\.(ar|de|es|fr)\.ts$/.test(manifest[k].src ?? ''));
+  const packFiles = new Set();
+  for (const k of packKeys) {
+    const lang = /pack\.(\w+)\.ts$/.exec(manifest[k].src)[1];
+    const closure = new Set();
+    const walkPack = (key) => { if (closure.has(key) || !manifest[key]) return; closure.add(key); (manifest[key].imports ?? []).forEach(walkPack); };
+    walkPack(k);
+    for (const key of closure) packFiles.add(manifest[key].file);
+    const own = [...closure].filter((key) => !seen.has(key));
+    check(`language pack ${lang} (own chunks)`, own.reduce((n, key) => n + gz(manifest[key].file), 0), 25 * KB);
+    const initial = new Set([...seen, ...closure]);
+    check(`initial JS for /${lang}`, [...initial].reduce((n, key) => n + gz(manifest[key].file), 0), 195 * KB);
+  }
+  if (packKeys.length !== 4) fail.push(`expected 4 language packs, found ${packKeys.length}`);
+  for (const c of chunks.filter((x) => !isProject(x) && !arcadeFiles.has(x.file) && !packFiles.has(x.file))) check(`lazy chunk ${path.basename(c.file)}`, gz(c.file), 15 * KB);
+  // A page can load every lazy chunk but only one language pack: count the largest pack once.
   const allJs = readdirSync(path.join(DIST, 'assets')).filter((f) => f.endsWith('.js'));
-  check('total JS per page (upper bound)', allJs.reduce((n, f) => n + gz(`assets/${f}`), 0), 300 * KB);
+  const nonPack = allJs.filter((f) => !packFiles.has(`assets/${f}`));
+  const biggestPack = Math.max(0, ...packKeys.map((k) => gz(manifest[k].file)));
+  check('total JS per page (upper bound)', nonPack.reduce((n, f) => n + gz(`assets/${f}`), 0) + biggestPack, 300 * KB);
 }
 
 // CSS total.

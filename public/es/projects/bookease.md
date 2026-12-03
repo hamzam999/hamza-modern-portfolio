@@ -1,14 +1,14 @@
 # BookEase
 
-- Category: WordPress and Client
-- Status: public repository
-- Year: 2026
-- Engagement: Client
-- Role: Built for a client
+- Categoría: WordPress y clientes
+- Estado: repositorio público
+- Año: 2026
+- Tipo de encargo: Cliente
+- Rol: Construido para un cliente
 - Stack: PHP 8, WordPress, object-oriented PHP, WordPress REST API
-- Link: https://github.com/hamzam999/bookEase
-- Page: https://erhamza.tech/es/projects/bookease
+- Enlace: https://github.com/hamzam999/bookEase
+- Página: https://erhamza.tech/es/projects/bookease
 
-A booking plugin for WordPress sites. Hotels, restaurants and clinics let customers pick a free time slot, get confirmation emails, and cancel or reschedule from a link. Staff can export bookings to CSV. It is installable from GitHub: download it and install it.
+Un plugin de reservas para sitios WordPress. Hoteles, restaurantes y clínicas permiten a sus clientes elegir un hueco libre, recibir correos de confirmación y cancelar o reprogramar desde un enlace. El personal puede exportar las reservas a CSV. Se instala desde GitHub: descárgalo e instálalo.
 
-By Mohammad Hamza: https://erhamza.tech/es
+Por Mohammad Hamza: https://erhamza.tech/es

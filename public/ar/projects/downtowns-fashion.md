@@ -1,14 +1,14 @@
 # Downtowns Fashion
 
-- Category: E-commerce and Shopify
-- Status: live
-- Year: 2026
-- Engagement: Client
-- Role: Full store build on Shopify
-- Stack: Shopify
-- Link: https://downtownsfashion.com
-- Page: https://erhamza.tech/ar/projects/downtowns-fashion
+- الفئة: التجارة الإلكترونية وShopify
+- الحالة: مباشر
+- السنة: 2026
+- نوع التعاقد: عميل
+- الدور: بناء المتجر كاملًا على Shopify
+- التقنيات: Shopify
+- الرابط: https://downtownsfashion.com
+- الصفحة: https://erhamza.tech/ar/projects/downtowns-fashion
 
-A full Shopify store build for Downtowns Fashion, a multi-brand fashion store.
+بناء كامل لمتجر Shopify لـ Downtowns Fashion، متجر أزياء متعدد العلامات.
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

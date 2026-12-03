@@ -1,414 +1,414 @@
 # Mohammad Hamza
 
-> Mohammad Hamza is a Senior Frontend Engineer based in India, with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. He works with React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, custom apps), ERPNext/Frappe, Solana and EVM wallets, and Three.js with GLSL. He works remotely as a freelance Frontend & ERP Developer.
+> Mohammad Hamza es Ingeniero frontend sénior y vive en India; tiene más de 6 años de experiencia construyendo plataformas de e-commerce, aplicaciones Web3, interfaces ERP y experiencias web interactivas. Trabaja con React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, apps a medida), ERPNext/Frappe, wallets de Solana y EVM, y Three.js con GLSL. Trabaja en remoto como Desarrollador frontend y ERP freelance.
 
-## Quick facts
+## Datos rápidos
 
-- Role: Senior Frontend Engineer; currently Frontend & ERP Developer (Freelance)
-- Location: India
-- Experience: 6+ years (since 2020)
-- Education: Bachelor of Computer Science, CSJM University, Kanpur, 2020
-- Recognition: Awarded “Promising Newcomer” at ITH Technologies for quickly ramping up on complex Web3 systems and delivering high-impact frontend solutions.
-- Focus: React, Next.js, Three.js / WebGL, Shopify, Web3
-- Website: https://erhamza.tech/es
+- Rol: Ingeniero frontend sénior; actualmente Desarrollador frontend y ERP (freelance)
+- Ubicación: India
+- Experiencia: Más de 6 años (desde 2020)
+- Formación: Grado en Ciencias de la Computación (Bachelor of Computer Science), CSJM University, Kanpur, 2020
+- Reconocimiento: Premiado como «Promising Newcomer» en ITH Technologies por ponerme al día con rapidez en sistemas Web3 complejos y entregar soluciones frontend de alto impacto.
+- Especialidad: React, Next.js, Three.js / WebGL, Shopify, Web3
+- Sitio web: https://erhamza.tech/es
 
-## Profile
+## Perfil
 
-Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. Proficient in React, Next.js, TypeScript and Shopify, with deep expertise in Shopify Store 2.0, Shopify Functions, Shopify Extensions and custom app development.
+Ingeniero frontend con más de 6 años de experiencia construyendo plataformas de e-commerce, aplicaciones Web3, interfaces ERP y experiencias web interactivas. Dominio de React, Next.js, TypeScript y Shopify, con experiencia profunda en Shopify Store 2.0, Shopify Functions, Shopify Extensions y desarrollo de apps a medida.
 
-Strong focus on performance optimization (SSR/SSG and code splitting, 30 to 50% gains), scalable architectures, reusable components, REST/GraphQL API integration, offline-first apps and conversion-driven UI/UX.
+Fuerte enfoque en la optimización del rendimiento (SSR/SSG y code splitting, mejoras del 30 al 50 %), arquitecturas escalables, componentes reutilizables, integración de APIs REST/GraphQL, apps offline first y una UI/UX orientada a la conversión.
 
-Adapts quickly to new domains (Web3, Shopify, 3D web), with strong problem-solving and self-learning capabilities. Currently learning backend development (Node.js, Express, PostgreSQL).
+Me adapto con rapidez a nuevos ámbitos (Web3, Shopify, web 3D), con gran capacidad para resolver problemas y aprender por mi cuenta. Actualmente estoy aprendiendo desarrollo backend (Node.js, Express, PostgreSQL).
 
-## Career
+## Trayectoria
 
-### Frontend & ERP Developer (Freelance), Product & E-commerce Solutions (Jan 2026–present)
+### Desarrollador frontend y ERP (freelance), Soluciones de producto y e-commerce (ene 2026–actualidad)
 
-Location: Remote
+Ubicación: Remoto
 
-- Built the CodesLytic Budget full-stack app (Next.js, Node.js, PostgreSQL) end to end as a solo developer.
-- Customised ERPNext/Frappe for a manufacturing client’s workflow, replacing manual processes.
-- Built custom Shopify apps (Remix, Polaris, Shopify CLI) integrating Admin/Storefront APIs and webhooks, plus Shopify Checkout Extensions and Shopify Functions.
-- Delivered Shopify OS 2.0 storefronts and modern React/Next.js applications, including 3D animated websites with Three.js and GSAP.
-- Testing Claude skills and AI agents to raise productivity and expand into new domains: built n8n automations for lead generation and social content.
-- Led projects with no predefined design direction, independently defining UI/UX, animation systems and frontend architecture, and delivered production-ready solutions for undefined problems under evolving requirements.
+- Construí de principio a fin la app full-stack CodesLytic Budget (Next.js, Node.js, PostgreSQL) como único desarrollador.
+- Personalicé ERPNext/Frappe para el flujo de trabajo de un cliente de fabricación, sustituyendo procesos manuales.
+- Construí apps de Shopify a medida (Remix, Polaris, Shopify CLI) que integran las APIs Admin/Storefront y webhooks, además de Shopify Checkout Extensions y Shopify Functions.
+- Entregué tiendas Shopify OS 2.0 y aplicaciones modernas en React/Next.js, incluidos sitios web animados en 3D con Three.js y GSAP.
+- Pruebo skills de Claude y agentes de IA para aumentar la productividad y ampliar mi alcance a nuevos ámbitos: construí automatizaciones con n8n para captación de clientes potenciales y contenido social.
+- Lideré proyectos sin una dirección de diseño predefinida, definiendo por mi cuenta la UI/UX, los sistemas de animación y la arquitectura frontend, y entregué soluciones listas para producción a problemas sin definir con requisitos cambiantes.
 
-### Frontend & Web3 Engineer, ITH Technologies (Feb 2023–Dec 2025)
+### Ingeniero frontend y Web3, ITH Technologies (feb 2023–dic 2025)
 
-Location: U.P
+Ubicación: U.P
 
-- Merged multiple trading platforms into one Next.js CRM with multi-tenant access control, reducing load times by 35%.
-- Improved performance by 30 to 50% using SSR/SSG and code splitting.
-- Built DEX & CEX trading dashboards with real-time data and wallet integrations; integrated Solana exchanges (Raydium SDK, SPL tokens, RPCs).
-- Developed a multi-signature wallet with secure transaction workflows; worked with Node.js backend services and APIs alongside the frontend.
+- Uní varias plataformas de trading en un solo CRM con Next.js con control de acceso multiinquilino, reduciendo los tiempos de carga un 35 %.
+- Mejoré el rendimiento del 30 al 50 % con SSR/SSG y code splitting.
+- Construí paneles de trading DEX y CEX con datos en tiempo real e integraciones de wallets; integré exchanges de Solana (Raydium SDK, tokens SPL, RPC).
+- Desarrollé una wallet multifirma con flujos de transacción seguros; trabajé con servicios backend en Node.js y APIs junto con el frontend.
 
-### Shopify Developer / Frontend Developer, House of THL (Mar 2022–Jan 2023)
+### Desarrollador de Shopify / desarrollador frontend, House of THL (mar 2022–ene 2023)
 
-Location: U.P
+Ubicación: U.P
 
-- Built responsive Shopify themes (Liquid, HTML5, CSS3/SCSS, JavaScript ES6+) from Figma/XD designs.
-- Improved organic traffic by 30% through technical SEO, structured data and performance work.
-- Integrated Shopify APIs, third-party apps and payment systems; built cart features that lifted AOV.
+- Construí temas de Shopify responsive (Liquid, HTML5, CSS3/SCSS, JavaScript ES6+) a partir de diseños de Figma/XD.
+- Aumenté el tráfico orgánico un 30 % con SEO técnico, datos estructurados y trabajo de rendimiento.
+- Integré APIs de Shopify, apps de terceros y sistemas de pago; construí funciones de carrito que elevaron el valor medio del pedido.
 
-### Shopify & WordPress Developer (Founder), Self-Employed (Jan 2020–Jan 2022)
+### Desarrollador de Shopify y WordPress (fundador), Autónomo (ene 2020–ene 2022)
 
-- Built and scaled a D2C e-commerce business on Shopify/WooCommerce with custom Shopify themes, custom checkout logic and SEO.
+- Construí y escalé un negocio de e-commerce D2C en Shopify/WooCommerce con temas de Shopify a medida, lógica de checkout personalizada y SEO.
 
-## Skills
+## Habilidades
 
-- Frontend: JavaScript (ES6+), TypeScript, React, Next.js (App Router, SSR, SSG), React Router, Redux, Context API, HTML5, CSS3/SCSS, Tailwind CSS, Bootstrap, shadcn/ui, TanStack Query, Vite, Responsive Design, Accessibility (WCAG 2.2), Angular, React Native. Seen in: CodesLytic Budget, Unified Trading CRM, Muftimaaz.com, GeSIM, MotionGrid.
-- Architecture: Reusable components, REST/GraphQL API integration, Offline-first sync (IndexedDB, PWA), Multi-tenant access control, Performance optimization. Seen in: CodesLytic Budget, Unified Trading CRM.
-- 3D & Animation: Three.js, GSAP, WebGL, GLSL. Seen in: NAVIG, MotionGrid, Studio Solyn.
-- Shopify: Online Store 2.0, Dawn Theme Customization, Liquid, Shopify Functions, Checkout Extensions, Shopify Apps, Shopify CLI, Polaris, Remix, Webhooks, Storefront API, Admin API. Seen in: Lammle’s Checkout, Nighat Ahmad Official, HE Fashion, Berbanto Atelier, Product & E-commerce Solutions.
-- Web3 & Blockchain: Solana Web3.js, SPL Tokens, Ethers.js, Wagmi, Wallet Integrations, DEX & CEX APIs, NFTs. Seen in: Trading Desk and Multi-sig, GeSIM, NFT Marketplace, ITH Technologies.
-- E-commerce & SaaS: Shopify, WordPress, Headless Commerce, CRM, ATS, Job Boards. Seen in: Nighat Ahmad Official, Promenade Medulin, BookEase, Unified Trading CRM.
-- ERP: ERPNext/Frappe (custom apps, doctypes, workflows), Python. Seen in: ERPNext for Manufacturing, Agent Workflows.
-- DevOps & Tools: Git/GitHub, Bitbucket, Jira, Agile/Scrum, GitHub Actions CI/CD, Docker, AWS EC2, Claude Code, Cursor, Antigravity, VS Code Extensions. Seen in: CodesLytic Budget, ERPNext for Manufacturing.
-- AI & Automation: Claude Code (skills, subagents, MCP), n8n automations, multi-agent workflows (Paperclip, Hermes), Postiz, lead generation, content automation (reels, LinkedIn). Seen in: Agent Workflows.
-- Currently learning (backend): Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth. Seen in: CodesLytic Budget.
+- Frontend: JavaScript (ES6+), TypeScript, React, Next.js (App Router, SSR, SSG), React Router, Redux, Context API, HTML5, CSS3/SCSS, Tailwind CSS, Bootstrap, shadcn/ui, TanStack Query, Vite, Diseño responsive, Accesibilidad (WCAG 2.2), Angular, React Native. Presente en: CodesLytic Budget, Unified Trading CRM, Muftimaaz.com, GeSIM, MotionGrid.
+- Arquitectura: Componentes reutilizables, Integración de APIs REST/GraphQL, Sincronización offline first (IndexedDB, PWA), Control de acceso multiinquilino, Optimización del rendimiento. Presente en: CodesLytic Budget, Unified Trading CRM.
+- 3D y animación: Three.js, GSAP, WebGL, GLSL. Presente en: NAVIG, MotionGrid, Studio Solyn.
+- Shopify: Online Store 2.0, Personalización del tema Dawn, Liquid, Shopify Functions, Checkout Extensions, Shopify Apps, Shopify CLI, Polaris, Remix, Webhooks, Storefront API, Admin API. Presente en: Lammle’s Checkout, Nighat Ahmad Official, HE Fashion, Berbanto Atelier, Soluciones de producto y e-commerce.
+- Web3 y blockchain: Solana Web3.js, SPL Tokens, Ethers.js, Wagmi, Integraciones de wallets, DEX & CEX APIs, NFTs. Presente en: Trading Desk and Multi-sig, GeSIM, NFT Marketplace, ITH Technologies.
+- E-commerce y SaaS: Shopify, WordPress, Headless Commerce, CRM, ATS, Job Boards. Presente en: Nighat Ahmad Official, Promenade Medulin, BookEase, Unified Trading CRM.
+- ERP: ERPNext/Frappe (custom apps, doctypes, workflows), Python. Presente en: ERPNext for Manufacturing, Agent Workflows.
+- DevOps y herramientas: Git/GitHub, Bitbucket, Jira, Agile/Scrum, GitHub Actions CI/CD, Docker, AWS EC2, Claude Code, Cursor, Antigravity, VS Code Extensions. Presente en: CodesLytic Budget, ERPNext for Manufacturing.
+- IA y automatización: Claude Code (skills, subagents, MCP), n8n automations, Flujos de trabajo multiagente (Paperclip, Hermes), Postiz, Captación de clientes potenciales, Automatización de contenido (reels, LinkedIn). Presente en: Agent Workflows.
+- Aprendiendo ahora (backend): Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth. Presente en: CodesLytic Budget.
 
-# Projects
+# Proyectos
 
-Eighteen projects. Results marked "owner-reported" are as stated by the owner. Private client work is described without naming the client.
+Dieciocho proyectos. Los resultados marcados como «indicado por el propietario» son los que indica el propietario. El trabajo privado para clientes se describe sin nombrar al cliente.
 
 ## NAVIG
 
-- Category: Interactive web
-- Status: live
-- Year: 2026
-- Engagement: Freelance client project
-- Role: Sole frontend developer. Owned the frontend architecture and design direction from an abstract product brief.
+- Categoría: Web interactiva
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Proyecto freelance para un cliente
+- Rol: Único desarrollador frontend. Me encargué de la arquitectura frontend y de la dirección de diseño a partir de un briefing de producto abstracto.
 - Stack: React, Three.js, GLSL, GSAP
-- Link: https://navig-app.vercel.app/
-- Page: https://erhamza.tech/es/projects/navig
+- Enlace: https://navig-app.vercel.app/
+- Página: https://erhamza.tech/es/projects/navig
 
-A visually rich website for a crypto and AI intelligence product. As you scroll, a 3D scene of 25,000+ glowing particles reshapes itself into ocean waves, waterfalls and data streams, and it runs at 144 frames per second.
+Un sitio web visualmente muy rico para un producto de inteligencia sobre cripto e IA. Al hacer scroll, una escena 3D de más de 25.000 partículas brillantes se transforma en olas del mar, cascadas y flujos de datos, y funciona a 144 fotogramas por segundo.
 
-### Highlights
+### Aspectos destacados
 
-- Cinematic 3D scroll-driven web experience, built around a GPU-driven particle scene
-- Procedural shader-based visual states and WebGL blending work
+- Experiencia web 3D cinematográfica guiada por el scroll, construida en torno a una escena de partículas impulsada por la GPU
+- Estados visuales procedurales basados en shaders y trabajo de mezcla en WebGL
 
-### Results
+### Resultados
 
-- 25,000+ GPU-driven particles at 144 FPS (owner-reported)
+- Más de 25.000 partículas impulsadas por la GPU a 144 FPS (indicado por el propietario)
 
 ## CodesLytic Budget
 
-- Category: Full-stack and Product
-- Status: live
-- Year: 2026
-- Engagement: Built for a client
-- Role: Built end to end by me as the sole developer, for a client
+- Categoría: Full-stack y producto
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Construida para un cliente
+- Rol: Construida por mí de principio a fin como único desarrollador, para un cliente
 - Stack: Next.js, Node.js, PostgreSQL, IndexedDB, Playwright, Docker, GitHub Actions, AWS EC2
-- Tools used: Claude Code
-- Link: https://app.codeslytic.com
-- Page: https://erhamza.tech/es/projects/codeslytic-budget
+- Herramientas usadas: Claude Code
+- Enlace: https://app.codeslytic.com
+- Página: https://erhamza.tech/es/projects/codeslytic-budget
 
-A budgeting app that keeps working without internet and syncs when you are back online. It tracks money in many currencies, repeats monthly bills on its own, and splits shared expenses between friends, including paying each other back through UPI.
+Una app de presupuestos que sigue funcionando sin internet y sincroniza al volver a estar en línea. Controla el dinero en muchas monedas, repite por sí sola las facturas mensuales y divide los gastos compartidos entre amigos, incluido devolverse el dinero por UPI.
 
-### Highlights
+### Aspectos destacados
 
-- Accounts, nested categories, multi-currency tracking, monthly budgets with alerts and projections, recurring transactions on a background worker (time zones, DST, month-end safe)
-- Splitwise-style group expenses (equal, exact, percentage, share) with exact-sum rounding, debt simplification, settlements and UPI settle-up
-- Offline-first sync engine (IndexedDB, idempotent outbox, field-level merge, conflict inbox) and an installable PWA with WCAG 2.2 work
-- Money stored as integer minor units with a shared TypeScript domain core; rotating refresh tokens, Argon2, CSRF checks and multi-tenant access control (per-user data isolation)
-- GitHub Actions CI/CD with Docker deploy to AWS EC2 and automatic rollback
+- Cuentas, categorías anidadas, seguimiento multimoneda, presupuestos mensuales con alertas y proyecciones, transacciones recurrentes en un worker en segundo plano (seguras ante zonas horarias, horario de verano y fin de mes)
+- Gastos de grupo al estilo Splitwise (iguales, exactos, por porcentaje, por partes) con redondeo que conserva la suma exacta, simplificación de deudas, liquidaciones y liquidación por UPI
+- Motor de sincronización offline first (IndexedDB, bandeja de salida idempotente, fusión a nivel de campo, bandeja de conflictos) y una PWA instalable con trabajo de WCAG 2.2
+- Dinero almacenado como unidades menores enteras con un núcleo de dominio compartido en TypeScript; tokens de refresco rotativos, Argon2, comprobaciones CSRF y control de acceso multiinquilino (aislamiento de datos por usuario)
+- CI/CD con GitHub Actions y despliegue con Docker en AWS EC2 con reversión automática
 
-### Results
+### Resultados
 
-- 1,500+ unit/integration and 160+ E2E test cases (owner-reported)
+- Más de 1.500 casos de prueba unitarios y de integración y más de 160 E2E (indicado por el propietario)
 
 ## Lammle’s Checkout
 
-- Category: E-commerce and Shopify
-- Status: live
-- Year: 2026
-- Engagement: Client: Lammle’s
-- Role: Sole developer for the checkout work
+- Categoría: E-commerce y Shopify
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Cliente: Lammle’s
+- Rol: Único desarrollador del trabajo de checkout
 - Stack: Shopify Checkout Extensions, Shopify Functions
-- Link: https://www.lammles.com/
-- Page: https://erhamza.tech/es/projects/lammles
+- Enlace: https://www.lammles.com/
+- Página: https://erhamza.tech/es/projects/lammles
 
-Changes to the checkout of Lammle’s Shopify store. It checks the customer’s details before they pay and adjusts which delivery and payment options show up.
+Cambios en el checkout de la tienda Shopify de Lammle’s. Comprueba los datos del cliente antes de que pague y ajusta qué opciones de envío y de pago aparecen.
 
-### Highlights
+### Aspectos destacados
 
-- A Shopify Checkout Extension with checkout form validation
-- Delivery and payment options customised via Shopify Functions
+- Una Shopify Checkout Extension con validación del formulario de checkout
+- Opciones de envío y de pago personalizadas con Shopify Functions
 
 ## GeSIM
 
-- Category: Web3
-- Status: live
-- Year: 2025–2026
-- Engagement: Freelance for the GeSIM team
-- Role: Built the first MVP (the web app) in React, mainly the blockchain integration: transactions, their status, purchases and wallet connection. Also worked on the blockchain integration of the React Native mobile app.
+- Categoría: Web3
+- Estado: en vivo
+- Año: 2025–2026
+- Tipo de encargo: Freelance para el equipo de GeSIM
+- Rol: Construí el primer MVP (la app web) en React, sobre todo la integración con blockchain: transacciones, su estado, compras y conexión de wallet. También trabajé en la integración con blockchain de la app móvil en React Native.
 - Stack: React, React Native
-- Link: https://gesim.xyz
-- Page: https://erhamza.tech/es/projects/gesim
+- Enlace: https://gesim.xyz
+- Página: https://erhamza.tech/es/projects/gesim
 
-The first MVP of GeSIM, a Web3 app for global eSIM mobile data. I built the web app in React, mainly the blockchain integration: wallet connection, purchases, transactions and their status. I also worked on blockchain integration in the React Native mobile app. The web app is live; the mobile app is not published.
+El primer MVP de GeSIM, una app Web3 de datos móviles eSIM globales. Construí la app web en React, sobre todo la integración con blockchain: conexión de wallet, compras, transacciones y su estado. También trabajé en la integración con blockchain de la app móvil en React Native. La app web está en vivo; la app móvil no está publicada.
 
-### Highlights
+### Aspectos destacados
 
-- Web MVP live at gesim.xyz; the React Native mobile app is not published
+- MVP web en vivo en gesim.xyz; la app móvil en React Native no está publicada
 
-### Product scope (facts about the product, not the owner’s work)
+### Alcance del producto (datos sobre el producto, no sobre el trabajo del propietario)
 
-- Global eSIM mobile data across 190+ countries without traditional carrier ID requirements
-- Built-in VPN, virtual numbers, global spending cards, and access to global and tokenized markets
+- Datos móviles eSIM globales en más de 190 países sin los requisitos de identificación de los operadores tradicionales
+- VPN integrada, números virtuales, tarjetas de gasto globales y acceso a mercados globales y tokenizados
 
 ## Studio Solyn
 
-- Category: Interactive web
-- Status: live
-- Year: 2026
-- Engagement: Client
-- Role: Designed and built, in Framer, all the mobile screens of the whole website
+- Categoría: Web interactiva
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Cliente
+- Rol: Diseñé y construí, en Framer, todas las pantallas móviles de todo el sitio web
 - Stack: Framer, React, Pointer Events API
-- Link: https://studiosolyn.com/
-- Page: https://erhamza.tech/es/projects/studio-solyn
+- Enlace: https://studiosolyn.com/
+- Página: https://erhamza.tech/es/projects/studio-solyn
 
-The website of Studio Solyn, a contemporary product design studio for furniture, lighting and functional objects, was first built for desktop only. I designed and built all the mobile screens for the whole website in Framer.
+El sitio web de Studio Solyn, un estudio contemporáneo de diseño de producto de mobiliario, iluminación y objetos funcionales, se construyó al principio solo para escritorio. Diseñé y construí en Framer todas las pantallas móviles de todo el sitio.
 
-### Product scope (facts about the product, not the owner’s work)
+### Alcance del producto (datos sobre el producto, no sobre el trabajo del propietario)
 
-- The studio’s work blends material experimentation, geometric forms and craftsmanship
+- El trabajo del estudio combina experimentación con materiales, formas geométricas y artesanía
 
 ## Trading Desk and Multi-sig
 
-- Category: Web3
-- Status: private (not linked)
-- Year: 2024
-- Engagement: Employer: ITH Technologies
-- Role: Frontend developer in a team. Built DEX & CEX trading dashboards with real-time data and wallet integrations; integrated Solana exchanges (Raydium SDK, SPL tokens, RPCs). Developed a multi-signature wallet with secure transaction workflows; worked with Node.js backend services and APIs alongside the frontend.
+- Categoría: Web3
+- Estado: privado (sin enlace)
+- Año: 2024
+- Tipo de encargo: Empleador: ITH Technologies
+- Rol: Desarrollador frontend en un equipo. Construí paneles de trading DEX y CEX con datos en tiempo real e integraciones de wallets; integré exchanges de Solana (Raydium SDK, tokens SPL, RPC). Desarrollé una wallet multifirma con flujos de transacción seguros; trabajé con servicios backend en Node.js y APIs junto con el frontend.
 - Stack: React, Next.js, Ethers.js, Wagmi, Web3.js, Solana RPC, Raydium SDK
-- Link: none
-- Page: https://erhamza.tech/es/projects/dex-cex-multisig-wallet
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/dex-cex-multisig-wallet
 
-Live trading screens for crypto exchanges that show prices as they change, and a multi-signature smart-contract wallet in the style of Safe (formerly Gnosis Safe) that requires approvals from a set minimum number of owners (such as 2 of 3) before any transaction runs. It removes single points of failure for individuals, teams and DAOs managing digital assets on Ethereum and compatible chains.
+Pantallas de trading en vivo para exchanges de cripto que muestran los precios según cambian, y una wallet multifirma de contratos inteligentes al estilo de Safe (antes Gnosis Safe) que exige la aprobación de un número mínimo de propietarios (por ejemplo, 2 de 3) antes de ejecutar cualquier transacción. Elimina puntos únicos de fallo para personas, equipos y DAO que gestionan activos digitales en Ethereum y cadenas compatibles.
 
-### Highlights
+### Aspectos destacados
 
-- Real-time DEX and CEX trading dashboards with wallet integrations
-- Solana exchange integrations (Raydium SDK, SPL tokens, RPCs)
-- A multi-signature wallet with secure transaction workflows
+- Paneles de trading DEX y CEX en tiempo real con integraciones de wallets
+- Integraciones con exchanges de Solana (Raydium SDK, tokens SPL, RPC)
+- Una wallet multifirma con flujos de transacción seguros
 
 ## Nighat Ahmad Official
 
-- Category: E-commerce and Shopify
-- Status: live
-- Year: 2026
-- Engagement: Client: an external fashion brand
-- Role: Customised the Shopify theme and added features
+- Categoría: E-commerce y Shopify
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Cliente: una marca de moda externa
+- Rol: Personalicé el tema de Shopify y añadí funciones
 - Stack: Shopify Online Store 2.0, Dawn, Liquid, Meta Pixel
-- Link: https://nighatahmadofficial.com
-- Page: https://erhamza.tech/es/projects/nighat-ahmad-official
+- Enlace: https://nighatahmadofficial.com
+- Página: https://erhamza.tech/es/projects/nighat-ahmad-official
 
-An online store for an external fashion brand that sells to customers in India and abroad. I customised the Shopify theme and added features, keeping it fast and right on a phone.
+Una tienda en línea para una marca de moda externa que vende a clientes en la India y en el extranjero. Personalicé el tema de Shopify y añadí funciones, manteniéndola rápida y cómoda en el móvil.
 
 ## Unified Trading CRM
 
-- Category: Full-stack and Product; Web3
-- Status: private (not linked)
-- Year: 2025
-- Engagement: Employer: ITH Technologies
-- Role: Developer in a team. Merged multiple trading platforms into one Next.js CRM with multi-tenant access control, reducing load times by 35%.
+- Categoría: Full-stack y producto; Web3
+- Estado: privado (sin enlace)
+- Año: 2025
+- Tipo de encargo: Empleador: ITH Technologies
+- Rol: Desarrollador en un equipo. Uní varias plataformas de trading en un solo CRM con Next.js con control de acceso multiinquilino, reduciendo los tiempos de carga un 35 %.
 - Stack: Angular, Next.js
-- Link: none
-- Page: https://erhamza.tech/es/projects/unified-trading-crm
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/unified-trading-crm
 
-Several separate trading tools built on Angular were merged into one Next.js CRM, with multi-tenant access control so each client account sees only what it should. Load times dropped by 35%, and performance improved by 30 to 50% with SSR/SSG and code splitting.
+Varias herramientas de trading independientes construidas con Angular se unieron en un solo CRM con Next.js, con control de acceso multiinquilino para que cada cuenta de cliente vea solo lo que debe. Los tiempos de carga bajaron un 35 % y el rendimiento mejoró del 30 al 50 % con SSR/SSG y code splitting.
 
-### Results
+### Resultados
 
-- Reducing load times by 35% (owner-reported)
-- Improved performance by 30-50% using SSR/SSG and code splitting (owner-reported)
+- Reducción de los tiempos de carga en un 35 % (indicado por el propietario)
+- Mejora del rendimiento del 30 al 50 % con SSR/SSG y code splitting (indicado por el propietario)
 
 ## NFT Marketplace
 
-- Category: Web3
-- Status: shut down (no longer online)
-- Year: 2024
-- Engagement: Employer: ITH Technologies
-- Role: Main frontend developer, leading the blockchain integration of the smart contracts. The contracts were written by others.
+- Categoría: Web3
+- Estado: cerrado (ya no está en línea)
+- Año: 2024
+- Tipo de encargo: Empleador: ITH Technologies
+- Rol: Desarrollador frontend principal, al frente de la integración con blockchain de los contratos inteligentes. Los contratos los escribieron otras personas.
 - Stack: React, Paymaster, Solana Web3, ERC-721, ERC-1155
-- Link: none
-- Page: https://erhamza.tech/es/projects/nft-marketplace
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/nft-marketplace
 
-A marketplace, similar to OpenSea, where creators make, buy and sell digital collectibles. It used ERC-721 and ERC-1155 contracts on Base, with Sui and Solana supported alongside. It had minting and trading flows, lazy minting (listing an item before it is minted), auctions and fixed-price sales, and creator dashboards, and the platform covered the network fee when creators minted. I was the main frontend developer and led the blockchain integration of the smart contracts, which were written by others. The project has since shut down.
+Un marketplace, similar a OpenSea, donde los creadores hacen, compran y venden coleccionables digitales. Usaba contratos ERC-721 y ERC-1155 en Base, con soporte para Sui y Solana. Tenía flujos de minteo y de comercio, lazy minting (poner un artículo a la venta antes de mintearlo), subastas y ventas a precio fijo, y paneles para creadores, y la plataforma cubría la comisión de red cuando los creadores minteaban. Fui el desarrollador frontend principal y lideré la integración con blockchain de los contratos inteligentes, que escribieron otras personas. El proyecto ha cerrado desde entonces.
 
-### Highlights
+### Aspectos destacados
 
-- Marketplace supporting ERC-721 and ERC-1155 with minting and trading flows
-- Lazy minting, auctions and creator dashboards
+- Marketplace compatible con ERC-721 y ERC-1155 con flujos de minteo y de comercio
+- Lazy minting, subastas y paneles para creadores
 
 ## Berbanto Atelier
 
-- Category: E-commerce and Shopify
-- Status: live
-- Year: 2026
-- Engagement: Client
-- Role: Built eleven features for the store, all editable in Shopify’s theme editor
+- Categoría: E-commerce y Shopify
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Cliente
+- Rol: Construí once funciones para la tienda, todas editables en el editor de temas de Shopify
 - Stack: Shopify Atelier theme, Liquid
-- Link: https://berbanto.com
-- Page: https://erhamza.tech/es/projects/berbanto-atelier
+- Enlace: https://berbanto.com
+- Página: https://erhamza.tech/es/projects/berbanto-atelier
 
-Eleven new features for a client’s online store, such as category carousels, popups and a tilted scrolling banner. The store owner can edit all of them from Shopify’s visual editor.
+Once funciones nuevas para la tienda en línea de un cliente, como carruseles de categorías, ventanas emergentes y un banner inclinado con scroll. El dueño de la tienda puede editarlas todas desde el editor visual de Shopify.
 
-### Results
+### Resultados
 
-- Eleven new features (owner-reported)
+- Once funciones nuevas (indicado por el propietario)
 
 ## HE Fashion
 
-- Category: E-commerce and Shopify
-- Status: live
-- Year: 2026
-- Engagement: Client
-- Role: Full store build on Shopify
+- Categoría: E-commerce y Shopify
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Cliente
+- Rol: Construcción completa de la tienda en Shopify
 - Stack: Shopify, Liquid, GraphQL
-- Tools used: Shopify MCP
-- Link: https://hefashion.in
-- Page: https://erhamza.tech/es/projects/hefashion
+- Herramientas usadas: Shopify MCP
+- Enlace: https://hefashion.in
+- Página: https://erhamza.tech/es/projects/hefashion
 
-A full Shopify store build for a multi-brand fashion store, including customer reviews and popularity notices on products.
+Una construcción completa de una tienda Shopify para una tienda de moda multimarca, con reseñas de clientes y avisos de popularidad en los productos.
 
 ## Downtowns Fashion
 
-- Category: E-commerce and Shopify
-- Status: live
-- Year: 2026
-- Engagement: Client
-- Role: Full store build on Shopify
+- Categoría: E-commerce y Shopify
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Cliente
+- Rol: Construcción completa de la tienda en Shopify
 - Stack: Shopify
-- Link: https://downtownsfashion.com
-- Page: https://erhamza.tech/es/projects/downtowns-fashion
+- Enlace: https://downtownsfashion.com
+- Página: https://erhamza.tech/es/projects/downtowns-fashion
 
-A full Shopify store build for Downtowns Fashion, a multi-brand fashion store.
+Una construcción completa de una tienda Shopify para Downtowns Fashion, una tienda de moda multimarca.
 
 ## ERPNext for Manufacturing
 
-- Category: Full-stack and Product
-- Status: private (not linked)
-- Year: 2026
-- Engagement: Client; in daily use at the factory
-- Role: Sole developer. Mapped the client’s manual production workflow, then built a custom frontend app to replace it using native backend APIs and functions.
+- Categoría: Full-stack y producto
+- Estado: privado (sin enlace)
+- Año: 2026
+- Tipo de encargo: Cliente; en uso diario en la fábrica
+- Rol: Único desarrollador. Mapeé el flujo de trabajo manual de producción del cliente y luego construí una app frontend a medida para sustituirlo, usando las APIs y funciones nativas del backend.
 - Stack: ERPNext, Frappe, Next.js, Docker, GitHub Actions
-- Link: none
-- Page: https://erhamza.tech/es/projects/erpnext-manufacturing
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/erpnext-manufacturing
 
-A custom app built on ERPNext that replaced a factory’s manual production tracking by reproducing the existing workflow. It records what goes into each product, the work orders and how much each worker made, then creates the weekly payment vouchers for labourers. It is in daily use at the factory.
+Una app a medida construida sobre ERPNext que sustituyó el seguimiento manual de la producción de una fábrica reproduciendo el flujo de trabajo existente. Registra qué entra en cada producto, las órdenes de trabajo y cuánto produjo cada operario, y luego genera los vales de pago semanales de los operarios. Se usa a diario en la fábrica.
 
-### Highlights
+### Aspectos destacados
 
-- Custom doctypes and workflows for BOM, work orders and production tracking
-- Payment voucher generation for weekly completed quantities for labourers
-- Docker-based ERPNext environment with GitHub Actions CI/CD
+- Doctypes y flujos de trabajo a medida para listas de materiales, órdenes de trabajo y seguimiento de la producción
+- Generación de vales de pago para las cantidades semanales completadas por los operarios
+- Entorno de ERPNext basado en Docker con CI/CD en GitHub Actions
 
 ## Agent Workflows
 
-- Category: AI and Automation
-- Status: private (not linked)
-- Year: 2026
-- Engagement: Own work
-- Role: Owner: designed, built and operate it
+- Categoría: IA y automatización
+- Estado: privado (sin enlace)
+- Año: 2026
+- Tipo de encargo: Trabajo propio
+- Rol: Propietario: lo diseñé, lo construí y lo opero
 - Stack: Paperclip, Hermes, n8n, Postiz, ERPNext CRM, Cloudflare Tunnel and Access, NVIDIA NIM, Ubuntu 24.04
-- Tools used: Claude Code
-- Link: none
-- Page: https://erhamza.tech/es/projects/agent-workflows
+- Herramientas usadas: Claude Code
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/agent-workflows
 
-A team of AI assistants for marketing chores: finding leads, drafting social posts and scouting jobs. A control panel runs them, customer details live in a self-hosted ERPNext CRM, and every output is approved by a person before it goes out. Still in testing, for internal use.
+Un equipo de asistentes de IA para tareas de marketing: encontrar clientes potenciales, redactar publicaciones para redes sociales y buscar empleos. Un panel de control los gestiona, los datos de los clientes viven en un CRM de ERPNext autoalojado, y una persona aprueba cada resultado antes de que salga. Todavía en pruebas, para uso interno.
 
 ## Promenade Medulin
 
-- Category: WordPress and Client
-- Status: live
-- Year: 2026
-- Engagement: Direct client (the property owner)
-- Role: Built the whole site: Kadence theme with a custom child theme, a custom plugin, custom post types and JSON translations in five languages
+- Categoría: WordPress y clientes
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Cliente directo (el propietario del alojamiento)
+- Rol: Construí todo el sitio: tema Kadence con un tema hijo a medida, un plugin a medida, tipos de contenido personalizados y traducciones JSON en cinco idiomas
 - Stack: WordPress, Kadence theme with a custom child theme, PHP, custom plugin, custom post types, JSON translations
-- Link: https://promenade-medulin.com
-- Page: https://erhamza.tech/es/projects/promenade-medulin
+- Enlace: https://promenade-medulin.com
+- Página: https://erhamza.tech/es/projects/promenade-medulin
 
-A website for a holiday property in Medulin, Croatia, available in five languages, built on WordPress with the Kadence theme and a custom child theme on top of it.
+Un sitio web para un alojamiento vacacional en Medulin, Croacia, disponible en cinco idiomas, construido sobre WordPress con el tema Kadence y un tema hijo a medida encima.
 
 ## BookEase
 
-- Category: WordPress and Client
-- Status: public repository
-- Year: 2026
-- Engagement: Client
-- Role: Built for a client
+- Categoría: WordPress y clientes
+- Estado: repositorio público
+- Año: 2026
+- Tipo de encargo: Cliente
+- Rol: Construido para un cliente
 - Stack: PHP 8, WordPress, object-oriented PHP, WordPress REST API
-- Link: https://github.com/hamzam999/bookEase
-- Page: https://erhamza.tech/es/projects/bookease
+- Enlace: https://github.com/hamzam999/bookEase
+- Página: https://erhamza.tech/es/projects/bookease
 
-A booking plugin for WordPress sites. Hotels, restaurants and clinics let customers pick a free time slot, get confirmation emails, and cancel or reschedule from a link. Staff can export bookings to CSV. It is installable from GitHub: download it and install it.
+Un plugin de reservas para sitios WordPress. Hoteles, restaurantes y clínicas permiten a sus clientes elegir un hueco libre, recibir correos de confirmación y cancelar o reprogramar desde un enlace. El personal puede exportar las reservas a CSV. Se instala desde GitHub: descárgalo e instálalo.
 
 ## MotionGrid
 
-- Category: Interactive web
-- Status: live
-- Year: 2026
-- Engagement: Paid job for a design agency
-- Role: Built the page
+- Categoría: Web interactiva
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Trabajo remunerado para una agencia de diseño
+- Rol: Construí la página
 - Stack: React, CSS animations (marquee)
-- Link: https://motiongrid.vercel.app/
-- Page: https://erhamza.tech/es/projects/motiongrid
+- Enlace: https://motiongrid.vercel.app/
+- Página: https://erhamza.tech/es/projects/motiongrid
 
-A one-page showcase of 12 projects that a design agency attaches to its client proposals.
+Una página con un escaparate de 12 proyectos que una agencia de diseño adjunta a las propuestas para sus clientes.
 
 ## Muftimaaz.com
 
-- Category: Full-stack and Product
-- Status: live
-- Year: 2026
-- Engagement: Volunteer and community work (unpaid)
-- Role: Built the website
+- Categoría: Full-stack y producto
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Trabajo voluntario y comunitario (sin remuneración)
+- Rol: Construí el sitio web
 - Stack: Next.js, YouTube Data API, Cloudflare R2
-- Link: https://muftimaaz.com
-- Page: https://erhamza.tech/es/projects/muftimaaz
+- Enlace: https://muftimaaz.com
+- Página: https://erhamza.tech/es/projects/muftimaaz
 
-A website for an Islamic scholar with YouTube channel integration and YouTube API caching to reduce API calls, plus audio streaming through Cloudflare R2.
+Un sitio web para un erudito islámico con integración del canal de YouTube y caché de la API de YouTube para reducir las llamadas, además de streaming de audio con Cloudflare R2.
 
-## Earlier work (no longer online)
+## Trabajos anteriores (ya no están en línea)
 
 ### Louis Cardin
 
-2026 · Shopify work. Shopify store for a UAE-based perfume brand launched in India: story-led fragrance commerce with campaign-friendly homepage composition and strong promotional UX.
+2026 · Trabajo en Shopify. Tienda Shopify para una marca de perfumes de los Emiratos lanzada en la India: comercio de fragancias basado en la historia, con una portada pensada para campañas y una experiencia promocional potente.
 
-Stack: Shopify, Liquid, theme JavaScript. No longer online.
+Stack: Shopify, Liquid, theme JavaScript. Ya no está en línea.
 
 ### Sedef Anatolia
 
-2026 · Shopify work. Shopify store for an inspired-perfume brand from India, balancing brand storytelling with promotion-friendly collections and checkout.
+2026 · Trabajo en Shopify. Tienda Shopify para una marca india de perfumes inspirados, que equilibra la narrativa de marca con colecciones y checkout adecuados para promociones.
 
-Stack: Shopify, Liquid, theme JavaScript. No longer online.
+Stack: Shopify, Liquid, theme JavaScript. Ya no está en línea.
 
 ### Slurvo
 
-2025 · Freelance client. Next.js B2B website focused on trust-building and export lead generation for pet treat manufacturing and export partnerships.
+2025 · Cliente freelance. Sitio B2B en Next.js centrado en generar confianza y captar clientes de exportación para la fabricación de premios para mascotas y alianzas de exportación.
 
-Stack: Next.js, React. No longer online.
+Stack: Next.js, React. Ya no está en línea.
 
 ### WanHam Leathers
 
-2025 · Freelance. Conversion-ready export website for leather belts, pet accessories and equestrian product lines, with an inquiry-first structure for international buyers.
+2025 · Freelance. Sitio de exportación orientado a la conversión para cinturones de cuero, accesorios para mascotas y líneas de equitación, con una estructura centrada en la consulta para compradores internacionales.
 
-Stack: Next.js, React. No longer online.
+Stack: Next.js, React. Ya no está en línea.
 
 ### Bizthon Cursor
 
-2025 · Built at ITH Technologies. VS Code extension in React enabling AI-powered coding assistance across 10+ LLMs, with in-editor UI, caching and quick model switching.
+2025 · Construido en ITH Technologies. Extensión de VS Code en React que ofrece asistencia de programación con IA con más de 10 LLM, con interfaz dentro del editor, caché y cambio rápido de modelo.
 
-Stack: React, VS Code API, DeepSeek, OpenAI. No longer online.
+Stack: React, VS Code API, DeepSeek, OpenAI. Ya no está en línea.
 
-## Contact
+## Contacto
 
 - Email: erhamza.dev@gmail.com
 - LinkedIn: https://www.linkedin.com/in/er-mohammad-hamza/
 - GitHub: https://github.com/hamzam999
 
-Generated from the site’s content files on 2026-12-02.
+Generado a partir de los archivos de contenido del sitio el 2026-12-02.

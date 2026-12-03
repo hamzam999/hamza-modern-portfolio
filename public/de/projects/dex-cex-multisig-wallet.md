@@ -1,20 +1,20 @@
 # Trading Desk and Multi-sig
 
-- Category: Web3
-- Status: private (not linked)
-- Year: 2024
-- Engagement: Employer: ITH Technologies
-- Role: Frontend developer in a team. Built DEX & CEX trading dashboards with real-time data and wallet integrations; integrated Solana exchanges (Raydium SDK, SPL tokens, RPCs). Developed a multi-signature wallet with secure transaction workflows; worked with Node.js backend services and APIs alongside the frontend.
+- Kategorie: Web3
+- Status: privat (nicht verlinkt)
+- Jahr: 2024
+- Auftragsart: Arbeitgeber: ITH Technologies
+- Rolle: Frontend-Entwickler im Team. DEX- und CEX-Trading-Dashboards mit Echtzeitdaten und Wallet-Integrationen gebaut; Solana-Börsen eingebunden (Raydium SDK, SPL-Token, RPCs). Eine Multi-Signatur-Wallet mit sicheren Transaktionsabläufen entwickelt; neben dem Frontend mit Node.js-Backend-Diensten und APIs gearbeitet.
 - Stack: React, Next.js, Ethers.js, Wagmi, Web3.js, Solana RPC, Raydium SDK
-- Link: none
-- Page: https://erhamza.tech/de/projects/dex-cex-multisig-wallet
+- Link: keiner
+- Seite: https://erhamza.tech/de/projects/dex-cex-multisig-wallet
 
-Live trading screens for crypto exchanges that show prices as they change, and a multi-signature smart-contract wallet in the style of Safe (formerly Gnosis Safe) that requires approvals from a set minimum number of owners (such as 2 of 3) before any transaction runs. It removes single points of failure for individuals, teams and DAOs managing digital assets on Ethereum and compatible chains.
+Live-Trading-Screens für Krypto-Börsen, die Kurse in Echtzeit zeigen, und eine Multi-Signatur-Smart-Contract-Wallet im Stil von Safe (früher Gnosis Safe), die vor jeder Transaktion die Freigabe einer festgelegten Mindestzahl von Eigentümern verlangt (etwa 2 von 3). Sie beseitigt Single Points of Failure für Einzelpersonen, Teams und DAOs, die digitale Assets auf Ethereum und kompatiblen Chains verwalten.
 
 ## Highlights
 
-- Real-time DEX and CEX trading dashboards with wallet integrations
-- Solana exchange integrations (Raydium SDK, SPL tokens, RPCs)
-- A multi-signature wallet with secure transaction workflows
+- DEX- und CEX-Trading-Dashboards in Echtzeit mit Wallet-Integrationen
+- Solana-Börsenintegrationen (Raydium SDK, SPL-Token, RPCs)
+- Eine Multi-Signatur-Wallet mit sicheren Transaktionsabläufen
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

@@ -1,15 +1,15 @@
 # Agent Workflows
 
-- Category: AI and Automation
-- Status: private (not linked)
-- Year: 2026
-- Engagement: Own work
-- Role: Owner: designed, built and operate it
-- Stack: Paperclip, Hermes, n8n, Postiz, ERPNext CRM, Cloudflare Tunnel and Access, NVIDIA NIM, Ubuntu 24.04
-- Tools used: Claude Code
-- Link: none
-- Page: https://erhamza.tech/ar/projects/agent-workflows
+- الفئة: الذكاء الاصطناعي والأتمتة
+- الحالة: خاص (بلا رابط)
+- السنة: 2026
+- نوع التعاقد: عمل خاص بي
+- الدور: المالك: صممته وبنيته وأشغّله
+- التقنيات: Paperclip, Hermes, n8n, Postiz, ERPNext CRM, Cloudflare Tunnel and Access, NVIDIA NIM, Ubuntu 24.04
+- الأدوات المستخدمة: Claude Code
+- الرابط: لا يوجد
+- الصفحة: https://erhamza.tech/ar/projects/agent-workflows
 
-A team of AI assistants for marketing chores: finding leads, drafting social posts and scouting jobs. A control panel runs them, customer details live in a self-hosted ERPNext CRM, and every output is approved by a person before it goes out. Still in testing, for internal use.
+فريق من مساعدي الذكاء الاصطناعي لمهام التسويق: العثور على العملاء المحتملين وصياغة منشورات التواصل الاجتماعي واستكشاف الوظائف. تشغّلهم لوحة تحكم، وتُحفظ بيانات العملاء في نظام CRM على ERPNext مستضاف ذاتيًا، ويعتمد شخص كل مخرجاتهم قبل نشرها. ما زال قيد الاختبار، للاستخدام الداخلي.
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

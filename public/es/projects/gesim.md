@@ -1,23 +1,23 @@
 # GeSIM
 
-- Category: Web3
-- Status: live
-- Year: 2025–2026
-- Engagement: Freelance for the GeSIM team
-- Role: Built the first MVP (the web app) in React, mainly the blockchain integration: transactions, their status, purchases and wallet connection. Also worked on the blockchain integration of the React Native mobile app.
+- Categoría: Web3
+- Estado: en vivo
+- Año: 2025–2026
+- Tipo de encargo: Freelance para el equipo de GeSIM
+- Rol: Construí el primer MVP (la app web) en React, sobre todo la integración con blockchain: transacciones, su estado, compras y conexión de wallet. También trabajé en la integración con blockchain de la app móvil en React Native.
 - Stack: React, React Native
-- Link: https://gesim.xyz
-- Page: https://erhamza.tech/es/projects/gesim
+- Enlace: https://gesim.xyz
+- Página: https://erhamza.tech/es/projects/gesim
 
-The first MVP of GeSIM, a Web3 app for global eSIM mobile data. I built the web app in React, mainly the blockchain integration: wallet connection, purchases, transactions and their status. I also worked on blockchain integration in the React Native mobile app. The web app is live; the mobile app is not published.
+El primer MVP de GeSIM, una app Web3 de datos móviles eSIM globales. Construí la app web en React, sobre todo la integración con blockchain: conexión de wallet, compras, transacciones y su estado. También trabajé en la integración con blockchain de la app móvil en React Native. La app web está en vivo; la app móvil no está publicada.
 
-## Highlights
+## Aspectos destacados
 
-- Web MVP live at gesim.xyz; the React Native mobile app is not published
+- MVP web en vivo en gesim.xyz; la app móvil en React Native no está publicada
 
-## Product scope (facts about the product, not the owner’s work)
+## Alcance del producto (datos sobre el producto, no sobre el trabajo del propietario)
 
-- Global eSIM mobile data across 190+ countries without traditional carrier ID requirements
-- Built-in VPN, virtual numbers, global spending cards, and access to global and tokenized markets
+- Datos móviles eSIM globales en más de 190 países sin los requisitos de identificación de los operadores tradicionales
+- VPN integrada, números virtuales, tarjetas de gasto globales y acceso a mercados globales y tokenizados
 
-By Mohammad Hamza: https://erhamza.tech/es
+Por Mohammad Hamza: https://erhamza.tech/es

@@ -1,19 +1,19 @@
 # Lammle’s Checkout
 
-- Category: E-commerce and Shopify
-- Status: live
-- Year: 2026
-- Engagement: Client: Lammle’s
-- Role: Sole developer for the checkout work
+- Catégorie: E-commerce et Shopify
+- Statut: en ligne
+- Année: 2026
+- Type de mission: Client : Lammle’s
+- Rôle: Seul développeur du travail sur le checkout
 - Stack: Shopify Checkout Extensions, Shopify Functions
-- Link: https://www.lammles.com/
+- Lien: https://www.lammles.com/
 - Page: https://erhamza.tech/fr/projects/lammles
 
-Changes to the checkout of Lammle’s Shopify store. It checks the customer’s details before they pay and adjusts which delivery and payment options show up.
+Des modifications du checkout de la boutique Shopify de Lammle’s. Il vérifie les informations du client avant qu’il paie et ajuste les options de livraison et de paiement affichées.
 
-## Highlights
+## Points forts
 
-- A Shopify Checkout Extension with checkout form validation
-- Delivery and payment options customised via Shopify Functions
+- Une Shopify Checkout Extension avec validation du formulaire de checkout
+- Options de livraison et de paiement personnalisées via Shopify Functions
 
-By Mohammad Hamza: https://erhamza.tech/fr
+Par Mohammad Hamza: https://erhamza.tech/fr

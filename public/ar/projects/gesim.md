@@ -1,23 +1,23 @@
 # GeSIM
 
-- Category: Web3
-- Status: live
-- Year: 2025–2026
-- Engagement: Freelance for the GeSIM team
-- Role: Built the first MVP (the web app) in React, mainly the blockchain integration: transactions, their status, purchases and wallet connection. Also worked on the blockchain integration of the React Native mobile app.
-- Stack: React, React Native
-- Link: https://gesim.xyz
-- Page: https://erhamza.tech/ar/projects/gesim
+- الفئة: Web3
+- الحالة: مباشر
+- السنة: 2025–2026
+- نوع التعاقد: عمل حر لفريق GeSIM
+- الدور: بنيت أول نسخة أولية (تطبيق الويب) بـ React، وأغلب عملي في تكامل البلوكتشين: المعاملات وحالتها والمشتريات وربط المحفظة. وعملت أيضًا على تكامل البلوكتشين في تطبيق الجوال React Native.
+- التقنيات: React, React Native
+- الرابط: https://gesim.xyz
+- الصفحة: https://erhamza.tech/ar/projects/gesim
 
-The first MVP of GeSIM, a Web3 app for global eSIM mobile data. I built the web app in React, mainly the blockchain integration: wallet connection, purchases, transactions and their status. I also worked on blockchain integration in the React Native mobile app. The web app is live; the mobile app is not published.
+أول نسخة أولية من GeSIM، تطبيق Web3 لبيانات الجوال eSIM العالمية. بنيت تطبيق الويب بـ React، وأغلب عملي في تكامل البلوكتشين: ربط المحفظة والمشتريات والمعاملات وحالتها. وعملت أيضًا على تكامل البلوكتشين في تطبيق الجوال React Native. تطبيق الويب يعمل مباشرة، أما تطبيق الجوال فغير منشور.
 
-## Highlights
+## أبرز النقاط
 
-- Web MVP live at gesim.xyz; the React Native mobile app is not published
+- النسخة الأولية للويب تعمل مباشرة على gesim.xyz؛ وتطبيق الجوال React Native غير منشور
 
-## Product scope (facts about the product, not the owner’s work)
+## نطاق المنتج (حقائق عن المنتج، لا عن عمل صاحب الموقع)
 
-- Global eSIM mobile data across 190+ countries without traditional carrier ID requirements
-- Built-in VPN, virtual numbers, global spending cards, and access to global and tokenized markets
+- بيانات جوال eSIM عالمية في أكثر من 190 دولة دون اشتراط هوية لدى شركة الاتصالات التقليدية
+- شبكة VPN مدمجة وأرقام افتراضية وبطاقات إنفاق عالمية ووصول إلى الأسواق العالمية والمرمّزة
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

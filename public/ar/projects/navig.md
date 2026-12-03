@@ -1,23 +1,23 @@
 # NAVIG
 
-- Category: Interactive web
-- Status: live
-- Year: 2026
-- Engagement: Freelance client project
-- Role: Sole frontend developer. Owned the frontend architecture and design direction from an abstract product brief.
-- Stack: React, Three.js, GLSL, GSAP
-- Link: https://navig-app.vercel.app/
-- Page: https://erhamza.tech/ar/projects/navig
+- الفئة: ويب تفاعلي
+- الحالة: مباشر
+- السنة: 2026
+- نوع التعاقد: مشروع لعميل بصفة العمل الحر
+- الدور: المطوّر الوحيد للواجهة الأمامية. توليت بنية الواجهة الأمامية واتجاه التصميم انطلاقًا من تصور مجرد للمنتج.
+- التقنيات: React, Three.js, GLSL, GSAP
+- الرابط: https://navig-app.vercel.app/
+- الصفحة: https://erhamza.tech/ar/projects/navig
 
-A visually rich website for a crypto and AI intelligence product. As you scroll, a 3D scene of 25,000+ glowing particles reshapes itself into ocean waves, waterfalls and data streams, and it runs at 144 frames per second.
+موقع غني بصريًا لمنتج استخباراتي في مجال العملات الرقمية والذكاء الاصطناعي. أثناء التمرير يعيد مشهد ثلاثي الأبعاد من أكثر من 25,000 جسيم متوهج تشكيل نفسه إلى أمواج بحر وشلالات وتدفقات بيانات، ويعمل بسرعة 144 إطارًا في الثانية.
 
-## Highlights
+## أبرز النقاط
 
-- Cinematic 3D scroll-driven web experience, built around a GPU-driven particle scene
-- Procedural shader-based visual states and WebGL blending work
+- تجربة ويب سينمائية ثلاثية الأبعاد يحركها التمرير، مبنية حول مشهد جسيمات تعمل على وحدة الرسوميات
+- حالات بصرية إجرائية قائمة على الشيدرز (shaders) وعمل على مزج WebGL
 
-## Results
+## النتائج
 
-- 25,000+ GPU-driven particles at 144 FPS (owner-reported)
+- أكثر من 25,000 جسيم تعمل على وحدة الرسوميات بسرعة 144 إطارًا في الثانية (صرّح بها صاحب الموقع)
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

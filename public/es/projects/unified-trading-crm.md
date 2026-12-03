@@ -1,19 +1,19 @@
 # Unified Trading CRM
 
-- Category: Full-stack and Product; Web3
-- Status: private (not linked)
-- Year: 2025
-- Engagement: Employer: ITH Technologies
-- Role: Developer in a team. Merged multiple trading platforms into one Next.js CRM with multi-tenant access control, reducing load times by 35%.
+- Categoría: Full-stack y producto; Web3
+- Estado: privado (sin enlace)
+- Año: 2025
+- Tipo de encargo: Empleador: ITH Technologies
+- Rol: Desarrollador en un equipo. Uní varias plataformas de trading en un solo CRM con Next.js con control de acceso multiinquilino, reduciendo los tiempos de carga un 35 %.
 - Stack: Angular, Next.js
-- Link: none
-- Page: https://erhamza.tech/es/projects/unified-trading-crm
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/unified-trading-crm
 
-Several separate trading tools built on Angular were merged into one Next.js CRM, with multi-tenant access control so each client account sees only what it should. Load times dropped by 35%, and performance improved by 30 to 50% with SSR/SSG and code splitting.
+Varias herramientas de trading independientes construidas con Angular se unieron en un solo CRM con Next.js, con control de acceso multiinquilino para que cada cuenta de cliente vea solo lo que debe. Los tiempos de carga bajaron un 35 % y el rendimiento mejoró del 30 al 50 % con SSR/SSG y code splitting.
 
-## Results
+## Resultados
 
-- Reducing load times by 35% (owner-reported)
-- Improved performance by 30-50% using SSR/SSG and code splitting (owner-reported)
+- Reducción de los tiempos de carga en un 35 % (indicado por el propietario)
+- Mejora del rendimiento del 30 al 50 % con SSR/SSG y code splitting (indicado por el propietario)
 
-By Mohammad Hamza: https://erhamza.tech/es
+Por Mohammad Hamza: https://erhamza.tech/es

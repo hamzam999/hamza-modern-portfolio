@@ -1,20 +1,20 @@
 # Trading Desk and Multi-sig
 
-- Category: Web3
-- Status: private (not linked)
-- Year: 2024
-- Engagement: Employer: ITH Technologies
-- Role: Frontend developer in a team. Built DEX & CEX trading dashboards with real-time data and wallet integrations; integrated Solana exchanges (Raydium SDK, SPL tokens, RPCs). Developed a multi-signature wallet with secure transaction workflows; worked with Node.js backend services and APIs alongside the frontend.
-- Stack: React, Next.js, Ethers.js, Wagmi, Web3.js, Solana RPC, Raydium SDK
-- Link: none
-- Page: https://erhamza.tech/ar/projects/dex-cex-multisig-wallet
+- الفئة: Web3
+- الحالة: خاص (بلا رابط)
+- السنة: 2024
+- نوع التعاقد: جهة العمل: ITH Technologies
+- الدور: مطوّر واجهات أمامية ضمن فريق. بنيت لوحات تداول DEX وCEX ببيانات فورية وتكاملات مع المحافظ؛ ودمجت منصات تبادل على Solana (Raydium SDK وSPL tokens وRPCs). وطورت محفظة متعددة التوقيعات بمسارات معاملات آمنة؛ وعملت مع خدمات Node.js الخلفية وواجهات API إلى جانب الواجهة الأمامية.
+- التقنيات: React, Next.js, Ethers.js, Wagmi, Web3.js, Solana RPC, Raydium SDK
+- الرابط: لا يوجد
+- الصفحة: https://erhamza.tech/ar/projects/dex-cex-multisig-wallet
 
-Live trading screens for crypto exchanges that show prices as they change, and a multi-signature smart-contract wallet in the style of Safe (formerly Gnosis Safe) that requires approvals from a set minimum number of owners (such as 2 of 3) before any transaction runs. It removes single points of failure for individuals, teams and DAOs managing digital assets on Ethereum and compatible chains.
+شاشات تداول مباشرة لمنصات تبادل العملات الرقمية تعرض الأسعار أثناء تغيّرها، ومحفظة عقود ذكية متعددة التوقيعات على غرار Safe (Gnosis Safe سابقًا) تشترط موافقة حد أدنى محدد من المالكين (مثل 2 من 3) قبل تنفيذ أي معاملة. تزيل نقاط الفشل الأحادية للأفراد والفرق وDAO التي تدير أصولًا رقمية على Ethereum والشبكات المتوافقة.
 
-## Highlights
+## أبرز النقاط
 
-- Real-time DEX and CEX trading dashboards with wallet integrations
-- Solana exchange integrations (Raydium SDK, SPL tokens, RPCs)
-- A multi-signature wallet with secure transaction workflows
+- لوحات تداول DEX وCEX فورية مع تكاملات المحافظ
+- تكاملات منصات تبادل Solana (Raydium SDK وSPL tokens وRPCs)
+- محفظة متعددة التوقيعات بمسارات معاملات آمنة
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

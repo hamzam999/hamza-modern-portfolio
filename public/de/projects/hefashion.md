@@ -1,15 +1,15 @@
 # HE Fashion
 
-- Category: E-commerce and Shopify
+- Kategorie: E-Commerce und Shopify
 - Status: live
-- Year: 2026
-- Engagement: Client
-- Role: Full store build on Shopify
+- Jahr: 2026
+- Auftragsart: Kunde
+- Rolle: Kompletter Shop-Aufbau auf Shopify
 - Stack: Shopify, Liquid, GraphQL
-- Tools used: Shopify MCP
+- Eingesetzte Tools: Shopify MCP
 - Link: https://hefashion.in
-- Page: https://erhamza.tech/de/projects/hefashion
+- Seite: https://erhamza.tech/de/projects/hefashion
 
-A full Shopify store build for a multi-brand fashion store, including customer reviews and popularity notices on products.
+Ein kompletter Shopify-Shop-Aufbau für einen Multi-Brand-Modeshop, einschließlich Kundenbewertungen und Beliebtheitshinweisen bei Produkten.
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

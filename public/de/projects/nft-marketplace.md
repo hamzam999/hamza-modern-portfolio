@@ -1,19 +1,19 @@
 # NFT Marketplace
 
-- Category: Web3
-- Status: shut down (no longer online)
-- Year: 2024
-- Engagement: Employer: ITH Technologies
-- Role: Main frontend developer, leading the blockchain integration of the smart contracts. The contracts were written by others.
+- Kategorie: Web3
+- Status: eingestellt (nicht mehr online)
+- Jahr: 2024
+- Auftragsart: Arbeitgeber: ITH Technologies
+- Rolle: Haupt-Frontend-Entwickler, verantwortlich für die Blockchain-Integration der Smart Contracts. Die Verträge wurden von anderen geschrieben.
 - Stack: React, Paymaster, Solana Web3, ERC-721, ERC-1155
-- Link: none
-- Page: https://erhamza.tech/de/projects/nft-marketplace
+- Link: keiner
+- Seite: https://erhamza.tech/de/projects/nft-marketplace
 
-A marketplace, similar to OpenSea, where creators make, buy and sell digital collectibles. It used ERC-721 and ERC-1155 contracts on Base, with Sui and Solana supported alongside. It had minting and trading flows, lazy minting (listing an item before it is minted), auctions and fixed-price sales, and creator dashboards, and the platform covered the network fee when creators minted. I was the main frontend developer and led the blockchain integration of the smart contracts, which were written by others. The project has since shut down.
+Ein Marktplatz ähnlich OpenSea, auf dem Kreative digitale Sammlerstücke erstellen, kaufen und verkaufen. Er nutzte ERC-721- und ERC-1155-Verträge auf Base, daneben wurden Sui und Solana unterstützt. Es gab Mint- und Handelsabläufe, Lazy Minting (einen Artikel listen, bevor er gemintet wird), Auktionen und Festpreisverkäufe sowie Creator-Dashboards, und die Plattform übernahm die Netzwerkgebühr, wenn Kreative etwas minteten. Ich war der Haupt-Frontend-Entwickler und leitete die Blockchain-Integration der Smart Contracts, die andere geschrieben hatten. Das Projekt wurde inzwischen eingestellt.
 
 ## Highlights
 
-- Marketplace supporting ERC-721 and ERC-1155 with minting and trading flows
-- Lazy minting, auctions and creator dashboards
+- Marktplatz mit Unterstützung für ERC-721 und ERC-1155 sowie Mint- und Handelsabläufen
+- Lazy Minting, Auktionen und Creator-Dashboards
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

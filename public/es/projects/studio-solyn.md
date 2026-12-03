@@ -1,18 +1,18 @@
 # Studio Solyn
 
-- Category: Interactive web
-- Status: live
-- Year: 2026
-- Engagement: Client
-- Role: Designed and built, in Framer, all the mobile screens of the whole website
+- Categoría: Web interactiva
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Cliente
+- Rol: Diseñé y construí, en Framer, todas las pantallas móviles de todo el sitio web
 - Stack: Framer, React, Pointer Events API
-- Link: https://studiosolyn.com/
-- Page: https://erhamza.tech/es/projects/studio-solyn
+- Enlace: https://studiosolyn.com/
+- Página: https://erhamza.tech/es/projects/studio-solyn
 
-The website of Studio Solyn, a contemporary product design studio for furniture, lighting and functional objects, was first built for desktop only. I designed and built all the mobile screens for the whole website in Framer.
+El sitio web de Studio Solyn, un estudio contemporáneo de diseño de producto de mobiliario, iluminación y objetos funcionales, se construyó al principio solo para escritorio. Diseñé y construí en Framer todas las pantallas móviles de todo el sitio.
 
-## Product scope (facts about the product, not the owner’s work)
+## Alcance del producto (datos sobre el producto, no sobre el trabajo del propietario)
 
-- The studio’s work blends material experimentation, geometric forms and craftsmanship
+- El trabajo del estudio combina experimentación con materiales, formas geométricas y artesanía
 
-By Mohammad Hamza: https://erhamza.tech/es
+Por Mohammad Hamza: https://erhamza.tech/es

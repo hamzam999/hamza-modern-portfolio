@@ -1,14 +1,14 @@
 # Promenade Medulin
 
-- Category: WordPress and Client
-- Status: live
-- Year: 2026
-- Engagement: Direct client (the property owner)
-- Role: Built the whole site: Kadence theme with a custom child theme, a custom plugin, custom post types and JSON translations in five languages
-- Stack: WordPress, Kadence theme with a custom child theme, PHP, custom plugin, custom post types, JSON translations
-- Link: https://promenade-medulin.com
-- Page: https://erhamza.tech/ar/projects/promenade-medulin
+- الفئة: WordPress ومشاريع العملاء
+- الحالة: مباشر
+- السنة: 2026
+- نوع التعاقد: عميل مباشر (مالك العقار)
+- الدور: بنيت الموقع كاملًا: قالب Kadence مع قالب فرعي مخصص وإضافة مخصصة وأنواع محتوى مخصصة وترجمات JSON بخمس لغات
+- التقنيات: WordPress, Kadence theme with a custom child theme, PHP, custom plugin, custom post types, JSON translations
+- الرابط: https://promenade-medulin.com
+- الصفحة: https://erhamza.tech/ar/projects/promenade-medulin
 
-A website for a holiday property in Medulin, Croatia, available in five languages, built on WordPress with the Kadence theme and a custom child theme on top of it.
+موقع لعقار سياحي في ميدولين بكرواتيا، متاح بخمس لغات، مبني على WordPress بقالب Kadence وقالب فرعي مخصص فوقه.
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

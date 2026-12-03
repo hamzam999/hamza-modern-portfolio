@@ -1,20 +1,20 @@
 # ERPNext for Manufacturing
 
-- Category: Full-stack and Product
-- Status: private (not linked)
-- Year: 2026
-- Engagement: Client; in daily use at the factory
-- Role: Sole developer. Mapped the client’s manual production workflow, then built a custom frontend app to replace it using native backend APIs and functions.
-- Stack: ERPNext, Frappe, Next.js, Docker, GitHub Actions
-- Link: none
-- Page: https://erhamza.tech/ar/projects/erpnext-manufacturing
+- الفئة: تطبيقات متكاملة ومنتجات
+- الحالة: خاص (بلا رابط)
+- السنة: 2026
+- نوع التعاقد: عميل؛ قيد الاستخدام اليومي في المصنع
+- الدور: المطوّر الوحيد. رسمت سير عمل الإنتاج اليدوي لدى العميل، ثم بنيت تطبيق واجهة أمامية مخصصًا ليحل محله باستخدام واجهات API والدوال الخلفية الأصلية.
+- التقنيات: ERPNext, Frappe, Next.js, Docker, GitHub Actions
+- الرابط: لا يوجد
+- الصفحة: https://erhamza.tech/ar/projects/erpnext-manufacturing
 
-A custom app built on ERPNext that replaced a factory’s manual production tracking by reproducing the existing workflow. It records what goes into each product, the work orders and how much each worker made, then creates the weekly payment vouchers for labourers. It is in daily use at the factory.
+تطبيق مخصص مبني على ERPNext حلّ محل تتبع الإنتاج اليدوي في مصنع عبر إعادة إنتاج سير العمل القائم. يسجل ما يدخل في كل منتج وأوامر العمل وما أنجزه كل عامل، ثم ينشئ قسائم الدفع الأسبوعية للعمال. يُستخدم يوميًا في المصنع.
 
-## Highlights
+## أبرز النقاط
 
-- Custom doctypes and workflows for BOM, work orders and production tracking
-- Payment voucher generation for weekly completed quantities for labourers
-- Docker-based ERPNext environment with GitHub Actions CI/CD
+- أنواع مستندات (doctypes) وسير عمل مخصصة لقوائم المواد وأوامر العمل وتتبع الإنتاج
+- إنشاء قسائم الدفع للكميات الأسبوعية المنجزة للعمال
+- بيئة ERPNext على Docker مع تكامل ونشر مستمرين عبر GitHub Actions
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

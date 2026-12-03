@@ -1,20 +1,20 @@
 # ERPNext for Manufacturing
 
-- Category: Full-stack and Product
-- Status: private (not linked)
-- Year: 2026
-- Engagement: Client; in daily use at the factory
-- Role: Sole developer. Mapped the client’s manual production workflow, then built a custom frontend app to replace it using native backend APIs and functions.
+- Catégorie: Full-stack et produits
+- Statut: privé (sans lien)
+- Année: 2026
+- Type de mission: Client ; utilisée au quotidien à l’usine
+- Rôle: Seul développeur. J’ai cartographié le flux de production manuel du client, puis construit une application frontend sur mesure pour le remplacer, en m’appuyant sur les API et fonctions natives du backend.
 - Stack: ERPNext, Frappe, Next.js, Docker, GitHub Actions
-- Link: none
+- Lien: aucun
 - Page: https://erhamza.tech/fr/projects/erpnext-manufacturing
 
-A custom app built on ERPNext that replaced a factory’s manual production tracking by reproducing the existing workflow. It records what goes into each product, the work orders and how much each worker made, then creates the weekly payment vouchers for labourers. It is in daily use at the factory.
+Une application sur mesure construite sur ERPNext, qui a remplacé le suivi manuel de la production d’une usine en reproduisant le flux de travail existant. Elle enregistre ce qui entre dans chaque produit, les ordres de fabrication et la production de chaque ouvrier, puis génère les bons de paie hebdomadaires des ouvriers. Elle est utilisée tous les jours à l’usine.
 
-## Highlights
+## Points forts
 
-- Custom doctypes and workflows for BOM, work orders and production tracking
-- Payment voucher generation for weekly completed quantities for labourers
-- Docker-based ERPNext environment with GitHub Actions CI/CD
+- Doctypes et workflows sur mesure pour les nomenclatures, les ordres de fabrication et le suivi de production
+- Génération de bons de paie pour les quantités hebdomadaires réalisées par les ouvriers
+- Environnement ERPNext sous Docker avec CI/CD GitHub Actions
 
-By Mohammad Hamza: https://erhamza.tech/fr
+Par Mohammad Hamza: https://erhamza.tech/fr

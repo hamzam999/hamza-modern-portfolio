@@ -1,14 +1,14 @@
 # MotionGrid
 
-- Category: Interactive web
+- Kategorie: Interaktives Web
 - Status: live
-- Year: 2026
-- Engagement: Paid job for a design agency
-- Role: Built the page
+- Jahr: 2026
+- Auftragsart: Bezahlter Auftrag einer Designagentur
+- Rolle: Die Seite gebaut
 - Stack: React, CSS animations (marquee)
 - Link: https://motiongrid.vercel.app/
-- Page: https://erhamza.tech/de/projects/motiongrid
+- Seite: https://erhamza.tech/de/projects/motiongrid
 
-A one-page showcase of 12 projects that a design agency attaches to its client proposals.
+Eine einseitige Präsentation von 12 Projekten, die eine Designagentur ihren Kundenangeboten beilegt.
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

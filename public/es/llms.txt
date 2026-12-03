@@ -1,57 +1,57 @@
 # Mohammad Hamza
 
-> Mohammad Hamza is a Senior Frontend Engineer based in India, with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. He works with React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, custom apps), ERPNext/Frappe, Solana and EVM wallets, and Three.js with GLSL. He works remotely as a freelance Frontend & ERP Developer.
+> Mohammad Hamza es Ingeniero frontend sénior y vive en India; tiene más de 6 años de experiencia construyendo plataformas de e-commerce, aplicaciones Web3, interfaces ERP y experiencias web interactivas. Trabaja con React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, apps a medida), ERPNext/Frappe, wallets de Solana y EVM, y Three.js con GLSL. Trabaja en remoto como Desarrollador frontend y ERP freelance.
 
-This site is his portfolio. Every project below has its own page with a plain-language summary, his role, the tech stack and links. Results quoted on project pages are as stated by the owner. Private client work is described without naming the client or linking to it.
+Este sitio es su portafolio. Cada proyecto de abajo tiene su propia página con un resumen en lenguaje sencillo, su rol, el stack tecnológico y enlaces. Los resultados citados en las páginas de proyecto son los que indica el propietario. El trabajo privado para clientes se describe sin nombrar al cliente ni enlazarlo.
 
-## About
+## Sobre mí
 
-- [Profile and quick facts](https://erhamza.tech/es#about): role, experience since 2020, education (Bachelor of Computer Science, CSJM University, Kanpur, 2020), recognition ("Promising Newcomer" at ITH Technologies)
-- [Career path](https://erhamza.tech/es#experience): Frontend & ERP Developer (Freelance) (Jan 2026–present); Frontend & Web3 Engineer at ITH Technologies (Feb 2023–Dec 2025); Shopify Developer / Frontend Developer at House of THL (Mar 2022–Jan 2023); Shopify & WordPress Developer (Founder) (Jan 2020–Jan 2022)
-- [Skills](https://erhamza.tech/es#skills): Frontend, Architecture, 3D & Animation, Shopify, Web3 & Blockchain, E-commerce & SaaS, ERP, DevOps & Tools, AI & Automation; currently learning backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
-- [Contact](https://erhamza.tech/es#contact): email erhamza.dev@gmail.com, LinkedIn, GitHub
+- [Perfil y datos rápidos](https://erhamza.tech/es#about): rol, experiencia desde 2020, formación (Grado en Ciencias de la Computación (Bachelor of Computer Science), CSJM University, Kanpur, 2020), reconocimiento («Promising Newcomer» en ITH Technologies)
+- [Trayectoria](https://erhamza.tech/es#experience): Desarrollador frontend y ERP (freelance) (ene 2026–actualidad); Ingeniero frontend y Web3 en ITH Technologies (feb 2023–dic 2025); Desarrollador de Shopify / desarrollador frontend en House of THL (mar 2022–ene 2023); Desarrollador de Shopify y WordPress (fundador) (ene 2020–ene 2022)
+- [Habilidades](https://erhamza.tech/es#skills): Frontend, Arquitectura, 3D y animación, Shopify, Web3 y blockchain, E-commerce y SaaS, ERP, DevOps y herramientas, IA y automatización; aprende actualmente backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
+- [Contacto](https://erhamza.tech/es#contact): correo erhamza.dev@gmail.com, LinkedIn, GitHub
 
-## Projects: Interactive web
+## Proyectos: Web interactiva
 
-- [NAVIG](https://erhamza.tech/es/projects/navig): Scroll-driven Three.js and GLSL website with 25,000+ GPU-driven particles at 144 FPS
-- [Studio Solyn](https://erhamza.tech/es/projects/studio-solyn): Mobile screens designed and built in Framer for a product design studio’s website
-- [MotionGrid](https://erhamza.tech/es/projects/motiongrid): One-page React showcase of 12 projects for a design agency, with CSS marquee animation
+- [NAVIG](https://erhamza.tech/es/projects/navig): Sitio con scroll en Three.js y GLSL con más de 25.000 partículas impulsadas por la GPU a 144 FPS
+- [Studio Solyn](https://erhamza.tech/es/projects/studio-solyn): Pantallas móviles diseñadas y construidas en Framer para el sitio de un estudio de diseño de producto
+- [MotionGrid](https://erhamza.tech/es/projects/motiongrid): Página React con un escaparate de 12 proyectos para una agencia de diseño, con animación marquee en CSS
 
-## Projects: E-commerce and Shopify
+## Proyectos: E-commerce y Shopify
 
-- [Lammle’s Checkout](https://erhamza.tech/es/projects/lammles): Shopify Checkout Extension with form validation and Shopify Functions for delivery and payment options
-- [Nighat Ahmad Official](https://erhamza.tech/es/projects/nighat-ahmad-official): Fast, mobile-first Shopify Online Store 2.0 storefront on Dawn for a fashion brand
-- [Berbanto Atelier](https://erhamza.tech/es/projects/berbanto-atelier): Eleven custom features for a Shopify store on the Atelier theme, editable in the theme editor
-- [HE Fashion](https://erhamza.tech/es/projects/hefashion): Full Shopify store build for a multi-brand fashion store: reviews and popularity notices
-- [Downtowns Fashion](https://erhamza.tech/es/projects/downtowns-fashion): Full Shopify store build for a multi-brand fashion store
+- [Lammle’s Checkout](https://erhamza.tech/es/projects/lammles): Shopify Checkout Extension con validación de formulario y Shopify Functions para opciones de envío y de pago
+- [Nighat Ahmad Official](https://erhamza.tech/es/projects/nighat-ahmad-official): Tienda rápida y mobile first en Shopify Online Store 2.0 sobre Dawn para una marca de moda
+- [Berbanto Atelier](https://erhamza.tech/es/projects/berbanto-atelier): Once funciones a medida para una tienda Shopify con el tema Atelier, editables en el editor de temas
+- [HE Fashion](https://erhamza.tech/es/projects/hefashion): Construcción completa de una tienda Shopify para una tienda de moda multimarca: reseñas y avisos de popularidad
+- [Downtowns Fashion](https://erhamza.tech/es/projects/downtowns-fashion): Construcción completa de una tienda Shopify para una tienda de moda multimarca
 
-## Projects: Web3
+## Proyectos: Web3
 
-- [GeSIM](https://erhamza.tech/es/projects/gesim): Web3 eSIM MVP: wallet connection, purchases and transaction status in React and React Native
-- [Trading Desk and Multi-sig](https://erhamza.tech/es/projects/dex-cex-multisig-wallet): Private work: real-time DEX and CEX trading dashboards and a multi-signature wallet frontend
-- [NFT Marketplace](https://erhamza.tech/es/projects/nft-marketplace): Shut-down NFT marketplace: ERC-721 and ERC-1155 on Base, plus Sui and Solana; lazy minting and auctions
+- [GeSIM](https://erhamza.tech/es/projects/gesim): MVP eSIM Web3: conexión de wallet, compras y estado de transacciones en React y React Native
+- [Trading Desk and Multi-sig](https://erhamza.tech/es/projects/dex-cex-multisig-wallet): Trabajo privado: paneles de trading DEX y CEX en tiempo real y frontend de una wallet multifirma
+- [NFT Marketplace](https://erhamza.tech/es/projects/nft-marketplace): Marketplace de NFT cerrado: ERC-721 y ERC-1155 en Base, más Sui y Solana; lazy minting y subastas
 
-## Projects: Full-stack and Product
+## Proyectos: Full-stack y producto
 
-- [CodesLytic Budget](https://erhamza.tech/es/projects/codeslytic-budget): Offline-first Next.js budgeting app with multi-currency tracking, UPI expense splitting and 160+ E2E tests
-- [Unified Trading CRM](https://erhamza.tech/es/projects/unified-trading-crm): Private work: Angular trading tools merged into one Next.js CRM, load times down 35%
-- [ERPNext for Manufacturing](https://erhamza.tech/es/projects/erpnext-manufacturing): Private work: custom ERPNext app replacing manual production tracking in a factory
-- [Muftimaaz.com](https://erhamza.tech/es/projects/muftimaaz): Next.js website for an Islamic scholar with YouTube API caching and audio streaming from Cloudflare R2
+- [CodesLytic Budget](https://erhamza.tech/es/projects/codeslytic-budget): App de presupuestos offline first con Next.js, seguimiento multimoneda, reparto de gastos por UPI y más de 160 pruebas E2E
+- [Unified Trading CRM](https://erhamza.tech/es/projects/unified-trading-crm): Trabajo privado: herramientas de trading en Angular unidas en un solo CRM con Next.js, tiempos de carga un 35 % menores
+- [ERPNext for Manufacturing](https://erhamza.tech/es/projects/erpnext-manufacturing): Trabajo privado: app ERPNext a medida que sustituye el seguimiento manual de la producción en una fábrica
+- [Muftimaaz.com](https://erhamza.tech/es/projects/muftimaaz): Sitio Next.js para un erudito islámico con caché de la API de YouTube y streaming de audio desde Cloudflare R2
 
-## Projects: AI and Automation
+## Proyectos: IA y automatización
 
-- [Agent Workflows](https://erhamza.tech/es/projects/agent-workflows): Private work: AI agents for lead generation and social content with human approval, built with n8n and ERPNext
+- [Agent Workflows](https://erhamza.tech/es/projects/agent-workflows): Trabajo privado: agentes de IA para captación de clientes potenciales y contenido social con aprobación humana, construidos con n8n y ERPNext
 
-## Projects: WordPress and Client
+## Proyectos: WordPress y clientes
 
-- [Promenade Medulin](https://erhamza.tech/es/projects/promenade-medulin): Five-language WordPress site for a holiday property in Medulin, Croatia, on Kadence with a custom child theme
-- [BookEase](https://erhamza.tech/es/projects/bookease): WordPress booking plugin in PHP 8 with free-slot selection, confirmation emails and CSV export
+- [Promenade Medulin](https://erhamza.tech/es/projects/promenade-medulin): Sitio WordPress en cinco idiomas para un alojamiento vacacional en Medulin, Croacia, sobre Kadence con un tema hijo a medida
+- [BookEase](https://erhamza.tech/es/projects/bookease): Plugin de reservas para WordPress en PHP 8 con selección de huecos libres, correos de confirmación y exportación a CSV
 
-## Optional
+## Opcional
 
-- [Full project archive](https://erhamza.tech/es/projects): including an "Earlier work" list of older client sites and tools (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) that are no longer online
-- [Arcade](https://erhamza.tech/es/arcade): four small browser games (Pong, Brick Breaker, Snake and Dodge) with keyboard, mouse and touch controls; scores stay in the browser
-- [Full text for language models](https://erhamza.tech/es/llms-full.txt)
+- [Archivo completo de proyectos](https://erhamza.tech/es/projects): con una lista de «Trabajos anteriores» de sitios y herramientas antiguos de clientes (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) que ya no están en línea
+- [Arcade](https://erhamza.tech/es/arcade): cuatro juegos pequeños en el navegador (Pong, Brick Breaker, Snake y Dodge) con controles de teclado, ratón y táctil; las puntuaciones se quedan en el navegador
+- [Texto completo para modelos de lenguaje](https://erhamza.tech/es/llms-full.txt)
 - [GitHub](https://github.com/hamzam999)
 - [LinkedIn](https://www.linkedin.com/in/er-mohammad-hamza/)
 - [English](https://erhamza.tech/) (en)

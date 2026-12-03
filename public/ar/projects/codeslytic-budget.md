@@ -1,27 +1,27 @@
 # CodesLytic Budget
 
-- Category: Full-stack and Product
-- Status: live
-- Year: 2026
-- Engagement: Built for a client
-- Role: Built end to end by me as the sole developer, for a client
-- Stack: Next.js, Node.js, PostgreSQL, IndexedDB, Playwright, Docker, GitHub Actions, AWS EC2
-- Tools used: Claude Code
-- Link: https://app.codeslytic.com
-- Page: https://erhamza.tech/ar/projects/codeslytic-budget
+- الفئة: تطبيقات متكاملة ومنتجات
+- الحالة: مباشر
+- السنة: 2026
+- نوع التعاقد: بُني لصالح عميل
+- الدور: بنيته بنفسي من البداية إلى النهاية كمطوّر وحيد، لصالح عميل
+- التقنيات: Next.js, Node.js, PostgreSQL, IndexedDB, Playwright, Docker, GitHub Actions, AWS EC2
+- الأدوات المستخدمة: Claude Code
+- الرابط: https://app.codeslytic.com
+- الصفحة: https://erhamza.tech/ar/projects/codeslytic-budget
 
-A budgeting app that keeps working without internet and syncs when you are back online. It tracks money in many currencies, repeats monthly bills on its own, and splits shared expenses between friends, including paying each other back through UPI.
+تطبيق ميزانية يواصل العمل دون إنترنت ويتزامن عند عودة الاتصال. يتتبع الأموال بعملات متعددة، ويكرر الفواتير الشهرية تلقائيًا، ويقسّم النفقات المشتركة بين الأصدقاء، بما في ذلك سداد المبالغ لبعضهم عبر UPI.
 
-## Highlights
+## أبرز النقاط
 
-- Accounts, nested categories, multi-currency tracking, monthly budgets with alerts and projections, recurring transactions on a background worker (time zones, DST, month-end safe)
-- Splitwise-style group expenses (equal, exact, percentage, share) with exact-sum rounding, debt simplification, settlements and UPI settle-up
-- Offline-first sync engine (IndexedDB, idempotent outbox, field-level merge, conflict inbox) and an installable PWA with WCAG 2.2 work
-- Money stored as integer minor units with a shared TypeScript domain core; rotating refresh tokens, Argon2, CSRF checks and multi-tenant access control (per-user data isolation)
-- GitHub Actions CI/CD with Docker deploy to AWS EC2 and automatic rollback
+- حسابات وفئات متداخلة وتتبع بعملات متعددة وميزانيات شهرية مع تنبيهات وتوقعات، ومعاملات متكررة على عامل خلفي (آمنة مع المناطق الزمنية والتوقيت الصيفي ونهاية الشهر)
+- نفقات جماعية على نمط Splitwise (بالتساوي أو بمبالغ محددة أو بنسب أو بحصص) مع تقريب يحافظ على المجموع الدقيق وتبسيط الديون والتسويات والتسوية عبر UPI
+- محرك مزامنة يعمل دون اتصال أولًا (IndexedDB وصندوق صادر مضمون التكرار ودمج على مستوى الحقول وصندوق للتعارضات) وتطبيق PWA قابل للتثبيت مع عمل على WCAG 2.2
+- تخزين الأموال كوحدات صغرى صحيحة مع نواة نطاق TypeScript مشتركة؛ ورموز تحديث متجددة وArgon2 وفحوصات CSRF وتحكم بالوصول متعدد المستأجرين (عزل بيانات كل مستخدم)
+- تكامل ونشر مستمران عبر GitHub Actions مع نشر Docker على AWS EC2 وتراجع تلقائي
 
-## Results
+## النتائج
 
-- 1,500+ unit/integration and 160+ E2E test cases (owner-reported)
+- أكثر من 1,500 حالة اختبار وحدة وتكامل وأكثر من 160 حالة اختبار E2E (صرّح بها صاحب الموقع)
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

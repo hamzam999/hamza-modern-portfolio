@@ -1,19 +1,19 @@
 # NFT Marketplace
 
-- Category: Web3
-- Status: shut down (no longer online)
-- Year: 2024
-- Engagement: Employer: ITH Technologies
-- Role: Main frontend developer, leading the blockchain integration of the smart contracts. The contracts were written by others.
+- Categoría: Web3
+- Estado: cerrado (ya no está en línea)
+- Año: 2024
+- Tipo de encargo: Empleador: ITH Technologies
+- Rol: Desarrollador frontend principal, al frente de la integración con blockchain de los contratos inteligentes. Los contratos los escribieron otras personas.
 - Stack: React, Paymaster, Solana Web3, ERC-721, ERC-1155
-- Link: none
-- Page: https://erhamza.tech/es/projects/nft-marketplace
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/nft-marketplace
 
-A marketplace, similar to OpenSea, where creators make, buy and sell digital collectibles. It used ERC-721 and ERC-1155 contracts on Base, with Sui and Solana supported alongside. It had minting and trading flows, lazy minting (listing an item before it is minted), auctions and fixed-price sales, and creator dashboards, and the platform covered the network fee when creators minted. I was the main frontend developer and led the blockchain integration of the smart contracts, which were written by others. The project has since shut down.
+Un marketplace, similar a OpenSea, donde los creadores hacen, compran y venden coleccionables digitales. Usaba contratos ERC-721 y ERC-1155 en Base, con soporte para Sui y Solana. Tenía flujos de minteo y de comercio, lazy minting (poner un artículo a la venta antes de mintearlo), subastas y ventas a precio fijo, y paneles para creadores, y la plataforma cubría la comisión de red cuando los creadores minteaban. Fui el desarrollador frontend principal y lideré la integración con blockchain de los contratos inteligentes, que escribieron otras personas. El proyecto ha cerrado desde entonces.
 
-## Highlights
+## Aspectos destacados
 
-- Marketplace supporting ERC-721 and ERC-1155 with minting and trading flows
-- Lazy minting, auctions and creator dashboards
+- Marketplace compatible con ERC-721 y ERC-1155 con flujos de minteo y de comercio
+- Lazy minting, subastas y paneles para creadores
 
-By Mohammad Hamza: https://erhamza.tech/es
+Por Mohammad Hamza: https://erhamza.tech/es

@@ -1,27 +1,27 @@
 # CodesLytic Budget
 
-- Category: Full-stack and Product
+- Kategorie: Full-Stack und Produkte
 - Status: live
-- Year: 2026
-- Engagement: Built for a client
-- Role: Built end to end by me as the sole developer, for a client
+- Jahr: 2026
+- Auftragsart: Für einen Kunden gebaut
+- Rolle: Von mir als alleinigem Entwickler von Anfang bis Ende gebaut, für einen Kunden
 - Stack: Next.js, Node.js, PostgreSQL, IndexedDB, Playwright, Docker, GitHub Actions, AWS EC2
-- Tools used: Claude Code
+- Eingesetzte Tools: Claude Code
 - Link: https://app.codeslytic.com
-- Page: https://erhamza.tech/de/projects/codeslytic-budget
+- Seite: https://erhamza.tech/de/projects/codeslytic-budget
 
-A budgeting app that keeps working without internet and syncs when you are back online. It tracks money in many currencies, repeats monthly bills on its own, and splits shared expenses between friends, including paying each other back through UPI.
+Eine Budget-App, die ohne Internet weiterläuft und synchronisiert, sobald man wieder online ist. Sie verwaltet Geld in vielen Währungen, wiederholt monatliche Rechnungen von selbst und teilt geteilte Ausgaben unter Freunden auf, einschließlich der Rückzahlung untereinander per UPI.
 
 ## Highlights
 
-- Accounts, nested categories, multi-currency tracking, monthly budgets with alerts and projections, recurring transactions on a background worker (time zones, DST, month-end safe)
-- Splitwise-style group expenses (equal, exact, percentage, share) with exact-sum rounding, debt simplification, settlements and UPI settle-up
-- Offline-first sync engine (IndexedDB, idempotent outbox, field-level merge, conflict inbox) and an installable PWA with WCAG 2.2 work
-- Money stored as integer minor units with a shared TypeScript domain core; rotating refresh tokens, Argon2, CSRF checks and multi-tenant access control (per-user data isolation)
-- GitHub Actions CI/CD with Docker deploy to AWS EC2 and automatic rollback
+- Konten, verschachtelte Kategorien, Mehrwährungsverwaltung, Monatsbudgets mit Warnungen und Prognosen, wiederkehrende Buchungen in einem Hintergrund-Worker (sicher bei Zeitzonen, Sommerzeit und Monatsende)
+- Gruppenausgaben im Splitwise-Stil (gleich, exakt, prozentual, nach Anteilen) mit summengenauer Rundung, Schuldenvereinfachung, Ausgleichen und UPI-Ausgleich
+- Offline-first-Sync-Engine (IndexedDB, idempotente Outbox, Merge auf Feldebene, Konflikt-Inbox) und installierbare PWA mit WCAG-2.2-Arbeit
+- Geld als ganzzahlige Untereinheiten mit gemeinsamem TypeScript-Domänenkern; rotierende Refresh-Tokens, Argon2, CSRF-Prüfungen und mandantenfähige Zugriffskontrolle (Datenisolierung pro Nutzer)
+- CI/CD mit GitHub Actions, Docker-Deployment auf AWS EC2 und automatischem Rollback
 
-## Results
+## Ergebnisse
 
-- 1,500+ unit/integration and 160+ E2E test cases (owner-reported)
+- Über 1.500 Unit- und Integrationstests und über 160 E2E-Testfälle (vom Inhaber angegeben)
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

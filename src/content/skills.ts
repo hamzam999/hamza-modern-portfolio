@@ -7,14 +7,14 @@ import type { ProjectSlug } from './projects.core';
  * everything else is `working`, and "Currently learning" is `familiar`.
  * Only core nodes are `confirmed`; the rest are `assumed` until the owner confirms (Q15).
  */
-const slug = (s: string) =>
+export const slugOf = (s: string) =>
   s
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
 function node(name: string, depth: SkillDepth = 'working'): SkillNode<ProjectSlug> {
-  return { id: slug(name), name, depth, depthStatus: depth === 'core' ? 'confirmed' : 'assumed', evidence: [] };
+  return { id: slugOf(name), name, depth, depthStatus: depth === 'core' ? 'confirmed' : 'assumed', evidence: [] };
 }
 const core = (name: string) => node(name, 'core');
 

@@ -1,19 +1,19 @@
 # NFT Marketplace
 
-- Category: Web3
-- Status: shut down (no longer online)
-- Year: 2024
-- Engagement: Employer: ITH Technologies
-- Role: Main frontend developer, leading the blockchain integration of the smart contracts. The contracts were written by others.
-- Stack: React, Paymaster, Solana Web3, ERC-721, ERC-1155
-- Link: none
-- Page: https://erhamza.tech/ar/projects/nft-marketplace
+- الفئة: Web3
+- الحالة: متوقف (لم يعد متاحًا على الإنترنت)
+- السنة: 2024
+- نوع التعاقد: جهة العمل: ITH Technologies
+- الدور: مطوّر الواجهة الأمامية الرئيسي، وقدت تكامل البلوكتشين مع العقود الذكية. العقود كتبها آخرون.
+- التقنيات: React, Paymaster, Solana Web3, ERC-721, ERC-1155
+- الرابط: لا يوجد
+- الصفحة: https://erhamza.tech/ar/projects/nft-marketplace
 
-A marketplace, similar to OpenSea, where creators make, buy and sell digital collectibles. It used ERC-721 and ERC-1155 contracts on Base, with Sui and Solana supported alongside. It had minting and trading flows, lazy minting (listing an item before it is minted), auctions and fixed-price sales, and creator dashboards, and the platform covered the network fee when creators minted. I was the main frontend developer and led the blockchain integration of the smart contracts, which were written by others. The project has since shut down.
+سوق، شبيه بـ OpenSea، يصنع فيه المبدعون المقتنيات الرقمية ويشترونها ويبيعونها. استخدم عقود ERC-721 وERC-1155 على Base، مع دعم Sui وSolana إلى جانبها. فيه مسارات سك وتداول، وسك مؤجل (عرض العنصر قبل سكّه)، ومزادات وبيع بسعر ثابت، ولوحات للمبدعين، وكانت المنصة تتحمل رسوم الشبكة عند سك المبدعين. كنت مطوّر الواجهة الأمامية الرئيسي وقدت تكامل البلوكتشين مع العقود الذكية التي كتبها آخرون. توقف المشروع منذ ذلك الحين.
 
-## Highlights
+## أبرز النقاط
 
-- Marketplace supporting ERC-721 and ERC-1155 with minting and trading flows
-- Lazy minting, auctions and creator dashboards
+- سوق يدعم ERC-721 وERC-1155 مع مسارات سك وتداول
+- سك مؤجل ومزادات ولوحات للمبدعين
 
-By Mohammad Hamza: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

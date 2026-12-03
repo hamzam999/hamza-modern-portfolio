@@ -1,14 +1,14 @@
 # Muftimaaz.com
 
-- Category: Full-stack and Product
-- Status: live
-- Year: 2026
-- Engagement: Volunteer and community work (unpaid)
-- Role: Built the website
+- Categoría: Full-stack y producto
+- Estado: en vivo
+- Año: 2026
+- Tipo de encargo: Trabajo voluntario y comunitario (sin remuneración)
+- Rol: Construí el sitio web
 - Stack: Next.js, YouTube Data API, Cloudflare R2
-- Link: https://muftimaaz.com
-- Page: https://erhamza.tech/es/projects/muftimaaz
+- Enlace: https://muftimaaz.com
+- Página: https://erhamza.tech/es/projects/muftimaaz
 
-A website for an Islamic scholar with YouTube channel integration and YouTube API caching to reduce API calls, plus audio streaming through Cloudflare R2.
+Un sitio web para un erudito islámico con integración del canal de YouTube y caché de la API de YouTube para reducir las llamadas, además de streaming de audio con Cloudflare R2.
 
-By Mohammad Hamza: https://erhamza.tech/es
+Por Mohammad Hamza: https://erhamza.tech/es

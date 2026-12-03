@@ -1,23 +1,23 @@
 # GeSIM
 
-- Category: Web3
+- Kategorie: Web3
 - Status: live
-- Year: 2025–2026
-- Engagement: Freelance for the GeSIM team
-- Role: Built the first MVP (the web app) in React, mainly the blockchain integration: transactions, their status, purchases and wallet connection. Also worked on the blockchain integration of the React Native mobile app.
+- Jahr: 2025–2026
+- Auftragsart: Freiberuflich für das GeSIM-Team
+- Rolle: Das erste MVP (die Web-App) in React gebaut, vor allem die Blockchain-Integration: Transaktionen, deren Status, Käufe und Wallet-Verbindung. Außerdem an der Blockchain-Integration der mobilen React-Native-App mitgearbeitet.
 - Stack: React, React Native
 - Link: https://gesim.xyz
-- Page: https://erhamza.tech/de/projects/gesim
+- Seite: https://erhamza.tech/de/projects/gesim
 
-The first MVP of GeSIM, a Web3 app for global eSIM mobile data. I built the web app in React, mainly the blockchain integration: wallet connection, purchases, transactions and their status. I also worked on blockchain integration in the React Native mobile app. The web app is live; the mobile app is not published.
+Das erste MVP von GeSIM, einer Web3-App für globale eSIM-Mobilfunkdaten. Ich habe die Web-App in React gebaut, vor allem die Blockchain-Integration: Wallet-Verbindung, Käufe, Transaktionen und deren Status. Außerdem habe ich an der Blockchain-Integration der mobilen React-Native-App mitgearbeitet. Die Web-App ist live, die mobile App ist nicht veröffentlicht.
 
 ## Highlights
 
-- Web MVP live at gesim.xyz; the React Native mobile app is not published
+- Web-MVP live unter gesim.xyz; die mobile React-Native-App ist nicht veröffentlicht
 
-## Product scope (facts about the product, not the owner’s work)
+## Produktumfang (Fakten zum Produkt, nicht zur Arbeit des Inhabers)
 
-- Global eSIM mobile data across 190+ countries without traditional carrier ID requirements
-- Built-in VPN, virtual numbers, global spending cards, and access to global and tokenized markets
+- Globale eSIM-Mobilfunkdaten in über 190 Ländern ohne die üblichen Ausweispflichten der Netzbetreiber
+- Integriertes VPN, virtuelle Rufnummern, globale Ausgabenkarten und Zugang zu globalen und tokenisierten Märkten
 
-By Mohammad Hamza: https://erhamza.tech/de
+Von Mohammad Hamza: https://erhamza.tech/de

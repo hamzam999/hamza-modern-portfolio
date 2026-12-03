@@ -1,20 +1,20 @@
 # ERPNext for Manufacturing
 
-- Category: Full-stack and Product
-- Status: private (not linked)
-- Year: 2026
-- Engagement: Client; in daily use at the factory
-- Role: Sole developer. Mapped the client’s manual production workflow, then built a custom frontend app to replace it using native backend APIs and functions.
+- Categoría: Full-stack y producto
+- Estado: privado (sin enlace)
+- Año: 2026
+- Tipo de encargo: Cliente; en uso diario en la fábrica
+- Rol: Único desarrollador. Mapeé el flujo de trabajo manual de producción del cliente y luego construí una app frontend a medida para sustituirlo, usando las APIs y funciones nativas del backend.
 - Stack: ERPNext, Frappe, Next.js, Docker, GitHub Actions
-- Link: none
-- Page: https://erhamza.tech/es/projects/erpnext-manufacturing
+- Enlace: ninguno
+- Página: https://erhamza.tech/es/projects/erpnext-manufacturing
 
-A custom app built on ERPNext that replaced a factory’s manual production tracking by reproducing the existing workflow. It records what goes into each product, the work orders and how much each worker made, then creates the weekly payment vouchers for labourers. It is in daily use at the factory.
+Una app a medida construida sobre ERPNext que sustituyó el seguimiento manual de la producción de una fábrica reproduciendo el flujo de trabajo existente. Registra qué entra en cada producto, las órdenes de trabajo y cuánto produjo cada operario, y luego genera los vales de pago semanales de los operarios. Se usa a diario en la fábrica.
 
-## Highlights
+## Aspectos destacados
 
-- Custom doctypes and workflows for BOM, work orders and production tracking
-- Payment voucher generation for weekly completed quantities for labourers
-- Docker-based ERPNext environment with GitHub Actions CI/CD
+- Doctypes y flujos de trabajo a medida para listas de materiales, órdenes de trabajo y seguimiento de la producción
+- Generación de vales de pago para las cantidades semanales completadas por los operarios
+- Entorno de ERPNext basado en Docker con CI/CD en GitHub Actions
 
-By Mohammad Hamza: https://erhamza.tech/es
+Por Mohammad Hamza: https://erhamza.tech/es
