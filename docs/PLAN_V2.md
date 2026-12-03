@@ -64,7 +64,7 @@ No recurring checks. The main session runs one package agent at a time. When a p
 ## Status table (agents update this)
 | Package | Status | Commit | Notes |
 |---|---|---|---|
-| P1 Header logo and palette | in progress | | |
+| P1 Header logo and palette | done | 72b03ea | Hamza glyph via Noto Sans Arabic 700 subset (736 B, inlined, not preloaded); --rose replaced by --aqua #cdeff0 |
 | P2 Hero letters intro | pending | | |
 | P3 Device frames and live previews | pending | | |
 | P4 Links and categories | pending | | |
