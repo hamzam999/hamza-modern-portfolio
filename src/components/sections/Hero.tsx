@@ -1,20 +1,35 @@
+import type { CSSProperties } from 'react';
 import { TechIcon } from '@/components/ui/TechIcon';
 import { HERO, shown } from '@/content/site';
-import { POSE_SCRIPT } from '@/motion/pose';
+import { letterPoses } from '@/motion/letters';
 import { Rich } from './Rich';
 
-/** Home hero: the one h1, the positioning line, chips, calls to action and two decorative captures. */
+const LINES = HERO.nameLines;
+const POSES = letterPoses(LINES.join('').length);
+
+/** The name as real text, one aria-hidden span per letter so the intro can fly each one into place (the h1 carries the accessible name). */
+function Letters({ text, from }: { text: string; from: number }) {
+  return [...text].map((c, i) => {
+    const p = POSES[from + i] ?? { x: 0, y: 0, r: 0, s: 1, b: 0, d: 0 };
+    const style = { '--x': p.x, '--y': p.y, '--r': p.r, '--s': p.s, '--b': p.b, '--d': p.d } as CSSProperties;
+    return <span key={i} className="ch" aria-hidden="true" style={style}>{c}</span>;
+  });
+}
+
+/**
+ * Home hero: the one h1, the positioning line, chips, calls to action and two decorative captures.
+ * [data-intro] marks the pre-script state (letters scattered, the rest waiting); src/motion/home.ts heroIntro() removes it. Without motion it never applies.
+ */
 export function Hero() {
   const badge = shown(HERO.badge);
   return (
     <>
-      <section className="sec s1" id="hero" aria-labelledby="hero-title">
+      <section className="sec s1" id="hero" aria-labelledby="hero-title" data-intro="">
         <div className="s1__stage">
           <div className="wrap s1__in">
-            <h1 id="hero-title" className="s1__name">
-              <span className="ln"><span>{HERO.nameLines[0]}</span></span>{' '}
-              <span className="ln l2"><span>{HERO.nameLines[1]}</span></span>
-              <span className="sr-only">, {HERO.role}</span>
+            <h1 id="hero-title" className="s1__name" aria-label={`${LINES.join(' ')}, ${HERO.role}`}>
+              <span className="ln"><Letters text={LINES[0]} from={0} /></span>{' '}
+              <span className="ln l2"><Letters text={LINES[1]} from={LINES[0].length} /></span>
             </h1>
             <div className="s1__rest">
               <p className="s1__role">
@@ -55,28 +70,6 @@ export function Hero() {
               </div>
             </div>
           ))}
-          {/* Persistent offer panel (motion hero only): the positioning line and both calls to action sit on a cream backing from the first
-              frame while the name zooms behind it. A decorative copy of the real lead and buttons that the zoom hands over to, so it is hidden from assistive tech. */}
-          <div className="s1__strip" aria-hidden="true">
-            <div className="s1__sin">
-              <div className="s1__stxt">
-                <p className="s1__srole">
-                  <b data-t={HERO.roleLine.role} />
-                  <span data-t={HERO.roleLine.place} />
-                </p>
-                <p className="s1__slead">
-                  {HERO.lead.map((part, i) => (typeof part === 'string' ? <span key={i} data-t={part} /> : <mark key={i} data-t={part.mark} />))}
-                </p>
-              </div>
-              <div className="s1__sact">
-                <a className="btn" href={HERO.ctaPrimary.href} tabIndex={-1}>
-                  {HERO.ctaPrimary.label} <i aria-hidden="true">{ARROW}</i>
-                </a>
-                <a className="btn ghost" href={HERO.ctaSecondary.href} tabIndex={-1}>{HERO.ctaSecondary.label}</a>
-              </div>
-            </div>
-          </div>
-          <script dangerouslySetInnerHTML={{ __html: POSE_SCRIPT }} suppressHydrationWarning />
         </div>
       </section>
       <div className="mq" aria-hidden="true">

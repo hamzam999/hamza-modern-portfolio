@@ -20,14 +20,11 @@ export function initHome(intro: Intro): Undo | void {
   if (!main) return;
   const undo: Undo[] = [];
   const root = document.documentElement.classList;
-  root.add('pose-ok'); // the name is visible whether or not the inline pose script ran (client-side arrival on /)
   const motion = !prefersReducedMotion();
   try {
     const mm = motion ? gsap.matchMedia() : null;
-    if (mm) {
-      undo.push(() => mm.revert());
-      zoomIntro(main, mm, undo); // first: the hero pin must exist before the rail's triggers measure the page
-    }
+    if (mm) undo.push(() => mm.revert());
+    if (motion) undo.push(heroIntro(main, intro));
     rail();
     if (mm) {
       headings(main, intro);
@@ -50,94 +47,58 @@ export function initHome(intro: Intro): Undo | void {
 }
 
 /**
- * 0. Hero zoom-out. The h1 starts huge (bottom-left anchored, cropped like a poster) and scales down to its normal size while the
- * stage stays pinned for about 1.2 screens (0.9 on phones). The rest of the hero fades and rises over the last part, the photos slide
- * in from the right. A cream offer panel (the lead and both buttons) stays pinned at the bottom from the first frame and hands over to the real ones at the end (the name stays behind it). The h1 is real text and only gets transforms from GSAP (no CSS transform on it). If the hero
- * content does not fit one screen, nothing is pinned or scaled and the page shows the plain hero (.zoom-off).
- * A focus move into the hero controls finishes the zoom; there is no snapping, scroll stays native.
+ * 0. Hero intro: the letters of MOHAMMAD / HAMZA start scattered inside the hero (poses rendered into each letter's custom properties by
+ * Hero.tsx, so the first paint already shows the text), then fly into place in a shuffled order, about 1.1 s in all. The blue highlight behind
+ * HAMZA wipes in as the last letters land; 300 ms after they land the role line, offer line, chips, buttons and the captures fade up one by one.
+ * Only transform, filter and opacity move, and the letters are cleared back to their natural state at the end. A scroll, key press or touch
+ * before the end finishes the intro on the spot. It is part of the page intro timeline: one clock, one revert.
  */
-function zoomIntro(main: HTMLElement, mm: gsap.MatchMedia, undo: Undo[]) {
-  const stage = main.querySelector<HTMLElement>('.s1__stage');
-  const hero = main.querySelector<HTMLElement>('#hero');
-  const h1 = stage?.querySelector<HTMLElement>('.s1__name');
-  const inner = stage?.querySelector<HTMLElement>('.s1__in');
-  const rest = stage?.querySelector<HTMLElement>('.s1__rest');
-  if (!stage || !hero || !h1 || !inner || !rest) return;
-  const root = document.documentElement.classList;
-  const parts = $$(':scope > p:not(.badge), :scope > ul, :scope > .cta', rest);
-  const badge = rest.querySelector<HTMLElement>('.badge');
-  const floats = $$('.float', stage);
-  const strip = stage.querySelector<HTMLElement>('.s1__strip');
+function heroIntro(main: HTMLElement, intro: Intro): Undo {
+  const sec = main.querySelector<HTMLElement>('#hero');
+  const h1 = sec?.querySelector<HTMLElement>('.s1__name');
+  const rest = sec?.querySelector<HTMLElement>('.s1__rest');
+  if (!sec || !h1 || !rest || !document.documentElement.classList.contains('motion')) return () => {};
+  const letters = $$('.ch', h1);
+  const l2 = h1.querySelector<HTMLElement>('.l2');
+  const parts = $$(':scope > *', rest);
+  const floats = $$('.float', sec);
   const marks = $$('.lead mark', rest);
-  let fonts = true;
-  void document.fonts?.ready.then(() => { if (fonts) ScrollTrigger.refresh(); });
-  undo.push(() => { fonts = false; });
+  const FLIGHT = 0.8; // one letter's flight, seconds
+  const delays = letters.map((el) => parseFloat(el.style.getPropertyValue('--d')) || 0);
+  const landed = Math.max(0, ...delays) + FLIGHT; // about 1.1 s
 
-  mm.add({ wide: '(min-width: 901px)', narrow: '(max-width: 900px)' }, (ctx) => {
-    const wide = Boolean(ctx.conditions?.wide);
-    // Does the whole hero fit one screen? If not, skip the effect (small landscape phones).
-    if (inner.offsetHeight > stage.clientHeight - 16) {
-      root.add('zoom-off');
-      root.remove('zoom-pose');
-      return () => root.remove('zoom-off');
-    }
-    const dist = () => innerHeight * (wide ? 1.2 : 0.9);
-    // Pose at progress 0: the h1's bottom-left point sits near the bottom of the screen, scaled so the name is cropped like a poster.
-    const pose = { s: 4, x: 0, y: 0 };
-    // The inline script (pose.ts) already painted the pose: while the viewport is the same, keep exactly those numbers, so the name never
-    // repaints slightly larger once this code arrives (that would register as a late, bigger LCP candidate).
-    const st0 = document.documentElement.style;
-    const inline = root.contains('zoom-pose') && st0.getPropertyValue('--zs')
-      ? { key: `${stage.clientWidth}x${stage.clientHeight}`, s: parseFloat(st0.getPropertyValue('--zs')), x: parseFloat(st0.getPropertyValue('--zx')), y: parseFloat(st0.getPropertyValue('--zy')) }
-      : null;
-    const measure = () => {
-      const W = stage.clientWidth;
-      const H = stage.clientHeight;
-      if (inline && inline.key === `${W}x${H}`) { pose.s = inline.s; pose.x = inline.x; pose.y = inline.y; return; }
-      const w = 7.22 * parseFloat(getComputedStyle(h1).fontSize); // 7.22 em: same constant as src/motion/pose.ts
-      const h = h1.offsetHeight;
-      const top = 70; // below the header
-      let by = H - (strip?.offsetHeight ?? 0) - 22; // the name sits just above the persistent offer panel
-      // phones: about 1.8 screen widths, so MOHA / HAMZ read in full; wide: the poster crop
-      pose.s = Math.max(wide ? 2.4 : 1.5, Math.min(wide ? 6 : 7, (by - top) / h, ((wide ? 3.1 : 1.8) * W) / w));
-      by = Math.min(by, top + (by - top + h * pose.s) / 2); // centred in the free area when the name is shorter than it
-      pose.x = Math.min(40, W * 0.05) - h1.offsetLeft;
-      pose.y = by - (h1.offsetTop + h);
-    };
-    const zoomEase = (p: number) => (Math.pow(pose.s, 1 - p) - pose.s) / (1 - pose.s); // exponential: constant perceived zoom speed
-    const slide = gsap.parseEase('power2.inOut');
-    const moveEase = (p: number) => slide(Math.min(1, p / 0.7));
-
-    gsap.set(h1, { transformOrigin: '0% 100%' });
-    root.remove('zoom-pose'); // GSAP owns the h1 from here: the tween below sets the same pose in the same frame
-    gsap.set([rest, ...floats], { opacity: 1 });
-    if (strip) gsap.set(strip, { autoAlpha: 1 });
-    gsap.set([...parts, ...(badge ? [badge] : [])], { opacity: 0, y: 36 });
-    gsap.set(floats, { opacity: 0, x: () => innerWidth * 0.4 });
-
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: hero, start: 'top top', end: () => `+=${dist()}`, pin: stage, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (self) => root.toggle('zooming', self.progress < 1), onRefresh: (self) => root.toggle('zooming', self.progress < 1) },
-    });
-    const st = tl.scrollTrigger!;
-    root.add('pin-ready'); // the pin's spacer now takes over the room the stylesheet reserved
-    tl.fromTo(h1, { scale: () => { measure(); return pose.s; } }, { scale: 1, ease: zoomEase, duration: 1 }, 0)
-      .fromTo(h1, { x: () => pose.x, y: () => pose.y }, { x: 0, y: 0, ease: moveEase, duration: 1 }, 0);
-    // The strip stays until the real role line and button have arrived, then hands over to them.
-    if (strip) tl.fromTo(strip, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.1 }, 0.56);
-    const at = [0.66, 0.72, 0.78, 0.84];
-    parts.forEach((el, i) => tl.to(el, { opacity: 1, y: 0, duration: 0.18 }, at[Math.min(i, at.length - 1)]));
-    if (badge) tl.to(badge, { opacity: 1, y: 0, duration: 0.14 }, 0.86);
-    floats.forEach((el, i) => tl.to(el, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, 0.38 + i * 0.12));
-    if (marks.length) tl.fromTo(marks, { '--hw': 0 }, { '--hw': 1, duration: 0.2, stagger: 0.06 }, 0.8);
-
-    // Keyboard: a focus move into the hero controls while the zoom is unfinished jumps to its end, so nothing stays hidden.
-    const finish = () => { if (st.progress < 1) { scrollTo({ top: st.end + 1, behavior: 'instant' }); ScrollTrigger.update(); } };
-    const onFocus = (e: FocusEvent) => { if (rest.contains(e.target as Node)) finish(); };
-    stage.addEventListener('focusin', onFocus);
-    return () => { stage.removeEventListener('focusin', onFocus); root.remove('zooming'); };
+  // Take over from the stylesheet's scattered pose in the same frame: the same numbers go inline, then [data-intro] goes.
+  letters.forEach((el) => {
+    gsap.set(el, { x: gsap.getProperty(el, 'x'), y: gsap.getProperty(el, 'y'), rotation: gsap.getProperty(el, 'rotation'), scale: gsap.getProperty(el, 'scaleX'), filter: getComputedStyle(el).filter });
   });
+  gsap.set([...parts, ...floats], { opacity: 0, y: 28 });
+  if (l2) gsap.set(l2, { '--lw': 0 });
+  if (marks.length) gsap.set(marks, { '--hw': 0 });
+  sec.removeAttribute('data-intro');
+
+  const settle = () => {
+    gsap.set(letters, { clearProps: 'transform,filter' });
+    gsap.set([...parts, ...floats], { clearProps: 'opacity,transform' });
+    if (l2) gsap.set(l2, { '--lw': 1 });
+    if (marks.length) gsap.set(marks, { '--hw': 1 });
+  };
+  const tl = gsap.timeline({ onComplete: settle });
+  tl.to(letters, { x: 0, y: 0, rotation: 0, scale: 1, filter: 'blur(0px)', duration: FLIGHT, ease: 'power4.out', stagger: (i: number) => delays[i] ?? 0 }, 0);
+  if (l2) tl.to(l2, { '--lw': 1, duration: 0.45, ease: ease.span }, landed - 0.25);
+  tl.to([...parts, ...floats], { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, landed + 0.3);
+  if (marks.length) tl.to(marks, { '--hw': 1, duration: 0.7, stagger: 0.2, ease: ease.span }, landed + 0.8);
+  intro.add(tl, 0);
+
+  // Any scroll or input before the end finishes the intro now, so nothing waits on it.
+  const EVENTS = ['wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'] as const;
+  const stop = () => EVENTS.forEach((e) => window.removeEventListener(e, finish));
+  const finish = (e: Event) => {
+    if (e.type === 'scroll' && scrollY < 8) return; // the scroll reset at boot is not the visitor
+    stop();
+    if (tl.progress() < 1) tl.progress(1, false);
+  };
+  EVENTS.forEach((e) => window.addEventListener(e, finish, { passive: true }));
+  return stop;
 }
 
 /** 9. Side rail: aria-current follows the section, the line fills between dots, the top bar follows page progress. */

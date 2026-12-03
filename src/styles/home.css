@@ -22,29 +22,33 @@
 }
 .home h3 { text-wrap: balance; }
 
-/* 1 hero: the stage is a fixed-height box (100svh) pinned by src/motion/home.ts while the name zooms out. With no script or reduced
-   motion it is a plain, final hero: min-height instead of height, no pin, no scale. */
+/* 1 hero: a normal full-height hero. The name is real text, one aria-hidden span per letter (Hero.tsx). While the section carries [data-intro]
+   (motion on, before src/motion/home.ts heroIntro() has taken over) each letter is painted scattered from its own custom properties, so the
+   first frame already holds the text (transform and filter only, no opacity 0). Reduced motion and no script never match: the final name. */
 .s1.sec { padding: 0; }
 .s1__stage { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 110px 0 60px; overflow: hidden; }
 .s1__in { width: 100%; }
 .s1__name {
   font-size: clamp(46px, 9.4vw, 160px); line-height: 0.86; letter-spacing: -0.05em; font-weight: 900; font-stretch: 112%; text-transform: uppercase;
-  width: fit-content; transform-origin: 0 100%;
+  width: fit-content; max-width: 100%;
 }
 .s1__name .ln { display: block; }
-.s1__name .ln > span { display: block; }
-.s1__name .sr-only { position: absolute; display: block; }
-.s1__name .l2 { margin-left: 0.09em; background: var(--blue); display: inline-block; padding: 0 0.12em; border-radius: 0.14em; transform: rotate(-1.2deg); margin-top: 0.06em; }
-/* Until the inline pose script has run (it runs right after the hero markup, before the first paint in practice) the name is not painted, so
-   the first painted frame is already the huge pose and never a flash of the small one. The animation is the safety net if the script never runs. */
-html.motion:not(.pose-ok):not(.anim-off) .s1__name { visibility: hidden; animation: poseshow 0s 1.5s forwards; }
-@keyframes poseshow { to { visibility: visible; } }
-/* The app bundle loads after the load event, so the space the pin will add below the hero is reserved until the pin exists
-   (zoomIntro adds .pin-ready in the frame it creates the pin): nothing below the hero moves when the bundle arrives. */
-html.motion:not(.anim-off):not(.zoom-off):not(.pin-ready) #hero { margin-bottom: 120svh; }
-@media (max-width: 900px) { html.motion:not(.anim-off):not(.zoom-off):not(.pin-ready) #hero { margin-bottom: 90svh; } }
-/* The pose set by the inline script in index.html (before first paint); zoomIntro() removes the class once GSAP owns the h1. */
-html.zoom-pose:not(.anim-off):not(.zoom-off) .s1__name { transform: translate(var(--zx), var(--zy)) scale(var(--zs)); }
+.s1__name .ch { display: inline-block; }
+.s1__name .l2 { --hz: 1.6; font-size: calc(1em * var(--hz)); letter-spacing: -0.05em; margin-left: 0.04em; position: relative; display: inline-block; padding: 0 0.12em; border-radius: 0.14em; transform: rotate(-1.2deg); margin-top: 0.06em; }
+/* The blue highlight behind HAMZA is a pseudo-element so it can wipe in (scaleX from the left) once the letters have landed. */
+.s1__name .l2::before {
+  content: ''; position: absolute; z-index: -1; inset: 0; background: var(--blue); border-radius: inherit; transform: scaleX(var(--lw, 1)); transform-origin: 0 50%;
+}
+html.motion:not(.anim-off) .s1[data-intro] .s1__name .ch {
+  transform: translate(calc(var(--x) * 35vw), calc(var(--y) * 30vh)) rotate(calc(var(--r) * 1deg)) scale(var(--s)); filter: blur(calc(var(--b) * 1px));
+  animation: heroland 0.01s 4s forwards;
+}
+html.motion:not(.anim-off) .s1[data-intro] .s1__name .l2 { --lw: 0; animation: herowipe 0.01s 4s forwards; }
+html.motion:not(.anim-off) .s1[data-intro] :is(.s1__rest > *, .float) { opacity: 0; animation: herosee 0.01s 4s forwards; }
+/* Safety net only: if the script never arrives, everything settles into its final state after 4 s. */
+@keyframes heroland { to { transform: none; filter: none; } }
+@keyframes herowipe { to { --lw: 1; } }
+@keyframes herosee { to { opacity: 1; } }
 .s1__role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 26px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1rem; font-weight: 800; }
 .s1__role b { font-weight: 900; }
 .s1__role span { border: var(--bd) solid var(--ink); border-radius: 99px; padding: 3px 14px; background: var(--mint); letter-spacing: 0.06em; }
@@ -73,30 +77,6 @@ html.zoom-pose:not(.anim-off):not(.zoom-off) .s1__name { transform: translate(va
 }
 .badge::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #2fb36d; }
 .ph { color: #7a4b00; background: #fff3cd; border: 1px dashed #b88100; padding: 0 0.4em; border-radius: 6px; font-size: 0.8em; font-weight: 700; }
-/* The persistent offer panel (lead, both calls to action) only exists while the name zooms out (motion on, script ran): a cream backing
-   at the bottom of the stage, the huge name stays behind and above it. */
-.s1__strip {
-  display: none; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; background: var(--cream); border-top: var(--bd) solid var(--ink);
-  padding: 16px 0 20px;
-}
-.s1__sin { max-width: 1400px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 14px 40px; }
-.s1__stxt { min-width: 0; max-width: 860px; }
-.s1__srole { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; font-weight: 800; }
-.s1__srole b { font-weight: 900; }
-.s1__slead > ::before { content: attr(data-t); }
-.s1__srole > ::before { content: attr(data-t); } /* painted from data-t: a decorative copy of the real role line, not repeated page text */
-.s1__srole span { border: var(--bd) solid var(--ink); border-radius: 99px; padding: 2px 12px; background: var(--mint); letter-spacing: 0.06em; }
-.s1__slead { margin: 0; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.16; font-weight: 700; letter-spacing: -0.02em; }
-.s1__sact { display: flex; gap: 12px; flex: none; }
-.s1__strip .btn { min-height: 52px; padding: 10px 26px; }
-/* Zoom intro (motion on): the stage is exactly one screen tall so pinning it never shifts anything; the rest of the hero, the
-   photos and the cue wait in their hidden state until the script (or its failure, .anim-off / .zoom-off) says otherwise. */
-html.motion:not(.anim-off):not(.zoom-off) .s1__stage { height: 100svh; min-height: 0; padding-block: 0; align-content: center; }
-html.motion:not(.anim-off):not(.zoom-off) .s1__in { padding-top: 70px; }
-html.motion:not(.anim-off):not(.zoom-off) .s1__rest, html.motion:not(.anim-off):not(.zoom-off) .float { opacity: 0; }
-html.motion:not(.anim-off):not(.zoom-off) .s1__strip { display: block; }
-html.motion:not(.anim-off):not(.zoom-off) .s1__name { will-change: transform; }
-
 .mq {
   background: var(--ink); color: var(--cream); overflow: hidden; white-space: nowrap; padding: 16px 0; font-weight: 900;
   font-size: clamp(26px, 3.6vw, 54px); text-transform: uppercase; letter-spacing: -0.02em;
@@ -335,15 +315,8 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
   .xl__r { grid-template-columns: 1fr; gap: 14px; }
   .ab__facts > div { grid-template-columns: 1fr; gap: 2px; }
   .float { display: none; }
-  .s1__stage { min-height: 0; padding-top: 120px; }
-  .s1__strip { padding: 12px 0 14px; }
-  .s1__sin { flex-direction: column; align-items: stretch; gap: 10px; }
-  .s1__srole { display: none; }
-  .s1__slead { font-size: 17px; line-height: 1.22; }
-  .s1__sact { gap: 10px; }
-  .s1__strip .btn { flex: 1 1 0; min-height: 48px; padding: 10px 12px; font-size: 1rem; gap: 8px; white-space: nowrap; }
-  html.motion:not(.anim-off):not(.zoom-off) .s1__in { padding-top: 56px; }
-  html.motion:not(.anim-off):not(.zoom-off) .s1__strip { display: block; }
+  .s1__stage { padding: 104px 0 48px; }
+  .s1__name { font-size: clamp(40px, 12vw, 108px); }
   .m { grid-template-columns: 1fr; gap: 12px; }
   .mt__line { left: -14px; width: 8px; }
   .mt__line::before { width: 4px; }
@@ -373,9 +346,9 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
 .dots a:hover::after, .dots a:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
 /* The label of the active dot stays on only where the gutter beside the 1400 px content column can hold it (about 150 px); below that, dots only and labels on hover or focus. */
 @media (min-width: 1700px) { .dots a[aria-current='location']::after { opacity: 1; transform: translate(0, -50%); } }
-/* Hidden while the name zooms (it would sit on the huge letters) and once the contact block or the footer is on screen. */
+/* Hidden once the contact block or the footer is on screen. */
 .dots { transition: opacity 0.3s; }
-html.zooming .dots, html.zoom-pose:not(.anim-off):not(.zoom-off) .dots, .dots.at-end { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+html .dots.at-end { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
 html.motion .dots a::before { transition: transform 0.3s, background-color 0.3s; }
 html.motion .dots a::after { transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (max-width: 900px) { .dots { display: none; } }

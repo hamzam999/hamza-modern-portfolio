@@ -58,7 +58,6 @@ export const HERO = {
     'Shopify Functions', 'Checkout Extensions', 'React', 'Next.js', 'TypeScript', 'Three.js', 'WebGL', 'Solana', 'Wagmi', 'ERPNext', 'Frappe', 'GLSL',
     'Online Store 2.0',
   ],
-  scrollCue: 'Scroll',
 } as const;
 
 export interface BuildCard {
