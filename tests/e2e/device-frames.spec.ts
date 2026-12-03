@@ -42,7 +42,7 @@ test.describe('@devframes project page', () => {
       await expect(f).toHaveAttribute('title', /NAVIG, live site at \d+ pixels wide/);
     }
     const widths = await page.locator('.live__row .dev__stage').evaluateAll((els) => els.map((e) => Math.round(parseFloat(getComputedStyle(e).width))));
-    expect(widths).toEqual([1440, 820, 390]);
+    expect(widths).toEqual([1440, 834, 440]);
     expect(errors).toEqual([]);
   });
 
@@ -51,7 +51,7 @@ test.describe('@devframes project page', () => {
     await mockWeb(context);
     await openCase(page);
     const tablet = page.locator('.live__row .dev--tablet');
-    await tablet.locator('.dev__chrome').hover();
+    await tablet.locator('.dev__body').hover();
     await expect.poll(() => tablet.evaluate((e) => getComputedStyle(e).scale)).toBe('1.25');
     expect(await page.locator('.live__row .dev--desktop').evaluate((e) => Number(getComputedStyle(e).opacity))).toBeLessThan(1);
     expect(await tablet.evaluate((e) => Number(getComputedStyle(e).zIndex))).toBeGreaterThan(1);

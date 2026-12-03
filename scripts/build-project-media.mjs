@@ -206,6 +206,7 @@ async function main() {
       focal: p.focal,
       full: Object.keys(full).length ? full : null,
       frame: full.desktop ? await frameVariant(dir) : null,
+      preview: prev?.preview ?? undefined, // screen recordings are written by scripts/record-previews.mjs
       dominant: toHex([stats.dominant.r, stats.dominant.g, stats.dominant.b]),
       sourceHash: hash,
     };

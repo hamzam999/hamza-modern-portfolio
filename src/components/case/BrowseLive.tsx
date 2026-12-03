@@ -5,7 +5,9 @@ import type { Catalogue } from '@/content/i18n/en';
 import { fmt } from '@/i18n/locales';
 import { useT } from '@/i18n/react';
 import type { MediaManifest, Project } from '@/types/content';
-import { DEVICE, DeviceFrame, type DeviceKind } from '@/components/device/DeviceFrame';
+import { DeviceFrame, type DeviceKind } from '@/components/device/DeviceFrame';
+import { ScreenMedia } from '@/components/device/ScreenMedia';
+import { DEVICE } from '@/components/device/specs';
 import { useLiveFrames } from '@/components/device/useLiveFrames';
 
 const media = manifest as unknown as MediaManifest;
@@ -46,21 +48,10 @@ export function BrowseLive({ project }: { project: Pick<Project, 'slug' | 'title
               title={fmt(k.liveTitle, { title: project.title, w: d.w })}
               caption={fmt(k.liveCaption, { name: t.device[kind], w: d.w })}
               note={cap ? note : undefined}
+              tabTitle={project.title}
               expand
             >
-              {cap ? (
-                <img
-                  className="dev__shot"
-                  src={`/projects/${project.slug}/${cap.file}`}
-                  width={cap.width}
-                  height={cap.height}
-                  loading="lazy"
-                  decoding="async"
-                  alt={fmt(kind === 'desktop' ? k.shotDesktop : k.shotMobile, { title: project.title })}
-                />
-              ) : (
-                <p className="dev__empty t-s">{note}</p>
-              )}
+              <ScreenMedia slug={project.slug} kind={kind} alt={fmt(kind === 'desktop' ? k.shotDesktop : k.shotMobile, { title: project.title })} note={note} />
             </DeviceFrame>
           );
         })}

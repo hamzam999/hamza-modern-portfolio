@@ -132,11 +132,11 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     b.addEventListener('click', () => setFocused(focused === it ? null : it));
     it.el.querySelector('.dev__tools')?.append(b);
     it.expand = b;
-    // Clicking the device chrome (not a control) toggles too.
-    const chrome = it.el.querySelector('.dev__chrome');
-    const onChrome = (e: Event) => { if (!(e.target as HTMLElement).closest('button, a')) b.click(); };
-    chrome?.addEventListener('click', onChrome);
-    cleanups.push(() => chrome?.removeEventListener('click', onChrome), () => b.remove());
+    // Clicking the device (frame or browser bar, not the screen) toggles too.
+    const body = it.el.querySelector('.dev__body');
+    const onBody = (e: Event) => { if (!(e.target as HTMLElement).closest('button, a, .dev__screen')) b.click(); };
+    body?.addEventListener('click', onBody);
+    cleanups.push(() => body?.removeEventListener('click', onBody), () => b.remove());
   }
 
   const onKey = (e: KeyboardEvent) => {

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { DeviceFrame } from '@/components/device/DeviceFrame';
+import { ScreenMedia } from '@/components/device/ScreenMedia';
 import { useLiveFrames } from '@/components/device/useLiveFrames';
 import { PROJECT_COUNT } from '@/content/cards';
 import { WORK_CARDS } from '@/content/site';
@@ -33,19 +34,14 @@ export function Work() {
             <article key={c.slug} className="card" aria-labelledby={`work-${c.slug}`}>
               <div className="card__dev">
                 {frameUrl ? (
-                  <>
-                    <DeviceFrame kind="desktop" liveUrl={frameUrl} openUrl={openUrl} title={fmt(dv.liveTitle, { title: c.title })} className="dev--lg">
-                      <picture>
-                        <source type="image/avif" srcSet={`/projects/${c.slug}/hero-640.avif 640w, /projects/${c.slug}/hero-1280.avif 1280w`} sizes="(min-width: 901px) 640px, 100vw" />
-                        <img className="dev__poster" src={`/projects/${c.slug}/hero-1280.webp`} srcSet={`/projects/${c.slug}/hero-640.webp 640w, /projects/${c.slug}/hero-1280.webp 1280w`} sizes="(min-width: 901px) 640px, 100vw" alt={fmt(dv.posterAlt, { title: c.title })} width={1280} height={800} loading="lazy" decoding="async" />
-                      </picture>
-                    </DeviceFrame>
-                    <DeviceFrame kind="phone" liveUrl={frameUrl} title={fmt(dv.livePhoneTitle, { title: c.title })} className="dev--sm">
-                      <img className="dev__shot" src={`/projects/${c.slug}/full-mobile.webp`} alt={fmt(dv.phoneAlt, { title: c.title })} width={585} height={1350} loading="lazy" decoding="async" />
-                    </DeviceFrame>
-                  </>
+                  <DeviceFrame kind="desktop" liveUrl={frameUrl} openUrl={openUrl} tabTitle={c.title} title={fmt(dv.liveTitle, { title: c.title })} className="dev--lg">
+                    <picture>
+                      <source type="image/avif" srcSet={`/projects/${c.slug}/hero-640.avif 640w, /projects/${c.slug}/hero-1280.avif 1280w`} sizes="(min-width: 901px) 640px, 100vw" />
+                      <img className="dev__poster" src={`/projects/${c.slug}/hero-1280.webp`} srcSet={`/projects/${c.slug}/hero-640.webp 640w, /projects/${c.slug}/hero-1280.webp 1280w`} sizes="(min-width: 901px) 640px, 100vw" alt={fmt(dv.posterAlt, { title: c.title })} width={1280} height={800} loading="lazy" decoding="async" />
+                    </picture>
+                  </DeviceFrame>
                 ) : (
-                  <DeviceFrame kind="desktop" openUrl={openUrl} title={c.title} note={openUrl ? dv.blockedCapture : undefined}>
+                  <DeviceFrame kind="desktop" openUrl={openUrl} tabTitle={c.title} title={c.title} note={openUrl ? dv.blockedCapture : undefined} className="dev--lg">
                     <div className="vp">
                       <picture>
                         <source type="image/avif" srcSet={`/projects/${c.slug}/frame-desktop.avif`} />
@@ -54,6 +50,10 @@ export function Work() {
                     </div>
                   </DeviceFrame>
                 )}
+                {/* Phones: every card shows the phone mockup, embeddable or not (live site, else the phone capture). */}
+                <DeviceFrame kind="phone" liveUrl={frameUrl} openUrl={openUrl} title={fmt(dv.livePhoneTitle, { title: c.title })} note={frameUrl ? undefined : openUrl ? dv.blockedCapture : card?.captureNote} className="dev--sm">
+                  <ScreenMedia slug={c.slug} kind="phone" alt={fmt(dv.phoneAlt, { title: c.title })} note={card?.captureNote} />
+                </DeviceFrame>
               </div>
               <div className="pr">
                 <p className="n">
