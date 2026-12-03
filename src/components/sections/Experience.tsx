@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CARDS } from '@/content/cards';
 import { EXPERIENCES } from '@/content/experience';
@@ -8,6 +9,21 @@ import { Rich } from './Rich';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const ym = (v: string | null) => (v === null ? 'present' : `${MONTHS[Number(v.slice(5, 7)) - 1]!.slice(0, 3)} ${v.slice(0, 4)}`);
 const TITLE = new Map(CARDS.map((c) => [c.slug, c.cardTitle]));
+const NAMES = CARDS.flatMap((c) => [c.title, c.cardTitle].map((n) => ({ n, slug: c.slug }))).sort((a, b) => b.n.length - a.n.length);
+
+/** Turns a project name inside a detail line into a link to its page. Plain string logic, so server and client match. */
+function withProjectLinks(text: string): ReactNode {
+  const hit = NAMES.find((x) => text.includes(x.n));
+  if (!hit) return text;
+  const [before, ...rest] = text.split(hit.n);
+  return (
+    <>
+      {before}
+      <Link to={`/projects/${hit.slug}`}>{hit.n}</Link>
+      {withProjectLinks(rest.join(hit.n))}
+    </>
+  );
+}
 
 /** Experience: every role, newest first, with exact months, company, location and every detail line; then education and the award. */
 export function Experience() {
@@ -31,7 +47,7 @@ export function Experience() {
                 <h3>{e.role}</h3>
                 <ul className="xl__d">
                   {e.details.map((d) => (
-                    <li key={d}>{d}</li>
+                    <li key={d}>{withProjectLinks(d)}</li>
                   ))}
                 </ul>
                 {e.relatedProjects && e.relatedProjects.length > 0 && (

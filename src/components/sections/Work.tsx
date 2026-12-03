@@ -2,13 +2,10 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { DeviceFrame } from '@/components/device/DeviceFrame';
 import { useLiveFrames } from '@/components/device/useLiveFrames';
-import { CARDS, PROJECT_COUNT } from '@/content/cards';
+import { CARDS, CATEGORY_GROUPS, PROJECT_COUNT } from '@/content/cards';
 import { EARLIER_WORK } from '@/content/projects';
-import { CATEGORY_LABEL, type ProjectCategory } from '@/types/content';
 import { WORK } from '@/content/site';
 import { Rich } from './Rich';
-
-const CATEGORIES = Object.keys(CATEGORY_LABEL) as ProjectCategory[];
 
 /** Selected work: a sticky stack of browser-frame mockups (the full-page captures), then chips to the rest. */
 export function Work() {
@@ -55,41 +52,39 @@ export function Work() {
                   {c.big}
                   <small>{c.unit}</small>
                 </p>
-                <h3 id={`work-${c.slug}`}>{c.title}</h3>
+                <h3 id={`work-${c.slug}`}>
+                  <Link className="case-link" to={`/projects/${c.slug}`}>{c.title}</Link>
+                </h3>
                 <p data-words>{c.text}</p>
                 <ul className="tg">
                   {c.tags.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
-                <Link className="case-link" to={`/projects/${c.slug}`}>
-                  {WORK.caseLabel}
-                  <span className="sr-only">: {c.title}</span>
-                </Link>
+                <span className="case-cta" aria-hidden="true">{WORK.caseLabel}</span>
               </div>
             </article>
             );
           })}
         </div>
         <h3 className="more-h">{WORK.moreLabel}</h3>
-        <div className="grp">
-          {CATEGORIES.map((cat) => {
-            const items = CARDS.filter((c) => c.category === cat);
-            if (!items.length) return null;
-            return (
-              <div key={cat} className="grp__c">
-                <h4>{CATEGORY_LABEL[cat]}</h4>
-                <ul className="chipbar">
-                  {items.map((c) => (
-                    <li key={c.slug}>
-                      <Link to={`/projects/${c.slug}`}>{c.cardTitle}</Link>
-                    </li>
-                  ))}
-                </ul>
+        <ul className="cats">
+          {CATEGORY_GROUPS.map((g) => (
+            <li key={g.category} className="cat" data-tone={g.tone}>
+              <div className="cat__h">
+                <h4 className="cat__t">{g.label}</h4>
+                <span className="cat__n">{g.cards.length} {g.cards.length === 1 ? 'project' : 'projects'}</span>
               </div>
-            );
-          })}
-        </div>
+              <ul className="cat__l">
+                {g.cards.map((c) => (
+                  <li key={c.slug}>
+                    <Link to={`/projects/${c.slug}`}>{c.cardTitle}</Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
         <p className="all-row">
           <Link className="chipbar__all" to={WORK.all.href}>{WORK.all.label(PROJECT_COUNT)}</Link>
         </p>

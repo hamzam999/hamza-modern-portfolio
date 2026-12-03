@@ -1,7 +1,7 @@
 // Slim projection of projects.ts for Home and Work: those routes never import projects.ts, so the full
 // case-study text stays out of their chunks. Image URLs follow the media pipeline naming.
 import manifest from './media-manifest.json';
-import type { MediaManifest, Project, ProjectCategory } from '../types/content';
+import { CATEGORY_LABEL, type MediaManifest, type Project, type ProjectCategory } from '../types/content';
 import { formatRange, linkLabel, yearRange } from './format';
 import { PROJECTS } from './projects';
 import { isFramable } from './preview';
@@ -18,6 +18,8 @@ export interface Card {
   range: { start: number; end: number };
   lane: 'ith' | 'freelance';
   category: ProjectCategory;
+  /** Marked as featured in projects.ts. */
+  featured: boolean;
   oneLiner: string;
   roleLine: string;
   stackShort: string[];
@@ -68,6 +70,7 @@ export const CARDS: readonly Card[] = PROJECTS.map((p) => ({
   range: yearRange(p),
   lane: p.lane,
   category: p.category,
+  featured: p.featured,
   oneLiner: p.oneLiner,
   roleLine: p.roleLine,
   stackShort: p.stack.slice(0, 4),
@@ -92,3 +95,32 @@ export const heroUrls = (slug: string) => ({
   webp640: `/projects/${slug}/hero-640.webp`,
   webp1280: `/projects/${slug}/hero-1280.webp`,
 });
+
+/** One pastel per category, fixed so a category keeps its colour everywhere. */
+export const CATEGORY_TONE: Record<ProjectCategory, 'blue' | 'butter' | 'lilac' | 'mint' | 'aqua' | 'peach'> = {
+  interactive: 'blue',
+  ecommerce: 'butter',
+  web3: 'lilac',
+  product: 'mint',
+  ai: 'aqua',
+  wordpress: 'peach',
+};
+
+export interface CategoryGroup {
+  category: ProjectCategory;
+  label: string;
+  tone: (typeof CATEGORY_TONE)[ProjectCategory];
+  /** Every project in the category (real count, derived from PROJECTS). */
+  cards: readonly Card[];
+  featured: number;
+}
+
+/** Categories ordered by their number of featured projects, then by total projects, then by label order. Empty ones are dropped. */
+export const CATEGORY_GROUPS: readonly CategoryGroup[] = (Object.keys(CATEGORY_LABEL) as ProjectCategory[])
+  .map((category, i) => {
+    const cards = CARDS.filter((c) => c.category === category);
+    return { category, label: CATEGORY_LABEL[category], tone: CATEGORY_TONE[category], cards, featured: cards.filter((c) => c.featured).length, i };
+  })
+  .filter((g) => g.cards.length > 0)
+  .sort((a, b) => b.featured - a.featured || b.cards.length - a.cards.length || a.i - b.i)
+  .map(({ i: _i, ...g }) => g);

@@ -1,10 +1,13 @@
 import type { CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
+import { CARDS } from '@/content/cards';
 import { TechIcon } from '@/components/ui/TechIcon';
 import { HERO, shown } from '@/content/site';
 import { letterPoses } from '@/motion/letters';
 import { Rich } from './Rich';
 
 const LINES = HERO.nameLines;
+const TITLE = new Map(CARDS.map((c) => [c.slug, c.cardTitle]));
 const POSES = letterPoses(LINES.join('').length);
 
 /** The name as real text, one aria-hidden span per letter so the intro can fly each one into place (the h1 carries the accessible name). */
@@ -17,7 +20,7 @@ function Letters({ text, from }: { text: string; from: number }) {
 }
 
 /**
- * Home hero: the one h1, the positioning line, chips, calls to action and two decorative captures.
+ * Home hero: the one h1, the positioning line, chips, calls to action and two linked captures.
  * [data-intro] marks the pre-script state (letters scattered, the rest waiting); src/motion/home.ts heroIntro() removes it. Without motion it never applies.
  */
 export function Hero() {
@@ -61,14 +64,14 @@ export function Hero() {
             </div>
           </div>
           {HERO.floats.map((f, i) => (
-            <div key={f.slug} className={`float f${i + 1}`} aria-hidden="true">
-              <div className="float__card">
+            <Link key={f.slug} to={`/projects/${f.slug}`} className={`float f${i + 1}`} aria-label={`${TITLE.get(f.slug) ?? f.slug}, project details`}>
+              <span className="float__card">
                 <picture>
                   <source type="image/avif" srcSet={f.src.replace(/\.webp$/, '.avif')} />
                   <img src={f.src} alt="" width={640} height={400} loading="lazy" decoding="async" />
                 </picture>
-              </div>
-            </div>
+              </span>
+            </Link>
           ))}
         </div>
       </section>

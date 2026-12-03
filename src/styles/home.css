@@ -64,8 +64,8 @@ html.motion:not(.anim-off) .s1[data-intro] :is(.s1__rest > *, .float) { opacity:
 }
 .btn i { display: inline-flex; font-style: normal; }
 .btn.ghost { background: transparent; color: var(--ink); }
-.float { position: absolute; width: clamp(140px, 14vw, 230px); aspect-ratio: 4 / 3; }
-.float__card { width: 100%; height: 100%; border-radius: 22px; overflow: hidden; border: var(--bd) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
+.float { display: block; position: absolute; width: clamp(140px, 14vw, 230px); aspect-ratio: 4 / 3; }
+.float__card { display: block; width: 100%; height: 100%; border-radius: 22px; overflow: hidden; border: var(--bd) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
 .float img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .f1 { right: 3vw; top: 16vh; }
 .f1 .float__card { transform: rotate(5deg); }
@@ -88,12 +88,13 @@ html.motion:not(.anim-off) .s1[data-intro] :is(.s1__rest > *, .float) { opacity:
 /* 2 build: five flip cards (buttons) */
 .s2 { background: var(--blue); --prev: var(--aqua); }
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 56px; }
+.bxw { grid-column: span 2; position: relative; display: grid; grid-template-rows: 1fr auto; }
+.bxw[data-span='3'] { grid-column: span 3; }
 .bx {
-  grid-column: span 2; border: var(--bd) solid var(--ink); border-radius: var(--r); padding: clamp(22px, 2.4vw, 38px); min-height: 380px;
+  border: var(--bd) solid var(--ink); border-radius: var(--r); padding: clamp(22px, 2.4vw, 38px); min-height: 380px;
   display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; cursor: pointer;
   background: var(--cream); text-align: left; font: inherit; color: inherit;
 }
-.bx[data-span='3'] { grid-column: span 3; }
 .bx[data-tone='mint'] { background: var(--mint); }
 .bx[data-tone='aqua'] { background: var(--aqua); }
 .bx[data-tone='butter'] { background: var(--butter); }
@@ -119,7 +120,11 @@ html.motion:not(.anim-off) .s1[data-intro] :is(.s1__rest > *, .float) { opacity:
 .alt__fig picture { position: absolute; inset: 0; display: block; }
 .alt__fig img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .alt__ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); }
-.alt__tag { position: absolute; left: 8px; bottom: 8px; background: var(--cream); color: var(--ink); border-radius: 99px; padding: 2px 10px; font-size: 0.8rem; font-weight: 800; line-height: 1.3; }
+.bx__go {
+  display: inline-flex; align-items: center; justify-self: start; gap: 8px; margin-top: 12px; min-height: 44px; padding: 6px 18px;
+  background: #fff; color: var(--ink); border: var(--bd) solid var(--ink); border-radius: 99px; font-weight: 800; font-size: 1rem; line-height: 1.2;
+}
+@media (hover: hover) { .bx__go:hover { background: var(--hi); } }
 .float__card picture { display: block; width: 100%; height: 100%; }
 .alt mark { background: none; color: var(--hi); font-weight: 800; padding: 0; }
 .bx .alt { display: flex; }
@@ -145,16 +150,31 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
 .pr p:not(.n) { font-size: clamp(19px, 1.5vw, 25px); line-height: 1.32; font-weight: 500; }
 .tg { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 .tg li { border: var(--bd) solid var(--ink); padding: 3px 13px; border-radius: 99px; font-weight: 800; font-size: 1rem; background: #fff; }
-.pr { position: relative; }
-.case-link::after { content: ''; position: absolute; inset: 0; }
-.case-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.card__dev { position: relative; z-index: 2; } /* the frame stays above the stretched link, so the live site is usable */
+/* One real link per card: the project name. Its ::after covers the whole card (the .card is positioned). */
+.case-link { color: inherit; text-decoration: none; }
+.case-link::after { content: ''; position: absolute; inset: 0; border-radius: 32px; }
+.case-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.card:hover .case-link, .card:has(.case-link:focus-visible) .case-link { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-color: var(--ink); }
 .more-h { margin-top: 56px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1rem; }
 .chipbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .chipbar a { display: inline-flex; align-items: center; min-height: 44px; background: #fff; border: var(--bd) solid var(--ink); padding: 6px 18px; border-radius: 99px; font-weight: 800; }
 .chipbar .chipbar__all { background: var(--ink); color: var(--cream); }
-.grp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 28px; margin-top: 18px; }
-.grp h4 { font-size: 0.9rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
-.grp .chipbar { margin-top: 8px; }
+.chipbar a:focus-visible { background: var(--ink); color: #fff; }
+/* Categories: each one a coloured band with a big title and a count badge; the projects are pills inside. */
+.cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 22px; }
+.cat { background: var(--cream); border: var(--bd) solid var(--ink); border-radius: 28px; padding: clamp(18px, 2.2vw, 30px); box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; gap: 18px; }
+.cat[data-tone='blue'] { background: var(--blue); }
+.cat[data-tone='butter'] { background: var(--butter); }
+.cat[data-tone='lilac'] { background: var(--lilac); }
+.cat[data-tone='mint'] { background: var(--mint); }
+.cat[data-tone='aqua'] { background: var(--aqua); }
+.cat[data-tone='peach'] { background: var(--peach); }
+.cat__h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.cat__t { font-size: clamp(26px, 6vw, 32px); line-height: 0.98; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; font-stretch: 112%; text-wrap: balance; min-width: 0; }
+.cat__n { flex: none; background: var(--ink); color: var(--cream); border-radius: 99px; padding: 6px 16px; font-weight: 800; font-size: 1rem; line-height: 1.2; white-space: nowrap; }
+.cat__l { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.cat__l a { display: inline-flex; align-items: center; min-height: 44px; background: #fff; border: var(--bd) solid var(--ink); padding: 6px 18px; border-radius: 99px; font-weight: 800; }
 .all-row { margin-top: 26px; }
 .all-row .chipbar__all { display: inline-flex; align-items: center; min-height: 52px; background: var(--ink); color: var(--cream); border: var(--bd) solid var(--ink); padding: 6px 24px; border-radius: 99px; font-weight: 800; font-size: 1.1rem; }
 .ew { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
@@ -275,7 +295,7 @@ html:not(.js) .copy { display: none; }
 .s6 .badge { margin-top: 18px; }
 
 /* Interaction and motion: only where hover exists and motion is on. */
-html.motion .btn, html.motion .badge, html.motion .chipbar a, html.motion .bx, html.motion .m, html.motion .pf li, html.motion .xl__r,
+html.motion .btn, html.motion .badge, html.motion .chipbar a, html.motion .cat__l a, html.motion .bxw, html.motion .m, html.motion .pf li, html.motion .xl__r,
 html.motion .float__card, html.motion .mail, html.motion .card .dev { transition: transform 0.3s, background-color 0.3s, color 0.3s, box-shadow 0.35s; }
 html.motion .alt { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 html.motion .btn i svg { transition: transform 0.3s; }
@@ -285,18 +305,19 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
 @media (hover: hover) {
   .btn:hover { background: var(--peach); color: var(--ink); }
   .btn.ghost:hover { background: var(--mint); }
-  .bx:hover, .bx:focus-visible { box-shadow: 0 12px 0 var(--ink); }
+  .bxw:hover .bx, .bxw:focus-within .bx { box-shadow: 0 12px 0 var(--ink); }
   .m:hover { box-shadow: 0 12px 0 var(--ink); background: #fff; }
-  .chipbar a:hover { background: var(--ink); color: #fff; }
+  .chipbar a:hover, .cat__l a:hover { background: var(--ink); color: #fff; }
+  .cat__l a:focus-visible { background: var(--ink); color: #fff; }
   .mail:hover { background: var(--accent); }
   .float:hover { z-index: 3; }
   .card:hover .dev--desktop { box-shadow: 12px 12px 0 var(--ink); }
   html.motion .btn:hover { transform: translateY(-4px) rotate(-1.2deg); }
   html.motion .btn:hover i svg { transform: translateX(6px); }
-  html.motion .bx:hover, html.motion .bx:focus-visible { transform: translateY(-8px) rotate(-0.5deg); }
+  html.motion .bxw:hover, html.motion .bxw:focus-within { transform: translateY(-8px) rotate(-0.5deg); }
   html.motion .m:hover { transform: translateY(-8px); }
   html.motion .pf li:hover { transform: rotate(-1.2deg); }
-  html.motion .chipbar a:hover { transform: rotate(-2.5deg) scale(1.06); }
+  html.motion .chipbar a:hover, html.motion .cat__l a:hover { transform: rotate(-2.5deg) scale(1.06); }
   html.motion .mail:hover { transform: scale(1.04) rotate(-1deg); }
   html.motion .float:hover .float__card { transform: rotate(0) scale(1.08); }
   html.motion .card:hover .dev--desktop { transform: translate(-3px, -3px); }
@@ -304,9 +325,10 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
 
 @media (max-width: 900px) {
   .bento { grid-template-columns: 1fr 1fr; }
-  .bx, .bx[data-span='3'] { grid-column: span 2; min-height: 310px; }
+  .bxw, .bxw[data-span='3'] { grid-column: span 2; }
+  .bx { min-height: 310px; }
   .card { grid-template-columns: 1fr; position: relative; top: 0; min-height: 0; }
-  .mt, .two, .ab, .grp, .ew { grid-template-columns: 1fr; }
+  .mt, .two, .ab, .cats, .ew { grid-template-columns: 1fr; }
   .pf, .sk { grid-template-columns: 1fr; }
   .pf li, .pf li:nth-child(n + 4), .sk__b--wide { grid-column: auto; }
   .pf b.pf__txt { white-space: normal; }
@@ -367,3 +389,9 @@ html.motion:not(.anim-off) .m b { --k: 0; }
 @keyframes caret { 50% { opacity: 0; } }
 .mail.is-pulse { animation: pulse 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgb(20 19 26 / 0.45); } 40% { transform: scale(1.07); } 100% { transform: scale(1); box-shadow: 0 0 0 28px rgb(20 19 26 / 0); } }
+
+/* Linked project mentions: focus and prose links. */
+.float:focus-visible { z-index: 3; }
+.xl__d a { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.xl__d a:hover, .xl__d a:focus-visible { background: var(--hi); }
+@media (min-width: 768px) { .cat__t { font-size: clamp(32px, 3.2vw, 44px); } }
