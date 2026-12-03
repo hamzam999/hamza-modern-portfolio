@@ -6,7 +6,7 @@ const narrow = (info: { project: { use: { viewport?: { width: number } | null } 
 test.describe('@shell', () => {
   test('@shell header shows the logo pill, the nav (Menu button on phones) and Hire me', async ({ page }, info) => {
     await page.goto('/');
-    await expect(page.getByRole('link', { name: 'M. Hamza, home' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Mohammad Hamza' })).toBeVisible();
     if (narrow(info)) {
       await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
     } else {

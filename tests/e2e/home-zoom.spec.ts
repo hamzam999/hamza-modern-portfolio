@@ -76,7 +76,7 @@ test.describe('@home-zoom', () => {
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work', exact: true }).click();
       await expect(page).toHaveURL(/\/projects$/);
       await settled(page);
-      await page.getByRole('link', { name: 'M. Hamza, home' }).click();
+      await page.getByRole('link', { name: 'Mohammad Hamza' }).click();
       await expect(page).toHaveURL(/\/$/);
       await settled(page);
       await page.waitForTimeout(500);

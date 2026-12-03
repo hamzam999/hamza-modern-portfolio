@@ -17,7 +17,7 @@
 .work__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-line); }
 .work-row { border-bottom: 1px solid var(--c-line); }
 /* Each row takes its own pastel on hover and focus, so the whole row reads as the target. */
-.work-row:nth-child(6n + 1) { --row: var(--mint); } .work-row:nth-child(6n + 2) { --row: var(--rose); } .work-row:nth-child(6n + 3) { --row: var(--butter); }
+.work-row:nth-child(6n + 1) { --row: var(--mint); } .work-row:nth-child(6n + 2) { --row: var(--aqua); } .work-row:nth-child(6n + 3) { --row: var(--butter); }
 .work-row:nth-child(6n + 4) { --row: var(--lilac); } .work-row:nth-child(6n + 5) { --row: var(--blue); } .work-row:nth-child(6n) { --row: var(--peach); }
 .work-row[hidden] { display: none; }
 .work-row__link { align-items: center; padding-block: calc(var(--u) * 2.5); transition: background-color 0.2s var(--ease-soft); }

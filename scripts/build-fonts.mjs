@@ -2,6 +2,7 @@
 //   src/assets/fonts/archivo-var.woff2      Archivo variable, wdth 75..125, wght 400..900, Latin subset
 //   src/assets/fonts/newsreader-600i.woff2  Newsreader italic 600, ASCII subset (the one accent phrase on the home page)
 //   src/assets/fonts/martian-mono-400.woff2 Martian Mono 400, digits and the units that travel with them
+//   src/assets/fonts/noto-arabic-700.woff2  Noto Sans Arabic 700 (SIL OFL), U+0621 only: the hamza in the header logo
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import subsetFont from 'subset-font';
@@ -32,6 +33,11 @@ try {
 const newsSrc = readFileSync(resolve(root, 'node_modules/@fontsource/newsreader/files/newsreader-latin-600-italic.woff2'));
 const news = await subsetFont(newsSrc, archivoText, { targetFormat: 'woff2' });
 const mono = await subsetFont(monoSrc, monoText, { targetFormat: 'woff2' });
+
+const arabicSrc = readFileSync(resolve(root, 'node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-700-normal.woff2'));
+const arabic = await subsetFont(arabicSrc, '\u0621', { targetFormat: 'woff2' });
+writeFileSync(resolve(out, 'noto-arabic-700.woff2'), arabic);
+console.log(`fonts: noto-arabic-700.woff2 ${arabic.length} bytes`);
 
 writeFileSync(resolve(out, 'archivo-var.woff2'), archivo);
 writeFileSync(resolve(out, 'martian-mono-400.woff2'), mono);

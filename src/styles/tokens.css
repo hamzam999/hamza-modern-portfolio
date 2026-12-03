@@ -4,7 +4,7 @@
 :root {
   color-scheme: light;
 
-  /* Palette: cream paper, ink, one highlighter, six pastels; the accent is for focus rings and progress only. */
+  /* Palette: cream paper, ink, one highlighter, six pastels (mint, blue, peach, butter, lilac, aqua); the accent is for focus rings and progress only. */
   --cream: #f7f3ea;
   --ink: #14131a;
   --hi: #ffe27a;
@@ -13,7 +13,7 @@
   --mint: #d2efdf;
   --butter: #fff0b8;
   --lilac: #e6d9f5;
-  --rose: #f8d4e2;
+  --aqua: #cdeff0;
   --accent: #e8472b;
 
   /* Roles (the engine and the inner pages read these names) */

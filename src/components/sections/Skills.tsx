@@ -5,7 +5,7 @@ import { SKILL_BRANCHES } from '@/content/skills';
 import { SKILLS } from '@/content/site';
 import { Rich } from './Rich';
 
-const TONES = ['mint', 'rose', 'butter', 'blue', 'lilac', 'peach', 'cream', 'mint', 'rose', 'butter'] as const;
+const TONES = ['mint', 'aqua', 'butter', 'blue', 'lilac', 'peach', 'cream', 'mint', 'aqua', 'butter'] as const;
 const WIDE = new Set(['frontend', 'devops-tools']);
 const TITLE = new Map(CARDS.map((c) => [c.slug, c.cardTitle]));
 

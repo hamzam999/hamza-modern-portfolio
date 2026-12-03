@@ -42,7 +42,7 @@ test.describe('@transition', () => {
       // The case-page trigger count must be the same on every visit, the first included.
       if (i === 0) case0 = n;
       if (i > 0) expect(n, `case page after trip ${i + 1}`).toBe(case0);
-      await page.getByRole('link', { name: 'M. Hamza, home' }).click();
+      await page.getByRole('link', { name: 'Mohammad Hamza' }).click();
       await expect(page).toHaveURL(/\/$/);
       await settled(page);
       await page.waitForTimeout(800);

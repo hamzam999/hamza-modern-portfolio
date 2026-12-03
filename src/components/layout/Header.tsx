@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} data-header>
       <div className="site-header__bar">
-        <Link to="/" className="site-header__logo" aria-label={HIRE.logoLabel}>
+        <Link to="/" className="site-header__logo" lang="ar" dir="rtl" aria-label={HIRE.logoLabel}>
           {HIRE.logo}
         </Link>
         <div className="site-header__end">

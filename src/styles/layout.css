@@ -9,8 +9,13 @@
 .site-header__bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 14px; gap: 10px; }
 .site-header__logo, .site-header__end { pointer-events: auto; }
 .site-header__logo {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; background: var(--ink); color: var(--cream);
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 56px; padding: 0 16px; border-radius: 99px; background: var(--ink); color: var(--cream);
   border: var(--bd) solid var(--ink); font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+}
+/* The Arabic letter hamza (U+0621) as the mark: the glyph is tiny by design, so it is set at 2.4em (about 1.6x the old text size in visual weight), bold, line-height tuned so the small glyph sits centred. */
+.site-header__logo[lang='ar'] {
+  font-family: 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif; font-weight: 700;
+  font-size: 2.4em; line-height: 1; padding-top: 0; padding-bottom: 0.35em; height: 44px; box-sizing: border-box; letter-spacing: 0;
 }
 .site-header__end { display: flex; align-items: center; gap: 8px; }
 .site-header__nav ul { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0 4px; min-height: 44px; border-radius: 99px; background: #fff; border: var(--bd) solid var(--ink); }
@@ -52,6 +57,7 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
 @media (max-width: 400px) {
   .site-header__bar { padding: 0 10px; }
   .site-header__logo, .pill, .hire { padding: 0 14px; font-size: 0.875rem; }
+  .site-header__logo { min-width: 52px; }
 }
 
 /* Menu overlay (phones and any width when opened): ink tone, links large and uppercase, each link extends from the left. */

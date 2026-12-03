@@ -12,7 +12,7 @@ export const NAV = [
   { label: 'Contact', href: '/#contact' },
 ] as const;
 
-export const HIRE = { logo: 'M. HAMZA', logoLabel: 'M. Hamza, home', label: 'Hire me', href: '/#contact' } as const;
+export const HIRE = { logo: '\u0621', logoLabel: 'Mohammad Hamza', label: 'Hire me', href: '/#contact' } as const;
 
 /** Owner-unconfirmed lines. They carry `placeholder: true` and render only in the dev server (or when this flag is set). */
 export const SHOW_PLACEHOLDERS: boolean = Boolean(import.meta.env?.DEV);
@@ -67,7 +67,7 @@ export interface BuildCard {
   title: string;
   line: string;
   detail: Rich;
-  tone: 'mint' | 'rose' | 'butter' | 'cream' | 'lilac';
+  tone: 'mint' | 'aqua' | 'butter' | 'cream' | 'lilac';
   span: 2 | 3;
   /** The project the back face shows a capture of (a slug in projects.ts). */
   slug: string;
@@ -85,7 +85,7 @@ export const BUILD = {
     {
       id: 'shopify', slug: 'berbanto-atelier', big: '11', title: 'Shopify, end to end', line: 'Themes, Functions and checkout extensions.',
       detail: [{ mark: 'Berbanto' }, ' got 11 new store features, all editable in the theme editor. ', { mark: 'Lammle’s' }, ' checkout validates customers and adjusts delivery and payment before they pay.'],
-      tone: 'rose', span: 3,
+      tone: 'aqua', span: 3,
     },
     {
       id: 'offline', slug: 'codeslytic-budget', big: '1.5K', title: 'Offline-first apps', line: 'Works with no signal. Syncs when back.',

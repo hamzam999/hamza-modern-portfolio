@@ -68,7 +68,7 @@ test.describe('@home-motion', () => {
     await expect(page).toHaveURL(/\/projects$/);
     await settled(page);
     expect(await page.locator('.wipe').count()).toBe(0);
-    await page.getByRole('link', { name: 'M. Hamza, home' }).click();
+    await page.getByRole('link', { name: 'Mohammad Hamza' }).click();
     await expect(page).toHaveURL(/\/$/);
     await settled(page);
     await page.waitForTimeout(800);
