@@ -132,15 +132,17 @@ export const WORK = {
   caseLabel: 'Read the case study',
 } as const;
 
-/** Approved wording: do not edit without the owner. */
+/** The owner's six steps (2026-12-03), wording kept close to theirs. */
 export const HOW = {
   kicker: 'How I work',
-  title: ['Four rules ', { mark: 'I do not break' }] as Rich,
-  rules: [
-    { title: 'Measure first', text: ['Set the number, then prove it. SSR, SSG and code splitting made projects ', { mark: '30 to 50% faster' }, '.'] as Rich },
-    { title: 'One owner', text: ['Brief to launch with ', { mark: 'one developer' }, '. No hand-offs, no lost context, one person to call.'] as Rich },
-    { title: 'Test the risky parts', text: ['Money, checkout and sync get ', { mark: 'real test suites' }, ': 1,500+ cases on CodesLytic.'] as Rich },
-    { title: 'Hand it over editable', text: ['Your team changes it in the ', { mark: 'theme editor' }, ' without calling me.'] as Rich },
+  title: ['Six steps, ', { mark: 'start to handover' }] as Rich,
+  steps: [
+    { title: 'Understand', text: ['I learn about the project or the problem and try to ', { mark: 'picture what the client describes' }, '.'] as Rich, color: 'blue' },
+    { title: 'Ask', text: ['I ask follow-up questions and ', { mark: 'research the domain' }, '.'] as Rich, color: 'peach' },
+    { title: 'Propose', text: ['I propose ', { mark: 'one solution, or several' }, ', depending on the project or the problem.'] as Rich, color: 'lilac' },
+    { title: 'Build a first version', text: ['I build the ', { mark: 'MVP' }, ', or a trial demo for ERP work, following industry standards for frontend, backend, data security and scalability.'] as Rich, color: 'aqua' },
+    { title: 'Agree the scope', text: ['Once the features are final, I share ', { mark: 'milestones and pricing' }, ' and, for ERP, training for each module.'] as Rich, color: 'mint' },
+    { title: 'Hand over', text: ['I hand over ', { mark: 'technical documentation' }, ' and plain-language documentation for future use and troubleshooting.'] as Rich, color: 'cream' },
   ],
 } as const;
 
@@ -180,7 +182,8 @@ export const SKILLS = {
 export const EXPERIENCE = {
   kicker: 'Experience',
   title: ['Four roles, ', { mark: 'six years' }] as Rich,
-  nowLabel: 'Now',
+  hereLabel: 'I am here',
+  roadmapLabel: 'Career roadmap, newest first',
   relatedLabel: 'Related projects',
   educationLabel: 'Education',
   awardLabel: 'Recognition',
