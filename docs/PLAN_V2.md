@@ -45,6 +45,22 @@ Binding rules (unchanged): no invented facts or metrics; no phone number; no em 
 - Tests: update/add e2e for letters intro (full name visible, no clipping at 1440, 1024, 390, 375x667), all project links resolve, categories visible, skills picker (keyboard, no-JS), six steps, roadmap, device frames (hover scale, click focus, Escape, framable fallback). Axe 0 serious, budgets green, CLS 0, mobile LCP under 2.5 s.
 - One blind Opus jury pass, fix list, one more pass only if a category is below 7. Stop looping after two passes and report.
 
+### P10 Polish to 8 or above in every category (runs after P7, before P8)
+Goal: after all development is complete, a blind jury scores every category at 8 or above (Design, Usability, Creativity, Content and the six developer areas). Method per round:
+1. Evidence: production build served from a copy, `audit.mjs`, `shoot.mjs --crawl --nav` (run in the background, poll), then a fresh blind Opus critic (jury skill brief in `skills-src/skills/jury/references/quality-bar.md`; never show it earlier scores or the plan).
+2. For every category below 8, a Sonnet agent loads the matching skills (via the Skill tool) and fixes only that category's findings:
+   - Design (40%): `better-interface`, `better-layout`, `better-typography`, `better-colors`, `impeccable` (critique, polish, distill), `taste-skill`.
+   - Usability (30%): `better-interface`, `better-accessibility`, `better-layout` (grouping, reading order, responsive), `better-writing` (labels, hints, errors).
+   - Creativity (20%): `taste-skill`, `impeccable` (bolder, delight), `emil-design-eng` (details that make it feel great).
+   - Content (10%): `better-writing`, `humanizer`; content gaps that need the owner (portrait, case-study notes, testimonials, availability, reply time) are listed, never invented.
+   - Animations/Transitions: `better-ui` (motion, shadows, icon states), `emil-design-eng`, `impeccable` (animate); also check hover, focus and press states on every primary target.
+   - Accessibility: `better-accessibility`, `better-colors` (contrast), axe, keyboard pass, reduced motion.
+   - WPO / Responsive: `vercel-react-best-practices`, `playwright-best-practices` (perf budgets, mobile layouts), 390 and 375x667 checks.
+   - Semantics/SEO and Markup: audit.mjs, JSON-LD and meta checks.
+   There is no skill literally named "better-animate"; motion work uses `better-ui`, `emil-design-eng` and `impeccable`.
+3. Rebuild, rerun tests and budgets, rescore with a NEW blind critic. At most three rounds. Stop earlier when every category is 8 or above. If a category stays below 8, report the reason (for example missing owner content) and the evidence instead of looping.
+4. Constraints carry over: keep the project index and detail pages as they are unless a finding is a bug; no invented facts; reduced motion and no-JS stay complete.
+
 ### P8 A/B test with micro-frontends (new)
 Decisions (owner, 2026-12-03): variant A (current master) is the default; variant B is opt-in until the test starts, then visitors are split 50/50 by the router; if B wins, the router default flips to B. The three owner inputs (Vercel projects, domain assignment, A-patch consent) are deferred until P8 is reached; do not ask for them earlier.
 Goal: run the current master site (variant A, untouched) against this redesign (variant B) on the same domain and measure which converts better.
@@ -56,7 +72,7 @@ Goal: run the current master site (variant A, untouched) against this redesign (
 - P9 (after everything else, ask the owner first): a small "Switch to the other version" button on both variants for manual switching (sets the `ab_variant` cookie via the router and reloads). Variant A is untouched master, so adding the button to A needs the owner's explicit yes; do not build it before asking.
 
 ## Order and dependencies
-P1, P2 (independent of P3), P3, P4 (needs P3 card), P5, P6, P7, then P8, then P9 (ask first). P1 to P6 may be split across two agents only if they touch disjoint files; default is one agent at a time.
+P1, P2 (independent of P3), P3, P4 (needs P3 card), P5, P6, P7, then P10 (polish to 8+), then P8, then P9 (ask first). P1 to P6 may be split across two agents only if they touch disjoint files; default is one agent at a time.
 
 ## Watchdog (event-driven, no polling)
 No recurring checks. The main session runs one package agent at a time. When a package agent ends, the main session commits, pushes, updates the status table and starts the next package. When an agent stops on a usage limit, its failure message names the reset time: the main session then schedules ONE one-shot wake-up at reset time plus 5 minutes (`send_later`), and that wake-up resumes the same agent with SendMessage (or starts the next package if none is running). That is one wake-up per five-hour session instead of one every 30 minutes, so almost no credits are spent waiting. Safety net: if a session restarts, scheduled one-shots survive; the first message after any restart re-reads this file and `git status` and continues from the first pending package. The chain stops after P7, at P8 owner input, or when the owner says stop.
@@ -71,5 +87,6 @@ No recurring checks. The main session runs one package agent at a time. When a p
 | P5 Skills redesign | pending | | |
 | P6 Process and roadmap | pending | | |
 | P7 QA and jury | pending | | |
+| P10 Polish to 8+ with skills | pending | | |
 | P8 A/B router and v2 repo | pending | | |
 | P9 Version switch button | pending, ask owner first | | |
