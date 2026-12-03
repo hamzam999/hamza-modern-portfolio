@@ -7,7 +7,7 @@
 - Tests: 166 unit; e2e on desktop-1440 (193), desktop-1024 (146), mobile-360 (137), reduced-1440 (153), nojs-1440 (76), `@throttle` 1; all green. Flake fixed at the root: the skills axe test sampled colours mid-fade (`settleSubtree` in `tests/e2e/helpers.ts`). Visual baselines: 20 Chromium PNGs (en and ar; home, projects, a case page, arcade, 404; 1440 and 390).
 - New: `npm run integrity` (crawl of dist), `scripts/axe-crawl.mjs` (70 pages, 0 serious or critical), `tests/e2e/a11y-input.spec.ts` (keyboard walk en and ar, switcher, arcade, reduced-motion and no-JS home in every language), `src/vercel-config.test.ts`.
 - Fixed: `vercel.json` still redirected `/arcade` to `/` (removed); headers now cover recordings and favicons (immutable), Permissions-Policy added; the hero lead paragraph was hidden until the intro finished, which made it the LCP on de and ar (LCP 3.5 s to 0.8 s); Arabic comma in the case breadcrumb.
-- Lighthouse (local preview, no compression): see the P7 row in docs/PLAN_V2.md. Known: mobile TBT is about 160 to 330 ms in this sandbox, from one boot task of the engine; de and ar mobile performance 0.87 to 0.89.
+- Lighthouse (6 URLs, local preview without compression): mobile performance 94 to 100, LCP 0.5 to 1.2 s, CLS at most 0.012, accessibility and SEO 100; desktop 99 to 100. Known: mobile TBT 150 to 250 ms (one 400 ms engine boot task), set to warn at 200 in lighthouserc.json.
 
 Updated: 2026-11-26T00:00:00Z
 Plan: docs/REVAMP_PLAN.md (revision 2)
