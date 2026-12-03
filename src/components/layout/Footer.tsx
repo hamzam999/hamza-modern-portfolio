@@ -24,7 +24,10 @@ export function Footer() {
           <span className="site-footer__line">{t.hero.nameLines[0]}</span>{' '}
           <span className="site-footer__line">{t.hero.nameLines[1]}</span>
         </p>
-        <p className="site-footer__role">{f.roleLine}</p>
+        <p className="site-footer__role">
+          <img className="site-footer__mark" src="/favicon.svg" width="44" height="44" alt="" loading="lazy" />
+          {f.roleLine}
+        </p>
         <div className="site-footer__links">
           <ul className="site-footer__list">
             {FOOTER_LINKS.map((l) => (

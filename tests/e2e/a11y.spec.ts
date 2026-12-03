@@ -22,7 +22,7 @@ for (const route of ROUTES) {
 }
 
 test('@a11y menu dialog open has no serious or critical axe violations', async ({ page }, info) => {
-  test.skip((info.project.use.viewport?.width ?? 0) >= 768, 'Menu button is below 768 px only');
+  test.skip((info.project.use.viewport?.width ?? 0) >= 900, 'Menu button is below 900 px only');
   await page.goto('/');
   await waitReady(page);
   await page.getByRole('button', { name: 'Menu' }).click();

@@ -16,7 +16,7 @@ type Project = (typeof PROJECTS)[number];
 const media = manifest as MediaManifest;
 const ID = { person: `${SITE_URL}/#person`, website: `${SITE_URL}/#website`, logo: `${SITE_URL}/#logo` };
 
-/** The logo: the Urdu letter hamza on a green ticket (public/icon-512.png, built by `npm run urdu`). */
+/** The logo: the Urdu letter hamza on a green ticket (public/icon-512.png, built by `npm run favicons` from public/favicon.svg). */
 const logoNode = (caption: string): Json => ({
   '@type': 'ImageObject',
   '@id': ID.logo,

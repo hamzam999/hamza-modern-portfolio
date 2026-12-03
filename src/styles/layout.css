@@ -8,15 +8,11 @@
 .site-header.is-scrolled::before { opacity: 1; }
 .site-header__bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 14px; gap: 10px; }
 .site-header__logo, .site-header__end { pointer-events: auto; }
+/* Logo: public/favicon.svg as an img in a 44 px tile. Hover fills the tile peach behind the green ticket and tilts it, like the pills. */
 .site-header__logo {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 56px; padding: 0 16px; border-radius: 99px; background: var(--ink); color: var(--cream);
-  border: var(--bd) solid var(--ink); font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: transparent;
 }
-/* The Arabic letter hamza (U+0621) as the mark: the glyph is tiny by design, so it is set at 2.4em (about 1.6x the old text size in visual weight), bold, line-height tuned so the small glyph sits centred. */
-.site-header__logo[lang='ar'] {
-  font-family: 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif; font-weight: 700;
-  font-size: 2.4em; line-height: 1; padding-top: 0; padding-bottom: 0.35em; height: 44px; box-sizing: border-box; letter-spacing: 0;
-}
+.site-header__logo img { display: block; width: 40px; height: 40px; }
 .site-header__end { display: flex; align-items: center; gap: 8px; }
 .site-header__nav ul { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0 4px; min-height: 44px; border-radius: 99px; background: #fff; border: var(--bd) solid var(--ink); }
 .site-header__nav .nav-link {
@@ -26,8 +22,8 @@
 @media (hover: hover) { .site-header__nav .nav-link:hover { background: var(--hi); } }
 html.motion .site-header__logo { transition: background-color 0.25s, color 0.25s, transform 0.25s; }
 @media (hover: hover) {
-  .site-header__logo:hover { background: var(--peach); color: var(--ink); }
-  html.motion .site-header__logo:hover { transform: rotate(-2deg) scale(1.05); }
+  .site-header__logo:hover { background: var(--peach); }
+  html.motion .site-header__logo:hover { transform: rotate(-4deg) scale(1.08); }
 }
 .site-header__nav .nav-link { display: inline-flex; align-items: center; }
 .site-header__nav .nav-link[aria-current='page'] { background: var(--ink); color: var(--cream); }
@@ -46,18 +42,18 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
   html.motion .hire:hover { transform: rotate(-2deg) scale(1.05); }
 }
 .menu-button { display: none; }
-@media (max-width: 767px) {
+/* From 900 px the four links sit in the bar; below that they live in the Menu (it measured too tight in German and French). */
+@media (max-width: 899px) {
   .site-header__nav { display: none; }
   .site-header__end > .menu-button { display: inline-flex; }
   /* No script: no Menu dialog, so the two main links show in the bar and the Hire me pill steps aside. */
   html:not(.js) .site-header__nav { display: block; }
-  html:not(.js) .site-header__nav li:nth-child(2) { display: none; }
+  html:not(.js) .site-header__nav li:is(:nth-child(2), :nth-child(4)) { display: none; }
   html:not(.js) .site-header__end > .menu-button, html:not(.js) .hire { display: none; }
 }
 @media (max-width: 400px) {
   .site-header__bar { padding: 0 10px; }
-  .site-header__logo, .pill, .hire { padding: 0 14px; font-size: 0.875rem; }
-  .site-header__logo { min-width: 52px; }
+  .pill, .hire { padding: 0 14px; font-size: 0.875rem; }
 }
 
 /* Menu overlay (phones and any width when opened): ink tone, links large and uppercase, each link extends from the left. */
@@ -70,7 +66,7 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
 .menu[data-open] { clip-path: inset(0 0 0 0); }
 .menu { pointer-events: auto; }
 .menu::backdrop { background: transparent; }
-.menu__top { display: flex; justify-content: flex-end; align-items: center; height: var(--header-h); padding-top: 0; }
+.menu__top { display: flex; justify-content: space-between; align-items: center; height: var(--header-h); padding-top: 0; }
 .menu__top .pill { background: transparent; color: var(--cream); border-color: var(--cream); }
 .menu__nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 1.5); padding-top: calc(var(--u) * 4); }
 .menu__link { display: block; overflow: hidden; padding-block: 0.05em; text-transform: uppercase; font-weight: 900; letter-spacing: -0.04em; font-stretch: 108%; }
@@ -89,7 +85,8 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
   max-width: none; font-size: 8.4cqi; line-height: 0.9; font-weight: 900; font-stretch: 112%; letter-spacing: -0.045em; text-transform: uppercase;
   margin-inline-start: -0.04em; margin-bottom: calc(var(--u) * 2);
 }
-.site-footer__role { max-width: none; font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--cream); }
+.site-footer__role { display: flex; align-items: center; gap: 12px; max-width: none; font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--cream); }
+.site-footer__mark { flex: none; width: 44px; height: 44px; }
 .site-footer__line { display: inline; white-space: nowrap; }
 .site-footer__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--u) calc(var(--u) * 3); font-size: 1rem; }
 .site-footer__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }

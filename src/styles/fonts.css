@@ -6,9 +6,6 @@
 /* Martian Mono only sets the figures on the work index and case pages; it is never preloaded. */
 @font-face { font-family: 'Martian Mono'; src: url('../assets/fonts/martian-mono-400.woff2') format('woff2');
   font-weight: 400; font-display: swap; }
-/* Noto Sans Arabic 700 (SIL OFL), subset to U+0621 only (the hamza in the header logo); never preloaded. */
-@font-face { font-family: 'Noto Sans Arabic'; src: url('../assets/fonts/noto-arabic-700.woff2') format('woff2');
-  font-weight: 700; font-display: swap; unicode-range: U+0621; }
 /* Arabic pages only (html[lang='ar'] names this family; the two files are preloaded in /ar HTML and fetched nowhere else). */
 @font-face { font-family: 'Noto Sans Arabic Page'; src: url('../assets/fonts/noto-arabic-page-400.woff2') format('woff2');
   font-weight: 400 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+0020-0040; }

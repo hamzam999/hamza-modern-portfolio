@@ -41,5 +41,4 @@ html[lang='ar'] :is(h1, h2, h3, .t-xl, .t-l) { line-height: 1.35; }
 html[lang='ar'] .s1__name { font-size: clamp(48px, 9.2vw, 148px); line-height: 1.2; font-weight: 900; }
 html[lang='ar'] em { font-style: normal; font-family: inherit; }
 html[lang='ar'] .s1__name .l2 { --hz: 1.08; transform: rotate(-1.2deg); padding: 0 0.18em; }
-html[lang='ar'] .site-header__logo, html[lang='ar'] .site-header__logo[lang='ar'] { font-family: 'Noto Sans Arabic', sans-serif; }
 html:not([lang='en']) :is(h1, h2, h3, h4, a, bdi, .num) { hyphens: manual; }

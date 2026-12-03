@@ -12,13 +12,13 @@ export const NAV = [
   { key: 'work', href: '/projects' },
   { key: 'how', href: '/#how' },
   { key: 'contact', href: '/#contact' },
+  { key: 'arcade', href: '/arcade' },
 ] as const;
 
-/** The phone menu lists the main links plus the arcade (the top bar keeps its three). */
-export const MENU_NAV = [...NAV, { key: 'arcade', href: '/arcade' }] as const;
+/** `aria-current` value for a nav link: Work covers /projects and below, Arcade is /arcade only. */
+export const navCurrent = (href: string, path: string) => ((href === '/projects' && path.startsWith('/projects')) || (href === '/arcade' && path === '/arcade') ? 'page' : undefined);
 
-/** The hamza letter (U+0621) is the logo in every language. */
-export const HIRE = { logo: 'ء', href: '/#contact' } as const;
+export const HIRE = { href: '/#contact' } as const;
 
 /** Owner-unconfirmed lines render only in the dev server (or when this flag is set). */
 export const SHOW_PLACEHOLDERS: boolean = Boolean(import.meta.env?.DEV);

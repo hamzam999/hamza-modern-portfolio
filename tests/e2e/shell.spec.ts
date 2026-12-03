@@ -1,24 +1,24 @@
 import { expect, test } from '@playwright/test';
 import { waitReady } from './helpers';
 
-const narrow = (info: { project: { use: { viewport?: { width: number } | null } } }) => (info.project.use.viewport?.width ?? 0) < 768;
+const narrow = (info: { project: { use: { viewport?: { width: number } | null } } }) => (info.project.use.viewport?.width ?? 0) < 900;
 
 test.describe('@shell', () => {
-  test('@shell header shows the logo pill, the nav (Menu button on phones) and Hire me', async ({ page }, info) => {
+  test('@shell header shows the logo mark, the nav (Menu button on phones) and Hire me', async ({ page }, info) => {
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Mohammad Hamza' })).toBeVisible();
     if (narrow(info)) {
       await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
     } else {
       const nav = page.getByRole('navigation', { name: 'Main' });
-      for (const n of ['Work', 'How I work', 'Contact']) await expect(nav.getByRole('link', { name: n, exact: true })).toBeVisible();
+      for (const n of ['Work', 'How I work', 'Contact', 'Arcade']) await expect(nav.getByRole('link', { name: n, exact: true })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
     }
     await expect(page.getByRole('link', { name: /^Hire me/ })).toBeVisible();
   });
 
   test('@shell menu dialog opens, traps focus, closes on Escape and restores focus', async ({ page }, info) => {
-    test.skip(!narrow(info), 'Menu button is below 768 px only');
+    test.skip(!narrow(info), 'Menu button is below 900 px only');
     await page.goto('/');
     await waitReady(page);
     const trigger = page.getByRole('button', { name: 'Menu' });
@@ -36,7 +36,7 @@ test.describe('@shell', () => {
   });
 
   test('@shell menu link navigates after closing and focuses main', async ({ page }, info) => {
-    test.skip(!narrow(info), 'Menu button is below 768 px only');
+    test.skip(!narrow(info), 'Menu button is below 900 px only');
     await page.goto('/');
     await waitReady(page);
     await page.getByRole('button', { name: 'Menu' }).click();

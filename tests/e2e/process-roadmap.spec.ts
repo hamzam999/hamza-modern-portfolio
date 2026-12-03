@@ -126,7 +126,7 @@ test.describe('@process-roadmap', () => {
   });
 
   test('@roadmap 5 round trips keep the ScrollTrigger count stable', async ({ page }, info) => {
-    test.skip(noJs(info) || info.project.name.startsWith('reduced') || (info.project.use.viewport?.width ?? 0) < 768, 'desktop motion projects');
+    test.skip(noJs(info) || info.project.name.startsWith('reduced') || (info.project.use.viewport?.width ?? 0) < 900, 'desktop motion projects');
     test.setTimeout(120_000);
     await page.goto('/');
     await waitReady(page);

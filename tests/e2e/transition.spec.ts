@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { scrollTriggers, settled, waitReady } from './helpers';
 
 const desktop = (info: { project: { name: string; use: { viewport?: { width: number } | null } } }) =>
-  (info.project.use.viewport?.width ?? 0) >= 768 && !info.project.name.startsWith('reduced') && !info.project.name.startsWith('nojs');
+  (info.project.use.viewport?.width ?? 0) >= 900 && !info.project.name.startsWith('reduced') && !info.project.name.startsWith('nojs');
 
 test.describe('@transition', () => {
   test('@transition nav link: curtain shows mid-way, new h1, focus on #main', async ({ page }, info) => {

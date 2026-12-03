@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { HIRE, NAV } from '@/content/site';
+import { HIRE, NAV, navCurrent } from '@/content/site';
 import { LocaleLink as Link, useT } from '@/i18n/react';
 import { splitPath } from '@/i18n/locales';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Menu } from './Menu';
 
 /**
- * Fixed top bar on every page: logo pill left; right, the nav (tablet and up) or the Menu button (phones), and the
+ * Fixed top bar on every page: logo mark left (public/favicon.svg as an img, so it costs no JS bytes); right, the nav (from 900 px) or the Menu button (below), and the
  * "Hire me" pill. Each control is its own pill, so content can scroll under the gaps without clashing with it.
  */
 export function Header() {
@@ -23,19 +23,18 @@ export function Header() {
     addEventListener('scroll', on, { passive: true });
     return () => removeEventListener('scroll', on);
   }, [full]);
-  const onWork = pathname.startsWith('/projects');
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} data-header>
       <div className="site-header__bar">
-        <Link to="/" className="site-header__logo" lang="ar" dir="rtl" aria-label={t.ui.logoLabel}>
-          {HIRE.logo}
+        <Link to="/" className="site-header__logo" aria-label={t.ui.logoLabel}>
+          <img src="/favicon.svg" width="40" height="40" alt="" />
         </Link>
         <div className="site-header__end">
           <nav aria-label={t.ui.mainNav} className="site-header__nav">
             <ul>
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <Link to={n.href} className="nav-link" aria-current={n.href === '/projects' && onWork ? 'page' : undefined}>
+                  <Link to={n.href} className="nav-link" aria-current={navCurrent(n.href, pathname)}>
                     {t.ui.nav[n.key]}
                   </Link>
                 </li>

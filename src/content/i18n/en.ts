@@ -18,7 +18,7 @@ export const en = {
     menu: { open: 'Menu', close: 'Close', label: 'Menu' },
     nav: { work: 'Work', how: 'How I work', contact: 'Contact', arcade: 'Arcade' },
     hire: 'Hire me',
-    logoLabel: 'Mohammad Hamza',
+    logoLabel: 'Mohammad Hamza, home',
     /** Section names for the dots rail, in page order (ids live in site.ts). */
     sections: { hero: 'Intro', about: 'About', build: 'What I build', work: 'Work', skills: 'Skills', how: 'Method', experience: 'Experience', contact: 'Contact' },
     curtain: { home: 'Home', work: 'Work', arcade: 'Arcade' },

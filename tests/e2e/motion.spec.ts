@@ -31,7 +31,7 @@ test.describe('@reduced', () => {
   });
 
   test('@reduced navigation under reduced motion settles with the curtain hidden', async ({ page }, info) => {
-    test.skip(!info.project.name.startsWith('reduced') || (info.project.use.viewport?.width ?? 0) < 768, 'desktop reduced only');
+    test.skip(!info.project.name.startsWith('reduced') || (info.project.use.viewport?.width ?? 0) < 900, 'desktop reduced only');
     await page.goto('/');
     await waitReady(page);
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work', exact: true }).click();

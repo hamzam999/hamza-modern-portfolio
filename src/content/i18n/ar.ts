@@ -35,7 +35,7 @@ export const ar: Catalogue = {
     menu: { open: 'القائمة', close: 'إغلاق', label: 'القائمة' },
     nav: { work: 'الأعمال', how: 'كيف أعمل', contact: 'تواصل', arcade: 'الأركيد' },
     hire: 'وظّفني',
-    logoLabel: 'محمد حمزة',
+    logoLabel: 'محمد حمزة، الصفحة الرئيسية',
     sections: { hero: 'مقدمة', about: 'نبذة', build: 'ما أبنيه', work: 'الأعمال', skills: 'المهارات', how: 'المنهجية', experience: 'الخبرة', contact: 'تواصل' },
     curtain: { home: 'الرئيسية', work: 'الأعمال', arcade: 'الأركيد' },
     motion: { on: 'الحركة: مفعّلة', off: 'الحركة: متوقفة', system: 'الحركة: متوقفة (إعداد النظام)' },

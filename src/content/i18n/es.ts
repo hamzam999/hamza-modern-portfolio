@@ -33,7 +33,7 @@ export const es: Catalogue = {
     menu: { open: 'Menú', close: 'Cerrar', label: 'Menú' },
     nav: { work: 'Trabajos', how: 'Cómo trabajo', contact: 'Contacto', arcade: 'Arcade' },
     hire: 'Contrátame',
-    logoLabel: 'Mohammad Hamza',
+    logoLabel: 'Mohammad Hamza, inicio',
     sections: { hero: 'Intro', about: 'Sobre mí', build: 'Lo que construyo', work: 'Trabajos', skills: 'Habilidades', how: 'Método', experience: 'Experiencia', contact: 'Contacto' },
     curtain: { home: 'Inicio', work: 'Trabajos', arcade: 'Arcade' },
     motion: { on: 'Animación: sí', off: 'Animación: no', system: 'Animación: no (ajuste del sistema)' },

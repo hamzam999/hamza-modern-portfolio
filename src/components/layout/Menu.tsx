@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { MENU_NAV } from '@/content/site';
+import { NAV, navCurrent } from '@/content/site';
 import { LocaleLink as Link, useT } from '@/i18n/react';
 import { splitPath } from '@/i18n/locales';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -108,15 +108,18 @@ export function Menu({ id, open, onClose }: Props) {
       }}
     >
       <div className="menu__top">
+        <Link to="/" className="site-header__logo" aria-label={t.ui.logoLabel} onClick={onClose}>
+          <img src="/favicon.svg" width="40" height="40" alt="" />
+        </Link>
         <button type="button" className="pill" onClick={onClose}>
           {t.ui.menu.close}
         </button>
       </div>
       <nav aria-label={t.ui.menu.label} className="menu__nav">
         <ul>
-          {MENU_NAV.map((n) => (
+          {NAV.map((n) => (
             <li key={n.href} className="menu__item">
-              <Link to={n.href} className="menu__link t-xl" aria-current={(n.href === '/projects' && pathname.startsWith('/projects')) || (n.href === '/arcade' && pathname === '/arcade') ? 'page' : undefined}>
+              <Link to={n.href} className="menu__link t-xl" aria-current={navCurrent(n.href, pathname)}>
                 <span>{t.ui.nav[n.key]}</span>
               </Link>
             </li>
