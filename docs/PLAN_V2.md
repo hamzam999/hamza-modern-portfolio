@@ -42,6 +42,13 @@ Binding rules (unchanged): no invented facts or metrics; no phone number; no em 
   Layout: 3 by 2 grid of numbered colour cards on desktop, one column on phone; keep the connecting line draw and number pop animations.
 - Experience becomes a roadmap: an SVG spline that winds in curves through the whole career. Start node is "I am here" (current freelance role, 2026) with a pulsing marker; the path curves back through ITH Technologies (2023 to 2025), House of THL (2022 to 2023) and the founder years (2020 to 2022), ending at Education (2020). Each node opens a card (alternating sides on desktop, left rail on phone) with the role, months, company, location and all bullets, plus related project links. The path draws with scroll (stroke-dashoffset, ScrollTrigger scrub) and a marker dot travels along it. Static full path and all cards visible with reduced motion or no JS.
 
+### P11 Arcade: keep Ping Pong and add similar games (owner, 2026-12-03)
+The old site had an arcade with a Pong game (master: `src/components/arcade/{pong-engine.ts,ReelPong.tsx,games.ts,useGameInput.ts}`, route `/arcade`; read it with `git show master:<path>`). It was removed in the redesign; restore it and add more small games of the same kind.
+- Route `/arcade`, lazy-loaded (SSR-eager/client-lazy like the case pages), linked from the footer and the Menu ("Arcade") and from a small teaser card on the home page near the contact section. Designed in the pastel system (cream, ink, colour blocks, pill buttons, display type). One h1, meta title/description, sitemap entry, llms.txt line, no game copy from the old "Archive Quest" (no levels, XP, tapes).
+- Games (generic mechanics, original names and art, no clones of trademarked titles): 1) Pong (restored from master, one player against a simple AI, first to 7), 2) Brick Breaker (paddle, ball, bricks shaped like "bugs" to squash, 3 lives), 3) Snake (collect tech logos from the existing icon sprite, grows, speeds up), 4) Dodge (avoid falling blocks, survive as long as possible). A game picker (cards with a pastel colour each and a tiny preview) and a shared shell: start, pause, restart, score, best score in `localStorage` (try/catch), sound off by default.
+- Controls and access: keyboard (arrows/WASD, Space to pause), pointer drag, touch swipe/drag with on-screen buttons on phones; never trap focus (Escape leaves; Tab order stays logical); games start only on user action; canvas has an `aria-label` and a text status region (`aria-live="polite"`) for score and game over; `prefers-reduced-motion` lowers particle effects and screen shake but the games still work. Game loops run on the single GSAP ticker or a fixed-step loop driven by it, pause when the tab or the canvas is off screen, and clean up on navigation.
+- Budgets: the whole arcade route chunk at most 40 KB gz, each game lazy-loaded when picked; no new dependency; first-view budgets of other pages unchanged. Tests: unit tests for each game's engine (pure functions: collision, scoring, win/lose), e2e for the route (renders, picker, start/pause/restart, keyboard, no console errors, axe 0 serious, mobile 390 layout without overflow).
+
 ### P7 QA
 - Tests: update/add e2e for letters intro (full name visible, no clipping at 1440, 1024, 390, 375x667), all project links resolve, categories visible, skills picker (keyboard, no-JS), six steps, roadmap, device frames (hover scale, click focus, Escape, framable fallback). Axe 0 serious, budgets green, CLS 0, mobile LCP under 2.5 s.
 - One blind Opus jury pass, fix list, one more pass only if a category is below 7. Stop looping after two passes and report.
@@ -73,7 +80,7 @@ Goal: run the current master site (variant A, untouched) against this redesign (
 - P9 (after everything else, ask the owner first): a small "Switch to the other version" button on both variants for manual switching (sets the `ab_variant` cookie via the router and reloads). Variant A is untouched master, so adding the button to A needs the owner's explicit yes; do not build it before asking.
 
 ## Order and dependencies
-P1, P2 (independent of P3), P3, P4 (needs P3 card), P5, P6, P7, then P10 (polish to 8+), then P8, then P9 (ask first). P1 to P6 may be split across two agents only if they touch disjoint files; default is one agent at a time.
+P1, P2 (independent of P3), P3, P4 (needs P3 card), P5, P6, P11 (arcade), P7, then P10 (polish to 8+), then P8, then P9 (ask first). P1 to P6 may be split across two agents only if they touch disjoint files; default is one agent at a time.
 
 ## Watchdog (event-driven, no polling)
 No recurring checks. The main session runs one package agent at a time. When a package agent ends, the main session commits, pushes, updates the status table and starts the next package. When an agent stops on a usage limit, its failure message names the reset time: the main session then schedules ONE one-shot wake-up at reset time plus 5 minutes (`send_later`), and that wake-up resumes the same agent with SendMessage (or starts the next package if none is running). That is one wake-up per five-hour session instead of one every 30 minutes, so almost no credits are spent waiting. Safety net: if a session restarts, scheduled one-shots survive; the first message after any restart re-reads this file and `git status` and continues from the first pending package. The chain stops after P7, at P8 owner input, or when the owner says stop.
@@ -87,6 +94,7 @@ No recurring checks. The main session runs one package agent at a time. When a p
 | P4 Links and categories | pending | | |
 | P5 Skills redesign | pending | | |
 | P6 Process and roadmap | pending | | |
+| P11 Arcade (Pong plus 3 games) | pending | | |
 | P7 QA and jury | pending | | |
 | P10 Polish to 8+ with skills | pending | | |
 | P8 A/B router and v2 repo | pending | | |
