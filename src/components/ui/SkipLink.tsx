@@ -1,5 +1,8 @@
+import { useT } from '@/i18n/react';
+
 /** First focusable element on every page; visible on focus only. */
 export function SkipLink() {
+  const t = useT();
   return (
     <a
       className="skip-link"
@@ -12,7 +15,7 @@ export function SkipLink() {
         el.focus({ preventScroll: true });
       }}
     >
-      Skip to content
+      {t.ui.skip}
     </a>
   );
 }

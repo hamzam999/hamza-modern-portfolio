@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'src/content/framable.json');
-const src = readFileSync(path.join(ROOT, 'src/content/projects.ts'), 'utf8');
+const src = readFileSync(path.join(ROOT, 'src/content/projects.core.ts'), 'utf8');
 const site = /\?\?\s*['"`](https:\/\/[^'"`]+)['"`]/.exec(readFileSync(path.join(ROOT, 'src/seo/site.ts'), 'utf8'))?.[1];
 const ORIGIN = new URL(site ?? 'https://example.invalid').origin;
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';

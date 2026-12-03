@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useT } from '@/i18n/react';
 
 const KEY = 'motion:v1';
 
@@ -9,6 +10,7 @@ const KEY = 'motion:v1';
  */
 export function MotionToggle() {
   const [state, setState] = useState<'on' | 'off' | 'system' | null>(null);
+  const m = useT().ui.motion;
   useEffect(() => {
     const system = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setState(system ? 'system' : document.documentElement.classList.contains('motion') ? 'on' : 'off');
@@ -26,7 +28,7 @@ export function MotionToggle() {
   };
   return (
     <button type="button" className="util-link motion-toggle t-xs" aria-pressed={on} disabled={state === 'system'} onClick={toggle}>
-      {state === 'system' ? 'Motion: off (system setting)' : `Motion: ${on ? 'on' : 'off'}`}
+      {state === 'system' ? m.system : on ? m.on : m.off}
     </button>
   );
 }

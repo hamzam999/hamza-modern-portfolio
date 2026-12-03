@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { MENU, MENU_NAV } from '@/content/site';
+import { useLocation } from 'react-router-dom';
+import { MENU_NAV } from '@/content/site';
+import { LocaleLink as Link, useT } from '@/i18n/react';
+import { splitPath } from '@/i18n/locales';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { lifecycle } from '@/lib/lifecycle';
 
 interface Props {
@@ -32,7 +35,9 @@ function closeAnimated(el: HTMLDialogElement, done: () => void) {
  */
 export function Menu({ id, open, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const { pathname } = useLocation();
+  const { pathname: full } = useLocation();
+  const pathname = splitPath(full).path;
+  const t = useT();
 
   useEffect(() => {
     const el = ref.current;
@@ -72,7 +77,7 @@ export function Menu({ id, open, onClose }: Props) {
       onClose();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  }, [full]);
 
   return (
     <dialog
@@ -81,7 +86,7 @@ export function Menu({ id, open, onClose }: Props) {
       className="menu"
       data-tone="ink"
       data-lenis-prevent
-      aria-label="Menu"
+      aria-label={t.ui.menu.label}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -104,20 +109,21 @@ export function Menu({ id, open, onClose }: Props) {
     >
       <div className="menu__top">
         <button type="button" className="pill" onClick={onClose}>
-          {MENU.close}
+          {t.ui.menu.close}
         </button>
       </div>
-      <nav aria-label="Menu" className="menu__nav">
+      <nav aria-label={t.ui.menu.label} className="menu__nav">
         <ul>
           {MENU_NAV.map((n) => (
             <li key={n.href} className="menu__item">
               <Link to={n.href} className="menu__link t-xl" aria-current={(n.href === '/projects' && pathname.startsWith('/projects')) || (n.href === '/arcade' && pathname === '/arcade') ? 'page' : undefined}>
-                <span>{n.label}</span>
+                <span>{t.ui.nav[n.key]}</span>
               </Link>
             </li>
           ))}
         </ul>
       </nav>
+      <LanguageSwitcher variant="menu" />
     </dialog>
   );
 }

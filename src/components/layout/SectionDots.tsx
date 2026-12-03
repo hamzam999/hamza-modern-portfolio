@@ -1,4 +1,5 @@
 import { SECTIONS } from '@/content/site';
+import { useT } from '@/i18n/react';
 
 /**
  * Home only: a side rail of real anchors (one dot per section), a line that fills with scroll progress and the thin
@@ -6,15 +7,16 @@ import { SECTIONS } from '@/content/site';
  * ScrollTrigger, so nothing here listens to scroll.
  */
 export function SectionDots() {
+  const t = useT();
   return (
     <>
       <div className="prog" aria-hidden="true" />
-      <nav className="dots" aria-label="Sections">
+      <nav className="dots" aria-label={t.ui.sectionsNav}>
         <span className="dots__track" aria-hidden="true">
           <i className="dots__fill" />
         </span>
         {SECTIONS.map((s, i) => (
-          <a key={s.id} href={`#${s.id}`} data-l={s.label} aria-label={s.label} aria-current={i === 0 ? 'location' : undefined} />
+          <a key={s.id} href={`#${s.id}`} data-l={t.ui.sections[s.id]} aria-label={t.ui.sections[s.id]} aria-current={i === 0 ? 'location' : undefined} />
         ))}
       </nav>
     </>

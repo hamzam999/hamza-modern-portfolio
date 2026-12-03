@@ -4,6 +4,9 @@ import { createElement, lazy, type ComponentType } from 'react';
 import Home from './Home';
 import NotFound from './NotFound';
 import Work from './Work';
+import { loadPack } from '@/i18n/packs';
+import { splitPath } from '@/i18n/locales';
+import { ROUTE_PATTERNS } from './routeTable';
 
 // The SSR build awaits the page; the client build constant-folds this branch away, so Project is its own chunk.
 const ProjectEager: ComponentType | null = import.meta.env.SSR ? (await import('./Project')).default : null;
@@ -26,17 +29,21 @@ export interface AppRoute {
   Component: ComponentType;
 }
 
-export const ROUTES: readonly AppRoute[] = [
-  { path: '/', Component: Home },
-  { path: '/projects', Component: Work },
-  { path: '/projects/:slug', Component: Project },
-  { path: '/arcade', Component: Arcade },
-  { path: '*', Component: NotFound },
-];
+const COMPONENTS: Record<(typeof ROUTE_PATTERNS)[number], ComponentType> = {
+  '/': Home,
+  '/projects': Work,
+  '/projects/:slug': Project,
+  '/arcade': Arcade,
+  '*': NotFound,
+};
+/** The single route table. The language prefix is stripped before matching (see App), so one table serves every language. */
+export const ROUTES: readonly AppRoute[] = ROUTE_PATTERNS.map((path) => ({ path, Component: COMPONENTS[path] }));
 
-/** Starts loading the chunk a link target needs, so the curtain covers the fetch. Resolves for routes without a lazy chunk. */
+/** Starts loading what a link target needs (the page chunk and the language pack), so the curtain covers the fetch. */
 export function preloadRoute(pathname: string): Promise<unknown> {
-  if (/^\/projects\/[^/]+\/?$/.test(pathname)) return import('./Project').then((m) => { ProjectLoaded = m.default; });
-  if (/^\/arcade\/?$/.test(pathname)) return import('./Arcade').then((m) => { ArcadeLoaded = m.default; });
-  return Promise.resolve();
+  const { locale, path } = splitPath(pathname);
+  const jobs: Promise<unknown>[] = [loadPack(locale)];
+  if (/^\/projects\/[^/]+\/?$/.test(path)) jobs.push(import('./Project').then((m) => { ProjectLoaded = m.default; }));
+  if (/^\/arcade\/?$/.test(path)) jobs.push(import('./Arcade').then((m) => { ArcadeLoaded = m.default; }));
+  return Promise.all(jobs);
 }

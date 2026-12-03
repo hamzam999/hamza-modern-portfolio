@@ -1,6 +1,7 @@
 import type { Card } from '@/content/cards';
 import type { Project } from '@/types/content';
 import { formatRange } from '@/content/format';
+import { useT } from '@/i18n/react';
 import { CaseHero } from './CaseHero';
 import { CallStack } from './CallStack';
 import { CaseMeta } from './CaseMeta';
@@ -23,7 +24,9 @@ function FrameAxis() {
 }
 
 export function CaseFull({ project, card, next }: { project: Project; card: Card; next: Card }) {
-  const year = formatRange(project.year ?? '');
+  const t = useT();
+  const k = t.case;
+  const year = formatRange(project.year ?? '', t.ui.number.to);
   const scope = project.productScope;
   const note = CASE_IDEAS[project.slug];
   const idea = note && (!note.placeholder || import.meta.env.DEV) ? note : null;
@@ -40,40 +43,40 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
       </header>
 
       <section className="case-sec case-sec--blocks grid grid--cap" aria-labelledby="story-h">
-        <h2 id="story-h" className="sr-only">The case in four parts</h2>
+        <h2 id="story-h" className="sr-only">{k.fourParts}</h2>
         <div className="case-blocks">
           <section className="case-block" aria-labelledby="problem-h">
             <p className="case-block__k num" aria-hidden="true">01</p>
-            <h3 id="problem-h" className="t-m case-block__h">Problem</h3>
+            <h3 id="problem-h" className="t-m case-block__h">{k.problem}</h3>
             <p className="case-block__t">{project.synopsis}</p>
           </section>
           {idea && (
             <section className={`case-block${idea.placeholder ? ' case-block--placeholder' : ''}`} aria-labelledby="idea-h">
               <p className="case-block__k num" aria-hidden="true">02</p>
-              <h3 id="idea-h" className="t-m case-block__h">Idea</h3>
+              <h3 id="idea-h" className="t-m case-block__h">{k.idea}</h3>
               <p className="case-block__t">{idea.text}</p>
             </section>
           )}
           {project.highlights && project.highlights.length > 0 && (
             <section className="case-block" aria-labelledby="decisions-h">
               <p className="case-block__k num" aria-hidden="true">03</p>
-              <h3 id="decisions-h" className="t-m case-block__h">Decisions</h3>
+              <h3 id="decisions-h" className="t-m case-block__h">{k.decisions}</h3>
               <ul className="case-list">{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-              <p className="case-block__t case-block__own"><span className="muted">My part </span>{project.role}</p>
-              <p className="case-block__t t-s"><span className="muted">Stack </span>{project.stack.join(', ')}{project.tools && project.tools.length > 0 ? <><span className="muted"> | Tools </span>{project.tools.join(', ')}</> : null}</p>
+              <p className="case-block__t case-block__own"><span className="muted">{k.myPart}</span>{project.role}</p>
+              <p className="case-block__t t-s"><span className="muted">{k.stack}</span><bdi>{project.stack.join(', ')}</bdi>{project.tools && project.tools.length > 0 ? <><span className="muted">{k.tools}</span><bdi>{project.tools.join(', ')}</bdi></> : null}</p>
             </section>
           )}
           {project.claims && project.claims.length > 0 && (
             <section className="case-block" aria-labelledby="outcome-h">
               <p className="case-block__k num" aria-hidden="true">04</p>
-              <h3 id="outcome-h" className="t-m case-block__h">Result</h3>
+              <h3 id="outcome-h" className="t-m case-block__h">{k.result}</h3>
               <ul className="case-list">
                 {project.claims.map((c) => <li key={c.text}><Num text={c.text} /></li>)}
               </ul>
               {project.slug === 'navig' && (
                 <>
                   <FrameAxis />
-                  <p className="t-s">At <span className="num">144</span> FPS each frame has <span className="num">6.94</span> ms.</p>
+                  <p className="t-s">{k.fps[0]}<span className="num">144</span>{k.fps[1]}<span className="num">6.94</span>{k.fps[2]}</p>
                 </>
               )}
             </section>
@@ -83,9 +86,9 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
 
       {scope && scope.length > 0 && (
         <section className="case-sec grid grid--cap" aria-labelledby="scope-h">
-          <h2 id="scope-h" className="t-m case-sec__h">Product scope</h2>
+          <h2 id="scope-h" className="t-m case-sec__h">{k.scope}</h2>
           <div className="case-sec__body c5">
-            <p className="t-s muted">Facts about the product, not claims about my part of it.</p>
+            <p className="t-s muted">{k.scopeNote}</p>
             <ul className="case-list">{scope.map((s) => <li key={s}><Num text={s} /></li>)}</ul>
           </div>
         </section>
@@ -94,7 +97,7 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
       <BrowseLive project={project} />
 
       <section className="case-sec case-sec--captures grid grid--cap" aria-labelledby="captures-h">
-        <h2 id="captures-h" className="t-m case-sec__h">Captures</h2>
+        <h2 id="captures-h" className="t-m case-sec__h">{k.captures}</h2>
         <div className="case-sec__wide"><Captures project={project} /></div>
       </section>
 

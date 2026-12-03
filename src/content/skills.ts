@@ -1,5 +1,5 @@
 import type { SkillBranch, SkillDepth, SkillNode } from '../types/content';
-import type { ProjectSlug } from './projects';
+import type { ProjectSlug } from './projects.core';
 
 /**
  * Skill tree, mirroring the Skills section of resume v6 in its order.

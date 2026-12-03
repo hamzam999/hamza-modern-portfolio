@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { HIRE, MENU, NAV } from '@/content/site';
+import { useLocation } from 'react-router-dom';
+import { HIRE, NAV } from '@/content/site';
+import { LocaleLink as Link, useT } from '@/i18n/react';
+import { splitPath } from '@/i18n/locales';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { Menu } from './Menu';
 
 /**
@@ -8,7 +11,9 @@ import { Menu } from './Menu';
  * "Hire me" pill. Each control is its own pill, so content can scroll under the gaps without clashing with it.
  */
 export function Header() {
-  const { pathname } = useLocation();
+  const { pathname: full } = useLocation();
+  const pathname = splitPath(full).path;
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // A cream backing bar fades in once the page has scrolled, so running text never collides with the pills.
@@ -17,21 +22,21 @@ export function Header() {
     on();
     addEventListener('scroll', on, { passive: true });
     return () => removeEventListener('scroll', on);
-  }, [pathname]);
+  }, [full]);
   const onWork = pathname.startsWith('/projects');
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} data-header>
       <div className="site-header__bar">
-        <Link to="/" className="site-header__logo" lang="ar" dir="rtl" aria-label={HIRE.logoLabel}>
+        <Link to="/" className="site-header__logo" lang="ar" dir="rtl" aria-label={t.ui.logoLabel}>
           {HIRE.logo}
         </Link>
         <div className="site-header__end">
-          <nav aria-label="Main" className="site-header__nav">
+          <nav aria-label={t.ui.mainNav} className="site-header__nav">
             <ul>
               {NAV.map((n) => (
                 <li key={n.href}>
                   <Link to={n.href} className="nav-link" aria-current={n.href === '/projects' && onWork ? 'page' : undefined}>
-                    {n.label}
+                    {t.ui.nav[n.key]}
                   </Link>
                 </li>
               ))}
@@ -45,10 +50,11 @@ export function Header() {
             aria-controls="site-menu"
             onClick={() => setOpen(true)}
           >
-            {MENU.open}
+            {t.ui.menu.open}
           </button>
+          <LanguageSwitcher variant="header" />
           <Link to={HIRE.href} className="hire">
-            {HIRE.label}
+            {t.ui.hire}
             <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7 17 17 7M8 7h9v9" />
             </svg>

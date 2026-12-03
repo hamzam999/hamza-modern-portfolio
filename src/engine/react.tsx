@@ -69,6 +69,7 @@ export function Engine() {
       if (!a || shouldSkip(e, a)) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
+      if (/\.[a-z0-9]+$/i.test(url.pathname)) return; // files (llms.txt, sitemap.xml) are real documents, not routes
       if (url.pathname === location.pathname) {
         // Same page: hash links scroll, anything else is left to the router.
         if (url.hash && url.search === location.search) {

@@ -1,5 +1,5 @@
 import type { Profile } from '../types/content';
-import { PROJECTS } from './projects';
+import { PROJECT_CORE as PROJECTS } from './projects.core';
 
 /** Profile from resume v6. There is deliberately no phone field anywhere. */
 export const PROFILE = {

@@ -1,33 +1,40 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CARDS, FEATURED, PROJECT_COUNT, type Card } from '@/content/cards';
+import { tpl } from '@/i18n/react';
+import { FEATURED, PROJECT_COUNT, type Card } from '@/content/cards';
+import { fmt } from '@/i18n/locales';
+import { useCards } from '@/i18n/localize';
+import { useT } from '@/i18n/react';
 import { CATEGORY_LABEL, type ProjectCategory } from '@/types/content';
 import { WorkRow } from '@/components/work/WorkRow';
 import { EarlierWork } from '@/components/work/EarlierWork';
 
 const featured = FEATURED as readonly string[];
-const ORDERED: readonly Card[] = [
+const order = (CARDS: readonly Card[]): readonly Card[] => [
   ...featured.map((s) => CARDS.find((c) => c.slug === s)).filter((c): c is Card => Boolean(c)),
   ...CARDS.filter((c) => !featured.includes(c.slug)),
 ];
 const CATEGORIES = Object.keys(CATEGORY_LABEL) as ProjectCategory[];
 
 export default function Work() {
+  const t = useT();
+  const cards = useCards();
+  const ORDERED = useMemo(() => order(cards), [cards]);
   const [ready, setReady] = useState(false); // filter bar renders after hydration only
   const [filter, setFilter] = useState<ProjectCategory | 'all'>('all');
   useEffect(() => setReady(true), []);
-  const shown = useMemo(() => ORDERED.filter((c) => filter === 'all' || c.category === filter).length, [filter]);
+  const shown = useMemo(() => ORDERED.filter((c) => filter === 'all' || c.category === filter).length, [filter, ORDERED]);
 
   return (
     <main id="main" tabIndex={-1} className="work">
       <header className="work__head grid grid--cap">
-        <h1 className="t-xl work__h1">Work</h1>
+        <h1 className="t-xl work__h1">{t.index.title}</h1>
         <p className="t-s work__count">
-          <span className="num">{PROJECT_COUNT}</span> projects, <span className="num">2024</span> to <span className="num">2026</span>
+          {tpl(t.index.count, { n: <span className="num">{PROJECT_COUNT}</span>, from: <span className="num">2024</span>, to: <span className="num">2026</span> })}
         </p>
       </header>
       <div className="work__filter grid grid--cap">
         {ready && (
-          <div className="work__filter-bar" role="group" aria-label="Filter projects by category">
+          <div className="work__filter-bar" role="group" aria-label={t.index.filterLabel}>
             {(['all', ...CATEGORIES] as const).map((k) => (
               <button
                 key={k}
@@ -36,13 +43,13 @@ export default function Work() {
                 aria-pressed={filter === k}
                 onClick={() => setFilter(k)}
               >
-                {k === 'all' ? 'All' : CATEGORY_LABEL[k]}
+                {k === 'all' ? t.index.all : t.cards.categories[k]}
               </button>
             ))}
           </div>
         )}
         <p className="sr-only" role="status" aria-live="polite">
-          {ready ? `Showing ${shown} projects` : ''}
+          {ready ? fmt(t.index.showing, { n: shown }) : ''}
         </p>
       </div>
       <ul className="work__list">

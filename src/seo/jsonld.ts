@@ -1,11 +1,13 @@
 import { EXPERIENCES } from '@/content/experience';
 import manifest from '@/content/media-manifest.json';
-import { PROFILE } from '@/content/profile';
 import { PROJECTS } from '@/content/projects';
 import { SKILL_BRANCHES } from '@/content/skills';
 import type { MediaManifest } from '@/types/content';
+import { localePath, splitPath, type Locale } from '@/i18n/locales';
+import { localizeProfile, localizeProject } from '@/i18n/localize';
+import { packOr } from '@/i18n/packs';
 import { CONTENT_UPDATED, PROJECTS_UPDATED } from './dates';
-import { getRouteMeta } from './meta';
+import { absoluteUrl, getRouteMeta } from './meta';
 import { SITE_NAME, SITE_URL } from './site';
 
 type Json = Record<string, unknown>;
@@ -15,14 +17,14 @@ const media = manifest as MediaManifest;
 const ID = { person: `${SITE_URL}/#person`, website: `${SITE_URL}/#website`, logo: `${SITE_URL}/#logo` };
 
 /** The logo: the Urdu letter hamza on a green ticket (public/icon-512.png, built by `npm run urdu`). */
-const logoNode = (): Json => ({
+const logoNode = (caption: string): Json => ({
   '@type': 'ImageObject',
   '@id': ID.logo,
   url: `${SITE_URL}/icon-512.png`,
   contentUrl: `${SITE_URL}/icon-512.png`,
   width: 512,
   height: 512,
-  caption: 'Mohammad Hamza logo: the Urdu letter hamza on a green ticket',
+  caption,
 });
 
 /** Largest hero width that was actually built, or null when the project has no screenshot yet. */
@@ -46,32 +48,37 @@ export function fullPageImages(slug: string): { url: string; path: string; devic
 }
 
 const graph = (nodes: Json[]): Json => ({ '@context': 'https://schema.org', '@graph': nodes });
-const personStub: Json = { '@type': 'Person', '@id': ID.person, name: SITE_NAME, url: `${SITE_URL}/` };
-const websiteNode = (): Json => ({
+const personStub = (locale: Locale): Json => ({ '@type': 'Person', '@id': ID.person, name: SITE_NAME, url: absoluteUrl(locale, '/') });
+const websiteNode = (locale: Locale): Json => ({
   '@type': 'WebSite',
   '@id': ID.website,
-  url: `${SITE_URL}/`,
+  url: absoluteUrl(locale, '/'),
   name: SITE_NAME,
-  inLanguage: 'en',
+  inLanguage: locale,
   publisher: { '@id': ID.person },
   image: { '@id': ID.logo },
 });
-const crumbs = (items: Array<[string, string]>): Json => ({
+const crumbs = (locale: Locale, items: Array<[string, string]>): Json => ({
   '@type': 'BreadcrumbList',
-  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + path })),
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absoluteUrl(locale, path) })),
 });
 
 function knowsAbout(): string[] {
+  // Tool names stay in English in every language.
   return [...new Set(SKILL_BRANCHES.flatMap((b) => b.nodes.map((n) => n.name.replace(/ \(.*\)$/, ''))))];
 }
 
-function home(): Json {
+function home(locale: Locale): Json {
+  const { t, d } = packOr(locale);
+  const PROFILE = localizeProfile(d);
   const current = EXPERIENCES.find((e) => e.end === null);
+  const currentRole = d && current ? d.experience[current.id as keyof typeof d.experience].role : current?.role;
   const person: Json = {
     '@type': 'Person',
     '@id': ID.person,
     name: PROFILE.name,
-    url: `${SITE_URL}/`,
+    url: absoluteUrl(locale, '/'),
+    inLanguage: locale,
     image: `${SITE_URL}/og/default.png`,
     jobTitle: PROFILE.title,
     description: PROFILE.summary[0],
@@ -91,7 +98,7 @@ function home(): Json {
     award: 'Promising Newcomer, ITH Technologies',
     hasOccupation: {
       '@type': 'Occupation',
-      name: current?.role ?? PROFILE.currentRole,
+      name: currentRole ?? PROFILE.currentRole,
       occupationLocation: { '@type': 'Country', name: 'India' },
       skills: 'React, Next.js, TypeScript, Shopify, ERPNext/Frappe, Web3, Three.js',
     },
@@ -100,13 +107,14 @@ function home(): Json {
   };
   return graph([
     person,
-    websiteNode(),
-    logoNode(),
+    websiteNode(locale),
+    logoNode(t.meta.logoCaption),
     {
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#profile`,
-      url: `${SITE_URL}/`,
-      name: 'Mohammad Hamza · Senior Frontend Developer',
+      url: absoluteUrl(locale, '/'),
+      inLanguage: locale,
+      name: t.meta.profileName,
       isPartOf: { '@id': ID.website },
       mainEntity: { '@id': ID.person },
       dateModified: CONTENT_UPDATED,
@@ -116,13 +124,14 @@ function home(): Json {
 
 const workId = (slug: string) => `${SITE_URL}/projects/${slug}#work`;
 
-function projectNode(p: Project): Json {
+function projectNode(p: Project, locale: Locale): Json {
   const hero = heroImage(p.slug);
   const node: Json = {
     '@type': p.seo.schemaType,
     '@id': workId(p.slug),
     name: p.title,
-    url: `${SITE_URL}/projects/${p.slug}`,
+    url: absoluteUrl(locale, `/projects/${p.slug}`),
+    inLanguage: locale,
     description: p.synopsis,
     keywords: p.stack.join(', '),
     creator: { '@id': ID.person },
@@ -142,67 +151,73 @@ function projectNode(p: Project): Json {
   return node;
 }
 
-function project(slug: string): Json | null {
-  const p = PROJECTS.find((x) => x.slug === slug);
-  if (!p) return null;
+function project(slug: string, locale: Locale): Json | null {
+  const base = PROJECTS.find((x) => x.slug === slug);
+  if (!base) return null;
+  const { t, d } = packOr(locale);
+  const p = localizeProject(base, d);
   return graph([
-    projectNode(p),
-    crumbs([['Home', '/'], ['Work', '/projects'], [p.title, `/projects/${p.slug}`]]),
-    websiteNode(),
-    logoNode(),
-    personStub,
+    projectNode(p, locale),
+    crumbs(locale, [[t.meta.crumbHome, '/'], [t.meta.crumbWork, '/projects'], [p.title, `/projects/${p.slug}`]]),
+    websiteNode(locale),
+    logoNode(t.meta.logoCaption),
+    personStub(locale),
   ]);
 }
 
-function projectsIndex(): Json {
-  const m = getRouteMeta('/projects');
+function projectsIndex(locale: Locale): Json {
+  const m = getRouteMeta(localePath(locale, '/projects'));
+  const { t, d } = packOr(locale);
   return graph([
     {
       '@type': 'CollectionPage',
       '@id': `${SITE_URL}/projects#page`,
-      url: `${SITE_URL}/projects`,
+      url: absoluteUrl(locale, '/projects'),
+      inLanguage: locale,
       name: m.title,
       description: m.description,
       isPartOf: { '@id': ID.website },
       dateModified: PROJECTS_UPDATED,
       hasPart: PROJECTS.map((p) => ({ '@id': workId(p.slug) })),
     },
-    ...PROJECTS.map(projectNode),
-    crumbs([['Home', '/'], ['Work', '/projects']]),
-    websiteNode(),
-    logoNode(),
-    personStub,
+    ...PROJECTS.map((p) => projectNode(localizeProject(p, d), locale)),
+    crumbs(locale, [[t.meta.crumbHome, '/'], [t.meta.crumbWork, '/projects']]),
+    websiteNode(locale),
+    logoNode(t.meta.logoCaption),
+    personStub(locale),
   ]);
 }
 
 /** A plain page (the arcade): WebPage plus breadcrumb, tied to the site and the person. */
-function plainPage(path: string, crumbName: string): Json {
-  const m = getRouteMeta(path);
+function plainPage(path: string, locale: Locale, crumbName: string): Json {
+  const m = getRouteMeta(localePath(locale, path));
+  const { t } = packOr(locale);
   return graph([
     {
       '@type': 'WebPage',
       '@id': `${SITE_URL}${path}#page`,
-      url: `${SITE_URL}${path}`,
+      url: absoluteUrl(locale, path),
       name: m.title,
       description: m.description,
-      inLanguage: 'en',
+      inLanguage: locale,
       isPartOf: { '@id': ID.website },
       author: { '@id': ID.person },
       dateModified: CONTENT_UPDATED,
     },
-    crumbs([['Home', '/'], [crumbName, path]]),
-    websiteNode(),
-    logoNode(),
-    personStub,
+    crumbs(locale, [[t.meta.crumbHome, '/'], [crumbName, path]]),
+    websiteNode(locale),
+    logoNode(t.meta.logoCaption),
+    personStub(locale),
   ]);
 }
 
-/** JSON-LD document for a route, or null when the route is not indexable (404). */
+/** JSON-LD document for a route (any language), or null when the route is not indexable (404). */
 export function getJsonLd(route: string): Json | null {
-  const path = route.length > 1 ? route.replace(/\/$/, '') : route;
-  if (path === '/') return home();
-  if (path === '/projects') return projectsIndex();
-  if (path === '/arcade') return plainPage('/arcade', 'Arcade');
-  if (path.startsWith('/projects/')) return project(path.slice('/projects/'.length));
+  const { locale, path: raw } = splitPath(route);
+  const path = raw.length > 1 ? raw.replace(/\/$/, '') : raw;
+  if (path === '/') return home(locale);
+  if (path === '/projects') return projectsIndex(locale);
+  if (path === '/arcade') return plainPage('/arcade', locale, packOr(locale).t.meta.crumbArcade);
+  if (path.startsWith('/projects/')) return project(path.slice('/projects/'.length), locale);
   return null;
 }

@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ARCADE_TEASER as A, CONTACT, shown } from '@/content/site';
+import { ARCADE_HREF, CONTACT_LINKS, shown } from '@/content/site';
+import { LocaleLink as Link, useT } from '@/i18n/react';
 
 /** Contact: the address as a big pill, then one card for a project and one for a team. */
 export function Contact() {
-  const c = CONTACT;
-  const reply = shown(c.project.reply);
+  const t = useT();
+  const c = { ...t.contact, ...CONTACT_LINKS };
+  const A = t.arcadeTeaser;
+  const reply = shown(c.reply);
   const available = shown(c.availability);
   const [status, setStatus] = useState('');
   const mailRef = useRef<HTMLAnchorElement | null>(null);
@@ -37,36 +39,36 @@ export function Contact() {
         <p className="s6__lead">{c.lead}</p>
         {available && (
           <p className="badge">
-            {available} <span className="ph">confirm availability</span>
+            {available} <span className="ph">{t.ui.placeholderAvailability}</span>
           </p>
         )}
         <div className="mailrow">
-          <a ref={mailRef} className="mail" href={c.mailto}>{c.email}</a>
+          <a ref={mailRef} className="mail" href={c.mailto}><bdi>{c.email}</bdi></a>
           <button type="button" className="btn ghost copy" onClick={copy}>{c.copyLabel}</button>
           <p className="copy__st" role="status" aria-live="polite">{status}</p>
         </div>
         <div className="two">
           <div>
-            <h3>{c.project.title}</h3>
+            <h3>{c.projectTitle}</h3>
             <p>
-              {c.project.body}
+              {c.projectBody}
               {reply && (
                 <>
                   {' '}
-                  {reply} <span className="ph">confirm reply time</span>
+                  {reply} <span className="ph">{t.ui.placeholderReply}</span>
                 </>
               )}
             </p>
           </div>
           <div>
-            <h3>{c.team.title}</h3>
+            <h3>{c.teamTitle}</h3>
             <p>
-              {c.team.before}
-              <a href={c.team.linkedin.href} target="_blank" rel="noopener noreferrer">{c.team.linkedin.label}</a>
-              {c.team.middle}
-              <a href={c.team.github.href} target="_blank" rel="noopener noreferrer">{c.team.github.label}</a>
-              {c.team.after}{' '}
-              <Link to={c.team.all.href}>{c.team.all.label}</Link>.
+              {c.teamBefore}
+              <a href={c.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              {c.teamMiddle}
+              <a href={c.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              {c.teamAfter}{' '}
+              <Link to="/projects">{c.allProjects}</Link>.
             </p>
           </div>
         </div>
@@ -75,7 +77,7 @@ export function Contact() {
             <h3 id="arcade-teaser-title">{A.title}</h3>
             <p>{A.text}</p>
           </div>
-          <Link className="btn ghost arcade-teaser__cta" to={A.href}>{A.cta}</Link>
+          <Link className="btn ghost arcade-teaser__cta" to={ARCADE_HREF}>{A.cta}</Link>
         </aside>
       </div>
     </section>

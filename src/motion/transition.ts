@@ -2,21 +2,25 @@
 // shared element (a ghost of the clicked image grows into the case hero) for bars, work rows and the next bar.
 import { gsap } from 'gsap';
 import { ease, setTransition } from '@/engine';
+import { splitPath } from '@/i18n/locales';
+import { packOr } from '@/i18n/packs';
 
 type Pending = { x: number; y: number; source: HTMLElement | null; path: string; title: string };
 let pending: Pending | null = null;
 let origin: 'left' | 'right' = 'left';
 let ghost: HTMLElement | null = null;
 
-const CASE = /^\/projects\/[^/]+\/?$/;
+const CASE = /^\/(?:(?:ar|de|es|fr)\/)?projects\/[^/]+\/?$/;
 const pretty = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
 
 /** The destination page name only, whole: the label never shows a path or a cut-off fragment. */
 function stackLabel(p: Pending | null): string {
-  const path = p?.path ?? location.pathname;
-  if (path === '/') return 'Home';
+  const { locale, path } = splitPath(p?.path ?? location.pathname);
+  const c = packOr(locale).t.ui.curtain;
+  if (path === '/') return c.home;
   const parts = path.split('/').filter(Boolean);
-  if (parts[0] === 'projects') return parts[1] ? p?.title || pretty(parts[1]) : 'Work';
+  if (parts[0] === 'projects') return parts[1] ? p?.title || pretty(parts[1]) : c.work;
+  if (parts[0] === 'arcade') return c.arcade;
   return pretty(parts[parts.length - 1] ?? 'Home');
 }
 

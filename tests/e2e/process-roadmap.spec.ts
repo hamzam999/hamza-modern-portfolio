@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { EXPERIENCES } from '../../src/content/experience';
 import { PROJECTS } from '../../src/content/projects';
-import { HOW } from '../../src/content/site';
+import { en } from '../../src/content/i18n/en';
 import { scrollTriggers, settled, waitReady } from './helpers';
 
 const TITLES = ['Understand', 'Ask', 'Propose', 'Build a first version', 'Agree the scope', 'Hand over'];
@@ -16,7 +16,7 @@ test.describe('@process-roadmap', () => {
     await expect(how.locator('h2')).toHaveCount(1);
     const h3 = how.locator('ol.mt > li.m h3');
     await expect(h3).toHaveText(TITLES);
-    expect(HOW.steps.map((s) => s.title)).toEqual(TITLES);
+    expect(en.how.steps.map((s) => s.title)).toEqual(TITLES);
     await expect(how.locator('ol.mt > li.m .n')).toHaveText(['1', '2', '3', '4', '5', '6']);
     for (const old of ['Measure first', 'One owner', 'Test the risky parts', 'Hand it over editable', 'Four rules']) await expect(how).not.toContainText(old);
     await expect(how).toContainText('trial demo for ERP work');

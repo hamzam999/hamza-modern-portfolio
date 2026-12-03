@@ -1,3 +1,4 @@
+import { fmt } from '@/i18n/locales';
 import {
   BALL_R, BRICK_H, BRICK_W, H, LIVES, PADDLE_H, PADDLE_W, PADDLE_Y, W, createBricks, type Bug,
 } from '../brick-engine';
@@ -44,7 +45,7 @@ function drawBug(ctx: CanvasRenderingContext2D, b: Bug, t: number): void {
 }
 
 /** Brick Breaker: bounce the ball off your paddle to squash a wall of bugs. Three lives, and the ball speeds up. */
-export const createRunner: CreateRunner = ({ reduced }) => {
+export const createRunner: CreateRunner = ({ a, reduced }) => {
   const game = createBricks();
   const fx = new Fx(reduced);
   const held = new Set<Dir>();
@@ -57,13 +58,13 @@ export const createRunner: CreateRunner = ({ reduced }) => {
     h: H,
     pad: 'lr',
     pointer: 'position',
-    hint: 'Slide the paddle with the mouse, your finger or the arrow keys. Squash every bug. Tough ones take two hits.',
+    hint: a.hints.bricks,
     phase: (): RunnerPhase => {
       const p = game.s.phase;
       return p === 'idle' ? 'ready' : p === 'paused' ? 'paused' : p === 'over' ? 'over' : 'running';
     },
     score: () => game.s.score,
-    extra: () => `Lives ${Math.max(0, game.s.lives)} of ${LIVES}, wave ${game.s.wave}`,
+    extra: () => fmt(a.say.lives, { n: Math.max(0, game.s.lives), max: LIVES, wave: game.s.wave }),
     start: () => { nextCall = 100; game.start(); },
     pause: () => game.pause(),
     resume: () => game.resume(),
@@ -75,11 +76,11 @@ export const createRunner: CreateRunner = ({ reduced }) => {
         if (e === 'paddle' || e === 'wall') events.push({ sfx: 'hit' });
         else if (e === 'hit') { events.push({ sfx: 'hit' }); fx.burst(game.s.x, game.s.y, COLORS.ink, 4, 70); }
         else if (e === 'squash') { events.push({ sfx: 'point' }); fx.burst(game.s.x, game.s.y, '#7bbf8e', 9, 130); }
-        else if (e === 'life') { events.push({ sfx: 'life', say: `Ball lost. ${game.s.lives} ${game.s.lives === 1 ? 'life' : 'lives'} left.` }); fx.shake(5); }
-        else if (e === 'wave') events.push({ sfx: 'win', say: `Wave cleared. Wave ${game.s.wave} starts faster.` });
-        else if (e === 'over') events.push({ sfx: 'over', say: `Game over. Score ${game.s.score}.` });
+        else if (e === 'life') { events.push({ sfx: 'life', say: fmt(game.s.lives === 1 ? a.say.ballLostOne : a.say.ballLostMany, { n: game.s.lives }) }); fx.shake(5); }
+        else if (e === 'wave') events.push({ sfx: 'win', say: fmt(a.say.waveCleared, { n: game.s.wave }) });
+        else if (e === 'over') events.push({ sfx: 'over', say: fmt(a.say.overScore, { n: game.s.score }) });
       }
-      if (game.s.score >= nextCall && game.s.phase !== 'over') { events.push({ say: `Score ${game.s.score}.` }); nextCall = (Math.floor(game.s.score / 100) + 1) * 100; }
+      if (game.s.score >= nextCall && game.s.phase !== 'over') { events.push({ say: fmt(a.say.scoreSay, { n: game.s.score }) }); nextCall = (Math.floor(game.s.score / 100) + 1) * 100; }
     },
     aim: (x) => game.setPaddle(x),
     dir: (d, down) => {

@@ -1,21 +1,22 @@
 import type { ProjectLink } from '../types/content';
 
 /** Replaces en and em dashes between numbers with " to " ('2025–2026' -> '2025 to 2026', '30–50%' -> '30 to 50%'). */
-export function formatRange(s: string): string {
-  return s.replace(/(\d)\s*[–—]\s*(\d)/g, '$1 to $2');
+export function formatRange(s: string, to = 'to'): string {
+  return s.replace(/(\d)\s*[–—]\s*(\d)/g, `$1 ${to} $2`);
 }
 
 /** Visible label for a project link kind. */
-export function linkLabel(link: ProjectLink): string {
+export interface LinkLabels { live: string; repo: string; privateRepo: string; privateClient: string; offline: string }
+export function linkLabel(link: ProjectLink, l: LinkLabels): string {
   switch (link.kind) {
     case 'live':
-      return 'Live';
+      return l.live;
     case 'repo':
-      return 'Repository';
+      return l.repo;
     case 'private':
-      return link.reason === 'private-repo' ? 'Private repository' : 'Private client work';
+      return link.reason === 'private-repo' ? l.privateRepo : l.privateClient;
     case 'offline':
-      return 'Shut down';
+      return l.offline;
   }
 }
 

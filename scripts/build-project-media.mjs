@@ -34,12 +34,12 @@ const PIPELINE = 'v6-trace';
 // The home page shows the desktop layout in a browser frame about 650 px wide: it gets its own AVIF at 960 px (1.5x), never the 1200 px WebP.
 const FRAME = { file: 'frame-desktop.avif', width: 960, quality: 44, minQuality: 26, budget: 140 * 1024 };
 
-/** Reads slug and media.focal from src/content/projects.ts without a build step. */
+/** Reads slug and media.focal from src/content/projects.core.ts without a build step. */
 async function loadProjects() {
-  const code = readFileSync(path.join(ROOT, 'src/content/projects.ts'), 'utf8');
+  const code = readFileSync(path.join(ROOT, 'src/content/projects.core.ts'), 'utf8');
   const js = ts.transpileModule(code, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   const mod = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
-  return mod.PROJECTS.map((p) => ({ slug: p.slug, focal: p.media?.focal ?? { x: 0.5, y: 0.3 }, alt: p.media?.alt, altStatus: p.media?.altStatus }));
+  return mod.PROJECT_CORE.map((p) => ({ slug: p.slug, focal: p.media?.focal ?? { x: 0.5, y: 0.3 }, alt: p.media?.alt, altStatus: p.media?.altStatus }));
 }
 
 function findSource(slug, base) {

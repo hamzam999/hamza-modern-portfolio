@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 
 export type DeviceKind = 'desktop' | 'tablet' | 'phone';
 
@@ -34,6 +36,7 @@ const host = (u: string) => new URL(u).host.replace(/^www\./, '');
  */
 export function DeviceFrame({ kind, liveUrl, title, openUrl, caption, note, expand, className, children }: Props) {
   const d = DEVICE[kind];
+  const dv = useT().device;
   const shown = liveUrl ?? openUrl;
   return (
     <figure
@@ -58,7 +61,7 @@ export function DeviceFrame({ kind, liveUrl, title, openUrl, caption, note, expa
           {note && <span className="dev__note">{note}</span>}
           {openUrl && (
             <a className="dev__open" href={openUrl} target="_blank" rel="noopener noreferrer">
-              Open live site<span className="sr-only"> ({host(openUrl)}, opens in a new tab)</span>
+              {dv.open}<span className="sr-only">{fmt(dv.openNote, { host: host(openUrl) })}</span>
             </a>
           )}
         </figcaption>

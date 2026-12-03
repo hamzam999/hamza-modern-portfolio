@@ -1,6 +1,6 @@
 import { EXPERIENCE_UPDATED } from '@/content/experience';
 import { PROFILE_UPDATED } from '@/content/profile';
-import { PROJECTS } from '@/content/projects';
+import { PROJECT_CORE as PROJECTS } from '@/content/projects.core';
 import { SKILLS_UPDATED } from '@/content/skills';
 
 const max = (dates: readonly string[]) => dates.reduce((a, b) => (a > b ? a : b));

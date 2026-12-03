@@ -1,19 +1,20 @@
 import type { CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
-import { CARDS } from '@/content/cards';
 import { TechIcon } from '@/components/ui/TechIcon';
 import { HERO, shown } from '@/content/site';
+import { useCards } from '@/i18n/localize';
+import { LocaleLink as Link, useLocale, useT } from '@/i18n/react';
+import { fmt } from '@/i18n/locales';
 import { letterPoses } from '@/motion/letters';
 import { Rich } from './Rich';
 
-const LINES = HERO.nameLines;
-const TITLE = new Map(CARDS.map((c) => [c.slug, c.cardTitle]));
-const POSES = letterPoses(LINES.join('').length);
-
-/** The name as real text, one aria-hidden span per letter so the intro can fly each one into place (the h1 carries the accessible name). */
-function Letters({ text, from }: { text: string; from: number }) {
-  return [...text].map((c, i) => {
-    const p = POSES[from + i] ?? { x: 0, y: 0, r: 0, s: 1, b: 0, d: 0 };
+/**
+ * The name as real text, one aria-hidden span per letter so the intro can fly each one into place (the h1 carries the accessible name).
+ * Arabic letters join, so Arabic is never split: each word is one span.
+ */
+function Letters({ text, from, poses, whole }: { text: string; from: number; poses: ReturnType<typeof letterPoses>; whole: boolean }) {
+  const units = whole ? [text] : [...text];
+  return units.map((c, i) => {
+    const p = poses[from + i] ?? { x: 0, y: 0, r: 0, s: 1, b: 0, d: 0 };
     const style = { '--x': p.x, '--y': p.y, '--r': p.r, '--s': p.s, '--b': p.b, '--d': p.d } as CSSProperties;
     return <span key={i} className="ch" aria-hidden="true" style={style}>{c}</span>;
   });
@@ -24,47 +25,55 @@ function Letters({ text, from }: { text: string; from: number }) {
  * [data-intro] marks the pre-script state (letters scattered, the rest waiting); src/motion/home.ts heroIntro() removes it. Without motion it never applies.
  */
 export function Hero() {
-  const badge = shown(HERO.badge);
+  const t = useT();
+  const h = t.hero;
+  const locale = useLocale();
+  const cards = useCards();
+  const whole = locale === 'ar';
+  const LINES = h.nameLines;
+  const poses = letterPoses(whole ? LINES.length : LINES.join('').length);
+  const TITLE = new Map(cards.map((c) => [c.slug, c.cardTitle]));
+  const badge = shown(h.badge);
   return (
     <>
       <section className="sec s1" id="hero" aria-labelledby="hero-title" data-intro="">
         <div className="s1__stage">
           <div className="wrap s1__in">
-            <h1 id="hero-title" className="s1__name" aria-label={`${LINES.join(' ')}, ${HERO.role}`}>
-              <span className="ln"><Letters text={LINES[0]} from={0} /></span>{' '}
-              <span className="ln l2"><Letters text={LINES[1]} from={LINES[0].length} /></span>
+            <h1 id="hero-title" className="s1__name" aria-label={`${LINES.join(' ')}, ${h.role}`}>
+              <span className="ln"><Letters text={LINES[0]} from={0} poses={poses} whole={whole} /></span>{' '}
+              <span className="ln l2"><Letters text={LINES[1]} from={whole ? 1 : LINES[0].length} poses={poses} whole={whole} /></span>
             </h1>
             <div className="s1__rest">
               <p className="s1__role">
-                <b aria-hidden="true">{HERO.roleLine.role}</b>
-                <span>{HERO.roleLine.place}</span>
+                <b aria-hidden="true">{h.roleLine.role}</b>
+                <span>{h.roleLine.place}</span>
               </p>
               <p className="lead">
-                <Rich text={HERO.lead} /> <em>{HERO.accent}</em>
+                <Rich text={h.lead} /> <em>{h.accent}</em>
               </p>
-              <ul className="chips" aria-label="Main tools">
+              <ul className="chips" aria-label={h.chipsLabel}>
                 {HERO.chips.map((c) => (
                   <li key={c}>
                     <TechIcon name={c} size={24} />
-                    {c}
+                    <bdi>{c}</bdi>
                   </li>
                 ))}
               </ul>
               <div className="cta">
                 <a className="btn" href={HERO.ctaPrimary.href}>
-                  {HERO.ctaPrimary.label} <i aria-hidden="true">{ARROW}</i>
+                  {h.ctaPrimary} <i aria-hidden="true">{ARROW}</i>
                 </a>
-                <a className="btn ghost" href={HERO.ctaSecondary.href}>{HERO.ctaSecondary.label}</a>
+                <a className="btn ghost" href={HERO.ctaSecondary.href}>{h.ctaSecondary}</a>
               </div>
               {badge && (
                 <p className="badge">
-                  {badge} <span className="ph">confirm availability</span>
+                  {badge} <span className="ph">{t.ui.placeholderAvailability}</span>
                 </p>
               )}
             </div>
           </div>
           {HERO.floats.map((f, i) => (
-            <Link key={f.slug} to={`/projects/${f.slug}`} className={`float f${i + 1}`} aria-label={`${TITLE.get(f.slug) ?? f.slug}, project details`}>
+            <Link key={f.slug} to={`/projects/${f.slug}`} className={`float f${i + 1}`} aria-label={fmt(h.floatLabel, { title: TITLE.get(f.slug) ?? f.slug })}>
               <span className="float__card">
                 <picture>
                   <source type="image/avif" srcSet={f.src.replace(/\.webp$/, '.avif')} />

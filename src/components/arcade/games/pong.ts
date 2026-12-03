@@ -1,3 +1,4 @@
+import { fmt } from '@/i18n/locales';
 import { Fx, COLORS, rr } from '../fx';
 import {
   BALL_R, CPU_FACE, FIELD_ACROSS, PADDLE_INSET, PADDLE_T, PLAYER_FACE, WIN_SCORE,
@@ -6,7 +7,7 @@ import {
 import type { CreateRunner, Dir, RunnerEvent, RunnerPhase } from '../runner';
 
 /** Pong against a simple computer player, first to 7. Upright on phones, sideways everywhere else. */
-export const createRunner: CreateRunner = ({ reduced, portrait }) => {
+export const createRunner: CreateRunner = ({ a, reduced, portrait }) => {
   const o: Orientation = portrait ? 'portrait' : 'landscape';
   const game = createPong({ difficulty: 'normal' });
   const fx = new Fx(reduced);
@@ -31,13 +32,13 @@ export const createRunner: CreateRunner = ({ reduced, portrait }) => {
     h: size.h,
     pad: portrait ? 'lr' : 'ud',
     pointer: 'position',
-    hint: `First to ${WIN_SCORE} wins. ${portrait ? 'Drag or use the arrows to slide your paddle at the bottom.' : 'Move the mouse or use the arrow keys, W and S to slide your paddle on the left.'}`,
+    hint: fmt(portrait ? a.hints.pongPortrait : a.hints.pong, { n: WIN_SCORE }),
     phase: (): RunnerPhase => {
       const p = game.s.phase;
       return p === 'idle' ? 'ready' : p === 'paused' ? 'paused' : p === 'over' ? 'over' : 'running';
     },
     score: () => game.s.playerScore,
-    extra: () => `CPU ${game.s.cpuScore}`,
+    extra: () => fmt(a.say.cpu, { n: game.s.cpuScore }),
     start: () => game.start(),
     pause: () => game.pause(),
     resume: () => game.resume(),
@@ -49,11 +50,11 @@ export const createRunner: CreateRunner = ({ reduced, portrait }) => {
         if (e === 'hit') { events.push({ sfx: 'hit' }); fx.burst(b.x, b.y, COLORS.ink, 4, 80); }
         else if (e === 'point') {
           const mine = game.s.lastScorer === 'player';
-          events.push({ sfx: mine ? 'point' : 'life', say: `${mine ? 'Point to you' : 'Point to the computer'}. You ${game.s.playerScore}, computer ${game.s.cpuScore}.` });
+          events.push({ sfx: mine ? 'point' : 'life', say: fmt(mine ? a.say.pointYou : a.say.pointCpu, { a: game.s.playerScore, b: game.s.cpuScore }) });
           fx.shake(3);
         } else if (e === 'win') {
           const won = game.s.winner === 'player';
-          events.push({ sfx: won ? 'win' : 'over', say: won ? `You win ${game.s.playerScore} to ${game.s.cpuScore}.` : `The computer wins ${game.s.cpuScore} to ${game.s.playerScore}.` });
+          events.push({ sfx: won ? 'win' : 'over', say: won ? fmt(a.say.pongWin, { a: game.s.playerScore, b: game.s.cpuScore }) : fmt(a.say.pongLose, { a: game.s.playerScore, b: game.s.cpuScore }) });
         }
       }
     },

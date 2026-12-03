@@ -1,20 +1,15 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { CARDS } from '@/content/cards';
-import { EXPERIENCES } from '@/content/experience';
-import { PROFILE } from '@/content/profile';
-import { EXPERIENCE } from '@/content/site';
+import { useCards, useExperiences, useProfile } from '@/i18n/localize';
+import { fmt } from '@/i18n/locales';
+import { LocaleLink as Link, useT } from '@/i18n/react';
 import { Rich } from './Rich';
 import { estimateRoadmap, layoutRoadmap } from './roadmap';
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const ym = (v: string | null) => (v === null ? 'present' : `${MONTHS[Number(v.slice(5, 7)) - 1]!.slice(0, 3)} ${v.slice(0, 4)}`);
-const TITLE = new Map(CARDS.map((c) => [c.slug, c.cardTitle]));
-const NAMES = CARDS.flatMap((c) => [c.title, c.cardTitle].map((n) => ({ n, slug: c.slug }))).sort((a, b) => b.n.length - a.n.length);
+const names = (cards: readonly { slug: string; title: string; cardTitle: string }[]) => cards.flatMap((c) => [c.title, c.cardTitle].map((n) => ({ n, slug: c.slug }))).sort((a, b) => b.n.length - a.n.length);
 const PASTELS = ['blue', 'peach', 'mint', 'butter', 'lilac', 'aqua'] as const;
 
 /** Turns a project name inside a detail line into a link to its page. Plain string logic, so server and client match. */
-function withProjectLinks(text: string): ReactNode {
+function withProjectLinks(text: string, NAMES: ReturnType<typeof names>): ReactNode {
   const hit = NAMES.find((x) => text.includes(x.n));
   if (!hit) return text;
   const [before, ...rest] = text.split(hit.n);
@@ -22,7 +17,7 @@ function withProjectLinks(text: string): ReactNode {
     <>
       {before}
       <Link to={`/projects/${hit.slug}`}>{hit.n}</Link>
-      {withProjectLinks(rest.join(hit.n))}
+      {withProjectLinks(rest.join(hit.n), NAMES)}
     </>
   );
 }
@@ -32,7 +27,15 @@ function withProjectLinks(text: string): ReactNode {
  * "I am here". The path is rebuilt from the real dot positions after mount and on resize; motion/home.ts draws it with scroll.
  */
 export function Experience() {
-  const roles = [...EXPERIENCES].reverse();
+  const t = useT();
+  const EXPERIENCE = t.experience;
+  const num = t.ui.number;
+  const ym = (v: string | null) => (v === null ? num.present : `${num.month[Number(v.slice(5, 7)) - 1]} ${v.slice(0, 4)}`);
+  const CARDS = useCards();
+  const TITLE = new Map(CARDS.map((c) => [c.slug, c.cardTitle]));
+  const NAMES = names(CARDS);
+  const roles = [...useExperiences()].reverse();
+  const PROFILE = useProfile();
   const edu = PROFILE.education;
   const est = estimateRoadmap([...roles.map((e) => e.details.join('').length + 120), 160]);
   const root = useRef<HTMLDivElement>(null);
@@ -61,12 +64,12 @@ export function Experience() {
                 {i === 0 && <p className="rm__here">{EXPERIENCE.hereLabel}</p>}
                 <span className={i === 0 ? 'rm__dot rm__dot--now' : 'rm__dot'} aria-hidden="true" />
                 <div className="rm__card" data-c={PASTELS[i % PASTELS.length]}>
-                  <p className="rm__when">{ym(e.start)} to {ym(e.end)}</p>
+                  <p className="rm__when">{fmt(EXPERIENCE.range, { from: ym(e.start), to: ym(e.end) })}</p>
                   <h3>{e.role}</h3>
                   <p className="rm__co">{[e.company, e.location].filter(Boolean).join(', ')}</p>
                   <ul className="rm__d">
                     {e.details.map((d) => (
-                      <li key={d}>{withProjectLinks(d)}</li>
+                      <li key={d}>{withProjectLinks(d, NAMES)}</li>
                     ))}
                   </ul>
                   {e.relatedProjects && e.relatedProjects.length > 0 && (
@@ -86,7 +89,7 @@ export function Experience() {
               <div className="rm__card" data-c={PASTELS[roles.length % PASTELS.length]}>
                 <p className="rm__when">{edu.year}</p>
                 <h3>{EXPERIENCE.educationLabel}</h3>
-                <p className="rm__co">{edu.degree}, {edu.school}, {edu.city}, {edu.year}.</p>
+                <p className="rm__co">{fmt(EXPERIENCE.eduLine, { degree: edu.degree, school: edu.school, city: edu.city, year: edu.year })}</p>
               </div>
             </li>
           </ol>

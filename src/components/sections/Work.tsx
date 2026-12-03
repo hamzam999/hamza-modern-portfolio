@@ -1,14 +1,21 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { DeviceFrame } from '@/components/device/DeviceFrame';
 import { useLiveFrames } from '@/components/device/useLiveFrames';
-import { CARDS, CATEGORY_GROUPS, PROJECT_COUNT } from '@/content/cards';
-import { EARLIER_WORK } from '@/content/projects';
-import { WORK } from '@/content/site';
+import { PROJECT_COUNT } from '@/content/cards';
+import { WORK_CARDS } from '@/content/site';
+import { useCards, useCategoryGroups, useEarlier } from '@/i18n/localize';
+import { LocaleLink as Link, useT } from '@/i18n/react';
+import { fmt } from '@/i18n/locales';
 import { Rich } from './Rich';
 
 /** Selected work: a sticky stack of browser-frame mockups (the full-page captures), then chips to the rest. */
 export function Work() {
+  const t = useT();
+  const WORK = t.work;
+  const dv = t.device;
+  const CARDS = useCards();
+  const CATEGORY_GROUPS = useCategoryGroups();
+  const EARLIER_WORK = useEarlier();
   const stack = useRef<HTMLDivElement>(null);
   useLiveFrames(stack, { exclusive: true });
   return (
@@ -17,7 +24,8 @@ export function Work() {
         <p className="kick" data-reveal="up">{WORK.kicker}</p>
         <h2 id="work-title" data-lines><Rich text={WORK.title} /></h2>
         <div className="stack" ref={stack}>
-          {WORK.cards.map((c) => {
+          {WORK_CARDS.map((s, i) => {
+            const c = { ...s, ...WORK.cards[i]! };
             const card = CARDS.find((x) => x.slug === c.slug);
             const frameUrl = card?.frameUrl ?? null;
             const openUrl = card?.liveUrl ?? null;
@@ -26,18 +34,18 @@ export function Work() {
               <div className="card__dev">
                 {frameUrl ? (
                   <>
-                    <DeviceFrame kind="desktop" liveUrl={frameUrl} openUrl={openUrl} title={`${c.title}, live site preview`} className="dev--lg">
+                    <DeviceFrame kind="desktop" liveUrl={frameUrl} openUrl={openUrl} title={fmt(dv.liveTitle, { title: c.title })} className="dev--lg">
                       <picture>
                         <source type="image/avif" srcSet={`/projects/${c.slug}/hero-640.avif 640w, /projects/${c.slug}/hero-1280.avif 1280w`} sizes="(min-width: 901px) 640px, 100vw" />
-                        <img className="dev__poster" src={`/projects/${c.slug}/hero-1280.webp`} srcSet={`/projects/${c.slug}/hero-640.webp 640w, /projects/${c.slug}/hero-1280.webp 1280w`} sizes="(min-width: 901px) 640px, 100vw" alt={`${c.title} website, first screen`} width={1280} height={800} loading="lazy" decoding="async" />
+                        <img className="dev__poster" src={`/projects/${c.slug}/hero-1280.webp`} srcSet={`/projects/${c.slug}/hero-640.webp 640w, /projects/${c.slug}/hero-1280.webp 1280w`} sizes="(min-width: 901px) 640px, 100vw" alt={fmt(dv.posterAlt, { title: c.title })} width={1280} height={800} loading="lazy" decoding="async" />
                       </picture>
                     </DeviceFrame>
-                    <DeviceFrame kind="phone" liveUrl={frameUrl} title={`${c.title}, live site preview, phone layout`} className="dev--sm">
-                      <img className="dev__shot" src={`/projects/${c.slug}/full-mobile.webp`} alt={`${c.title} website, phone layout`} width={585} height={1350} loading="lazy" decoding="async" />
+                    <DeviceFrame kind="phone" liveUrl={frameUrl} title={fmt(dv.livePhoneTitle, { title: c.title })} className="dev--sm">
+                      <img className="dev__shot" src={`/projects/${c.slug}/full-mobile.webp`} alt={fmt(dv.phoneAlt, { title: c.title })} width={585} height={1350} loading="lazy" decoding="async" />
                     </DeviceFrame>
                   </>
                 ) : (
-                  <DeviceFrame kind="desktop" openUrl={openUrl} title={c.title} note={openUrl ? 'This site blocks embedding, so this is a capture.' : undefined}>
+                  <DeviceFrame kind="desktop" openUrl={openUrl} title={c.title} note={openUrl ? dv.blockedCapture : undefined}>
                     <div className="vp">
                       <picture>
                         <source type="image/avif" srcSet={`/projects/${c.slug}/frame-desktop.avif`} />
@@ -73,7 +81,7 @@ export function Work() {
             <li key={g.category} className="cat" data-tone={g.tone}>
               <div className="cat__h">
                 <h4 className="cat__t">{g.label}</h4>
-                <span className="cat__n">{g.cards.length} {g.cards.length === 1 ? 'project' : 'projects'}</span>
+                <span className="cat__n">{fmt(g.cards.length === 1 ? WORK.projectOne : WORK.projectMany, { n: g.cards.length })}</span>
               </div>
               <ul className="cat__l">
                 {g.cards.map((c) => (
@@ -86,7 +94,7 @@ export function Work() {
           ))}
         </ul>
         <p className="all-row">
-          <Link className="chipbar__all" to={WORK.all.href}>{WORK.all.label(PROJECT_COUNT)}</Link>
+          <Link className="chipbar__all" to="/projects">{fmt(WORK.seeAll, { n: PROJECT_COUNT })}</Link>
         </p>
         <h3 className="more-h">{WORK.earlierLabel}</h3>
         <ul className="ew">

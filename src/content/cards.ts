@@ -1,9 +1,11 @@
 // Slim projection of projects.ts for Home and Work: those routes never import projects.ts, so the full
 // case-study text stays out of their chunks. Image URLs follow the media pipeline naming.
 import manifest from './media-manifest.json';
-import { CATEGORY_LABEL, type MediaManifest, type Project, type ProjectCategory } from '../types/content';
+import { CATEGORY_LABEL, type CoreProject, type MediaManifest, type ProjectCategory } from '../types/content';
 import { formatRange, linkLabel, yearRange } from './format';
-import { PROJECTS } from './projects';
+import type { DataText } from './i18n/data';
+import { en, type Catalogue } from './i18n/en';
+import { PROJECT_CORE as PROJECTS } from './projects.core';
 import { isFramable } from './preview';
 
 const media = manifest as unknown as MediaManifest;
@@ -40,51 +42,53 @@ export interface Card {
   frameUrl: string | null;
 }
 
-/** One fact per capture-less project, each taken from that project's own text in projects.ts (claims, highlights, one-liner). */
-const KEY_FACTS: Record<string, string> = {
-  'unified-trading-crm': '35% shorter load times',
-  'dex-cex-multisig-wallet': 'Real-time DEX and CEX trading screens',
-  'nft-marketplace': 'ERC-721 and ERC-1155 on Base',
-  'erpnext-manufacturing': 'Weekly labour vouchers, in daily use',
-  'agent-workflows': 'A person approves every output',
-  bookease: 'Free slots, confirmation emails, CSV export',
+/** Index metrics: the numbers are the same in every language (each repeats a number printed in that project's own text), only the unit is translated. */
+const METRICS: Record<string, string> = {
+  navig: '144',
+  'codeslytic-budget': '1,500+',
+  'unified-trading-crm': '35%',
+  gesim: '190+',
+  'berbanto-atelier': '11',
 };
-/** Index metrics. Each repeats a number already printed in that project's own text in projects.ts. */
-const METRICS: Record<string, { value: string; unit: string }> = {
-  navig: { value: '144', unit: 'FPS' },
-  'codeslytic-budget': { value: '1,500+', unit: 'tests' },
-  'unified-trading-crm': { value: '35%', unit: 'shorter loads' },
-  gesim: { value: '190+', unit: 'countries' },
-  'berbanto-atelier': { value: '11', unit: 'new features' },
-};
-const captureNote = (l: (typeof PROJECTS)[number]['link']): string =>
-  l.kind === 'offline' ? 'Shut down, no public capture' : l.kind === 'repo' ? 'No public capture' : 'Private work, no public capture';
+const captureNote = (l: (typeof PROJECTS)[number]['link'], c: Catalogue['cards']): string =>
+  l.kind === 'offline' ? c.noCaptureOffline : l.kind === 'repo' ? c.noCaptureRepo : c.noCapturePrivate;
 
-const livePreview: Record<string, string | undefined> = Object.fromEntries((PROJECTS as readonly Project[]).map((p) => [p.slug, p.preview?.url]));
+const livePreview: Record<string, string | undefined> = Object.fromEntries((PROJECTS as readonly CoreProject[]).map((p) => [p.slug, p.preview?.url]));
 
-export const CARDS: readonly Card[] = PROJECTS.map((p) => ({
-  slug: p.slug,
-  title: p.title,
-  cardTitle: p.cardTitle,
-  year: formatRange(p.year ?? ''),
-  range: yearRange(p),
-  lane: p.lane,
-  category: p.category,
-  featured: p.featured,
-  oneLiner: p.oneLiner,
-  roleLine: p.roleLine,
-  stackShort: p.stack.slice(0, 4),
-  linkLabel: linkLabel(p.link),
-  focal: p.media.focal,
-  alt: p.media.alt,
-  hasCapture: Boolean(media[p.slug]?.hero),
-  keyFact: media[p.slug]?.hero ? '' : (KEY_FACTS[p.slug] ?? p.cardTitle),
-  captureNote: media[p.slug]?.hero ? '' : captureNote(p.link),
-  tier: p.tier,
-  metric: METRICS[p.slug] ?? null,
-  liveUrl: p.link.kind === 'live' ? p.link.url : null,
-  frameUrl: isFramable(p.slug) ? (livePreview[p.slug] ?? null) : null,
-}));
+/** Cards for a language. English passes `d = null`: the project data is the English text. */
+export function makeCards(t: Pick<Catalogue, 'cards' | 'ui'>, d: DataText | null): readonly Card[] {
+  const c = t.cards;
+  return PROJECTS.map((p) => {
+    const x = d?.projects[p.slug];
+    const hasCapture = Boolean(media[p.slug]?.hero);
+    const metric = METRICS[p.slug];
+    return {
+      slug: p.slug,
+      title: p.title,
+      cardTitle: p.cardTitle,
+      year: formatRange(p.year ?? '', t.ui.number.to),
+      range: yearRange(p),
+      lane: p.lane,
+      category: p.category,
+      featured: p.featured,
+      oneLiner: x?.oneLiner ?? p.oneLiner,
+      roleLine: x?.roleLine ?? p.roleLine,
+      stackShort: p.stack.slice(0, 4),
+      linkLabel: linkLabel(p.link, c.link),
+      focal: p.media.focal,
+      alt: x?.alt ?? p.media.alt,
+      hasCapture,
+      keyFact: hasCapture ? '' : (c.keyFacts[p.slug] ?? p.cardTitle),
+      captureNote: hasCapture ? '' : captureNote(p.link, c),
+      tier: p.tier,
+      metric: metric ? { value: metric, unit: c.metricUnits[p.slug] ?? '' } : null,
+      liveUrl: p.link.kind === 'live' ? p.link.url : null,
+      frameUrl: isFramable(p.slug) ? (livePreview[p.slug] ?? null) : null,
+    };
+  });
+}
+
+export const CARDS: readonly Card[] = makeCards(en, null);
 
 export const FEATURED = ['navig', 'codeslytic-budget', 'lammles', 'studio-solyn', 'unified-trading-crm', 'gesim'] as const;
 export const PROJECT_COUNT = PROJECTS.length;
@@ -116,11 +120,14 @@ export interface CategoryGroup {
 }
 
 /** Categories ordered by their number of featured projects, then by total projects, then by label order. Empty ones are dropped. */
-export const CATEGORY_GROUPS: readonly CategoryGroup[] = (Object.keys(CATEGORY_LABEL) as ProjectCategory[])
-  .map((category, i) => {
-    const cards = CARDS.filter((c) => c.category === category);
-    return { category, label: CATEGORY_LABEL[category], tone: CATEGORY_TONE[category], cards, featured: cards.filter((c) => c.featured).length, i };
-  })
-  .filter((g) => g.cards.length > 0)
-  .sort((a, b) => b.featured - a.featured || b.cards.length - a.cards.length || a.i - b.i)
-  .map(({ i: _i, ...g }) => g);
+export function makeCategoryGroups(cards: readonly Card[], labels: Record<ProjectCategory, string>): readonly CategoryGroup[] {
+  return (Object.keys(CATEGORY_LABEL) as ProjectCategory[])
+    .map((category, i) => {
+      const own = cards.filter((c) => c.category === category);
+      return { category, label: labels[category], tone: CATEGORY_TONE[category], cards: own, featured: own.filter((c) => c.featured).length, i };
+    })
+    .filter((g) => g.cards.length > 0)
+    .sort((a, b) => b.featured - a.featured || b.cards.length - a.cards.length || a.i - b.i)
+    .map(({ i: _i, ...g }) => g);
+}
+export const CATEGORY_GROUPS: readonly CategoryGroup[] = makeCategoryGroups(CARDS, CATEGORY_LABEL);

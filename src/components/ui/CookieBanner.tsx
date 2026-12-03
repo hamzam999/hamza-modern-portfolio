@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import '@/content/i18n/en.register.late';
+import { useT } from '@/i18n/react';
 import { analyticsEnabled, denyConsent, grantConsent, initAnalytics, readConsent } from '@/lib/analytics';
 
 /**
@@ -7,6 +9,7 @@ import { analyticsEnabled, denyConsent, grantConsent, initAnalytics, readConsent
  */
 export function CookieBanner() {
   const [show, setShow] = useState(false);
+  const t = useT().late.consent;
 
   useEffect(() => {
     if (!analyticsEnabled()) return;
@@ -24,17 +27,17 @@ export function CookieBanner() {
   return (
     <section className="consent" aria-labelledby="consent-title" data-lenis-prevent>
       <h2 id="consent-title" className="consent__title t-s">
-        Cookies and analytics
+        {t.title}
       </h2>
       <p className="consent__text t-xs">
-        This site uses cookies for anonymous analytics, which help me understand how it is used and improve it. Nothing is set unless you accept.
+        {t.text}
       </p>
       <div className="consent__actions">
         <button type="button" className="consent__btn t-s" onClick={() => choose(false)}>
-          Reject
+          {t.reject}
         </button>
         <button type="button" className="consent__btn t-s" onClick={() => choose(true)}>
-          Accept
+          {t.accept}
         </button>
       </div>
     </section>

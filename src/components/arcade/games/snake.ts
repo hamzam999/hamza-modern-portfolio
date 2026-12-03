@@ -1,3 +1,4 @@
+import { fmt } from '@/i18n/locales';
 import { Fx, COLORS, rr } from '../fx';
 import { CELL, COLS, H, ROWS, W, createSnake, type SnakeDir } from '../snake-engine';
 import type { CreateRunner, Dir, RunnerEvent, RunnerPhase } from '../runner';
@@ -10,7 +11,7 @@ const TILES: readonly { t: string; c: string }[] = [
 const EYE: Record<SnakeDir, [number, number]> = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
 
 /** Snake: steer, collect tech tiles, grow and speed up. Walls and your own tail end the run. */
-export const createRunner: CreateRunner = ({ reduced }) => {
+export const createRunner: CreateRunner = ({ a, reduced }) => {
   const game = createSnake();
   const fx = new Fx(reduced);
   const events: RunnerEvent[] = [];
@@ -21,13 +22,13 @@ export const createRunner: CreateRunner = ({ reduced }) => {
     h: H,
     pad: 'dpad',
     pointer: 'swipe',
-    hint: 'Steer with the arrow keys, WASD, swipes on the board or the buttons. Collect tiles, avoid walls and your own tail.',
+    hint: a.hints.snake,
     phase: (): RunnerPhase => {
       const p = game.s.phase;
       return p === 'idle' ? 'ready' : p === 'paused' ? 'paused' : p === 'over' ? 'over' : 'running';
     },
     score: () => game.s.score,
-    extra: () => `Length ${game.s.body.length}`,
+    extra: () => fmt(a.say.length, { n: game.s.body.length }),
     start: () => { nextCall = 5; game.start(); },
     pause: () => game.pause(),
     resume: () => game.resume(),
@@ -39,9 +40,9 @@ export const createRunner: CreateRunner = ({ reduced }) => {
         if (e === 'eat') {
           events.push({ sfx: 'eat' });
           fx.burst(h.x * CELL + CELL / 2, h.y * CELL + CELL / 2, TILES[(game.s.eaten + 7) % TILES.length]!.c, 8, 110);
-          if (game.s.eaten >= nextCall) { events.push({ say: `${game.s.eaten} tiles collected. Length ${game.s.body.length}.` }); nextCall += 5; }
-        } else if (e === 'win') events.push({ sfx: 'win', say: `You filled the board. Score ${game.s.score}.` });
-        else { events.push({ sfx: 'over', say: `Game over, you hit ${e === 'wall' ? 'the wall' : 'your tail'}. Score ${game.s.score}.` }); fx.shake(5); }
+          if (game.s.eaten >= nextCall) { events.push({ say: fmt(a.say.tiles, { n: game.s.eaten, len: game.s.body.length }) }); nextCall += 5; }
+        } else if (e === 'win') events.push({ sfx: 'win', say: fmt(a.say.filled, { n: game.s.score }) });
+        else { events.push({ sfx: 'over', say: fmt(e === 'wall' ? a.say.hitWall : a.say.hitTail, { n: game.s.score }) }); fx.shake(5); }
       }
     },
     aim: () => {},

@@ -1,5 +1,5 @@
 import type { Experience } from '../types/content';
-import type { ProjectSlug } from './projects';
+import type { ProjectSlug } from './projects.core';
 
 /** Work experience from resume v6, oldest first. Wording is verbatim from the resume. */
 export const EXPERIENCES: readonly Experience<ProjectSlug>[] = [
@@ -63,3 +63,5 @@ export const EXPERIENCES: readonly Experience<ProjectSlug>[] = [
 
 /** ISO date for sitemap lastmod and JSON-LD dateModified; bump by hand when this file's content changes (plan 9.7). */
 export const EXPERIENCE_UPDATED = '2026-12-02' as const;
+
+export type ExperienceId = 'founder' | 'thl' | 'ith' | 'freelance';

@@ -1,17 +1,18 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { CARDS } from '@/content/cards';
 import { Picture } from '@/components/media/Picture';
-import { BUILD, type BuildCard } from '@/content/site';
+import { BUILD_CARDS, type BuildCard } from '@/content/site';
+import { useCards } from '@/i18n/localize';
+import { LocaleLink as Link, useT } from '@/i18n/react';
+import type { Catalogue } from '@/content/i18n/en';
 import { Rich } from './Rich';
 
 /**
  * One flip card: a real button, plus a sibling link to the project page (a link cannot sit inside a button). Button: hover or focus slides the detail panel up, a tap or Enter toggles it and
  * aria-expanded follows. The detail text is always in the DOM. With no JS the panel is shown below the face.
  */
-function Card({ c }: { c: BuildCard }) {
+function Card({ c, x }: { c: BuildCard; x: Catalogue['build']['cards'][number] }) {
   const [open, setOpen] = useState(false);
-  const card = CARDS.find((x) => x.slug === c.slug);
+  const card = useCards().find((y) => y.slug === c.slug);
   return (
     <div className={`bxw b-${c.id}`} data-span={c.span}>
     <button
@@ -23,15 +24,15 @@ function Card({ c }: { c: BuildCard }) {
     >
       <span className="bx__top">
         <span className="bx__plus" aria-hidden="true" />
-        <span className="big">{c.big}</span>
+        <span className="big">{x.big}</span>
       </span>
       <span className="bx__face">
-        <span className="bx__title">{c.title}</span>
-        <span className="bx__line">{c.line}</span>
+        <span className="bx__title">{x.title}</span>
+        <span className="bx__line">{x.line}</span>
       </span>
       <span className="alt">
         <span className="alt__t">
-          <Rich text={c.detail} />
+          <Rich text={x.detail} />
         </span>
         {card && (
           <span className="alt__fig" aria-hidden="true">
@@ -55,6 +56,7 @@ function Card({ c }: { c: BuildCard }) {
 }
 
 export function Build() {
+  const BUILD = useT().build;
   return (
     <section className="sec s2" id="build" aria-labelledby="build-title">
       <div className="wrap">
@@ -62,8 +64,8 @@ export function Build() {
         <h2 id="build-title" data-lines><Rich text={BUILD.title} /></h2>
         <p className="bento-hint" aria-hidden="true">{BUILD.hint}</p>
         <div className="bento">
-          {BUILD.cards.map((c) => (
-            <Card key={c.id} c={c} />
+          {BUILD_CARDS.map((c, i) => (
+            <Card key={c.id} c={c} x={BUILD.cards[i]!} />
           ))}
         </div>
       </div>

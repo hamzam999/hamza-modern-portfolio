@@ -80,6 +80,9 @@ export interface Project {
   updated: `${number}-${number}-${number}`; // ISO date for sitemap lastmod
 }
 
+/** The short part of a project (names, years, links, one-liner, media): what the home page and the cards need. */
+export type CoreProject = Omit<Project, 'synopsis' | 'engagement' | 'role' | 'highlights' | 'claims' | 'productScope' | 'seo' | 'flags'>;
+
 export type SkillDepth = 'core' | 'working' | 'familiar';
 
 export interface SkillNode<Slug extends string = string> {

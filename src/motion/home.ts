@@ -251,7 +251,7 @@ function skillsPicker(main: HTMLElement, undo: Undo[]) {
     if (badge) {
       const n = Number(badge.dataset.n);
       const o = { v: 0 };
-      const paint = () => { badge.textContent = `${Math.round(o.v)} skills`; };
+      const paint = () => { badge.textContent = `${Math.round(o.v)} ${badge.dataset.w ?? ''}`; };
       gsap.to(o, { v: n, duration: 0.6, ease: 'power2.out', onUpdate: paint, onComplete: () => { o.v = n; paint(); } });
     }
     requestAnimationFrame(() => ScrollTrigger.refresh()); // panels differ in height on phones
@@ -264,7 +264,7 @@ function skillsPicker(main: HTMLElement, undo: Undo[]) {
     gsap.killTweensOf([ind, ...pills]);
     gsap.set([ind, ...pills], { clearProps: 'all' });
     delete list.dataset.ind;
-    $$('.sk2__badge', main).forEach((b) => { b.textContent = `${b.dataset.n} skills`; });
+    $$('.sk2__badge', main).forEach((b) => { b.textContent = `${b.dataset.n} ${b.dataset.w ?? ''}`; });
   });
 }
 
@@ -448,8 +448,10 @@ function typewriter(main: HTMLElement, undo: Undo[]) {
   const h2 = main.querySelector<HTMLElement>('[data-type]');
   if (!h2) return;
   const mail = main.querySelector<HTMLElement>('.mail');
-  const split = SplitText.create(h2, { type: 'words,chars', aria: 'auto', charsClass: 'tw-c' });
-  const chars = split.chars as HTMLElement[];
+  // Arabic letters join, so Arabic types in whole words; other scripts type letter by letter.
+  const wholeWords = document.documentElement.lang === 'ar';
+  const split = SplitText.create(h2, wholeWords ? { type: 'words', aria: 'auto', wordsClass: 'tw-c' } : { type: 'words,chars', aria: 'auto', charsClass: 'tw-c' });
+  const chars = (wholeWords ? split.words : split.chars) as HTMLElement[];
   const n = chars.length;
   gsap.set(h2, { visibility: 'visible' });
   gsap.set(chars, { opacity: 0 });

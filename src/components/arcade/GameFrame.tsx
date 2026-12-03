@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 import { readBest, saveBest } from './best';
 import type { CreateRunner, Dir, Runner, RunnerPhase } from './runner';
 import { beep, enableSound } from './sound';
@@ -15,10 +17,11 @@ const KEYS: Record<string, Dir> = {
   ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
   ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down',
 };
-const PAD: Record<Runner['pad'], { d: Dir; label: string; glyph: string }[]> = {
-  lr: [{ d: 'left', label: 'Move left', glyph: '←' }, { d: 'right', label: 'Move right', glyph: '→' }],
-  ud: [{ d: 'up', label: 'Move up', glyph: '↑' }, { d: 'down', label: 'Move down', glyph: '↓' }],
-  dpad: [{ d: 'up', label: 'Up', glyph: '↑' }, { d: 'left', label: 'Left', glyph: '←' }, { d: 'down', label: 'Down', glyph: '↓' }, { d: 'right', label: 'Right', glyph: '→' }],
+type PadKey = 'moveLeft' | 'moveRight' | 'moveUp' | 'moveDown' | 'up' | 'down' | 'left' | 'right';
+const PAD: Record<Runner['pad'], { d: Dir; label: PadKey; glyph: string }[]> = {
+  lr: [{ d: 'left', label: 'moveLeft', glyph: '←' }, { d: 'right', label: 'moveRight', glyph: '→' }],
+  ud: [{ d: 'up', label: 'moveUp', glyph: '↑' }, { d: 'down', label: 'moveDown', glyph: '↓' }],
+  dpad: [{ d: 'up', label: 'up', glyph: '↑' }, { d: 'left', label: 'left', glyph: '←' }, { d: 'down', label: 'down', glyph: '↓' }, { d: 'right', label: 'right', glyph: '→' }],
 };
 const SWIPE_PX = 22;
 
@@ -32,7 +35,8 @@ const isControl = (t: EventTarget | null): boolean => t instanceof Element && t.
  * tab is hidden or the board scrolls out of view, and is cancelled on unmount. Nothing listens to scroll.
  */
 export function GameFrame({ id, name, tone, create, onExit }: Props) {
-  const make = useCallback(() => create({ reduced: reducedMotion(), portrait: matchMedia('(max-width: 640px)').matches }), [create]);
+  const A = useT().arcade;
+  const make = useCallback(() => create({ a: A, reduced: reducedMotion(), portrait: matchMedia('(max-width: 640px)').matches }), [create, A]);
   const runner = useRef<Runner | null>(null);
   if (!runner.current) runner.current = make();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -78,7 +82,7 @@ export function GameFrame({ id, name, tone, create, onExit }: Props) {
         const before = bestRef.current;
         bestRef.current = saveBest(id, r.score());
         setBest(bestRef.current);
-        if (r.score() > before && r.score() > 0) setStatus((s) => `${s} New best score.`);
+        if (r.score() > before && r.score() > 0) setStatus((s) => `${s}${A.newBest}`);
       }
     }
   }, [id]);
@@ -133,12 +137,12 @@ export function GameFrame({ id, name, tone, create, onExit }: Props) {
       if (phaseRef.current !== 'running') return;
       r.pause();
       setPhase(r.phase());
-      setStatus(`Paused: ${why}.`);
+      setStatus(fmt(A.statusPausedWhy, { why }));
     };
-    const onVis = () => { if (document.hidden) pauseIfRunning('tab hidden'); };
+    const onVis = () => { if (document.hidden) pauseIfRunning(A.whyHidden); };
     document.addEventListener('visibilitychange', onVis);
     const c = canvasRef.current;
-    const io = c && 'IntersectionObserver' in window ? new IntersectionObserver(([en]) => { if (en && !en.isIntersecting) pauseIfRunning('board out of view'); }) : null;
+    const io = c && 'IntersectionObserver' in window ? new IntersectionObserver(([en]) => { if (en && !en.isIntersecting) pauseIfRunning(A.whyOffscreen); }) : null;
     if (c) io?.observe(c);
     return () => { document.removeEventListener('visibilitychange', onVis); io?.disconnect(); };
   }, []);
@@ -158,21 +162,21 @@ export function GameFrame({ id, name, tone, create, onExit }: Props) {
     const r = runner.current!;
     r.start();
     setPhase(r.phase());
-    setStatus(`${name} started.`);
+    setStatus(fmt(A.started, { name }));
     focusBoard();
   };
   const restart = () => {
     fresh();
     runner.current!.start();
     setPhase(runner.current!.phase());
-    setStatus(`${name} restarted.`);
+    setStatus(fmt(A.restarted, { name }));
     focusBoard();
   };
   const togglePause = () => {
     const r = runner.current!;
     const p = phaseRef.current;
-    if (p === 'running') { r.pause(); setPhase(r.phase()); setStatus('Paused.'); }
-    else if (p === 'paused') { r.resume(); setPhase(r.phase()); setStatus('Resumed.'); focusBoard(); }
+    if (p === 'running') { r.pause(); setPhase(r.phase()); setStatus(A.statusPaused); }
+    else if (p === 'paused') { r.resume(); setPhase(r.phase()); setStatus(A.statusResumed); focusBoard(); }
     else begin();
   };
   const primary = () => (phaseRef.current === 'ready' || phaseRef.current === 'over' ? begin() : togglePause());
@@ -241,19 +245,19 @@ export function GameFrame({ id, name, tone, create, onExit }: Props) {
 
   const toggleSound = () => {
     const next = !soundRef.current;
-    if (next && !enableSound()) { setStatus('Sound is not available in this browser.'); return; }
+    if (next && !enableSound()) { setStatus(A.soundMissing); return; }
     soundRef.current = next;
     setSound(next);
   };
 
   const r = runner.current!;
-  const label = phase === 'ready' ? 'Start' : phase === 'running' ? 'Pause' : phase === 'paused' ? 'Resume' : 'Play again';
+  const label = phase === 'ready' ? A.start : phase === 'running' ? A.pause : phase === 'paused' ? A.resume : A.playAgain;
   return (
     <section className="arc-game" data-tone={tone} aria-labelledby={`arc-h-${id}`} onKeyDown={onKeyDown} onKeyUp={onKeyUp} onBlur={releaseAll}>
       <div className="arc-game__top">
         <h2 id={`arc-h-${id}`} ref={headRef} tabIndex={-1} className="arc-game__name">{name}</h2>
         <button type="button" className="arc-btn arc-btn--ghost" onClick={onExit}>
-          <span aria-hidden="true">←</span> Back to games
+          <span aria-hidden="true" className="arrow">←</span> {A.back}
         </button>
       </div>
       <div className="arc-game__body">
@@ -262,7 +266,7 @@ export function GameFrame({ id, name, tone, create, onExit }: Props) {
             ref={canvasRef}
             className="arc-canvas"
             role="img"
-            aria-label={`${name} game board. ${r.hint}`}
+            aria-label={fmt(A.boardLabel, { name, hint: r.hint })}
             tabIndex={-1}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -271,26 +275,26 @@ export function GameFrame({ id, name, tone, create, onExit }: Props) {
           />
           {phase !== 'running' && (
             <div className="arc-over" aria-hidden="true">
-              <p className="arc-over__t">{phase === 'ready' ? 'Press Start' : phase === 'paused' ? 'Paused' : 'Game over'}</p>
-              {phase === 'over' && <p className="arc-over__s">Score {score}</p>}
-              {phase === 'paused' && <p className="arc-over__s">Space or P to resume</p>}
+              <p className="arc-over__t">{phase === 'ready' ? A.pressStart : phase === 'paused' ? A.paused : A.gameOver}</p>
+              {phase === 'over' && <p className="arc-over__s">{fmt(A.scoreN, { n: score })}</p>}
+              {phase === 'paused' && <p className="arc-over__s">{A.resumeKeys}</p>}
             </div>
           )}
         </div>
         <div className="arc-side">
           <p className="arc-hud">
-            <span className="arc-hud__i"><span className="arc-hud__k">Score</span><b className="arc-hud__v">{score}</b></span>
-            <span className="arc-hud__i"><span className="arc-hud__k">Best</span><b className="arc-hud__v">{Math.max(best, score)}</b></span>
+            <span className="arc-hud__i"><span className="arc-hud__k">{A.score}</span><b className="arc-hud__v">{score}</b></span>
+            <span className="arc-hud__i"><span className="arc-hud__k">{A.bestLabel}</span><b className="arc-hud__v">{Math.max(best, score)}</b></span>
             <span className="arc-hud__x">{extra}</span>
           </p>
           <p className="arc-status" role="status" aria-live="polite">{status}</p>
-          <div className="arc-pad" data-pad={r.pad} role="group" aria-label="On-screen controls">
+          <div className="arc-pad" data-pad={r.pad} role="group" aria-label={A.controls}>
             {PAD[r.pad].map((p) => (
               <button
                 key={p.d}
                 type="button"
                 className={`arc-pad__b arc-pad__b--${p.d}`}
-                aria-label={p.label}
+                aria-label={A[p.label]}
                 onPointerDown={padDown(p.d)}
                 onPointerUp={padUp(p.d)}
                 onPointerCancel={padUp(p.d)}
@@ -303,10 +307,10 @@ export function GameFrame({ id, name, tone, create, onExit }: Props) {
           </div>
           <div className="arc-bar">
             <button type="button" className="arc-btn arc-btn--primary" onClick={primary}>{label}</button>
-            <button type="button" className="arc-btn" onClick={restart}>Restart</button>
-            <button type="button" className="arc-btn" aria-pressed={sound} onClick={toggleSound}>Sound: {sound ? 'on' : 'off'}</button>
+            <button type="button" className="arc-btn" onClick={restart}>{A.restart}</button>
+            <button type="button" className="arc-btn" aria-pressed={sound} onClick={toggleSound}>{sound ? A.soundOn : A.soundOff}</button>
           </div>
-          <p className="arc-hint">{r.hint} Space or P pauses. Escape goes back.</p>
+          <p className="arc-hint">{r.hint} {A.hintTail}</p>
         </div>
       </div>
     </section>

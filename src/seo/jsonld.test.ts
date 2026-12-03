@@ -9,13 +9,13 @@ const nodes = (route: string): Node[] => ((getJsonLd(route) as { '@graph': Node[
 describe('JSON-LD', () => {
   it('every indexable route has a graph; 404 has none', () => {
     for (const r of getAllRoutes()) {
-      if (r === '/404') expect(getJsonLd(r)).toBeNull();
+      if (r.endsWith('/404')) expect(getJsonLd(r)).toBeNull();
       else expect(nodes(r).length).toBeGreaterThan(0);
     }
   });
 
   it('every @id reference resolves inside its own graph', () => {
-    for (const r of getAllRoutes().filter((x) => x !== '/404')) {
+    for (const r of getAllRoutes().filter((x) => !x.endsWith('/404'))) {
       const g = nodes(r);
       const defined = new Set(g.map((n) => n['@id']).filter(Boolean));
       const refs = [...JSON.stringify(g).matchAll(/\{"@id":"([^"]+)"\}/g)].map((m) => m[1]);

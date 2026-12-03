@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { LocaleLink as Link } from '@/i18n/react';
 import type { Card } from '@/content/cards';
 import { Picture } from '@/components/media/Picture';
 

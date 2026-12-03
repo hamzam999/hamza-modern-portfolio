@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { NOT_FOUND } from '@/content/site';
+import { LocaleLink as Link, useT } from '@/i18n/react';
 
 /** Frame budget axis: 0 to 16.7 ms across the width, the 6.94 ms line (144 FPS) and the dropped frame at 14 ms. */
 const AXIS_MS = 16.7;
@@ -9,6 +8,7 @@ const pct = (ms: number) => `${((ms / AXIS_MS) * 100).toFixed(3)}%`;
 
 /** DESIGN 8.11: the dropped-frame chart. The chart is decorative (`aria-hidden`); the page text carries the message. */
 export default function NotFound() {
+  const NOT_FOUND = useT().ui.notFound;
   return (
     <main id="main" tabIndex={-1} className="nf">
       <div className="nf__inner grid grid--cap">

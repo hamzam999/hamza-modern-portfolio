@@ -1,8 +1,10 @@
-import { HOW } from '@/content/site';
+import { HOW_COLORS } from '@/content/site';
+import { useT } from '@/i18n/react';
 import { Rich } from './Rich';
 
 /** How I work: six numbered steps in a 3 by 2 grid (one column on phones). The line behind them is decoration. */
 export function How() {
+  const HOW = useT().how;
   return (
     <section className="sec s4" id="how" aria-labelledby="how-title">
       <div className="wrap">
@@ -15,7 +17,7 @@ export function How() {
             </svg>
           </li>
           {HOW.steps.map((s, i) => (
-            <li key={s.title} className="m" data-c={s.color}>
+            <li key={s.title} className="m" data-c={HOW_COLORS[i]}>
               <span className="n" aria-hidden="true">{i + 1}</span>
               <div>
                 <h3>{s.title}</h3>

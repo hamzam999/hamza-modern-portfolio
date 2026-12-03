@@ -1,4 +1,6 @@
 import type { Card } from '@/content/cards';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 
 type CardImage = Pick<Card, 'slug' | 'title' | 'year' | 'focal' | 'alt' | 'hasCapture' | 'keyFact' | 'captureNote'>;
 
@@ -22,12 +24,13 @@ interface Props {
  * Projects without a capture render a typographic cover (`.type-cover`, ink tone) instead.
  */
 export function Picture({ card, sizes, width = 1280, height = 800, loading = 'lazy', fetchPriority, critical, className, decorative }: Props) {
+  const t = useT();
   if (!card.hasCapture) {
     return (
       <div
         className={['type-cover', className].filter(Boolean).join(' ')}
         data-tone="ink"
-        {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': `${card.title}, ${card.captureNote.toLowerCase()}: ${card.keyFact}` })}
+        {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': fmt(t.cards.coverLabel, { title: card.title, note: card.captureNote.toLowerCase(), fact: card.keyFact }) })}
         style={{ aspectRatio: `${width} / ${height}` }}
       >
         <span className="type-cover__note t-xs" aria-hidden="true">{card.captureNote}</span>

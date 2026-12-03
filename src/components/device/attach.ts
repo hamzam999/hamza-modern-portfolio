@@ -1,6 +1,8 @@
 // Client enhancement for DeviceFrame, loaded as its own chunk after load and idle (never on the critical path).
 // Mounts the live iframe when a frame is in view, scales it with CSS, and runs the hover/focus/expand states.
 // No GSAP here: scaling lives on plain wrappers, so nothing fights the page's scroll animations.
+import { fmt, } from '@/i18n/locales';
+import { activeLocale, packOr } from '@/i18n/packs';
 
 const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups'; // never allow-top-navigation
 const FOCUS_SCALE = 1.6;
@@ -42,12 +44,14 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
   // The e2e build keeps real sites out of every spec except the ones that opt in (and mock the target).
   if (import.meta.env.VITE_TEST_HOOKS === 'true' && !(window as unknown as { __enableLive?: boolean }).__enableLive) return () => {};
 
+  const dv = packOr(activeLocale(location.pathname)).t.device;
+  const kindName = (k?: string) => (k && k in dv ? (dv as unknown as Record<string, string>)[k]!.toLowerCase() : (k ?? ''));
   const items: Item[] = [...root.querySelectorAll<HTMLElement>('.dev')].map((el) => ({ el, url: el.dataset.live ?? null, ro: null, stage: null, skip: null, expand: null }));
   const cleanups: (() => void)[] = [];
   // The Skip button exists from the start (invisible until the iframe mounts, so nothing shifts).
   for (const it of items) {
     if (!it.url) continue;
-    const skip = button('dev__skip', 'Skip live preview');
+    const skip = button('dev__skip', dv.skip);
     skip.addEventListener('click', () => (nextFocusable(it.el) ?? document.getElementById('main'))?.focus());
     it.el.querySelector('.dev__tools')?.prepend(skip);
     it.skip = skip;
@@ -67,7 +71,7 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     stage.className = 'dev__stage';
     const f = document.createElement('iframe');
     f.src = it.url;
-    f.title = it.el.dataset.title ?? 'Live site preview';
+    f.title = it.el.dataset.title ?? dv.iframeTitle;
     f.loading = 'lazy';
     f.referrerPolicy = 'no-referrer';
     f.setAttribute('sandbox', SANDBOX);
@@ -115,15 +119,15 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     }
     el.classList.toggle('is-focused', on);
     if (it.expand) {
-      it.expand.textContent = on ? 'Close' : 'Expand';
-      it.expand.setAttribute('aria-label', `${on ? 'Close' : 'Expand'} ${el.dataset.dev} preview`);
+      it.expand.textContent = on ? dv.close : dv.expand;
+      it.expand.setAttribute('aria-label', fmt(on ? dv.closeLabel : dv.expandLabel, { kind: kindName(el.dataset.dev) }));
       it.expand.setAttribute('aria-pressed', String(on));
     }
   }
 
   for (const it of items) {
     if (!it.el.hasAttribute('data-expand')) continue;
-    const b = button('dev__expand', 'Expand', `Expand ${it.el.dataset.dev} preview`);
+    const b = button('dev__expand', dv.expand, fmt(dv.expandLabel, { kind: kindName(it.el.dataset.dev) }));
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => setFocused(focused === it ? null : it));
     it.el.querySelector('.dev__tools')?.append(b);

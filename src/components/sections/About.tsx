@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
 import { PROJECT_COUNT } from '@/content/cards';
-import { ABOUT_STATS, PROFILE } from '@/content/profile';
-import { ABOUT } from '@/content/site';
+import { ABOUT_STATS } from '@/content/profile';
+import { useProfile } from '@/i18n/localize';
+import { useT } from '@/i18n/react';
 import { Rich } from './Rich';
 
 /** Wraps each phrase of `bold` found in the paragraph in <b>. Plain string logic, so the server and the client render the same. */
@@ -14,7 +15,9 @@ function withBold(text: string, bold: readonly string[]) {
 
 /** About: the three summary paragraphs, the quick facts and all five stats (the count of projects is derived, never typed). */
 export function About() {
-  const stats = ABOUT_STATS.map((s) => (s.label === 'projects in the archive' ? { ...s, value: String(PROJECT_COUNT) } : s));
+  const ABOUT = useT().about;
+  const PROFILE = useProfile();
+  const stats = ABOUT_STATS.map((s, i) => ({ ...s, label: ABOUT.stats[i] ?? '', value: i === 1 ? String(PROJECT_COUNT) : s.value }));
   return (
     <section className="sec s7" id="about" aria-labelledby="about-title">
       <div className="wrap">
@@ -30,9 +33,13 @@ export function About() {
             {ABOUT.facts.map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
-                <dd>{k === 'Email' ? <a href={`mailto:${v}`}>{v}</a> : v}</dd>
+                <dd>{v}</dd>
               </div>
             ))}
+            <div>
+              <dt>{ABOUT.emailLabel}</dt>
+              <dd><a href={`mailto:${PROFILE.email}`}><bdi>{PROFILE.email}</bdi></a></dd>
+            </div>
           </dl>
         </div>
         <ul className="pf" aria-label={ABOUT.statsLabel}>

@@ -5,11 +5,13 @@ import { Header } from '@/components/layout/Header';
 import { Page } from '@/components/layout/Page';
 import { SectionDots } from '@/components/layout/SectionDots';
 import { SkipLink } from '@/components/ui/SkipLink';
+import { splitPath } from '@/i18n/locales';
 import { HydrationGate } from '@/lib/hydration';
 import { lifecycle } from '@/lib/lifecycle';
 import { ROUTES } from '@/routes/routes';
 import { Head } from '@/seo/Head';
 
+const LanguageHint = lazy(() => import('@/components/ui/LanguageHint'));
 const CookieBanner = lazy(() => import('@/components/ui/CookieBanner').then((m) => ({ default: m.CookieBanner })));
 
 /** Loads the cookie banner and analytics code after mount, production only, so none of it is in the initial JS. */
@@ -21,6 +23,21 @@ function ConsentLoader() {
   return on ? (
     <Suspense fallback={null}>
       <CookieBanner />
+    </Suspense>
+  ) : null;
+}
+
+/** The "Read this in ..." hint loads after the page is idle (own chunk, never in the initial JS). */
+function HintLoader() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const go = () => setOn(true);
+    const id = typeof requestIdleCallback === 'function' ? requestIdleCallback(go, { timeout: 3000 }) : window.setTimeout(go, 1500);
+    return () => { if (typeof cancelIdleCallback === 'function' && typeof id === 'number') cancelIdleCallback(id); };
+  }, []);
+  return on ? (
+    <Suspense fallback={null}>
+      <LanguageHint />
     </Suspense>
   ) : null;
 }
@@ -42,16 +59,17 @@ function useHashScroll() {
 /** Shell: head sync, skip link, header, routes (each page wrapped in `Page`), footer finale, consent. */
 export function App() {
   const { pathname } = useLocation();
+  const route = splitPath(pathname).path;
   useHashScroll();
   return (
     <>
       <Head />
       <SkipLink />
       <Header />
-      {pathname === '/' && <SectionDots />}
+      {route === '/' && <SectionDots />}
       <Page key={pathname}>
         <Suspense fallback={null}>
-          <Routes>
+          <Routes location={route}>
             {ROUTES.map(({ path, Component }) => (
               <Route key={path} path={path} element={<Component />} />
             ))}
@@ -61,6 +79,7 @@ export function App() {
       </Page>
       <Footer />
       <ConsentLoader />
+      <HintLoader />
     </>
   );
 }

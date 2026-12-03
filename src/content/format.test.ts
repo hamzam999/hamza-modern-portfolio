@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { en } from './i18n/en';
 import { formatRange, linkLabel, yearRange } from './format';
+
+const L = en.cards.link;
 
 describe('formatRange', () => {
   it('turns dashes between numbers into "to"', () => {
@@ -26,10 +29,10 @@ describe('yearRange', () => {
 
 describe('linkLabel', () => {
   it('labels every link kind', () => {
-    expect(linkLabel({ kind: 'live', url: 'https://example.com' })).toBe('Live');
-    expect(linkLabel({ kind: 'repo', url: 'https://github.com/a/b' })).toBe('Repository');
-    expect(linkLabel({ kind: 'private', reason: 'private-repo' })).toBe('Private repository');
-    expect(linkLabel({ kind: 'private', reason: 'client' })).toBe('Private client work');
-    expect(linkLabel({ kind: 'offline', reason: 'shut-down' })).toBe('Shut down');
+    expect(linkLabel({ kind: 'live', url: 'https://example.com' }, L)).toBe('Live');
+    expect(linkLabel({ kind: 'repo', url: 'https://github.com/a/b' }, L)).toBe('Repository');
+    expect(linkLabel({ kind: 'private', reason: 'private-repo' }, L)).toBe('Private repository');
+    expect(linkLabel({ kind: 'private', reason: 'client' }, L)).toBe('Private client work');
+    expect(linkLabel({ kind: 'offline', reason: 'shut-down' }, L)).toBe('Shut down');
   });
 });

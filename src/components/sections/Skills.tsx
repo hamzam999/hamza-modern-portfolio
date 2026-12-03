@@ -1,21 +1,23 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { TechIcon } from '@/components/ui/TechIcon';
-import { CARDS } from '@/content/cards';
-import { SKILL_BRANCHES } from '@/content/skills';
-import { SKILLS } from '@/content/site';
+import type { Catalogue } from '@/content/i18n/en';
+import { SKILL_BRANCHES as EN_BRANCHES } from '@/content/skills';
+import { useBranches, useCards } from '@/i18n/localize';
+import { fmt } from '@/i18n/locales';
+import { LocaleLink as Link, useT } from '@/i18n/react';
 import type { SkillBranch } from '@/types/content';
 import { Rich } from './Rich';
 
 const TONES = ['blue', 'mint', 'butter', 'aqua', 'peach', 'lilac', 'blue', 'mint', 'aqua', 'peach'] as const;
-const TITLE = new Map(CARDS.map((c) => [c.slug, c.cardTitle]));
 type Branch = SkillBranch<string>;
+/** English skill names by id: icons and project matching always use them. */
+const EN_NAMES = new Map(EN_BRANCHES.flatMap((b) => b.nodes.map((n) => [n.id, n.name] as const)));
 
 /** "Next.js (App Router, SSR, SSG)" reads as "Next.js" in the core strip and in sentences. */
 const short = (name: string) => name.replace(/ \(.*\)$/, '');
 
 /** Cards whose own stack names the skill: exact word match only, so nothing is implied that the project data does not say. */
-function projectsFor(name: string) {
+function projectsFor(name: string, CARDS: readonly { stackShort: string[]; slug: string }[]) {
   const n = short(name).toLowerCase();
   return CARDS.filter((c) => c.stackShort.some((s) => {
     const e = s.toLowerCase();
@@ -23,9 +25,11 @@ function projectsFor(name: string) {
   }));
 }
 
-function UsedIn({ branch, skillId }: { branch: Branch; skillId: string | null }) {
+function UsedIn({ branch, skillId, SKILLS, enNames }: { branch: Branch; skillId: string | null; SKILLS: Catalogue['skills']; enNames: Map<string, string> }) {
+  const CARDS = useCards();
+  const TITLE = new Map(CARDS.map((c) => [c.slug, c.cardTitle]));
   const node = skillId ? branch.nodes.find((n) => n.id === skillId) : undefined;
-  const direct = node ? projectsFor(node.name) : [];
+  const direct = node ? projectsFor(enNames.get(node.id) ?? node.name, CARDS) : [];
   const fallback = !!node && direct.length === 0;
   const slugs = direct.length > 0 ? direct.map((c) => c.slug) : branch.evidence;
   return (
@@ -36,7 +40,7 @@ function UsedIn({ branch, skillId }: { branch: Branch; skillId: string | null })
         {slugs.map((e) => (
           <li key={e}>
             {e.startsWith('experience:') ? (
-              <span className="sk2__plain">{SKILLS.experience[e.slice('experience:'.length)] ?? 'Career'}</span>
+              <span className="sk2__plain">{SKILLS.experience[e.slice('experience:'.length)] ?? SKILLS.career}</span>
             ) : (
               <Link to={`/projects/${e}`}>{TITLE.get(e) ?? e}</Link>
             )}
@@ -52,6 +56,9 @@ function UsedIn({ branch, skillId }: { branch: Branch; skillId: string | null })
  * grouped list; once hydrated, `.is-ready` turns it into tabs that show one panel at a time (so no-JS and crawlers see all 77 skills).
  */
 export function Skills() {
+  const SKILLS = useT().skills;
+  const SKILL_BRANCHES = useBranches();
+  const enNames = EN_NAMES;
   const [cat, setCat] = useState<string>(SKILL_BRANCHES[0]!.id);
   const [skill, setSkill] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -92,7 +99,7 @@ export function Skills() {
           <ul tabIndex={0} aria-label={SKILLS.coreTitle}>
             {core.map((n) => (
               <li key={n.id}>
-                <TechIcon name={n.name} size={28} />
+                <TechIcon name={enNames.get(n.id) ?? n.name} size={28} />
                 <span>{short(n.name)}</span>
               </li>
             ))}
@@ -118,7 +125,7 @@ export function Skills() {
               >
                 <i className="sk2__dot" aria-hidden="true" />
                 <span className="sk2__nm">{b.title}</span>
-                <span className="sk2__ct">{b.nodes.length}<span className="sr-only"> skills</span></span>
+                <span className="sk2__ct">{b.nodes.length}<span className="sr-only"> {SKILLS.skillsWord}</span></span>
               </button>
             ))}
           </div>
@@ -135,10 +142,10 @@ export function Skills() {
               >
                 <div className="sk2__ph">
                   <h3>{b.title}</h3>
-                  <span className="sk2__badge" data-n={b.nodes.length}>{b.nodes.length} skills</span>
+                  <span className="sk2__badge" data-n={b.nodes.length} data-w={SKILLS.skillsWord}>{b.nodes.length} {SKILLS.skillsWord}</span>
                 </div>
                 <div className="sk2__body">
-                  <ul className="sk2__pills" aria-label={`${b.title} skills`}>
+                  <ul className="sk2__pills" aria-label={fmt(SKILLS.skillsOf, { title: b.title })}>
                     {b.nodes.map((n) => (
                       <li key={n.id}>
                         <button
@@ -147,13 +154,13 @@ export function Skills() {
                           aria-pressed={cat === b.id && skill === n.id}
                           onClick={() => setSkill(skill === n.id ? null : n.id)}
                         >
-                          <TechIcon name={n.name} size={24} />
+                          <TechIcon name={enNames.get(n.id) ?? n.name} size={24} />
                           <span>{n.name}</span>
                         </button>
                       </li>
                     ))}
                   </ul>
-                  <UsedIn branch={b} skillId={cat === b.id ? skill : null} />
+                  <UsedIn branch={b} skillId={cat === b.id ? skill : null} SKILLS={SKILLS} enNames={enNames} />
                 </div>
               </div>
             ))}

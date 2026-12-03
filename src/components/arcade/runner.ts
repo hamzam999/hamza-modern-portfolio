@@ -36,7 +36,11 @@ export interface Runner {
   drain: () => RunnerEvent[];
 }
 
+import type { Catalogue } from '@/content/i18n/en';
+
 export interface RunnerOptions {
+  /** Strings of the visitor's language (hints and the spoken status lines). */
+  a: Catalogue['arcade'];
   /** Motion off: no screen shake, no particles. */
   reduced: boolean;
   /** Narrow screens: Pong stands upright. */
