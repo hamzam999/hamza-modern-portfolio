@@ -83,7 +83,7 @@ test.describe('@i18n pages', () => {
     const lines = await page.locator('.s1__name .ln').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
     expect(Math.min(...lines) / Math.max(...lines)).toBeGreaterThan(0.6);
     expect(await page.locator('.s1__name .ch').count()).toBe(2); // whole words, never single letters
-    const logo = await page.locator('.site-header__logo').boundingBox();
+    const logo = await page.locator('.site-header__bar .site-header__logo').boundingBox();
     expect(logo!.x).toBeGreaterThan(vw / 2); // the logo moved to the right edge
     if (!info.project.name.startsWith('mobile')) {
       const dots = await page.locator('.dots').boundingBox();
