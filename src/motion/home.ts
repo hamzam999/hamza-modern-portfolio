@@ -6,6 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { SECTIONS } from '@/content/site';
+import { layoutRoadmap, nodeMarks } from '@/components/sections/roadmap';
 import { ease, prefersReducedMotion } from '@/engine/env';
 
 type Intro = gsap.core.Timeline;
@@ -26,17 +27,19 @@ export function initHome(intro: Intro): Undo | void {
     if (mm) undo.push(() => mm.revert());
     if (motion) undo.push(heroIntro(main, intro));
     rail();
+    if (mm) relayout(main, undo);
     if (mm) {
       headings(main, intro);
       words(main, intro);
       counts(main, undo);
       skillsPicker(main, undo);
-      boldKeys(main);
       wipes(main, undo);
       frames(main);
-      processLine(main);
       marquee(main, undo);
       typewriter(main, undo);
+      roadmap(main);
+      mm.add('(min-width: 1000px)', () => processLine(main, true));
+      mm.add('(max-width: 999px)', () => processLine(main, false));
       mm.add('(min-width: 901px)', () => { pinTitles(main); stack(main); });
     }
   } catch (e) {
@@ -265,13 +268,6 @@ function skillsPicker(main: HTMLElement, undo: Undo[]) {
   });
 }
 
-/** 6. Key phrases gain weight and ink as they cross the middle (--k drives weight and colour; width is reserved in CSS). */
-function boldKeys(main: HTMLElement) {
-  $$('.m b', main).forEach((b) => {
-    gsap.fromTo(b, { '--k': 0 }, { '--k': 1, ease: 'none', scrollTrigger: { trigger: b, start: 'top 82%', end: 'top 48%', scrub: true } });
-  });
-}
-
 /** 8. Colour wipe: the section's top region starts in the previous colour and its own colour rises through it. */
 function wipes(main: HTMLElement, undo: Undo[]) {
   $$('.sec', main).forEach((sec, i) => {
@@ -307,22 +303,111 @@ function frames(main: HTMLElement) {
   });
 }
 
-/** 13. A line draws down the four steps and each number pops when the line reaches it. */
-function processLine(main: HTMLElement) {
+/** 13. The line draws through the six steps in reading order (a bar down the side on phones) and each number pops when the line reaches it. */
+function processLine(main: HTMLElement, wide: boolean): Undo | void {
   const list = main.querySelector<HTMLElement>('.mt');
   const line = list?.querySelector<HTMLElement>('.mt__line');
-  if (!list || !line) return;
-  const tw = gsap.fromTo(line, { scaleY: 0 }, {
-    scaleY: 1, ease: 'none', scrollTrigger: { trigger: list, start: 'top 72%', end: 'bottom 62%', scrub: true, invalidateOnRefresh: true },
-  });
+  const path = line?.querySelector<SVGPathElement>('.mt__path');
+  if (!list || !line || (wide && !path)) return;
+  let ro: ResizeObserver | undefined;
+  let along: number[] = [0, 0.137, 0.27, 0.727, 0.863, 1];
+  if (wide) {
+    // Redraw the line in real pixels (the server version is a stretched estimate): across row one, through the gap, across row two.
+    const svg = line.querySelector<SVGSVGElement>('svg')!;
+    const draw = () => {
+      const cards = $$('.m', list);
+      if (cards.length < 6) return;
+      const c = (el: HTMLElement) => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 });
+      const a = c(cards[0]!);
+      const b = c(cards[2]!);
+      const y2 = c(cards[3]!).y;
+      const ym = (cards[0]!.offsetTop + cards[0]!.offsetHeight + cards[3]!.offsetTop) / 2;
+      const k = Math.min(200, (b.x - a.x) * 0.3);
+      svg.setAttribute('viewBox', `0 0 ${list.offsetWidth} ${list.offsetHeight}`);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      path!.removeAttribute('vector-effect');
+      path!.setAttribute('d', `M ${a.x} ${a.y} H ${b.x} C ${b.x} ${ym} ${b.x - k / 2} ${ym} ${b.x - k} ${ym} H ${a.x + k} C ${a.x + k / 2} ${ym} ${a.x} ${ym} ${a.x} ${y2} H ${b.x}`);
+      along = nodeMarks(path!, cards.map(c));
+    };
+    draw();
+    ro = new ResizeObserver(draw);
+    ro.observe(list);
+  }
+  const trigger = { trigger: list, start: 'top 72%', end: 'bottom 62%', scrub: true, invalidateOnRefresh: true };
+  const tw = wide
+    ? gsap.fromTo(path!, { strokeDasharray: 1000, strokeDashoffset: 1000 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: trigger })
+    : gsap.fromTo(line, { scaleY: 0, transformOrigin: 'top' }, { scaleY: 1, ease: 'none', scrollTrigger: trigger });
   const lineST = tw.scrollTrigger!;
-  $$('.m .n', list).forEach((n) => {
+  // `along` holds where each card sits along the drawn line (share of its length); a first guess until the pixel path exists.
+  $$('.m .n', list).forEach((n, i) => {
     const at = () => {
       const step = n.closest<HTMLElement>('.m');
-      const f = ((step?.offsetTop ?? 0) + n.offsetTop + n.offsetHeight / 2) / list.offsetHeight;
+      const f = wide ? along[i]! : ((step?.offsetTop ?? 0) + n.offsetTop + n.offsetHeight / 2) / list.offsetHeight;
       return lineST.start + f * (lineST.end - lineST.start);
     };
     gsap.fromTo(n, { scale: 0.6 }, {
+      scale: 1, duration: 0.55, ease: ease.spring, immediateRender: true,
+      scrollTrigger: { start: at, end: () => at() + 2, toggleActions: 'play none none reverse', invalidateOnRefresh: true },
+    });
+  });
+  return () => ro?.disconnect();
+}
+
+/**
+ * Late layout changes (the skills picker collapsing to one panel after hydration, fonts, images) move everything below them, so the
+ * start and end of every later trigger would be stale. Refresh once when the page height changes outside a refresh.
+ */
+function relayout(main: HTMLElement, undo: Undo[]) {
+  let h = main.offsetHeight;
+  let raf = 0;
+  const sync = () => { h = main.offsetHeight; };
+  ScrollTrigger.addEventListener('refresh', sync);
+  const ro = new ResizeObserver(() => {
+    if (Math.abs(main.offsetHeight - h) < 2) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => { sync(); ScrollTrigger.refresh(); });
+  });
+  ro.observe(main);
+  undo.push(() => { cancelAnimationFrame(raf); ro.disconnect(); ScrollTrigger.removeEventListener('refresh', sync); });
+}
+
+/**
+ * 14. Experience roadmap: the winding path draws with scroll, a dot rides its tip (position from getPointAtLength, transform only)
+ * and each node pops when the line reaches it. Everything is already visible before this runs.
+ */
+function roadmap(main: HTMLElement) {
+  const rm = main.querySelector<HTMLElement>('.rm');
+  const path = rm?.querySelector<SVGPathElement>('.rm__path');
+  const ball = rm?.querySelector<SVGCircleElement>('.rm__ball');
+  if (!rm || !path || !ball) return;
+  let marks: number[] = [];
+  let total = 0;
+  const measure = () => {
+    const pts = layoutRoadmap(rm);
+    total = path.getTotalLength();
+    marks = nodeMarks(path, pts);
+  };
+  measure();
+  const setX = gsap.quickSetter(ball, 'x', 'px');
+  const setY = gsap.quickSetter(ball, 'y', 'px');
+  const place = (p: number) => {
+    const pt = path.getPointAtLength(p * total);
+    setX(pt.x);
+    setY(pt.y);
+  };
+  place(0);
+  const tw = gsap.fromTo(path, { strokeDasharray: 1000, strokeDashoffset: 1000 }, {
+    strokeDashoffset: 0, ease: 'none',
+    scrollTrigger: {
+      trigger: rm, start: 'top 62%', end: 'bottom 55%', scrub: true, invalidateOnRefresh: true,
+      onRefresh: measure, onUpdate: (self) => place(self.progress),
+    },
+  });
+  const st = tw.scrollTrigger!;
+  $$('.rm__dot', rm).forEach((dot, i) => {
+    if (i === 0) return;
+    const at = () => st.start + (marks[i] ?? 0) * (st.end - st.start);
+    gsap.fromTo(dot, { scale: 0.55 }, {
       scale: 1, duration: 0.55, ease: ease.spring, immediateRender: true,
       scrollTrigger: { start: at, end: () => at() + 2, toggleActions: 'play none none reverse', invalidateOnRefresh: true },
     });

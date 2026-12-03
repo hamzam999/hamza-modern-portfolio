@@ -59,15 +59,15 @@ test.describe('@home-content', () => {
   test('@home-content experience: every role, month and bullet, education and the award sentence', async ({ page }) => {
     await page.goto('/');
     const ex = page.locator('#experience');
-    await expect(ex.locator('.xl__r')).toHaveCount(EXPERIENCES.length + 1);
+    await expect(ex.locator('.rm__list > li')).toHaveCount(EXPERIENCES.length + 1);
     const bullets = EXPERIENCES.flatMap((e) => e.details);
     expect(bullets.length).toBe(14);
-    await expect(ex.locator('.xl__d li')).toHaveCount(bullets.length);
+    await expect(ex.locator('.rm__d li')).toHaveCount(bullets.length);
     for (const d of bullets) await expect(ex).toContainText(d.slice(0, 60));
     for (const m of ['Jan 2020 to Jan 2022', 'Mar 2022 to Jan 2023', 'Feb 2023 to Dec 2025', 'Jan 2026 to present']) await expect(ex).toContainText(m);
     await expect(ex).toContainText('Bachelor of Computer Science, CSJM University, Kanpur, 2020');
     await expect(ex).toContainText(PROFILE.award);
-    await expect(ex.locator('.xl__rel a[href="/projects/agent-workflows"]')).toHaveCount(1);
+    await expect(ex.locator('.rm__rel a[href="/projects/agent-workflows"]')).toHaveCount(1);
   });
 
   test('@home-content hero extras, contact lead, footer, nothing removed leaks back', async ({ page }) => {

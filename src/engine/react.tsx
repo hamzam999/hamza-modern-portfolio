@@ -59,6 +59,7 @@ export function Engine() {
       (window as unknown as Record<string, unknown>).__engine = {
         get booted() { return isBooted(); },
         scrollTriggers: () => ScrollTrigger.getAll().length,
+        triggers: () => ScrollTrigger.getAll().map((t) => ({ start: Math.round(t.start), end: Math.round(t.end), progress: t.progress, cls: (t.trigger as Element | undefined)?.className ?? '' })),
         path: () => location.pathname,
       };
     }
