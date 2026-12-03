@@ -109,6 +109,15 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
   check('first-view transfer for /', htmlGz + jsGz + cssGz + fontBytes, 480 * KB);
 }
 
+// Arabic font: preloaded on /ar pages only (two files, 140 KB at most), never on another language.
+{
+  const pre = (f) => [...readFileSync(path.join(DIST, f), 'utf8').matchAll(/<link[^>]+rel="preload"[^>]+as="font"[^>]*>/g)].map((m) => /href="([^"]+)"/.exec(m[0])?.[1]).filter((h) => /noto-arabic-page/.test(h ?? ''));
+  const ar = pre('ar/index.html');
+  check('Arabic font bytes preloaded on /ar', ar.reduce((n, h) => n + readFileSync(path.join(DIST, h.replace(/^\//, ''))).length, 0), 140 * KB);
+  for (const f of ['index.html', 'de/index.html', 'es/index.html', 'fr/index.html', 'ar/projects/navig/index.html'].filter((x) => x !== 'ar/projects/navig/index.html')) if (pre(f).length) fail.push(`Arabic font preloaded on ${f}`);
+  if (ar.length !== 2) fail.push('expected 2 Arabic font preloads on /ar');
+}
+
 // Images. Round 2: everything the home page and the shelf can reach (heroes, covers, prints, archive, profile, art) stays under one cap, 3800 KB since round 4 (18th project, 72 KB tech icon sprite; was 3400 in round 3)
 // (11 projects now have captures: about 280 KB of hero avif+webp and 100 KB of covers and prints each; the home view only loads the covers and three prints, see first-view transfer).
 // Round 3: the full-page layouts (full-desktop.webp / full-mobile.webp) are tall images that only project pages and the detail sheet load

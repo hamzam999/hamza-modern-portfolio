@@ -87,10 +87,10 @@ test('@seo sitemap lists exactly the indexable routes, with hero images only for
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml.startsWith('<?xml')).toBe(true);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
-  const pages = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+  const pages = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname).filter((p) => !/^\/(ar|de|es|fr)(\/|$)/.test(p)); // the English URLs; other languages are checked in i18n.spec.ts
   expect(pages.sort()).toEqual([...INDEXABLE].sort());
   expect(locs.some((l) => l.includes('/404'))).toBe(false);
-  expect([...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].length).toBe(INDEXABLE.length);
+  expect([...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].length).toBe(INDEXABLE.length * 5);
   for (const m of xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
     const res = await request.get(new URL(m[1]!).pathname);
     expect(res.status(), m[1]).toBe(200);
@@ -137,7 +137,9 @@ test('@seo old game routes and OG cards are gone, the new arcade is live', async
 
 test('@seo sitemap lists exactly 21 URLs: home, projects index, arcade and the 18 projects', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
-  const pages = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+  const all = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+  expect(all).toHaveLength(105); // 21 pages in each of 5 languages
+  const pages = all.filter((p) => !/^\/(ar|de|es|fr)(\/|$)/.test(p));
   expect(pages).toHaveLength(21);
   expect(PROJECTS).toHaveLength(18);
   expect(pages).toContain('/');
