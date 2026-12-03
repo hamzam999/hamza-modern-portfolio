@@ -72,6 +72,8 @@ export interface Project {
   claims?: readonly OwnerClaim[];
   productScope?: readonly string[];           // facts about the product, shown under "Product scope", never as the owner's work
   link: ProjectLink;
+  /** Live site shown in a device frame. Only for projects with a live link; whether it may be framed comes from framable.json. */
+  preview?: { url: `https://${string}` };
   media: ProjectMedia;
   seo: ProjectSeo;
   flags?: readonly string[];                  // open questions, rendered nowhere in production

@@ -33,6 +33,7 @@ export const PROJECTS = [
     ],
     claims: [{ text: '25,000+ GPU-driven particles at 144 FPS', source: 'resume' }],
     link: { kind: 'live', url: 'https://navig-app.vercel.app/' },
+    preview: { url: 'https://navig-app.vercel.app/' },
     media: { focal: FOCAL, alt: 'NAVIG homepage: the headline “The truth layer for crypto narratives” over a field of glowing particles', altStatus: 'final' },
     seo: {
       title: 'NAVIG: Three.js and GLSL particle website | Mohammad Hamza',
@@ -71,6 +72,7 @@ export const PROJECTS = [
     ],
     claims: [{ text: '1,500+ unit/integration and 160+ E2E test cases', source: 'resume' }],
     link: { kind: 'live', url: 'https://app.codeslytic.com' },
+    preview: { url: 'https://app.codeslytic.com' },
     media: {
       focal: FOCAL,
       alt: 'CodesLytic Budget homepage: “Your money, sorted. Even offline.” next to a phone showing the app’s home screen',
@@ -110,6 +112,7 @@ export const PROJECTS = [
       'Delivery and payment options customised via Shopify Functions',
     ],
     link: { kind: 'live', url: 'https://www.lammles.com/', note: 'The checkout changes are visible during checkout.' },
+    preview: { url: 'https://www.lammles.com/' },
     media: {
       focal: FOCAL,
       alt: 'Lammle’s Western Wear storefront homepage with the “Fits you’ll love” banner and main navigation',
@@ -148,6 +151,7 @@ export const PROJECTS = [
       'Built-in VPN, virtual numbers, global spending cards, and access to global and tokenized markets',
     ],
     link: { kind: 'live', url: 'https://gesim.xyz' },
+    preview: { url: 'https://gesim.xyz' },
     media: { focal: FOCAL, alt: 'GeSIM homepage: “Live anywhere. Explain yourself to no one.” above a phone showing the app', altStatus: 'final' },
     seo: {
       title: 'GeSIM: Web3 eSIM web MVP in React | Mohammad Hamza',
@@ -182,6 +186,7 @@ export const PROJECTS = [
       'The studio’s work blends material experimentation, geometric forms and craftsmanship',
     ],
     link: { kind: 'live', url: 'https://studiosolyn.com/' },
+    preview: { url: 'https://studiosolyn.com/' },
     media: { focal: { x: 0.5, y: 0.5 }, alt: 'Studio Solyn homepage: a grid of small material and process photographs on a white page', altStatus: 'final' },
     seo: {
       title: 'Studio Solyn: mobile design for a Framer site | Mohammad Hamza',
@@ -250,6 +255,7 @@ export const PROJECTS = [
     role: 'Customised the Shopify theme and added features',
     stack: ['Shopify Online Store 2.0', 'Dawn', 'Liquid', 'Meta Pixel'],
     link: { kind: 'live', url: 'https://nighatahmadofficial.com' },
+    preview: { url: 'https://nighatahmadofficial.com' },
     media: { focal: FOCAL, alt: 'Nighat Ahmad Official storefront homepage with a fashion photography slider and the main navigation', altStatus: 'final' },
     seo: {
       title: 'Nighat Ahmad Official: Shopify fashion store | Mohammad Hamza',
@@ -348,6 +354,7 @@ export const PROJECTS = [
     stack: ['Shopify Atelier theme', 'Liquid'],
     claims: [{ text: 'Eleven new features', source: 'csv' }],
     link: { kind: 'live', url: 'https://berbanto.com' },
+    preview: { url: 'https://berbanto.com' },
     media: { focal: FOCAL, alt: 'Berbanto storefront homepage with the Berbanto Utsav 2026 offer over a photograph of a leather belt', altStatus: 'final' },
     seo: {
       title: 'Shopify Atelier theme customization | Mohammad Hamza',
@@ -378,6 +385,7 @@ export const PROJECTS = [
     stack: ['Shopify', 'Liquid', 'GraphQL'],
     tools: ['Shopify MCP'],
     link: { kind: 'live', url: 'https://hefashion.in' },
+    preview: { url: 'https://hefashion.in' },
     media: { focal: FOCAL, alt: 'HE Fashion storefront homepage with a yellow header, a row of product videos and a High End Fashion banner', altStatus: 'final' },
     seo: {
       title: 'HE Fashion: Shopify fashion store build | Mohammad Hamza',
@@ -407,6 +415,7 @@ export const PROJECTS = [
     role: 'Full store build on Shopify',
     stack: ['Shopify'],
     link: { kind: 'live', url: 'https://downtownsfashion.com' },
+    preview: { url: 'https://downtownsfashion.com' },
     media: { focal: FOCAL, alt: 'Poster for Downtowns Fashion: the title in large type on an off-white background', altStatus: 'final' },
     seo: {
       title: 'Downtowns Fashion: Shopify store build | Mohammad Hamza',
@@ -517,6 +526,7 @@ export const PROJECTS = [
       'JSON translations',
     ],
     link: { kind: 'live', url: 'https://promenade-medulin.com' },
+    preview: { url: 'https://promenade-medulin.com' },
     media: { focal: FOCAL, alt: 'Promenade Medulin homepage: the waterfront restaurant and rooms with Book a room and Reserve a table buttons', altStatus: 'final' },
     seo: {
       title: 'Promenade Medulin: multilingual WordPress site | Mohammad Hamza',
@@ -576,6 +586,7 @@ export const PROJECTS = [
     role: 'Built the page',
     stack: ['React', 'CSS animations (marquee)'],
     link: { kind: 'live', url: 'https://motiongrid.vercel.app/' },
+    preview: { url: 'https://motiongrid.vercel.app/' },
     media: { focal: FOCAL, alt: 'MotionGrid homepage: “Clarity, execution, and collaboration.” with a services overview', altStatus: 'final' },
     seo: {
       title: 'MotionGrid: agency showcase page in React | Mohammad Hamza',
@@ -605,6 +616,7 @@ export const PROJECTS = [
     role: 'Built the website',
     stack: ['Next.js', 'YouTube Data API', 'Cloudflare R2'],
     link: { kind: 'live', url: 'https://muftimaaz.com' },
+    preview: { url: 'https://muftimaaz.com' },
     media: { focal: FOCAL, alt: 'Muftimaaz.com homepage with a green hero introducing Mufti Muhammad Maaz Qasmi', altStatus: 'final' },
     seo: {
       title: 'Muftimaaz.com: Next.js site with YouTube API | Mohammad Hamza',
