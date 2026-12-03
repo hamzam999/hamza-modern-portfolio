@@ -32,9 +32,9 @@ html:not(.motion) .callstack__bar { transition: none; }
 .case-sec__body.c5 { grid-column: 5 / span 6; }
 .case-sec__wide { grid-column: 1 / -1; }
 .case-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
-.case-list li { padding-left: 1rem; border-left: 2px solid var(--c-line-strong); max-width: 62ch; }
-.case-sec--stack .case-frame { grid-column: 6 / span 6; padding-left: var(--u); border-left: 1px solid var(--c-line-strong); }
-@media (max-width: 1023px) { .case-sec__h { grid-column: 1 / -1; } .case-sec__body, .case-sec__body.c5, .case-sec--stack .case-frame { grid-column: 1 / -1; } .case-sec--stack .case-frame { margin-left: 1rem; } }
+.case-list li { padding-inline-start: 1rem; border-inline-start: 2px solid var(--c-line-strong); max-width: 62ch; }
+.case-sec--stack .case-frame { grid-column: 6 / span 6; padding-inline-start: var(--u); border-inline-start: 1px solid var(--c-line-strong); }
+@media (max-width: 1023px) { .case-sec__h { grid-column: 1 / -1; } .case-sec__body, .case-sec__body.c5, .case-sec--stack .case-frame { grid-column: 1 / -1; } .case-sec--stack .case-frame { margin-inline-start: 1rem; } }
 
 .frame-axis { margin: 0.5rem 0 0; max-width: 28rem; }
 .frame-axis__track { position: relative; height: 12px; border-block: 1px solid var(--c-fg); }
@@ -67,7 +67,7 @@ html:not(.motion) .callstack__bar { transition: none; }
 }
 @media (hover: hover) { .next-bar:hover { background-size: 100% 4px; } }
 .next-bar:focus-visible { background-size: 100% 4px; }
-.next-bar__arrow { display: inline-block; vertical-align: -0.05em; margin-left: 0.5em; width: 0.9em; height: 0.45em; translate: 0 0; transition: translate 0.45s var(--ease-span); }
+.next-bar__arrow { display: inline-block; vertical-align: -0.05em; margin-inline-start: 0.5em; width: 0.9em; height: 0.45em; translate: 0 0; transition: translate 0.45s var(--ease-span); }
 @media (hover: hover) { .next-bar:hover .next-bar__arrow { translate: 0.5em 0; } }
 .next-bar:focus-visible .next-bar__arrow { translate: 0.5em 0; }
 html:not(.motion) .next-bar, html:not(.motion) .next-bar__arrow { transition: none; }
@@ -80,7 +80,7 @@ html:not(.motion) .next-bar, html:not(.motion) .next-bar__arrow { transition: no
 .next-bar:focus-visible .next-bar__label { background-size: calc(100% - 1rem) 3px; }
 .next-bar__fig { position: absolute; inset: 0 0 0 auto; width: 6px; margin: 0; z-index: 0; overflow: hidden; transition: width 0.45s var(--ease-span); }
 .next-bar__fig picture, .next-bar__fig .type-cover { width: 100cqi; height: 100%; }
-.next-bar__fig img { width: 100cqi; max-width: none; height: 100%; object-fit: cover; margin-left: auto; }
+.next-bar__fig img { width: 100cqi; max-width: none; height: 100%; object-fit: cover; margin-inline-start: auto; }
 .next-bar__fig .type-cover__fact, .next-bar__fig .type-cover__note, .next-bar__fig .type-cover__title { display: none; }
 .next-bar__fig .type-cover { width: 100cqi; aspect-ratio: auto !important; }
 /* The preview opens into the right half of the bar only, so the link text stays clear of it. */

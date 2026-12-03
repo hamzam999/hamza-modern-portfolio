@@ -77,7 +77,7 @@ export function LanguageSwitcher({ variant }: { variant: 'header' | 'menu' }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls="lang-menu"
-        aria-label={`${t.label}: ${NATIVE_NAME[locale]}`}
+        aria-label={`${SHORT[locale]}, ${t.label}: ${NATIVE_NAME[locale]}`}
         onClick={() => setOpen((o) => !o)}
       >
         <span aria-hidden="true">{SHORT[locale]}</span>

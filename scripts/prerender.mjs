@@ -26,11 +26,11 @@ const fontFiles = Object.values(manifest)
   .map((e) => e.file)
   .filter((f) => /(archivo-var|newsreader-600i)-.*\.woff2$/.test(f));
 // Only the home page sets type in Newsreader, so only it preloads that file. The Arabic font is preloaded on /ar pages only.
-const arabicFont = Object.values(manifest).map((e) => e.file).find((f) => /noto-arabic-.*\.woff2$/.test(f));
+const arabicFonts = Object.values(manifest).map((e) => e.file).filter((f) => /noto-arabic-page-.*\.woff2$/.test(f));
 const preloadsFor = (path, locale) =>
   [
     ...fontFiles.filter((f) => path === '/' || !/newsreader/.test(f)),
-    ...(locale === 'ar' && arabicFont ? [arabicFont] : []),
+    ...(locale === 'ar' ? arabicFonts : []),
   ].map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${f}">`);
 
 /** The language pack chunk (and what it imports) is preloaded in that language's pages, so it is on its way before the bundle runs. */

@@ -39,6 +39,14 @@ const arabic = await subsetFont(arabicSrc, '\u0621', { targetFormat: 'woff2' });
 writeFileSync(resolve(out, 'noto-arabic-700.woff2'), arabic);
 console.log(`fonts: noto-arabic-700.woff2 ${arabic.length} bytes`);
 
+// Arabic pages: Noto Sans Arabic 400 (text) and 800 (display), Arabic block, supplement and presentation forms. Loaded on /ar only.
+const arabicRanges = range(0x0600, 0x06ff) + range(0x0750, 0x077f) + range(0xfb50, 0xfdff) + range(0xfe70, 0xfeff) + ' ·.,:;!?()%+/0123456789';
+for (const w of [400, 800]) {
+  const src = readFileSync(resolve(root, `node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-${w}-normal.woff2`));
+  const f = await subsetFont(src, arabicRanges, { targetFormat: 'woff2' });
+  writeFileSync(resolve(out, `noto-arabic-page-${w}.woff2`), f);
+  console.log(`fonts: noto-arabic-page-${w}.woff2 ${f.length} bytes`);
+}
 writeFileSync(resolve(out, 'archivo-var.woff2'), archivo);
 writeFileSync(resolve(out, 'martian-mono-400.woff2'), mono);
 writeFileSync(resolve(out, 'newsreader-600i.woff2'), news);

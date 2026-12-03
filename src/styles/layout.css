@@ -87,7 +87,7 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
 .site-footer__box { container-type: inline-size; grid-template-columns: minmax(0, 1fr); max-width: 1400px; margin-inline: auto; display: grid; gap: calc(var(--u) * 3); }
 .site-footer__name {
   max-width: none; font-size: 8.4cqi; line-height: 0.9; font-weight: 900; font-stretch: 112%; letter-spacing: -0.045em; text-transform: uppercase;
-  margin-left: -0.04em; margin-bottom: calc(var(--u) * 2);
+  margin-inline-start: -0.04em; margin-bottom: calc(var(--u) * 2);
 }
 .site-footer__role { max-width: none; font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--cream); }
 .site-footer__line { display: inline; white-space: nowrap; }
@@ -99,12 +99,12 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
 }
 @media (hover: hover) { .site-footer .site-footer__list .util-link:hover, .site-footer .site-footer__top:hover { background: var(--hi); color: var(--ink); border-color: var(--hi); } }
 .site-footer__colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--u) calc(var(--u) * 3); align-items: end; color: var(--c-muted); font-size: 0.9375rem; line-height: 1.4; }
-.site-footer__year { text-align: right; white-space: nowrap; }
+.site-footer__year { text-align: end; white-space: nowrap; }
 @media (max-width: 767px) {
   .site-footer__name { font-size: 12.4cqi; }
   .site-footer__line { display: block; }
   .site-footer__colophon { grid-template-columns: minmax(0, 1fr); }
-  .site-footer__year { text-align: left; }
+  .site-footer__year { text-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .menu, .menu__link > span { transition: none; } }
 

@@ -1,0 +1,50 @@
+/* Right to left (Arabic): what logical properties cannot mirror on their own. Loaded last. */
+[dir='rtl'] :is(.arrow, .next-bar__arrow, .bx__go svg, .hire svg, .btn i svg, .callstack__bar svg) { scale: -1 1; }
+[dir='rtl'] .btn:hover i svg { transform: translateX(-6px); }
+/* Things that are not text stay physical: device screens, the 404 axis, game boards, numbers. */
+[dir='rtl'] :is(.dev__screen, .nf__chart, .arc-stage, .arc-pad) { direction: ltr; }
+[dir='rtl'] .dev__cap { direction: rtl; }
+[dir='rtl'] .num, [dir='rtl'] bdi { unicode-bidi: isolate; }
+
+[dir='rtl'] .consent { left: auto; right: max(var(--gutter), env(safe-area-inset-right)); }
+@media (max-width: 640px) { [dir='rtl'] .consent { left: 1rem; right: 1rem; } }
+[dir='rtl'] .curtain__label { left: auto; right: var(--gutter); }
+[dir='rtl'] .skip-link { left: auto; right: var(--gutter); }
+
+/* Hero */
+[dir='rtl'] .s1__name .l2::before { transform-origin: 100% 50%; }
+[dir='rtl'] .f1 { right: auto; left: 3vw; }
+[dir='rtl'] .f2 { right: auto; left: 5vw; }
+[dir='rtl'] .bx__plus { right: auto; left: clamp(16px, 1.6vw, 24px); }
+[dir='rtl'] .mq > div { animation-name: mq-rtl; }
+@keyframes mq-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+[dir='rtl'] .tw-caret::after { right: auto; left: -0.07em; }
+
+/* Section dots rail moves to the left edge. */
+[dir='rtl'] .dots { right: auto; left: 8px; }
+[dir='rtl'] .dots a::after { right: auto; left: 34px; transform: translate(-10px, -50%); }
+[dir='rtl'] .dots a:hover::after, [dir='rtl'] .dots a:focus-visible::after { transform: translate(0, -50%); }
+@media (min-width: 1700px) { [dir='rtl'] .dots a[aria-current='location']::after { transform: translate(0, -50%); } }
+[dir='rtl'] .prog { transform-origin: right; }
+
+/* Experience roadmap: cards and spline mirror. */
+[dir='rtl'] .rm__i::before { left: auto; right: 40%; }
+[dir='rtl'] .rm__i:nth-child(even)::before { left: auto; right: 56.5%; }
+[dir='rtl'] .rm__dot { left: auto; right: 43.5%; margin: -15px -15px 0 0; }
+[dir='rtl'] .rm__i:nth-child(even) .rm__dot { left: auto; right: 56.5%; }
+[dir='rtl'] .rm__here { left: auto; right: calc(43.5% + 34px); }
+[dir='rtl'] .rm__i:nth-child(even) .rm__card { margin-inline-start: auto; }
+[dir='rtl'] .rm__d li::before { left: auto; right: 0; }
+@media (max-width: 999px) {
+  [dir='rtl'] .rm__dot, [dir='rtl'] .rm__i:nth-child(even) .rm__dot { left: auto; right: 15px; margin: -13px -13px 0 0; }
+  [dir='rtl'] .rm__i:nth-child(even) .rm__dot { right: 43px; }
+  [dir='rtl'] .rm__i::before, [dir='rtl'] .rm__i:nth-child(even)::before { left: auto; right: 15px; }
+  [dir='rtl'] .rm__i:nth-child(even)::before { right: 43px; }
+  [dir='rtl'] .rm:not([data-ready])::before { left: auto; right: 15px; }
+  [dir='rtl'] .mt__line { inset: 0 -14px 0 auto; }
+}
+/* Process line and skill picker indicator are laid out from the left by script; keep them physical. */
+[dir='rtl'] :is(.mt__line, .sk2__ind) { direction: ltr; }
+[dir='rtl'] .next-bar__fig { inset: 0 auto 0 0; }
+[dir='rtl'] .next-bar__fig img { margin-inline-start: 0; margin-inline-end: auto; }
+[dir='rtl'] .sk2__tabs { direction: rtl; }

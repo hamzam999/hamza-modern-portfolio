@@ -1,0 +1,45 @@
+/* Language switcher, language hint, footer language links, and per-language text rules. */
+.lang-sw--header { position: relative; pointer-events: auto; }
+.lang-sw__btn { gap: 0.4em; cursor: pointer; font-family: inherit; }
+.lang-sw__list { position: absolute; inset-block-start: calc(100% + 8px); inset-inline-end: 0; z-index: 5; display: grid; min-width: 11rem; padding: 6px; gap: 2px;
+  background: #fff; border: var(--bd) solid var(--ink); border-radius: 22px; box-shadow: 4px 4px 0 var(--ink); }
+.lang-sw__list[hidden] { display: none; }
+.lang-sw__opt { display: flex; align-items: center; gap: 0.7em; min-height: 40px; padding: 0 14px; border-radius: 99px; font-weight: 700; color: var(--ink); text-decoration: none; background-image: none; }
+.lang-sw__opt:hover, .lang-sw__opt:focus-visible { background: var(--hi); }
+.lang-sw__opt[aria-current='true'] { background: var(--ink); color: var(--cream); }
+.lang-sw__code { font-weight: 900; min-width: 2.2em; font-size: 0.8125rem; letter-spacing: 0.06em; }
+@media (max-width: 767px) { .lang-sw--header { display: none; } }
+.lang-sw--menu { padding: 0 var(--gutter) 28px; }
+.lang-sw--menu ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.lang-sw--menu .lang-sw__opt { border: 2px solid var(--cream); color: var(--cream); min-height: 44px; }
+.lang-sw--menu .lang-sw__opt[aria-current='true'] { background: var(--cream); color: var(--ink); }
+.lang-sw--menu .lang-sw__code { display: none; }
+@media (min-width: 768px) { .lang-sw--menu { display: none; } }
+
+.lang-hint { position: fixed; inset-block-start: calc(var(--header-h, 64px) + 8px); inset-inline-start: 50%; translate: -50% 0; z-index: calc(var(--z-header) + 10);
+  display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 2 * var(--gutter)); padding: 4px 6px 4px 6px; background: #fff; border: var(--bd) solid var(--ink); border-radius: 99px; box-shadow: 3px 3px 0 var(--ink); font-weight: 700; font-size: 0.9375rem; }
+[dir='rtl'] .lang-hint { translate: 50% 0; }
+.lang-hint__link { display: inline-flex; flex-wrap: wrap; gap: 0.3em; padding: 6px 12px; color: var(--ink); text-decoration: none; background-image: none; border-radius: 99px; }
+.lang-hint__link:hover { background: var(--hi); }
+.lang-hint__x { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.lang-hint__x:hover { background: var(--c-line); }
+
+.site-footer__langs ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 18px 0 0; padding: 0; }
+.site-footer__langs .util-link { display: inline-flex; gap: 0.4em; }
+
+/* Long German and French labels wrap instead of clipping. */
+html[lang='de'] body, html[lang='fr'] body, html[lang='es'] body { hyphens: auto; overflow-wrap: break-word; }
+html:not([lang='en']) :is(.btn, .pill, .hire, .tg li, .chips li, .cat__n, .badge, .filter-btn, .sk2__pill, .bx__go, .case-cta, .chipbar__all, .arc-btn, .consent__btn) { white-space: normal; text-align: center; max-width: 100%; }
+html:not([lang='en']) .site-header__nav .nav-link { white-space: nowrap; }
+@media (max-width: 767px) { html[lang='de'] .hire, html[lang='fr'] .hire { padding: 0 14px; font-size: 0.875rem; } }
+
+/* Arabic: its own font, no letter-spacing (it would break the joins), taller lines, heavy display weight. */
+html[lang='ar'] body { font-family: 'Noto Sans Arabic Page', 'Geeza Pro', 'Segoe UI', Tahoma, Archivo, sans-serif; line-height: 1.75; }
+html[lang='ar'] :is(h1, h2, h3, h4, .kick, .btn, .big, .t-xl, .t-l) { font-family: 'Noto Sans Arabic Page', 'Geeza Pro', 'Segoe UI', Tahoma, sans-serif; font-weight: 800; }
+html[lang='ar'] * { letter-spacing: normal !important; text-transform: none !important; font-stretch: normal; }
+html[lang='ar'] :is(h1, h2, h3, .t-xl, .t-l) { line-height: 1.35; }
+html[lang='ar'] .s1__name { font-size: clamp(48px, 9.2vw, 148px); line-height: 1.2; font-weight: 900; }
+html[lang='ar'] em { font-style: normal; font-family: inherit; }
+html[lang='ar'] .s1__name .l2 { --hz: 1.08; transform: rotate(-1.2deg); padding: 0 0.18em; }
+html[lang='ar'] .site-header__logo, html[lang='ar'] .site-header__logo[lang='ar'] { font-family: 'Noto Sans Arabic', sans-serif; }
+html:not([lang='en']) :is(h1, h2, h3, h4, a, bdi, .num) { hyphens: manual; }
