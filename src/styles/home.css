@@ -143,7 +143,6 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
   box-shadow: 0 24px 40px rgb(20 19 26 / 0.12);
 }
 .card:nth-child(2) { background: #fff; }
-.dev .vp img { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; will-change: transform; }
 .pr .n { font-size: clamp(72px, 10.5vw, 176px); line-height: 0.82; font-weight: 900; letter-spacing: -0.06em; font-stretch: 112%; }
 .pr .n small { display: block; font-size: 0.15em; letter-spacing: 0.02em; font-weight: 800; margin-top: 12px; text-transform: uppercase; }
 .pr h3 { font-size: clamp(28px, 3vw, 48px); line-height: 1; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; margin: 22px 0 10px; }

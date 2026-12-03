@@ -35,14 +35,14 @@ export function heroImage(slug: string): { url: string; path: string } | null {
   return { url: SITE_URL + path, path };
 }
 
-/** Full-page layout images that exist for a project (desktop first), as absolute URLs. */
+/** Poster frames of the screen recordings (desktop first), as absolute URLs: the images search engines see for the page layouts. */
 export function fullPageImages(slug: string): { url: string; path: string; device: 'desktop' | 'mobile' }[] {
-  const full = media[slug]?.full;
-  if (!full) return [];
+  const preview = media[slug]?.preview;
+  if (!preview) return [];
   return (['desktop', 'mobile'] as const).flatMap((device) => {
-    const img = full[device];
-    if (!img) return [];
-    const path = `/projects/${slug}/${img.file}`;
+    const take = preview[device];
+    if (!take) return [];
+    const path = `/projects/${slug}/${take.poster.webp}`;
     return [{ url: SITE_URL + path, path, device }];
   });
 }

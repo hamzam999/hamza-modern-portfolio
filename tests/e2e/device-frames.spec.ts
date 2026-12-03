@@ -3,7 +3,9 @@ import { expect, test, type Page, type BrowserContext } from '@playwright/test';
 import { waitReady } from './helpers';
 
 // Device frames and live previews (P3). The iframe targets are mocked: no spec here depends on the internet.
-// The e2e build only mounts live iframes when a spec sets window.__enableLive.
+// The e2e build only mounts live iframes and videos when a spec sets window.__enableLive. Iframes mount on "Try it live" (the recording plays by default).
+
+const tryAll = async (page: Page) => { const n = await page.locator('.live__row .dev__try').count(); for (let i = 0; i < n; i++) await page.locator('.live__row .dev__try').nth(i).click(); };
 
 const MOCK = '<!doctype html><meta charset="utf-8"><title>Mock site</title><body style="margin:0;height:4000px;background:linear-gradient(#eef,#fee)"><h1>Mock site</h1></body>';
 
@@ -28,12 +30,15 @@ async function openCase(page: Page, slug = 'navig') {
 }
 
 test.describe('@devframes project page', () => {
-  test('three frames, live iframes mount when in view with the safe attributes', async ({ page, context }, info) => {
+  test('three frames, "Try it live" mounts the iframes with the safe attributes', async ({ page, context }, info) => {
     test.skip(!wide(info), 'desktop layout');
     await mockWeb(context);
     const errors = trackConsole(page);
     await openCase(page);
     await expect(page.locator('.live__row .dev')).toHaveCount(3);
+    await expect(page.getByRole('button', { name: 'Try it live' })).toHaveCount(3);
+    await expect(page.locator('.live__row iframe')).toHaveCount(0); // the recording plays first
+    await tryAll(page);
     await expect(page.locator('.live__row iframe')).toHaveCount(3, { timeout: 10_000 });
     for (const f of await page.locator('.live__row iframe').all()) {
       await expect(f).toHaveAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
@@ -86,6 +91,7 @@ test.describe('@devframes project page', () => {
     await mockWeb(context);
     await openCase(page);
     const desk = page.locator('.live__row .dev--desktop');
+    await desk.getByRole('button', { name: 'Try it live' }).click();
     await expect(desk.locator('iframe')).toHaveCount(1, { timeout: 10_000 });
     await desk.getByRole('button', { name: 'Skip live preview' }).focus();
     await expect.poll(() => desk.evaluate((e) => getComputedStyle(e).scale)).toBe('1.25'); // focus scales like hover
@@ -107,7 +113,8 @@ test.describe('@devframes project page', () => {
     await page.locator('.live__row').scrollIntoViewIfNeeded();
     await page.waitForTimeout(600);
     await expect(page.locator('.live__row iframe')).toHaveCount(0);
-    await expect(page.locator('.live__row .dev__shot')).toHaveCount(3);
+    await expect(page.locator('.live__row .dev__poster')).toHaveCount(3);
+    await expect(page.getByRole('button', { name: 'Try it live' })).toHaveCount(0);
     await expect(page.locator('.live__row')).toContainText('This site blocks embedding');
     await expect(page.getByRole('link', { name: /Open live site/ }).first()).toHaveAttribute('href', 'https://www.lammles.com/');
   });
@@ -126,7 +133,8 @@ test.describe('@devframes project page', () => {
     test.skip(!info.project.name.startsWith('nojs'), 'no-JS project only');
     await page.goto('/projects/navig');
     await expect(page.locator('.live__row .dev')).toHaveCount(3);
-    await expect(page.locator('.live__row .dev__shot')).toHaveCount(3);
+    await expect(page.locator('.live__row .dev__poster')).toHaveCount(3);
+    await expect(page.getByRole('button', { name: 'Try it live' })).toHaveCount(0);
     await expect(page.locator('.live__row iframe')).toHaveCount(0);
     await expect(page.locator('.live__row .dev__tools').first()).toBeHidden();
     await page.goto('/');
@@ -151,7 +159,10 @@ test.describe('@devframes project page', () => {
       new PerformanceObserver((l) => { for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean; sources?: { node?: Node }[] }[]) if (!e.hadRecentInput) { (window as unknown as { __cls: number }).__cls += e.value; (window as unknown as { __src: string[] }).__src = [...((window as unknown as { __src?: string[] }).__src ?? []), (e.sources ?? []).map((s) => (s.node as HTMLElement)?.className ?? '').join(',')]; } }).observe({ type: 'layout-shift', buffered: true });
     });
     await openCase(page);
+    await tryAll(page);
     await expect(page.locator('.live__row iframe')).toHaveCount(3, { timeout: 10_000 });
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur()); // focus and hover dim the other frames
+    await page.mouse.move(2, 2);
     await page.waitForTimeout(800);
     expect(await page.evaluate(() => (window as unknown as { __src?: string[] }).__src ?? [])).toEqual([]);
     expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBe(0);
@@ -177,27 +188,34 @@ test.describe('@devframes project page', () => {
 });
 
 test.describe('@devframes home', () => {
-  test('poster first, then one live iframe at a time, and a way to skip it', async ({ page, context }, info) => {
+  test('poster first, then one live iframe at a time on request, and a way to skip it', async ({ page, context }, info) => {
     test.skip(!wide(info), 'desktop layout');
     await mockWeb(context);
     const errors = trackConsole(page);
     await page.goto('/');
     await waitReady(page);
     await expect(page.locator('#work .dev__poster').first()).toBeAttached();
-    await expect(page.locator('#work iframe')).toHaveCount(0); // nothing before the card is in view
-    const cards = page.locator('#work .card');
-    await cards.nth(0).scrollIntoViewIfNeeded();
     await page.evaluate(() => { const c = document.querySelector('#work .card')!; scrollTo(0, c.getBoundingClientRect().top + scrollY - 120); });
+    await page.waitForTimeout(800);
+    await expect(page.locator('#work iframe')).toHaveCount(0); // nothing is live until asked
+    const navig = page.locator('#work .card', { has: page.locator('#work-navig') });
+    await navig.getByRole('button', { name: 'Try it live' }).click();
     await expect(page.locator('#work iframe')).toHaveCount(1, { timeout: 10_000 });
     await expect(page.locator('#work iframe').first()).toHaveAttribute('title', 'NAVIG, live site preview');
     await expect(page.locator('#work iframe').first()).toHaveAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
-    // Scroll to the GeSIM card (framable): the NAVIG iframe goes back to its poster.
+    // Another card goes live: the NAVIG iframe goes back to its recording.
     await page.evaluate(() => { const c = [...document.querySelectorAll('#work .card')].find((x) => x.querySelector('#work-gesim'))!; scrollTo(0, c.getBoundingClientRect().top + scrollY - 100); });
+    const gesim = page.locator('#work .card', { has: page.locator('#work-gesim') });
+    await gesim.getByRole('button', { name: 'Try it live' }).click();
     await expect.poll(() => page.locator('#work iframe').evaluateAll((l) => l.map((f) => f.getAttribute('title')))).toEqual(['GeSIM, live site preview']);
+    await expect(navig.getByRole('button', { name: 'Try it live' })).toBeVisible();
     const skip = page.getByRole('button', { name: 'Skip live preview' });
     await skip.focus();
     await skip.press('Enter');
     expect(await page.evaluate(() => document.activeElement?.closest('.dev'))).toBeNull();
+    // Back to the recording.
+    await gesim.getByRole('button', { name: 'Show recording' }).click();
+    await expect(page.locator('#work iframe')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 
@@ -222,6 +240,7 @@ test.describe('@devframes home', () => {
     await page.goto('/');
     await waitReady(page);
     await page.evaluate(() => { const c = document.querySelector('#work .card')!; scrollTo(0, c.getBoundingClientRect().top + scrollY - 120); });
+    await page.locator('#work .card').first().getByRole('button', { name: 'Try it live' }).click();
     await expect(page.locator('#work iframe')).toHaveCount(1, { timeout: 10_000 });
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);

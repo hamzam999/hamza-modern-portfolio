@@ -14,6 +14,8 @@ interface Props {
   title: string;
   /** Public site, for the "Open live site" link and the address bar. */
   openUrl?: string | null;
+  /** Screen recording the enhancer plays over the poster when the screen is in view. */
+  video?: { webm: string; mp4: string; label: string } | null;
   /** Page title shown on the browser tab (desktop). */
   tabTitle?: string;
   /** Visible caption lines under the frame. */
@@ -31,29 +33,19 @@ const address = (u: string) => {
   return x.host.replace(/^www\./, '') + (x.pathname === '/' ? '' : x.pathname.replace(/\/$/, ''));
 };
 
-const Svg = ({ d, w = 24 }: { d: string; w?: number }) => (
-  <svg viewBox="0 0 24 24" width={w} height={w} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
-
 /** Browser window chrome: traffic lights, a tab with favicon and title, back/forward/reload, an address bar with lock and URL. */
 function Chrome({ tabTitle, url }: { tabTitle?: string; url?: string | null }) {
   return (
     <div className="dev__chrome" aria-hidden="true">
       <div className="dev__tabs">
         <span className="dev__lights"><i /><i /><i /></span>
-        <span className="dev__tab">
-          <svg className="dev__fav" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
-          <b>{tabTitle}</b>
-          <Svg d="M7 7l10 10M17 7L7 17" w={18} />
-        </span>
-        <span className="dev__plus"><Svg d="M12 5v14M5 12h14" w={20} /></span>
+        <span className="dev__tab"><i className="dev__fav" /><b>{tabTitle}</b>×</span>
+        <span className="dev__plus">+</span>
       </div>
       <div className="dev__bar">
-        <Svg d="M15 5l-7 7 7 7" />
-        <Svg d="M9 5l7 7-7 7" />
-        <Svg d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" />
+        <span>‹</span><span>›</span><span>↻</span>
         <span className="dev__addr">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
           {url && <span className="dev__url">{address(url)}</span>}
         </span>
         <span className="dev__tdots"><i /><i /><i /></span>
@@ -85,7 +77,7 @@ function PhoneOverlay() {
  * (every length is `--u` times a number, `--u` being one native pixel at the current scale), so the box is known before anything loads.
  * Server-rendered with its poster, so it works without script; src/components/device/attach.ts adds the live iframe and buttons after load and idle.
  */
-export function DeviceFrame({ kind, liveUrl, title, openUrl, tabTitle, caption, note, expand, className, children }: Props) {
+export function DeviceFrame({ kind, liveUrl, title, openUrl, tabTitle, video, caption, note, expand, className, children }: Props) {
   const d = DEVICE[kind];
   const g = GEOMETRY[kind];
   const dv = useT().device;
@@ -99,6 +91,9 @@ export function DeviceFrame({ kind, liveUrl, title, openUrl, tabTitle, caption, 
       data-live={liveUrl ?? undefined}
       data-expand={expand ? '' : undefined}
       data-title={title}
+      data-vwebm={video?.webm}
+      data-vmp4={video?.mp4}
+      data-vlabel={video?.label}
       data-w={d.w}
       data-h={d.h}
     >

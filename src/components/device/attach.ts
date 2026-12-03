@@ -1,5 +1,6 @@
 // Client enhancement for DeviceFrame, loaded as its own chunk after load and idle (never on the critical path).
-// Mounts the live iframe when a frame is in view, scales it with CSS, and runs the hover/focus/expand states.
+// Plays the screen recording over the poster while a frame is in view (paused off screen; poster only under reduced motion and Save-Data;
+// on the home page one video at a time), swaps it for the live iframe on "Try it live", and runs the hover/focus/expand states.
 // No GSAP here: scaling lives on plain wrappers, so nothing fights the page's scroll animations.
 import { fmt, } from '@/i18n/locales';
 import { activeLocale, packOr } from '@/i18n/packs';
@@ -20,9 +21,11 @@ interface Item {
   stage: HTMLElement | null;
   skip: HTMLButtonElement | null;
   expand: HTMLButtonElement | null;
+  /** "Try it live" / "Show recording". */
+  toggle: HTMLButtonElement | null;
+  video: HTMLVideoElement | null;
 }
 
-const idle = (fn: () => void) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
 const shown = (el: HTMLElement) => el.getClientRects().length > 0;
 
 function button(cls: string, text: string, label?: string) {
@@ -46,16 +49,19 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
 
   const dv = packOr(activeLocale(location.pathname)).t.device;
   const kindName = (k?: string) => (k && k in dv ? (dv as unknown as Record<string, string>)[k]!.toLowerCase() : (k ?? ''));
-  const items: Item[] = [...root.querySelectorAll<HTMLElement>('.dev')].map((el) => ({ el, url: el.dataset.live ?? null, ro: null, stage: null, skip: null, expand: null }));
+  const items: Item[] = [...root.querySelectorAll<HTMLElement>('.dev')].map((el) => ({ el, url: el.dataset.live ?? null, ro: null, stage: null, skip: null, expand: null, toggle: null, video: null }));
   const cleanups: (() => void)[] = [];
   // The Skip button exists from the start (invisible until the iframe mounts, so nothing shifts).
   for (const it of items) {
     if (!it.url) continue;
     const skip = button('dev__skip', dv.skip);
     skip.addEventListener('click', () => (nextFocusable(it.el) ?? document.getElementById('main'))?.focus());
-    it.el.querySelector('.dev__tools')?.prepend(skip);
+    const toggle = button('dev__try', dv.tryLive);
+    toggle.addEventListener('click', () => setLive(it, !it.stage));
+    it.el.querySelector('.dev__tools')?.prepend(toggle, skip);
     it.skip = skip;
-    cleanups.push(() => skip.remove());
+    it.toggle = toggle;
+    cleanups.push(() => skip.remove(), () => toggle.remove());
   }
   let focused: Item | null = null;
 
@@ -84,6 +90,7 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     it.ro = new ResizeObserver(() => setScale(it));
     it.ro.observe(screen);
     it.skip?.classList.add('on');
+    if (it.toggle) it.toggle.textContent = dv.backToVideo;
   }
 
   function unmount(it: Item) {
@@ -93,6 +100,7 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     it.skip?.classList.remove('on');
     it.stage = it.ro = null;
     it.el.classList.remove('is-live');
+    if (it.toggle) it.toggle.textContent = dv.tryLive;
   }
 
   // Expand and Close, one button; hidden by CSS on small screens.
@@ -150,32 +158,84 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
   window.addEventListener('resize', onResize);
   cleanups.push(() => document.removeEventListener('keydown', onKey), () => window.removeEventListener('resize', onResize));
 
-  // Mounting: only frames in view, only when idle.
-  const live = items.filter((i) => i.url);
+  // Live site: only on request ("Try it live"); one live iframe at a time on the home page.
+  function setLive(it: Item, on: boolean) {
+    if (on) {
+      if (opts.exclusive) for (const o of items) if (o !== it && o.stage) setLive(o, false);
+      dropVideo(it);
+      mount(it);
+    } else {
+      unmount(it);
+      soon();
+    }
+  }
+
+  // Recordings: only frames in view, never under reduced motion or Save-Data, one at a time on the home page.
+  const withVideo = items.filter((i) => i.el.dataset.vmp4);
   const visible = new Set<Item>();
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean((navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData);
+
+  function startVideo(it: Item) {
+    if (it.video) { void it.video.play().catch(() => {}); return; }
+    const screen = it.el.querySelector<HTMLElement>('.dev__screen')!;
+    const v = document.createElement('video');
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.preload = 'none';
+    v.className = 'dev__video';
+    const label = it.el.dataset.vlabel ?? '';
+    v.setAttribute('aria-label', label);
+    v.title = label;
+    const poster = screen.querySelector<HTMLImageElement>('img');
+    if (poster) v.poster = poster.currentSrc || poster.src;
+    for (const [src, type] of [[it.el.dataset.vwebm, 'video/webm; codecs="vp9"'], [it.el.dataset.vmp4, 'video/mp4']] as const) {
+      if (!src) continue;
+      const so = document.createElement('source');
+      so.src = src;
+      so.type = type;
+      v.append(so);
+    }
+    v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+    poster?.closest('picture')?.after(v) ?? screen.prepend(v);
+    it.video = v;
+    void v.play().catch(() => {});
+  }
+  function dropVideo(it: Item) {
+    it.video?.pause();
+    it.video?.remove();
+    it.video = null;
+  }
+
   let timer = 0;
   const pick = () => {
-    if (document.hidden) return;
-    const cands = live.filter((i) => visible.has(i) && shown(i.el));
-    if (!opts.exclusive) { cands.forEach(mount); return; }
-    const mid = innerHeight / 2;
-    const rects = cands.map((i) => ({ i, r: i.el.getBoundingClientRect() }));
-    const hit = rects.filter(({ r }) => r.top <= mid && r.bottom >= mid).pop() ?? rects.sort((a, b) => Math.abs(a.r.top + a.r.height / 2 - mid) - Math.abs(b.r.top + b.r.height / 2 - mid))[0];
-    for (const i of live) if (i !== hit?.i) unmount(i);
-    if (hit) mount(hit.i);
+    const cands = withVideo.filter((i) => visible.has(i) && !i.stage && shown(i.el));
+    if (document.hidden || still()) { withVideo.forEach(dropVideo); return; }
+    let play: Item[] = cands;
+    if (opts.exclusive) {
+      const mid = innerHeight / 2;
+      const rects = cands.map((i) => ({ i, r: i.el.getBoundingClientRect() }));
+      const hit = rects.filter(({ r }) => r.top <= mid && r.bottom >= mid).pop() ?? rects.sort((a, b) => Math.abs(a.r.top + a.r.height / 2 - mid) - Math.abs(b.r.top + b.r.height / 2 - mid))[0];
+      play = hit ? [hit.i] : [];
+      for (const i of withVideo) if (!play.includes(i)) dropVideo(i);
+    }
+    for (const i of withVideo) if (!play.includes(i)) i.video?.pause();
+    play.forEach(startVideo);
   };
-  const soon = () => { clearTimeout(timer); timer = window.setTimeout(() => idle(pick), 180); };
+  const soon = () => { clearTimeout(timer); timer = window.setTimeout(pick, 180); };
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
-      const it = live.find((i) => i.el === e.target)!;
-      if (e.isIntersecting) visible.add(it); else visible.delete(it);
+      const it = withVideo.find((i) => i.el === e.target)!;
+      if (e.isIntersecting && e.intersectionRatio >= 0.3) visible.add(it); else visible.delete(it);
     }
     soon();
-  }, { threshold: [0, 0.2] });
-  live.forEach((i) => io.observe(i.el));
+  }, { threshold: [0, 0.3] });
+  withVideo.forEach((i) => io.observe(i.el));
   if (opts.exclusive) addEventListener('scroll', soon, { passive: true });
   document.addEventListener('visibilitychange', soon);
-  cleanups.push(() => { io.disconnect(); clearTimeout(timer); removeEventListener('scroll', soon); document.removeEventListener('visibilitychange', soon); live.forEach(unmount); });
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', soon);
+  cleanups.push(() => { io.disconnect(); clearTimeout(timer); removeEventListener('scroll', soon); document.removeEventListener('visibilitychange', soon); mq.removeEventListener('change', soon); withVideo.forEach(dropVideo); items.forEach(unmount); });
 
   return () => { cleanups.forEach((c) => c()); items.forEach((i) => i.el.classList.remove('is-focused')); };
 }

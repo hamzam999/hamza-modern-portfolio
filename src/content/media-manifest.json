@@ -11,33 +11,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5250,
-        "cropped": false,
-        "bytes": 334338,
-        "quality": 74
+        "width": 1280,
+        "height": 800,
+        "duration": 15.2,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 1948924
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 2274372
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 27858
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 8471,
-        "cropped": false,
-        "bytes": 263828,
-        "quality": 80
+        "width": 390,
+        "height": 844,
+        "duration": 14.9,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1239518
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1186032
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 16811
+        }
       }
     },
     "dominant": "#080808",
-    "sourceHash": "f9df8912bcf3f60280eef1feeb330a0cc24ddc4f",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4200,
-      "bytes": 116467,
-      "quality": 44
-    }
+    "sourceHash": "6850bc90e632adbf71526c3169f6e2166fd265cf"
   },
   "codeslytic-budget": {
     "hero": {
@@ -51,33 +64,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 146488,
-        "quality": 80
+        "width": 1280,
+        "height": 800,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 2124151
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 1500767
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 13033
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 13500,
-        "cropped": true,
-        "bytes": 299734,
-        "quality": 74
+        "width": 390,
+        "height": 844,
+        "duration": 14.9,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1780346
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1365422
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 7212
+        }
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "07afe740fd4d65319333cd9cf4948af9b8d8838f",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4666,
-      "bytes": 45945,
-      "quality": 44
-    }
+    "sourceHash": "7c019fab5694c21a35faa0ff627faa9a77cbcca4"
   },
   "downtowns-fashion": {
     "hero": {
@@ -91,33 +117,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 342900,
-        "quality": 68
+        "width": 1280,
+        "height": 800,
+        "duration": 15.1,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 2254614
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 2152057
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 17481
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 495,
-        "height": 11423,
-        "cropped": true,
-        "bytes": 294064,
-        "quality": 50
+        "width": 390,
+        "height": 844,
+        "duration": 15,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 2000010
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 2048881
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 14555
+        }
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "9595e525821ae7c95223fb425096cbe1481b37d4",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4666,
-      "bytes": 121205,
-      "quality": 44
-    }
+    "sourceHash": "3e81eb3b094c45bfac2ac543fc9ae7c2a51004af"
   },
   "gesim": {
     "hero": {
@@ -131,33 +170,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 197420,
-        "quality": 80
+        "width": 1280,
+        "height": 800,
+        "duration": 14.9,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 1236330
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 1178568
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 16944
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 13500,
-        "cropped": true,
-        "bytes": 282412,
-        "quality": 74
+        "width": 390,
+        "height": 844,
+        "duration": 14.9,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1054829
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1010617
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 10654
+        }
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "eecf2fb82ae2c1cb473ec9c359031a977adaaffc",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4666,
-      "bytes": 62005,
-      "quality": 44
-    }
+    "sourceHash": "a0400d467be477fc21dc213961274eb3a699c562"
   },
   "hefashion": {
     "hero": {
@@ -171,33 +223,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5312,
-        "cropped": false,
-        "bytes": 354886,
-        "quality": 62
+        "width": 1280,
+        "height": 800,
+        "duration": 14.9,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 2309691
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 2182327
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 11137
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 9930,
-        "cropped": false,
-        "bytes": 306658,
-        "quality": 56
+        "width": 390,
+        "height": 844,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1626072
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1641228
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 15641
+        }
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "35be933785c98a98f70ccb5e6a6b168838596e23",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4250,
-      "bytes": 125631,
-      "quality": 44
-    }
+    "sourceHash": "0f1d84146d0946ac549b94f8c3e9c06fcce9b963"
   },
   "lammles": {
     "hero": {
@@ -211,33 +276,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 357430,
-        "quality": 62
+        "width": 1280,
+        "height": 800,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 1986878
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 2392793
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 47545
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 455,
-        "height": 10500,
-        "cropped": true,
-        "bytes": 293098,
-        "quality": 50
+        "width": 390,
+        "height": 844,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1459622
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1371118
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 15038
+        }
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "ec913ced669a5c4b65503fff39e786a8e638bc95",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4666,
-      "bytes": 129421,
-      "quality": 44
-    }
+    "sourceHash": "4f5653f5ebbfc2f1506ddabf46507844aabd42d8"
   },
   "motiongrid": {
     "hero": {
@@ -251,33 +329,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 3660,
-        "cropped": false,
-        "bytes": 209132,
-        "quality": 80
+        "width": 1280,
+        "height": 800,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 1707923
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 1430229
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 18634
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 13118,
-        "cropped": false,
-        "bytes": 303680,
-        "quality": 50
+        "width": 390,
+        "height": 844,
+        "duration": 15.1,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1365319
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1195681
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 13231
+        }
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "b4f5755d3146b566845451330b2b79b644d6664c",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 2928,
-      "bytes": 66812,
-      "quality": 44
-    }
+    "sourceHash": "90aa6611e4563402f7221ed11315b2c372cdcf5e"
   },
   "muftimaaz": {
     "hero": {
@@ -291,33 +382,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 321068,
-        "quality": 80
+        "width": 1280,
+        "height": 800,
+        "duration": 14.9,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 1479349
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 1477540
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 25574
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 13500,
-        "cropped": true,
-        "bytes": 301516,
-        "quality": 50
+        "width": 390,
+        "height": 844,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1419726
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1287068
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 16428
+        }
       }
     },
     "dominant": "#184838",
-    "sourceHash": "0f605e7ebf0d7139941030ea26253cb9bc6d6f9f",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4666,
-      "bytes": 91984,
-      "quality": 44
-    }
+    "sourceHash": "6c3d0e0f798f304c94224ee21c706b4ebe3ef048"
   },
   "navig": {
     "hero": {
@@ -331,33 +435,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 860,
-        "height": 4181,
-        "cropped": true,
-        "bytes": 341408,
-        "quality": 50
+        "width": 1280,
+        "height": 800,
+        "duration": 16.6,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 2563160
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 2365579
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 38502
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 495,
-        "height": 11423,
-        "cropped": true,
-        "bytes": 304692,
-        "quality": 50
+        "width": 390,
+        "height": 844,
+        "duration": 15.5,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1858226
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1645035
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 10946
+        }
       }
     },
     "dominant": "#080808",
-    "sourceHash": "9752576376bb36135fd0ac74d8ba4b479c48cbc4",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 860,
-      "height": 4181,
-      "bytes": 124144,
-      "quality": 26
-    }
+    "sourceHash": "b9d62d6e01ff6b3f754d79dc8bc5b7693d834286"
   },
   "nighat-ahmad-official": {
     "hero": {
@@ -371,33 +488,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 231218,
-        "quality": 80
+        "width": 1280,
+        "height": 800,
+        "duration": 14.9,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 1667952
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 1710510
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 22935
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 538,
-        "height": 12415,
-        "cropped": true,
-        "bytes": 296320,
-        "quality": 56
+        "width": 390,
+        "height": 844,
+        "duration": 14.9,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1561100
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1377337
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 14983
+        }
       }
     },
     "dominant": "#181818",
-    "sourceHash": "821fa2fe8ea0a8995be18ef86f53063dcb785870",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4666,
-      "bytes": 70293,
-      "quality": 44
-    }
+    "sourceHash": "8e0a35fcb6350428cbf3ec98fb3478af1b5ab96f"
   },
   "promenade-medulin": {
     "hero": {
@@ -411,33 +541,46 @@
       "x": 0.5,
       "y": 0.35
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 3695,
-        "cropped": false,
-        "bytes": 302802,
-        "quality": 80
+        "width": 1280,
+        "height": 800,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 1680653
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 1522270
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 60746
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 11406,
-        "cropped": false,
-        "bytes": 304282,
-        "quality": 50
+        "width": 390,
+        "height": 844,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1469206
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 1363304
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 17908
+        }
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "a6a3a11e6b0fa12fcc401bb59679f47ec437d07e",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 2956,
-      "bytes": 77489,
-      "quality": 44
-    }
+    "sourceHash": "a95c6afa132d3006ff64faa0cc4bf1e91372b9ce"
   },
   "studio-solyn": {
     "hero": {
@@ -451,32 +594,45 @@
       "x": 0.5,
       "y": 0.5
     },
-    "full": {
+    "preview": {
       "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 167458,
-        "quality": 80
+        "width": 1280,
+        "height": 800,
+        "duration": 16,
+        "webm": {
+          "file": "preview-desktop.webm",
+          "bytes": 967272
+        },
+        "mp4": {
+          "file": "preview-desktop.mp4",
+          "bytes": 900895
+        },
+        "poster": {
+          "avif": "preview-desktop-poster.avif",
+          "webp": "preview-desktop-poster.webp",
+          "bytes": 13038
+        }
       },
       "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 7469,
-        "cropped": false,
-        "bytes": 220530,
-        "quality": 80
+        "width": 390,
+        "height": 844,
+        "duration": 14.8,
+        "webm": {
+          "file": "preview-mobile.webm",
+          "bytes": 1183817
+        },
+        "mp4": {
+          "file": "preview-mobile.mp4",
+          "bytes": 909318
+        },
+        "poster": {
+          "avif": "preview-mobile-poster.avif",
+          "webp": "preview-mobile-poster.webp",
+          "bytes": 15804
+        }
       }
     },
     "dominant": "#f8f8f8",
-    "sourceHash": "b2aeb327aeb041f76f7e5422b6046d74b7d332e3",
-    "frame": {
-      "file": "frame-desktop.avif",
-      "width": 960,
-      "height": 4666,
-      "bytes": 49055,
-      "quality": 44
-    }
+    "sourceHash": "4021d78aee2ff126427322c47fc518900f920b12"
   }
 }

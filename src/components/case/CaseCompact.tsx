@@ -6,7 +6,6 @@ import { CaseHero } from './CaseHero';
 import { CallStack } from './CallStack';
 import { CaseMeta } from './CaseMeta';
 import { BrowseLive } from './BrowseLive';
-import { Captures } from './Captures';
 import { NextBar } from './NextBar';
 
 export function CaseCompact({ project, card, next }: { project: Project; card: Card; next: Card }) {
@@ -42,11 +41,6 @@ export function CaseCompact({ project, card, next }: { project: Project; card: C
       )}
 
       <BrowseLive project={project} />
-
-      <section className="case-sec case-sec--captures grid grid--cap" aria-labelledby="captures-h">
-        <h2 id="captures-h" className="t-m case-sec__h">{k.captures}</h2>
-        <div className="case-sec__wide"><Captures project={project} /></div>
-      </section>
 
       <NextBar card={next} />
     </main>

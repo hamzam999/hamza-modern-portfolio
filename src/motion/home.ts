@@ -34,7 +34,6 @@ export function initHome(intro: Intro): Undo | void {
       counts(main, undo);
       skillsPicker(main, undo);
       wipes(main, undo);
-      frames(main);
       marquee(main, undo);
       typewriter(main, undo);
       roadmap(main);
@@ -280,25 +279,6 @@ function wipes(main: HTMLElement, undo: Undo[]) {
     gsap.fromTo(w, { clipPath: 'inset(0% 0% 0% 0%)' }, {
       clipPath: 'inset(0% 0% 100% 0%)', ease: 'none',
       scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 30%', scrub: true },
-    });
-  });
-}
-
-/** 12. Each full-page capture scrolls inside its browser frame as the card passes (works on touch, no hover). */
-function frames(main: HTMLElement) {
-  const cards = $$('.stack .card', main);
-  cards.forEach((card, i) => {
-    const vp = card.querySelector<HTMLElement>('.vp');
-    const img = vp?.querySelector<HTMLElement>('img');
-    if (!vp || !img) return;
-    const next = cards[i + 1];
-    const sticky = matchMedia('(min-width: 901px)').matches;
-    gsap.fromTo(img, { y: 0 }, {
-      y: () => -Math.max(0, img.offsetHeight - vp.clientHeight), ease: 'none',
-      scrollTrigger: {
-        trigger: card, start: 'top bottom', invalidateOnRefresh: true, scrub: true,
-        endTrigger: next && sticky ? next : card, end: next && sticky ? `top top+=${STICKY_TOP}` : sticky ? 'bottom 35%' : 'bottom top',
-      },
     });
   });
 }

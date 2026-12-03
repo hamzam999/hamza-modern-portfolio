@@ -1,16 +1,15 @@
 import { useRef } from 'react';
-import manifest from '@/content/media-manifest.json';
+import { recordingFor } from '@/content/previews';
 import { isFramable } from '@/content/preview';
 import type { Catalogue } from '@/content/i18n/en';
 import { fmt } from '@/i18n/locales';
 import { useT } from '@/i18n/react';
-import type { MediaManifest, Project } from '@/types/content';
+import type { Project } from '@/types/content';
 import { DeviceFrame, type DeviceKind } from '@/components/device/DeviceFrame';
-import { ScreenMedia } from '@/components/device/ScreenMedia';
+import { ScreenMedia, videoFor } from '@/components/device/ScreenMedia';
 import { DEVICE } from '@/components/device/specs';
 import { useLiveFrames } from '@/components/device/useLiveFrames';
 
-const media = manifest as unknown as MediaManifest;
 const KINDS: DeviceKind[] = ['desktop', 'tablet', 'phone'];
 
 function noCapture(l: Project['link'], c: Catalogue['cards']): string {
@@ -27,7 +26,6 @@ export function BrowseLive({ project }: { project: Pick<Project, 'slug' | 'title
   useLiveFrames(ref);
   const frameUrl = project.preview && isFramable(project.slug) ? project.preview.url : null;
   const openUrl = project.link.kind === 'live' ? project.link.url : null;
-  const full = media[project.slug]?.full;
   const intro = frameUrl ? k.liveIntroFrame : openUrl ? k.liveIntroBlocked : k.liveIntroNone;
   const note = frameUrl ? undefined : openUrl ? k.blocksEmbedding : noCapture(project.link, t.cards);
 
@@ -37,7 +35,6 @@ export function BrowseLive({ project }: { project: Pick<Project, 'slug' | 'title
       <div className="case-sec__body c5"><p className="t-s muted">{intro}</p></div>
       <div className="live__row" ref={ref}>
         {KINDS.map((kind) => {
-          const cap = kind === 'desktop' ? full?.desktop : full?.mobile;
           const d = DEVICE[kind];
           return (
             <DeviceFrame
@@ -47,8 +44,9 @@ export function BrowseLive({ project }: { project: Pick<Project, 'slug' | 'title
               openUrl={kind === 'desktop' ? openUrl : null}
               title={fmt(k.liveTitle, { title: project.title, w: d.w })}
               caption={fmt(k.liveCaption, { name: t.device[kind], w: d.w })}
-              note={cap ? note : undefined}
+              note={note && recordingFor(project.slug, kind) ? note : undefined}
               tabTitle={project.title}
+              video={videoFor(project.slug, kind, project.title, t.device)}
               expand
             >
               <ScreenMedia slug={project.slug} kind={kind} alt={fmt(kind === 'desktop' ? k.shotDesktop : k.shotMobile, { title: project.title })} note={note} />

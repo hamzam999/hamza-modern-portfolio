@@ -139,20 +139,21 @@ export interface Profile {
   resumePdf: string | null;      // '/resume.pdf' once the phone-free export exists
 }
 
-export interface FullPageImage {
-  file: string;
+/** One screen recording (scripts/record-previews.mjs): WebM and MP4 plus posters, all in public/projects/<slug>/. */
+export interface PreviewTake {
   width: number;
   height: number;
-  /** True when the page was taller than the cap and the frame shows "Continues on the live site". */
-  cropped: boolean;
-  bytes: number;
+  /** Seconds. */
+  duration: number;
+  webm: { file: string; bytes: number };
+  mp4: { file: string; bytes: number };
+  poster: { avif: string; webp: string; bytes: number };
 }
 export interface MediaManifestEntry {
   hero: { widths: readonly number[]; ratio: number } | null;
   focal: { x: number; y: number };
-  full?: { desktop?: FullPageImage; mobile?: FullPageImage } | null;
-  /** AVIF variant of the desktop layout for the home page browser frames (960 px wide). */
-  frame?: { file: string; width: number; height: number; bytes: number; quality: number } | null;
+  /** Screen recordings of the public site: a desktop take (1440x900 page, shipped at 1280x800) and a mobile take (440x956, shipped at 390x844). Absent for private or offline work. */
+  preview?: { desktop?: PreviewTake; mobile?: PreviewTake };
   dominant: string;
   sourceHash: string;
 }

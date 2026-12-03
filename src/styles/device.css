@@ -32,10 +32,8 @@
 /* Screen: the exact viewport at scale. */
 .dev__screen { position: absolute; left: calc(var(--du) * var(--ox)); top: calc(var(--du) * var(--oy)); width: calc(var(--du) * var(--vw)); height: calc(var(--du) * var(--vh)); overflow: hidden; background: #fff; border-radius: calc(var(--du) * var(--rd)); container-type: inline-size; }
 .dev--desktop .dev__screen { border-radius: 0 0 calc(var(--du) * 20) calc(var(--du) * 20); }
-.dev__screen > .vp { position: absolute; inset: 0; overflow: hidden; }
 .dev__screen picture, .dev__poster { display: block; width: 100%; height: 100%; }
 .dev__poster { object-fit: cover; object-position: top; }
-.dev__shot { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; }
 .dev__empty { position: absolute; inset: 0; max-width: none; display: grid; place-items: center; padding: 1rem; margin: 0; text-align: center; font-weight: 700; color: var(--c-muted); background: repeating-linear-gradient(135deg, var(--cream) 0 14px, #fff 14px 28px); }
 .dev__stage { position: absolute; top: 0; left: 0; width: calc(var(--dw, 1440) * 1px); height: calc(var(--dh, 900) * 1px); transform-origin: 0 0; scale: var(--s, 0.4); opacity: 0; }
 .dev.is-live .dev__stage { opacity: 1; }
@@ -67,12 +65,13 @@
 .dev__lights i:nth-child(2) { background: #febc2e; } .dev__lights i:nth-child(3) { background: #28c840; }
 .dev__tab { display: flex; align-items: center; gap: calc(var(--du) * 12); width: calc(var(--du) * 330); height: calc(var(--du) * 46); padding: 0 calc(var(--du) * 16); border-radius: calc(var(--du) * 14) calc(var(--du) * 14) 0 0; background: #f2f1f5; color: #2d2b36; box-sizing: border-box; }
 .dev__tab b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.dev__fav { width: calc(var(--du) * 22); height: calc(var(--du) * 22); color: #6b6878; }
-.dev__tab svg:last-child { color: #8a8797; }
-.dev__plus { align-self: center; display: grid; place-items: center; width: calc(var(--du) * 34); height: calc(var(--du) * 34); color: #6b6878; }
+.dev__fav { flex: none; width: calc(var(--du) * 20); height: calc(var(--du) * 20); border-radius: 50%; border: calc(var(--du) * 2.4) solid #8a8797; box-sizing: border-box; }
+.dev__tab { color: #8a8797; font-size: calc(var(--du) * 30); }
+.dev__tab b { color: #2d2b36; font-size: calc(var(--du) * 22); }
+.dev__plus { align-self: center; display: grid; place-items: center; width: calc(var(--du) * 34); height: calc(var(--du) * 34); color: #6b6878; font-size: calc(var(--du) * 32); }
 .dev__bar { display: flex; align-items: center; gap: calc(var(--du) * 22); height: calc(var(--du) * 68); padding: 0 calc(var(--du) * 26); border-bottom: calc(var(--du) * 1.5) solid #d9d6e0; }
-.dev__bar > svg { width: calc(var(--du) * 28); height: calc(var(--du) * 28); color: #6b6878; }
-.dev__bar > svg:nth-child(2) { opacity: 0.45; }
+.dev__bar > span:not(.dev__addr, .dev__tdots) { width: calc(var(--du) * 28); text-align: center; font-size: calc(var(--du) * 40); line-height: 0.7; color: #6b6878; }
+.dev__bar > span:nth-child(2) { opacity: 0.45; }
 .dev__addr { display: flex; align-items: center; gap: calc(var(--du) * 12); flex: 1; min-width: 0; height: calc(var(--du) * 44); padding: 0 calc(var(--du) * 20); border-radius: 99px; background: #e4e2ea; color: #2d2b36; }
 .dev__addr svg { color: #6b6878; }
 .dev__url { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -82,7 +81,7 @@
 
 /* Buttons sit in a row under the device. Its height is reserved, so adding them shifts nothing. */
 .dev__tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; min-height: 36px; padding-top: 8px; }
-.dev__skip:not(.on) { visibility: hidden; }
+.dev__skip:not(.on) { display: none; }
 .dev__btn { min-height: 28px; font-family: inherit; padding: 0 12px; border: 2px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); font-weight: 800; font-size: var(--t-xs); white-space: nowrap; cursor: pointer; }
 .dev__btn:focus-visible { background: var(--hi); }
 @media (hover: hover) { .dev__btn:hover { background: var(--hi); } }
@@ -92,9 +91,10 @@
 .dev__name { font-weight: 800; color: var(--ink); }
 .dev__open { font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 24px; display: inline-flex; align-items: center; }
 
-/* Phone and tablet captures scroll slowly inside the screen (replaced by the screen recordings where they exist). */
-@keyframes dev-scroll { to { transform: translateY(calc(-100% + var(--dh) * var(--du))); } }
-html.motion .dev--phone .dev__shot--scroll, html.motion .dev--tablet .dev__shot--scroll { animation: dev-scroll 26s ease-in-out infinite alternate; will-change: transform; }
+/* The recording: laid over the poster by attach.ts when the screen is in view, faded in once it plays. */
+.dev__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; background: #fff; }
+.dev__video.is-playing { opacity: 1; }
+html.motion .dev__video { transition: opacity 0.35s; }
 
 /* Home: the frame inside a work card. The phone frame replaces the desktop one on small screens. */
 .card__dev { min-width: 0; }

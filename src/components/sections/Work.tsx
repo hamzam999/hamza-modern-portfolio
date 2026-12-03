@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { DeviceFrame } from '@/components/device/DeviceFrame';
-import { ScreenMedia } from '@/components/device/ScreenMedia';
+import { ScreenMedia, videoFor } from '@/components/device/ScreenMedia';
 import { useLiveFrames } from '@/components/device/useLiveFrames';
 import { PROJECT_COUNT } from '@/content/cards';
 import { WORK_CARDS } from '@/content/site';
@@ -33,25 +33,11 @@ export function Work() {
             return (
             <article key={c.slug} className="card" aria-labelledby={`work-${c.slug}`}>
               <div className="card__dev">
-                {frameUrl ? (
-                  <DeviceFrame kind="desktop" liveUrl={frameUrl} openUrl={openUrl} tabTitle={c.title} title={fmt(dv.liveTitle, { title: c.title })} className="dev--lg">
-                    <picture>
-                      <source type="image/avif" srcSet={`/projects/${c.slug}/hero-640.avif 640w, /projects/${c.slug}/hero-1280.avif 1280w`} sizes="(min-width: 901px) 640px, 100vw" />
-                      <img className="dev__poster" src={`/projects/${c.slug}/hero-1280.webp`} srcSet={`/projects/${c.slug}/hero-640.webp 640w, /projects/${c.slug}/hero-1280.webp 1280w`} sizes="(min-width: 901px) 640px, 100vw" alt={fmt(dv.posterAlt, { title: c.title })} width={1280} height={800} loading="lazy" decoding="async" />
-                    </picture>
-                  </DeviceFrame>
-                ) : (
-                  <DeviceFrame kind="desktop" openUrl={openUrl} tabTitle={c.title} title={c.title} note={openUrl ? dv.blockedCapture : undefined} className="dev--lg">
-                    <div className="vp">
-                      <picture>
-                        <source type="image/avif" srcSet={`/projects/${c.slug}/frame-desktop.avif`} />
-                        <img src={`/projects/${c.slug}/full-desktop.webp`} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
-                      </picture>
-                    </div>
-                  </DeviceFrame>
-                )}
-                {/* Phones: every card shows the phone mockup, embeddable or not (live site, else the phone capture). */}
-                <DeviceFrame kind="phone" liveUrl={frameUrl} openUrl={openUrl} title={fmt(dv.livePhoneTitle, { title: c.title })} note={frameUrl ? undefined : openUrl ? dv.blockedCapture : card?.captureNote} className="dev--sm">
+                {/* Browser on wider screens, phone mockup below 700 px; both show the recording, live site on request, or a typographic note. */}
+                <DeviceFrame kind="desktop" liveUrl={frameUrl} openUrl={openUrl} tabTitle={c.title} title={fmt(dv.liveTitle, { title: c.title })} video={videoFor(c.slug, 'desktop', c.title, dv)} note={openUrl && !frameUrl ? dv.blockedCapture : undefined} className="dev--lg">
+                  <ScreenMedia slug={c.slug} kind="desktop" alt={fmt(dv.posterAlt, { title: c.title })} note={card?.captureNote} />
+                </DeviceFrame>
+                <DeviceFrame kind="phone" liveUrl={frameUrl} openUrl={openUrl} title={fmt(dv.livePhoneTitle, { title: c.title })} video={videoFor(c.slug, 'phone', c.title, dv)} note={frameUrl ? undefined : openUrl ? dv.blockedCapture : card?.captureNote} className="dev--sm">
                   <ScreenMedia slug={c.slug} kind="phone" alt={fmt(dv.phoneAlt, { title: c.title })} note={card?.captureNote} />
                 </DeviceFrame>
               </div>

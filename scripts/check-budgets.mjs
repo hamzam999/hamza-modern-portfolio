@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
 const KB = 1024;
-const BUDGET = { initialJs: 170 * KB, css: 30 * KB, fonts: 2, fontFilesTotal: 4, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB };
+const BUDGET = { initialJs: 170 * KB, css: 30 * KB, fonts: 2, fontFilesTotal: 4, images: 3800 * KB, videoDesktop: 2.5 * 1024 * KB, videoMobile: 2 * 1024 * KB, videoPage: 7 * 1024 * KB };
 
 const manifestPath = path.join(DIST, '.vite/manifest.json');
 if (!existsSync(manifestPath)) {
@@ -118,28 +118,33 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
   if (ar.length !== 2) fail.push('expected 2 Arabic font preloads on /ar');
 }
 
-// Images. Round 2: everything the home page and the shelf can reach (heroes, covers, prints, archive, profile, art) stays under one cap, 3800 KB since round 4 (18th project, 72 KB tech icon sprite; was 3400 in round 3)
-// (11 projects now have captures: about 280 KB of hero avif+webp and 100 KB of covers and prints each; the home view only loads the covers and three prints, see first-view transfer).
-// Round 3: the full-page layouts (full-desktop.webp / full-mobile.webp) are tall images that only project pages and the detail sheet load
-// (lazy, inside a scrolling frame), so they get their own caps: 350 KB per desktop image, 300 KB per mobile image and a total for all of them.
-// They never count toward the home-view budgets; the first-view transfer check above stays at 450 KB.
+// Images. Round 2: everything the home page and the shelf can reach (heroes, video posters, archive, profile, art) stays under one cap, 3800 KB since round 4.
+// The whole-page layout captures (full-desktop / full-mobile / frame-desktop) are retired: screen recordings replaced them, so none may ship.
 {
   const IMG = /\.(webp|avif|png|jpe?g|svg)$/;
   const all = ['projects', 'archive', 'profile'].flatMap((d) => (existsSync(path.join(DIST, d)) ? walkAll(path.join(DIST, d)) : [])).filter((f) => IMG.test(f));
-  const isFull = (f) => /full-(desktop|mobile)\.webp$/.test(f);
-  const shared = all.filter((f) => !isFull(f));
-  const fulls = all.filter(isFull);
-  check('images total (home-reachable)', shared.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.images);
-  check('largest full-page desktop image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-desktop.webp')).map((f) => readFileSync(f).length)), BUDGET.fullDesktop);
-  check('largest full-page mobile image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-mobile.webp')).map((f) => readFileSync(f).length)), BUDGET.fullMobile);
-  check('full-page layouts total (project pages)', fulls.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.fullTotal);
-  // The home page shows four device frames: desktop captures (non-framable sites) and phone captures (framable sites, small screens)
-  // only as lazy <img>, at most 4 of each, never preloaded. Live iframes are injected after load and idle, so none is in the HTML.
+  check('images total (home-reachable)', all.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.images);
+  const retired = all.filter((f) => /(full-(desktop|mobile)\.webp|frame-desktop\.avif)$/.test(f));
+  if (retired.length) fail.push(`whole-page captures still shipped: ${retired.map((f) => path.relative(DIST, f)).join(', ')}`);
   const homeHtml = readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const fullTags = homeHtml.match(/<[^>]+full-(?:desktop|mobile)\.webp[^>]*>/g) ?? [];
-  if (fullTags.filter((t) => /full-desktop/.test(t)).length > 4 || fullTags.filter((t) => /full-mobile/.test(t)).length > 4) fail.push('home page references more than 4 full-page layout images of one kind');
-  if (fullTags.some((t) => !/^<img\b/.test(t) || !/loading="lazy"/.test(t))) fail.push('home page references a full-page layout image outside a lazy <img>');
-  if (/<iframe\b/i.test(homeHtml)) fail.push('home page HTML contains an iframe (live previews must mount after load and idle)');
+  if (/full-(?:desktop|mobile)\.webp|frame-desktop\.avif/.test(homeHtml)) fail.push('home page references a retired whole-page capture');
+  if (/<iframe\b/i.test(homeHtml)) fail.push('home page HTML contains an iframe (live previews mount on request)');
+}
+
+// Screen recordings (P3c). Each file stays under its cap. The home page ships no <video> and preloads none: attach.ts creates one when its card is in view
+// (never under reduced motion or Save-Data) and keeps at most one at a time (exclusive mode, tested in device-videos.spec.ts). A project page plays at most
+// three (desktop plus two phone-layout takes): their WebM total is capped.
+{
+  const videos = ['projects'].flatMap((d) => (existsSync(path.join(DIST, d)) ? walkAll(path.join(DIST, d)) : [])).filter((f) => /preview-(desktop|mobile)\.(webm|mp4)$/.test(f));
+  const size = (f) => readFileSync(f).length;
+  check('largest desktop recording', Math.max(0, ...videos.filter((f) => /preview-desktop\./.test(f)).map(size)), BUDGET.videoDesktop);
+  check('largest mobile recording', Math.max(0, ...videos.filter((f) => /preview-mobile\./.test(f)).map(size)), BUDGET.videoMobile);
+  const slugs = [...new Set(videos.map((f) => path.basename(path.dirname(f))))];
+  check('largest project page videos (3 frames)', Math.max(0, ...slugs.map((s) => size(path.join(DIST, 'projects', s, 'preview-desktop.webm')) + 2 * size(path.join(DIST, 'projects', s, 'preview-mobile.webm')))), BUDGET.videoPage);
+  const homeHtml = readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  if (/<video\b/i.test(homeHtml)) fail.push('home page HTML contains a <video> (recordings mount when their card is in view)');
+  if (/<link[^>]+rel="preload"[^>]+as="video"/i.test(homeHtml)) fail.push('home page preloads a video');
+  if (!/\.dev--sm|dev--sm/.test(homeHtml)) rows.push('warn home page has no phone frames');
 }
 
 // Test hooks must not ship in a production build (the e2e build has the testHooks chunk).
