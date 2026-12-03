@@ -13,6 +13,7 @@
     "test:visual": "playwright test --trace off --workers=1 --grep @visual",
     "lhci": "lhci autorun && lhci autorun --config=./lighthouserc.desktop.json",
     "budgets": "node scripts/check-budgets.mjs",
+    "integrity": "node scripts/check-integrity.mjs",
     "media": "node scripts/build-project-media.mjs",
     "previews": "node scripts/record-previews.mjs",
     "build:client": "vite build",

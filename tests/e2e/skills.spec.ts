@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { SKILL_BRANCHES } from '../../src/content/skills';
 import { PROJECTS } from '../../src/content/projects';
-import { scrollTriggers, waitReady } from './helpers';
+import { scrollTriggers, settleSubtree, waitReady } from './helpers';
 
 const sectionBox = (page: Page) => page.locator('#skills').evaluate((e) => ({ h: e.getBoundingClientRect().height, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
 
@@ -99,6 +99,7 @@ test.describe('@skills', () => {
       expect(clipped).toBe(0);
       expect(await page.locator('.sk2__tabs').evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(true);
     }
+    await settleSubtree(page, '#skills'); // the pills fade and the badge counts up on entry; axe must not sample mid-animation
     const r = await new AxeBuilder({ page }).include('#skills').analyze();
     expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
   });

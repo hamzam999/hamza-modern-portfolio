@@ -29,3 +29,31 @@ export async function scrollAll(page: Page, step = 450) {
 /** Wait until a page transition finished (curtain hidden); clicks during a transition are ignored by design. */
 export const settled = (page: Page) =>
   expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById('curtain')!).visibility), { timeout: 8000 }).toBe('hidden');
+
+/**
+ * Wait until a subtree stops animating: every element's colours, opacity and transform are identical in two samples 250 ms apart
+ * (GSAP tweens are invisible to `getAnimations()`). Axe samples colours, so a contrast test must not read mid-fade values.
+ */
+export async function settleSubtree(page: Page, selector: string) {
+  const sample = () =>
+    page.evaluate((sel) => {
+      const root = document.querySelector(sel);
+      if (!root) return '';
+      return [root, ...root.querySelectorAll('*')]
+        .map((e) => {
+          const s = getComputedStyle(e);
+          return `${s.color}|${s.backgroundColor}|${s.opacity}|${s.transform}|${e.getBoundingClientRect().width.toFixed(1)}`;
+        })
+        .join(';');
+    }, selector);
+  let prev = await sample();
+  await expect
+    .poll(async () => {
+      await page.waitForTimeout(250);
+      const next = await sample();
+      const same = next === prev;
+      prev = next;
+      return same;
+    }, { timeout: 8000 })
+    .toBe(true);
+}
