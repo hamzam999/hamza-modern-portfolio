@@ -141,6 +141,7 @@ export const en = {
     usedIn: 'Used in',
     noDirect: 'No project names this skill on its own, so these are the category projects.',
     skillsWord: 'skills',
+    skillsCount: '{n} skills',
     skillsOf: '{title} skills',
     career: 'Career',
     experience: { ith: 'Career at ITH Technologies', freelance: 'Freelance career' } as Record<string, string>,

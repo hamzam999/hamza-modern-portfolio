@@ -251,7 +251,7 @@ function skillsPicker(main: HTMLElement, undo: Undo[]) {
     if (badge) {
       const n = Number(badge.dataset.n);
       const o = { v: 0 };
-      const paint = () => { badge.textContent = `${Math.round(o.v)} ${badge.dataset.w ?? ''}`; };
+      const paint = () => { badge.textContent = (badge.dataset.fmt ?? '{n}').replace('{n}', String(Math.round(o.v))); };
       gsap.to(o, { v: n, duration: 0.6, ease: 'power2.out', onUpdate: paint, onComplete: () => { o.v = n; paint(); } });
     }
     requestAnimationFrame(() => ScrollTrigger.refresh()); // panels differ in height on phones
@@ -264,7 +264,7 @@ function skillsPicker(main: HTMLElement, undo: Undo[]) {
     gsap.killTweensOf([ind, ...pills]);
     gsap.set([ind, ...pills], { clearProps: 'all' });
     delete list.dataset.ind;
-    $$('.sk2__badge', main).forEach((b) => { b.textContent = `${b.dataset.n} ${b.dataset.w ?? ''}`; });
+    $$('.sk2__badge', main).forEach((b) => { b.textContent = (b.dataset.fmt ?? '{n}').replace('{n}', b.dataset.n ?? ''); });
   });
 }
 

@@ -142,7 +142,7 @@ export function Skills() {
               >
                 <div className="sk2__ph">
                   <h3>{b.title}</h3>
-                  <span className="sk2__badge" data-n={b.nodes.length} data-w={SKILLS.skillsWord}>{b.nodes.length} {SKILLS.skillsWord}</span>
+                  <span className="sk2__badge" data-n={b.nodes.length} data-fmt={SKILLS.skillsCount}>{fmt(SKILLS.skillsCount, { n: b.nodes.length })}</span>
                 </div>
                 <div className="sk2__body">
                   <ul className="sk2__pills" aria-label={fmt(SKILLS.skillsOf, { title: b.title })}>

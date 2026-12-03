@@ -15,9 +15,10 @@ function withBold(text: string, bold: readonly string[]) {
 
 /** About: the three summary paragraphs, the quick facts and all five stats (the count of projects is derived, never typed). */
 export function About() {
-  const ABOUT = useT().about;
+  const t = useT();
+  const ABOUT = t.about;
   const PROFILE = useProfile();
-  const stats = ABOUT_STATS.map((s, i) => ({ ...s, label: ABOUT.stats[i] ?? '', value: i === 1 ? String(PROJECT_COUNT) : s.value }));
+  const stats = ABOUT_STATS.map((s, i) => ({ ...s, label: ABOUT.stats[i] ?? '', value: i === 1 ? String(PROJECT_COUNT) : s.value.replace(' to ', ` ${t.ui.number.to} `) }));
   return (
     <section className="sec s7" id="about" aria-labelledby="about-title">
       <div className="wrap">

@@ -1,352 +1,355 @@
 // machine-translated by Claude, reviewed: false
-// SKELETON: English text, to be replaced by the translation.
+// Arabic text of the projects, earlier work, experience, skills and profile. Project names, company names, tech names, numbers
+// and URLs stay as they are. A native speaker should check this file before launch (docs/TRANSLATION_REVIEW.md).
 import type { DataText } from './data';
 
 export const reviewed = { projects: false, experience: false } as const;
 
 export const data: DataText = {
-  "projects": {
-    "navig": {
-      "oneLiner": "A crypto and AI product site where 25,000+ glowing particles reshape into waves, waterfalls and data streams as you scroll, at 144 frames per second.",
-      "roleLine": "Sole frontend developer, owned architecture and design direction",
-      "synopsis": "A visually rich website for a crypto and AI intelligence product. As you scroll, a 3D scene of 25,000+ glowing particles reshapes itself into ocean waves, waterfalls and data streams, and it runs at 144 frames per second.",
-      "engagement": "Freelance client project",
-      "role": "Sole frontend developer. Owned the frontend architecture and design direction from an abstract product brief.",
-      "highlights": [
-        "Cinematic 3D scroll-driven web experience, built around a GPU-driven particle scene",
-        "Procedural shader-based visual states and WebGL blending work"
+  projects: {
+    navig: {
+      oneLiner: 'موقع لمنتج في مجال العملات الرقمية والذكاء الاصطناعي، تتحول فيه أكثر من 25,000 جسيم متوهج إلى أمواج وشلالات وتدفقات بيانات أثناء التمرير، بسرعة 144 إطارًا في الثانية.',
+      roleLine: 'المطوّر الوحيد للواجهة الأمامية، وتولّيت البنية واتجاه التصميم',
+      synopsis: 'موقع غني بصريًا لمنتج استخباراتي في مجال العملات الرقمية والذكاء الاصطناعي. أثناء التمرير يعيد مشهد ثلاثي الأبعاد من أكثر من 25,000 جسيم متوهج تشكيل نفسه إلى أمواج بحر وشلالات وتدفقات بيانات، ويعمل بسرعة 144 إطارًا في الثانية.',
+      engagement: 'مشروع لعميل بصفة العمل الحر',
+      role: 'المطوّر الوحيد للواجهة الأمامية. توليت بنية الواجهة الأمامية واتجاه التصميم انطلاقًا من تصور مجرد للمنتج.',
+      highlights: [
+        'تجربة ويب سينمائية ثلاثية الأبعاد يحركها التمرير، مبنية حول مشهد جسيمات تعمل على وحدة الرسوميات',
+        'حالات بصرية إجرائية قائمة على الشيدرز (shaders) وعمل على مزج WebGL',
       ],
-      "claims": [
-        "25,000+ GPU-driven particles at 144 FPS"
+      claims: ['أكثر من 25,000 جسيم تعمل على وحدة الرسوميات بسرعة 144 إطارًا في الثانية'],
+      alt: 'الصفحة الرئيسية لـ NAVIG: العنوان «The truth layer for crypto narratives» فوق حقل من الجسيمات المتوهجة',
+      seoTitle: 'NAVIG: موقع جسيمات بـ Three.js وGLSL | محمد حمزة',
+      seoDescription: 'NAVIG، موقع يحركه التمرير ببناء Three.js وGLSL لمنتج عملات رقمية وذكاء اصطناعي: أكثر من 25,000 جسيم تتحول إلى أمواج وتدفقات بيانات. من تنفيذ محمد حمزة.',
+      llmsSummary: 'موقع Three.js وGLSL يحركه التمرير بأكثر من 25,000 جسيم على وحدة الرسوميات بسرعة 144 إطارًا في الثانية.',
+    },
+    'codeslytic-budget': {
+      oneLiner: 'تطبيق ميزانية يعمل دون اتصال، ويتتبع عملات متعددة ويقسّم النفقات المشتركة، مع تسوية عبر UPI.',
+      roleLine: 'بنيته من البداية إلى النهاية كمطوّر وحيد، لصالح عميل',
+      synopsis: 'تطبيق ميزانية يواصل العمل دون إنترنت ويتزامن عند عودة الاتصال. يتتبع الأموال بعملات متعددة، ويكرر الفواتير الشهرية تلقائيًا، ويقسّم النفقات المشتركة بين الأصدقاء، بما في ذلك سداد المبالغ لبعضهم عبر UPI.',
+      engagement: 'بُني لصالح عميل',
+      role: 'بنيته بنفسي من البداية إلى النهاية كمطوّر وحيد، لصالح عميل',
+      highlights: [
+        'حسابات وفئات متداخلة وتتبع بعملات متعددة وميزانيات شهرية مع تنبيهات وتوقعات، ومعاملات متكررة على عامل خلفي (آمنة مع المناطق الزمنية والتوقيت الصيفي ونهاية الشهر)',
+        'نفقات جماعية على نمط Splitwise (بالتساوي أو بمبالغ محددة أو بنسب أو بحصص) مع تقريب يحافظ على المجموع الدقيق وتبسيط الديون والتسويات والتسوية عبر UPI',
+        'محرك مزامنة يعمل دون اتصال أولًا (IndexedDB وصندوق صادر مضمون التكرار ودمج على مستوى الحقول وصندوق للتعارضات) وتطبيق PWA قابل للتثبيت مع عمل على WCAG 2.2',
+        'تخزين الأموال كوحدات صغرى صحيحة مع نواة نطاق TypeScript مشتركة؛ ورموز تحديث متجددة وArgon2 وفحوصات CSRF وتحكم بالوصول متعدد المستأجرين (عزل بيانات كل مستخدم)',
+        'تكامل ونشر مستمران عبر GitHub Actions مع نشر Docker على AWS EC2 وتراجع تلقائي',
       ],
-      "alt": "NAVIG homepage: the headline “The truth layer for crypto narratives” over a field of glowing particles",
-      "seoTitle": "NAVIG: Three.js and GLSL particle website | Mohammad Hamza",
-      "seoDescription": "NAVIG, a scroll-driven Three.js and GLSL website for a crypto and AI product: 25,000+ particles morph into waves and data streams. Built by Mohammad Hamza.",
-      "llmsSummary": "Scroll-driven Three.js and GLSL website with 25,000+ GPU-driven particles at 144 FPS."
+      claims: ['أكثر من 1,500 حالة اختبار وحدة وتكامل وأكثر من 160 حالة اختبار E2E'],
+      alt: 'الصفحة الرئيسية لـ CodesLytic Budget: «Your money, sorted. Even offline.» بجانب هاتف يعرض الشاشة الرئيسية للتطبيق',
+      seoTitle: 'CodesLytic Budget: تطبيق Next.js يعمل دون اتصال | محمد حمزة',
+      seoDescription: 'CodesLytic Budget: تطبيق ميزانية على Next.js يعمل دون اتصال أولًا، بعملات متعددة وفواتير متكررة وتقسيم نفقات عبر UPI، ويغطيه أكثر من 160 اختبار E2E.',
+      llmsSummary: 'تطبيق ميزانية على Next.js يعمل دون اتصال أولًا، بتتبع عملات متعددة وتقسيم نفقات عبر UPI وأكثر من 160 اختبار E2E.',
     },
-    "codeslytic-budget": {
-      "oneLiner": "A budgeting app that works offline, tracks many currencies and splits shared expenses, with UPI settle-up.",
-      "roleLine": "Built end to end as sole developer, for a client",
-      "synopsis": "A budgeting app that keeps working without internet and syncs when you are back online. It tracks money in many currencies, repeats monthly bills on its own, and splits shared expenses between friends, including paying each other back through UPI.",
-      "engagement": "Built for a client",
-      "role": "Built end to end by me as the sole developer, for a client",
-      "highlights": [
-        "Accounts, nested categories, multi-currency tracking, monthly budgets with alerts and projections, recurring transactions on a background worker (time zones, DST, month-end safe)",
-        "Splitwise-style group expenses (equal, exact, percentage, share) with exact-sum rounding, debt simplification, settlements and UPI settle-up",
-        "Offline-first sync engine (IndexedDB, idempotent outbox, field-level merge, conflict inbox) and an installable PWA with WCAG 2.2 work",
-        "Money stored as integer minor units with a shared TypeScript domain core; rotating refresh tokens, Argon2, CSRF checks and multi-tenant access control (per-user data isolation)",
-        "GitHub Actions CI/CD with Docker deploy to AWS EC2 and automatic rollback"
+    lammles: {
+      oneLiner: 'تعديلات على صفحة الدفع في Lammle’s تتحقق من بيانات العميل وتضبط خيارات التوصيل والدفع قبل الدفع.',
+      roleLine: 'المطوّر الوحيد لأعمال صفحة الدفع',
+      synopsis: 'تعديلات على صفحة الدفع في متجر Lammle’s على Shopify. تتحقق من بيانات العميل قبل أن يدفع وتضبط خيارات التوصيل والدفع التي تظهر له.',
+      engagement: 'العميل: Lammle’s',
+      role: 'المطوّر الوحيد لأعمال صفحة الدفع',
+      highlights: [
+        'إضافة Checkout Extension على Shopify مع تحقق من نموذج صفحة الدفع',
+        'تخصيص خيارات التوصيل والدفع عبر Shopify Functions',
       ],
-      "claims": [
-        "1,500+ unit/integration and 160+ E2E test cases"
+      alt: 'الصفحة الرئيسية لمتجر Lammle’s Western Wear مع لافتة «Fits you’ll love» وقائمة التنقل الرئيسية',
+      seoTitle: 'Lammle’s: إضافات صفحة الدفع في Shopify | محمد حمزة',
+      seoDescription: 'إضافات صفحة الدفع وShopify Functions لـ Lammle’s: التحقق من بيانات العميل وضبط خيارات التوصيل والدفع قبل الدفع.',
+      llmsSummary: 'إضافة Checkout Extension على Shopify مع تحقق من النموذج وShopify Functions لخيارات التوصيل والدفع.',
+    },
+    gesim: {
+      oneLiner: 'أول نسخة ويب أولية (MVP) لتطبيق eSIM على Web3: ربط المحفظة والمشتريات وحالة المعاملات.',
+      roleLine: 'بنيت نسخة الويب الأولية على React، وأغلب عملي في تكامل البلوكتشين؛ وعملت على تكامل تطبيق React Native',
+      synopsis: 'أول نسخة أولية من GeSIM، تطبيق Web3 لبيانات الجوال eSIM العالمية. بنيت تطبيق الويب بـ React، وأغلب عملي في تكامل البلوكتشين: ربط المحفظة والمشتريات والمعاملات وحالتها. وعملت أيضًا على تكامل البلوكتشين في تطبيق الجوال React Native. تطبيق الويب يعمل مباشرة، أما تطبيق الجوال فغير منشور.',
+      engagement: 'عمل حر لفريق GeSIM',
+      role: 'بنيت أول نسخة أولية (تطبيق الويب) بـ React، وأغلب عملي في تكامل البلوكتشين: المعاملات وحالتها والمشتريات وربط المحفظة. وعملت أيضًا على تكامل البلوكتشين في تطبيق الجوال React Native.',
+      highlights: ['النسخة الأولية للويب تعمل مباشرة على gesim.xyz؛ وتطبيق الجوال React Native غير منشور'],
+      productScope: [
+        'بيانات جوال eSIM عالمية في أكثر من 190 دولة دون اشتراط هوية لدى شركة الاتصالات التقليدية',
+        'شبكة VPN مدمجة وأرقام افتراضية وبطاقات إنفاق عالمية ووصول إلى الأسواق العالمية والمرمّزة',
       ],
-      "alt": "CodesLytic Budget homepage: “Your money, sorted. Even offline.” next to a phone showing the app’s home screen",
-      "seoTitle": "CodesLytic Budget: offline-first Next.js app | Mohammad Hamza",
-      "seoDescription": "CodesLytic Budget: an offline-first Next.js budgeting app with multi-currency, recurring bills and UPI expense splitting, covered by 160+ end-to-end tests.",
-      "llmsSummary": "Offline-first Next.js budgeting app with multi-currency tracking, UPI expense splitting and 160+ E2E tests."
+      alt: 'الصفحة الرئيسية لـ GeSIM: «Live anywhere. Explain yourself to no one.» فوق هاتف يعرض التطبيق',
+      seoTitle: 'GeSIM: نسخة ويب أولية لـ eSIM على Web3 بـ React | محمد حمزة',
+      seoDescription: 'GeSIM، نسخة أولية لـ eSIM على Web3: ربط المحفظة والمشتريات وحالة المعاملات بُنيت بـ React لتطبيق الويب، إضافة إلى عمل على البلوكتشين في تطبيق React Native.',
+      llmsSummary: 'نسخة أولية لـ eSIM على Web3: ربط المحفظة والمشتريات وحالة المعاملات بـ React وReact Native.',
     },
-    "lammles": {
-      "oneLiner": "Checkout changes for Lammle’s that validate customer details and adjust delivery and payment options before payment.",
-      "roleLine": "Sole developer for the checkout work",
-      "synopsis": "Changes to the checkout of Lammle’s Shopify store. It checks the customer’s details before they pay and adjusts which delivery and payment options show up.",
-      "engagement": "Client: Lammle’s",
-      "role": "Sole developer for the checkout work",
-      "highlights": [
-        "A Shopify Checkout Extension with checkout form validation",
-        "Delivery and payment options customised via Shopify Functions"
+    'studio-solyn': {
+      oneLiner: 'كل شاشات الجوال لموقع استوديو تصميم منتجات، كان مبنيًا لسطح المكتب فقط.',
+      roleLine: 'صممت وبنيت كل شاشات الجوال في Framer',
+      synopsis: 'موقع Studio Solyn، استوديو معاصر لتصميم المنتجات من أثاث وإضاءة وأغراض وظيفية، كان مبنيًا في البداية لسطح المكتب فقط. صممت وبنيت كل شاشات الجوال للموقع كله في Framer.',
+      engagement: 'عميل',
+      role: 'صممت وبنيت في Framer كل شاشات الجوال للموقع كله',
+      productScope: ['يمزج عمل الاستوديو بين تجريب المواد والأشكال الهندسية والحرفية'],
+      alt: 'الصفحة الرئيسية لـ Studio Solyn: شبكة من صور صغيرة للمواد والعمليات على صفحة بيضاء',
+      seoTitle: 'Studio Solyn: تصميم الجوال لموقع Framer | محمد حمزة',
+      seoDescription: 'شاشات جوال صممها وبناها محمد حمزة في Framer لموقع Studio Solyn، استوديو تصميم منتجات كان موقعه لسطح المكتب فقط.',
+      llmsSummary: 'شاشات جوال صُممت وبُنيت في Framer لموقع استوديو تصميم منتجات.',
+    },
+    'dex-cex-multisig-wallet': {
+      oneLiner: 'شاشات تداول مباشرة للعملات الرقمية ومحفظة متعددة التوقيعات على غرار Safe (Gnosis Safe سابقًا).',
+      roleLine: 'مطوّر واجهات أمامية ضمن فريق، ITH Technologies',
+      synopsis: 'شاشات تداول مباشرة لمنصات تبادل العملات الرقمية تعرض الأسعار أثناء تغيّرها، ومحفظة عقود ذكية متعددة التوقيعات على غرار Safe (Gnosis Safe سابقًا) تشترط موافقة حد أدنى محدد من المالكين (مثل 2 من 3) قبل تنفيذ أي معاملة. تزيل نقاط الفشل الأحادية للأفراد والفرق وDAO التي تدير أصولًا رقمية على Ethereum والشبكات المتوافقة.',
+      engagement: 'جهة العمل: ITH Technologies',
+      role: 'مطوّر واجهات أمامية ضمن فريق. بنيت لوحات تداول DEX وCEX ببيانات فورية وتكاملات مع المحافظ؛ ودمجت منصات تبادل على Solana (Raydium SDK وSPL tokens وRPCs). وطورت محفظة متعددة التوقيعات بمسارات معاملات آمنة؛ وعملت مع خدمات Node.js الخلفية وواجهات API إلى جانب الواجهة الأمامية.',
+      highlights: [
+        'لوحات تداول DEX وCEX فورية مع تكاملات المحافظ',
+        'تكاملات منصات تبادل Solana (Raydium SDK وSPL tokens وRPCs)',
+        'محفظة متعددة التوقيعات بمسارات معاملات آمنة',
       ],
-      "alt": "Lammle’s Western Wear storefront homepage with the “Fits you’ll love” banner and main navigation",
-      "seoTitle": "Lammle’s: Shopify checkout extensions | Mohammad Hamza",
-      "seoDescription": "Shopify checkout extensions and Shopify Functions for Lammle’s: validating customer details and tailoring delivery and payment options before payment.",
-      "llmsSummary": "Shopify Checkout Extension with form validation and Shopify Functions for delivery and payment options."
+      alt: 'ملصق Trading Desk and Multi-sig، مشروع خاص: العنوان بخط كبير على خلفية سوداء',
+      seoTitle: 'لوحات DEX/CEX ومحفظة متعددة التوقيعات | محمد حمزة',
+      seoDescription: 'لوحات تداول DEX وCEX فورية وواجهة محفظة متعددة التوقيعات بُنيت بـ React وNext.js وEthers.js وWagmi وRaydium SDK. عمل خاص.',
+      llmsSummary: 'عمل خاص: لوحات تداول DEX وCEX فورية وواجهة أمامية لمحفظة متعددة التوقيعات.',
     },
-    "gesim": {
-      "oneLiner": "The first web MVP of a Web3 eSIM app: wallet connection, purchases and transaction status.",
-      "roleLine": "Built the React web MVP, mainly blockchain integration; worked on the React Native app’s integration",
-      "synopsis": "The first MVP of GeSIM, a Web3 app for global eSIM mobile data. I built the web app in React, mainly the blockchain integration: wallet connection, purchases, transactions and their status. I also worked on blockchain integration in the React Native mobile app. The web app is live; the mobile app is not published.",
-      "engagement": "Freelance for the GeSIM team",
-      "role": "Built the first MVP (the web app) in React, mainly the blockchain integration: transactions, their status, purchases and wallet connection. Also worked on the blockchain integration of the React Native mobile app.",
-      "highlights": [
-        "Web MVP live at gesim.xyz; the React Native mobile app is not published"
+    'nighat-ahmad-official': {
+      oneLiner: 'متجر Shopify لعلامة أزياء تبيع في الهند وخارجها، خُصص ليحمّل بسرعة ويعمل جيدًا على الهاتف.',
+      roleLine: 'خصصت القالب وأضفت ميزات',
+      synopsis: 'متجر إلكتروني لعلامة أزياء خارجية تبيع لعملاء في الهند وخارجها. خصصت قالب Shopify وأضفت ميزات، مع الحفاظ على سرعته وملاءمته للهاتف.',
+      engagement: 'العميل: علامة أزياء خارجية',
+      role: 'خصصت قالب Shopify وأضفت ميزات',
+      alt: 'الصفحة الرئيسية لمتجر Nighat Ahmad Official مع عارض صور أزياء وقائمة التنقل الرئيسية',
+      seoTitle: 'Nighat Ahmad Official: متجر أزياء على Shopify | محمد حمزة',
+      seoDescription: 'Nighat Ahmad Official: واجهة متجر سريعة تتبنى الجوال أولًا على Shopify Online Store 2.0 وقالب Dawn لعلامة أزياء تبيع في الهند وخارجها.',
+      llmsSummary: 'واجهة متجر سريعة تتبنى الجوال أولًا على Shopify Online Store 2.0 وقالب Dawn لعلامة أزياء.',
+    },
+    'unified-trading-crm': {
+      oneLiner: 'عدة أدوات تداول على Angular دُمجت في نظام CRM واحد على Next.js مع تحكم بالوصول متعدد المستأجرين وتقليل زمن التحميل بنسبة 35%.',
+      roleLine: 'مطوّر ضمن فريق، ITH Technologies',
+      synopsis: 'دُمجت عدة أدوات تداول منفصلة مبنية على Angular في نظام CRM واحد على Next.js، مع تحكم بالوصول متعدد المستأجرين بحيث يرى كل حساب عميل ما يخصه فقط. انخفض زمن التحميل بنسبة 35%، وتحسّن الأداء من 30 إلى 50% بفضل SSR/SSG وتقسيم الشيفرة.',
+      engagement: 'جهة العمل: ITH Technologies',
+      role: 'مطوّر ضمن فريق. دمجت عدة منصات تداول في نظام CRM واحد على Next.js مع تحكم بالوصول متعدد المستأجرين، مما قلّل زمن التحميل بنسبة 35%.',
+      claims: [
+        'تقليل زمن التحميل بنسبة 35%',
+        'تحسين الأداء بنسبة 30 إلى 50% باستخدام SSR/SSG وتقسيم الشيفرة',
       ],
-      "productScope": [
-        "Global eSIM mobile data across 190+ countries without traditional carrier ID requirements",
-        "Built-in VPN, virtual numbers, global spending cards, and access to global and tokenized markets"
+      alt: 'ملصق Unified Trading CRM، مشروع خاص: العنوان بخط كبير على خلفية رمادية داكنة',
+      seoTitle: 'من Angular إلى نظام CRM للتداول على Next.js | محمد حمزة',
+      seoDescription: 'دُمجت عدة أدوات تداول على Angular في نظام CRM واحد على Next.js مع تحكم بالوصول متعدد المستأجرين، مما قلّل زمن التحميل بنسبة 35%. مشروع خاص لعميل من محمد حمزة.',
+      llmsSummary: 'عمل خاص: أدوات تداول على Angular دُمجت في نظام CRM واحد على Next.js، وانخفض زمن التحميل 35%.',
+    },
+    'nft-marketplace': {
+      oneLiner: 'سوق NFT مع سك مؤجل ومزادات ولوحات للمبدعين؛ عقود ERC-721 وERC-1155 على Base، مع دعم Sui وSolana إلى جانبها. متوقف الآن.',
+      roleLine: 'مطوّر الواجهة الأمامية الرئيسي، وقدت تكامل العقود التي كتبها آخرون، ITH Technologies',
+      synopsis: 'سوق، شبيه بـ OpenSea، يصنع فيه المبدعون المقتنيات الرقمية ويشترونها ويبيعونها. استخدم عقود ERC-721 وERC-1155 على Base، مع دعم Sui وSolana إلى جانبها. فيه مسارات سك وتداول، وسك مؤجل (عرض العنصر قبل سكّه)، ومزادات وبيع بسعر ثابت، ولوحات للمبدعين، وكانت المنصة تتحمل رسوم الشبكة عند سك المبدعين. كنت مطوّر الواجهة الأمامية الرئيسي وقدت تكامل البلوكتشين مع العقود الذكية التي كتبها آخرون. توقف المشروع منذ ذلك الحين.',
+      engagement: 'جهة العمل: ITH Technologies',
+      role: 'مطوّر الواجهة الأمامية الرئيسي، وقدت تكامل البلوكتشين مع العقود الذكية. العقود كتبها آخرون.',
+      highlights: [
+        'سوق يدعم ERC-721 وERC-1155 مع مسارات سك وتداول',
+        'سك مؤجل ومزادات ولوحات للمبدعين',
       ],
-      "alt": "GeSIM homepage: “Live anywhere. Explain yourself to no one.” above a phone showing the app",
-      "seoTitle": "GeSIM: Web3 eSIM web MVP in React | Mohammad Hamza",
-      "seoDescription": "GeSIM Web3 eSIM MVP: wallet connection, purchases and transaction status built in React for the web app, plus blockchain work in the React Native mobile app.",
-      "llmsSummary": "Web3 eSIM MVP: wallet connection, purchases and transaction status in React and React Native."
+      alt: 'ملصق NFT Marketplace، مشروع متوقف: العنوان بخط كبير على خلفية بيضاء مائلة للرمادي',
+      seoTitle: 'سوق NFT على Base وSui وSolana | محمد حمزة',
+      seoDescription: 'سوق NFT بعقود ERC-721 وERC-1155 على Base مع دعم Sui وSolana: سك مؤجل ومزادات ولوحات للمبدعين. متوقف الآن.',
+      llmsSummary: 'سوق NFT متوقف: ERC-721 وERC-1155 على Base، مع Sui وSolana؛ سك مؤجل ومزادات.',
     },
-    "studio-solyn": {
-      "oneLiner": "Every mobile screen for a product design studio’s website, which was built for desktop only.",
-      "roleLine": "Designed and built all mobile screens in Framer",
-      "synopsis": "The website of Studio Solyn, a contemporary product design studio for furniture, lighting and functional objects, was first built for desktop only. I designed and built all the mobile screens for the whole website in Framer.",
-      "engagement": "Client",
-      "role": "Designed and built, in Framer, all the mobile screens of the whole website",
-      "productScope": [
-        "The studio’s work blends material experimentation, geometric forms and craftsmanship"
+    'berbanto-atelier': {
+      oneLiner: 'إحدى عشرة ميزة جديدة للمتجر، من دوارات الفئات إلى لافتة مائلة متحركة، وكلها قابلة للتعديل في محرر قوالب Shopify.',
+      roleLine: 'بنيت الميزات الإحدى عشرة كلها',
+      synopsis: 'إحدى عشرة ميزة جديدة لمتجر إلكتروني لأحد العملاء، مثل دوارات الفئات والنوافذ المنبثقة ولافتة مائلة متحركة. يستطيع صاحب المتجر تعديلها كلها من المحرر المرئي في Shopify.',
+      engagement: 'عميل',
+      role: 'بنيت إحدى عشرة ميزة للمتجر، وكلها قابلة للتعديل في محرر قوالب Shopify',
+      claims: ['إحدى عشرة ميزة جديدة'],
+      alt: 'الصفحة الرئيسية لمتجر Berbanto مع عرض Berbanto Utsav 2026 فوق صورة حزام جلدي',
+      seoTitle: 'تخصيص قالب Atelier على Shopify | محمد حمزة',
+      seoDescription: 'إحدى عشرة ميزة مخصصة لمتجر Shopify على قالب Atelier، من دوارات الفئات إلى لافتة مائلة متحركة، وكلها قابلة للتعديل في محرر القوالب.',
+      llmsSummary: 'إحدى عشرة ميزة مخصصة لمتجر Shopify على قالب Atelier، قابلة للتعديل في محرر القوالب.',
+    },
+    hefashion: {
+      oneLiner: 'بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات، مع تقييمات العملاء وإشعارات الرواج على المنتجات.',
+      roleLine: 'بناء المتجر كاملًا',
+      synopsis: 'بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات، يتضمن تقييمات العملاء وإشعارات الرواج على المنتجات.',
+      engagement: 'عميل',
+      role: 'بناء المتجر كاملًا على Shopify',
+      alt: 'الصفحة الرئيسية لمتجر HE Fashion برأس أصفر وصف من مقاطع المنتجات ولافتة High End Fashion',
+      seoTitle: 'HE Fashion: بناء متجر أزياء على Shopify | محمد حمزة',
+      seoDescription: 'بناء كامل لمتجر Shopify لـ HE Fashion، متجر أزياء متعدد العلامات، مع تقييمات العملاء وإشعارات رواج المنتجات، ببناء Liquid وGraphQL.',
+      llmsSummary: 'بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات: تقييمات وإشعارات رواج.',
+    },
+    'downtowns-fashion': {
+      oneLiner: 'بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات.',
+      roleLine: 'بناء المتجر كاملًا',
+      synopsis: 'بناء كامل لمتجر Shopify لـ Downtowns Fashion، متجر أزياء متعدد العلامات.',
+      engagement: 'عميل',
+      role: 'بناء المتجر كاملًا على Shopify',
+      alt: 'ملصق Downtowns Fashion: العنوان بخط كبير على خلفية بيضاء مائلة للرمادي',
+      seoTitle: 'Downtowns Fashion: بناء متجر Shopify | محمد حمزة',
+      seoDescription: 'Downtowns Fashion: بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات، نفّذه محمد حمزة كمطوّر واجهات أمامية وShopify بصفة العمل الحر.',
+      llmsSummary: 'بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات.',
+    },
+    'erpnext-manufacturing': {
+      oneLiner: 'تطبيق ERPNext مخصص حلّ محل تتبع الإنتاج اليدوي في مصنع وينشئ قسائم أجور أسبوعية للعمال. قيد الاستخدام اليومي.',
+      roleLine: 'المطوّر الوحيد',
+      synopsis: 'تطبيق مخصص مبني على ERPNext حلّ محل تتبع الإنتاج اليدوي في مصنع عبر إعادة إنتاج سير العمل القائم. يسجل ما يدخل في كل منتج وأوامر العمل وما أنجزه كل عامل، ثم ينشئ قسائم الدفع الأسبوعية للعمال. يُستخدم يوميًا في المصنع.',
+      engagement: 'عميل؛ قيد الاستخدام اليومي في المصنع',
+      role: 'المطوّر الوحيد. رسمت سير عمل الإنتاج اليدوي لدى العميل، ثم بنيت تطبيق واجهة أمامية مخصصًا ليحل محله باستخدام واجهات API والدوال الخلفية الأصلية.',
+      highlights: [
+        'أنواع مستندات (doctypes) وسير عمل مخصصة لقوائم المواد وأوامر العمل وتتبع الإنتاج',
+        'إنشاء قسائم الدفع للكميات الأسبوعية المنجزة للعمال',
+        'بيئة ERPNext على Docker مع تكامل ونشر مستمرين عبر GitHub Actions',
       ],
-      "alt": "Studio Solyn homepage: a grid of small material and process photographs on a white page",
-      "seoTitle": "Studio Solyn: mobile design for a Framer site | Mohammad Hamza",
-      "seoDescription": "Mobile screens designed and built in Framer by Mohammad Hamza for Studio Solyn, a product design studio’s website that was originally desktop only.",
-      "llmsSummary": "Mobile screens designed and built in Framer for a product design studio’s website."
+      alt: 'ملصق ERPNext for Manufacturing، مشروع خاص لعميل: العنوان بخط كبير على خلفية رمادية داكنة',
+      seoTitle: 'تخصيص ERPNext للتصنيع | محمد حمزة',
+      seoDescription: 'تطبيق ERPNext مخصص حلّ محل تتبع الإنتاج اليدوي في مصنع: قوائم المواد وأوامر العمل وإنتاج العمال وقسائم الأجور الأسبوعية.',
+      llmsSummary: 'عمل خاص: تطبيق ERPNext مخصص حلّ محل تتبع الإنتاج اليدوي في مصنع.',
     },
-    "dex-cex-multisig-wallet": {
-      "oneLiner": "Live crypto trading screens and a multi-signature wallet in the style of Safe (formerly Gnosis Safe).",
-      "roleLine": "Frontend developer in a team, ITH Technologies",
-      "synopsis": "Live trading screens for crypto exchanges that show prices as they change, and a multi-signature smart-contract wallet in the style of Safe (formerly Gnosis Safe) that requires approvals from a set minimum number of owners (such as 2 of 3) before any transaction runs. It removes single points of failure for individuals, teams and DAOs managing digital assets on Ethereum and compatible chains.",
-      "engagement": "Employer: ITH Technologies",
-      "role": "Frontend developer in a team. Built DEX & CEX trading dashboards with real-time data and wallet integrations; integrated Solana exchanges (Raydium SDK, SPL tokens, RPCs). Developed a multi-signature wallet with secure transaction workflows; worked with Node.js backend services and APIs alongside the frontend.",
-      "highlights": [
-        "Real-time DEX and CEX trading dashboards with wallet integrations",
-        "Solana exchange integrations (Raydium SDK, SPL tokens, RPCs)",
-        "A multi-signature wallet with secure transaction workflows"
-      ],
-      "alt": "Poster for Trading Desk and Multi-sig, a private project: the title in large type on a black background",
-      "seoTitle": "DEX/CEX dashboards and multi-sig wallet | Mohammad Hamza",
-      "seoDescription": "Real-time DEX and CEX trading dashboards and a multi-signature wallet frontend built with React, Next.js, Ethers.js, Wagmi and the Raydium SDK. Private work.",
-      "llmsSummary": "Private work: real-time DEX and CEX trading dashboards and a multi-signature wallet frontend."
+    'agent-workflows': {
+      oneLiner: 'وكلاء ذكاء اصطناعي لمهام التسويق، يُشغَّلون من لوحة تحكم، ويعتمد شخص كل مخرجاتهم. قيد الاختبار، للاستخدام الداخلي.',
+      roleLine: 'المالك: صممته وبنيته وأشغّله',
+      synopsis: 'فريق من مساعدي الذكاء الاصطناعي لمهام التسويق: العثور على العملاء المحتملين وصياغة منشورات التواصل الاجتماعي واستكشاف الوظائف. تشغّلهم لوحة تحكم، وتُحفظ بيانات العملاء في نظام CRM على ERPNext مستضاف ذاتيًا، ويعتمد شخص كل مخرجاتهم قبل نشرها. ما زال قيد الاختبار، للاستخدام الداخلي.',
+      engagement: 'عمل خاص بي',
+      role: 'المالك: صممته وبنيته وأشغّله',
+      alt: 'ملصق Agent Workflows، مشروع خاص: العنوان بخط كبير على خلفية خضراء',
+      seoTitle: 'Agent Workflows: وكلاء ذكاء اصطناعي للتسويق | محمد حمزة',
+      seoDescription: 'فريق من وكلاء الذكاء الاصطناعي لمهام التسويق، يُدار من لوحة تحكم مع نظام CRM مستضاف ذاتيًا واعتماد بشري لكل مخرجات. مبني بـ n8n وERPNext.',
+      llmsSummary: 'عمل خاص: وكلاء ذكاء اصطناعي لتوليد العملاء المحتملين ومحتوى التواصل الاجتماعي باعتماد بشري، مبنيون بـ n8n وERPNext.',
     },
-    "nighat-ahmad-official": {
-      "oneLiner": "A fashion brand’s Shopify store for India and abroad, customised to load fast and work well on a phone.",
-      "roleLine": "Customised the theme and added features",
-      "synopsis": "An online store for an external fashion brand that sells to customers in India and abroad. I customised the Shopify theme and added features, keeping it fast and right on a phone.",
-      "engagement": "Client: an external fashion brand",
-      "role": "Customised the Shopify theme and added features",
-      "alt": "Nighat Ahmad Official storefront homepage with a fashion photography slider and the main navigation",
-      "seoTitle": "Nighat Ahmad Official: Shopify fashion store | Mohammad Hamza",
-      "seoDescription": "Nighat Ahmad Official: a fast, mobile-first Shopify Online Store 2.0 storefront on Dawn for a fashion brand selling in India and abroad.",
-      "llmsSummary": "Fast, mobile-first Shopify Online Store 2.0 storefront on Dawn for a fashion brand."
+    'promenade-medulin': {
+      oneLiner: 'موقع WordPress بخمس لغات لعقار سياحي في ميدولين بكرواتيا.',
+      roleLine: 'بنيت الموقع كاملًا: القالب الفرعي والإضافة وأنواع المحتوى والترجمات',
+      synopsis: 'موقع لعقار سياحي في ميدولين بكرواتيا، متاح بخمس لغات، مبني على WordPress بقالب Kadence وقالب فرعي مخصص فوقه.',
+      engagement: 'عميل مباشر (مالك العقار)',
+      role: 'بنيت الموقع كاملًا: قالب Kadence مع قالب فرعي مخصص وإضافة مخصصة وأنواع محتوى مخصصة وترجمات JSON بخمس لغات',
+      alt: 'الصفحة الرئيسية لـ Promenade Medulin: المطعم والغرف على الواجهة البحرية مع زرّي Book a room وReserve a table',
+      seoTitle: 'Promenade Medulin: موقع WordPress متعدد اللغات | محمد حمزة',
+      seoDescription: 'موقع WordPress بخمس لغات لعقار سياحي في ميدولين بكرواتيا، مبني على Kadence مع قالب فرعي وإضافة وأنواع محتوى مخصصة.',
+      llmsSummary: 'موقع WordPress بخمس لغات لعقار سياحي في ميدولين بكرواتيا، على Kadence مع قالب فرعي مخصص.',
     },
-    "unified-trading-crm": {
-      "oneLiner": "Several Angular trading tools merged into one Next.js CRM with multi-tenant access control and 35% shorter load times.",
-      "roleLine": "Developer in a team, ITH Technologies",
-      "synopsis": "Several separate trading tools built on Angular were merged into one Next.js CRM, with multi-tenant access control so each client account sees only what it should. Load times dropped by 35%, and performance improved by 30 to 50% with SSR/SSG and code splitting.",
-      "engagement": "Employer: ITH Technologies",
-      "role": "Developer in a team. Merged multiple trading platforms into one Next.js CRM with multi-tenant access control, reducing load times by 35%.",
-      "claims": [
-        "reducing load times by 35%",
-        "Improved performance by 30-50% using SSR/SSG and code splitting"
-      ],
-      "alt": "Poster for Unified Trading CRM, a private project: the title in large type on a dark grey background",
-      "seoTitle": "Angular to Next.js trading CRM | Mohammad Hamza",
-      "seoDescription": "Several Angular trading tools merged into one Next.js CRM with multi-tenant access control, cutting load times by 35%. Private client project by Mohammad Hamza.",
-      "llmsSummary": "Private work: Angular trading tools merged into one Next.js CRM, load times down 35%."
+    bookease: {
+      oneLiner: 'إضافة حجوزات لـ WordPress: يختار العملاء موعدًا متاحًا ويتلقون رسائل تأكيد ويعيدون الجدولة من رابط؛ ويصدّر الموظفون إلى CSV.',
+      roleLine: 'بنيتها لصالح عميل',
+      synopsis: 'إضافة حجوزات لمواقع WordPress. تتيح الفنادق والمطاعم والعيادات لعملائها اختيار موعد متاح وتلقي رسائل تأكيد وإلغاء الحجز أو إعادة جدولته من رابط. ويستطيع الموظفون تصدير الحجوزات إلى CSV. يمكن تثبيتها من GitHub: نزّلها وثبّتها.',
+      engagement: 'عميل',
+      role: 'بنيتها لصالح عميل',
+      alt: 'ملصق BookEase، إضافة حجوزات لـ WordPress: العنوان بخط كبير على خلفية سوداء',
+      seoTitle: 'BookEase: إضافة حجوزات لـ WordPress | محمد حمزة',
+      seoDescription: 'BookEase، إضافة حجوزات لـ WordPress بـ PHP 8: اختيار موعد متاح ورسائل تأكيد وإلغاء وإعادة جدولة ذاتية وتصدير CSV للموظفين.',
+      llmsSummary: 'إضافة حجوزات لـ WordPress بـ PHP 8 مع اختيار موعد متاح ورسائل تأكيد وتصدير CSV.',
     },
-    "nft-marketplace": {
-      "oneLiner": "An NFT marketplace with lazy minting, auctions and creator dashboards; ERC-721 and ERC-1155 contracts on Base, with Sui and Solana support alongside. Now shut down.",
-      "roleLine": "Main frontend developer, led integration of contracts written by others, ITH Technologies",
-      "synopsis": "A marketplace, similar to OpenSea, where creators make, buy and sell digital collectibles. It used ERC-721 and ERC-1155 contracts on Base, with Sui and Solana supported alongside. It had minting and trading flows, lazy minting (listing an item before it is minted), auctions and fixed-price sales, and creator dashboards, and the platform covered the network fee when creators minted. I was the main frontend developer and led the blockchain integration of the smart contracts, which were written by others. The project has since shut down.",
-      "engagement": "Employer: ITH Technologies",
-      "role": "Main frontend developer, leading the blockchain integration of the smart contracts. The contracts were written by others.",
-      "highlights": [
-        "Marketplace supporting ERC-721 and ERC-1155 with minting and trading flows",
-        "Lazy minting, auctions and creator dashboards"
-      ],
-      "alt": "Poster for NFT Marketplace, a project that has shut down: the title in large type on an off-white background",
-      "seoTitle": "NFT marketplace on Base, Sui and Solana | Mohammad Hamza",
-      "seoDescription": "An NFT marketplace with ERC-721 and ERC-1155 contracts on Base plus Sui and Solana support: lazy minting, auctions, creator dashboards. Now shut down.",
-      "llmsSummary": "Shut-down NFT marketplace: ERC-721 and ERC-1155 on Base, plus Sui and Solana; lazy minting and auctions."
+    motiongrid: {
+      oneLiner: 'صفحة واحدة تعرض 12 مشروعًا تُرفقها وكالة تصميم بعروضها.',
+      roleLine: 'بنيت الصفحة، عمل مدفوع لوكالة',
+      synopsis: 'صفحة واحدة تعرض 12 مشروعًا تُرفقها وكالة تصميم بعروضها لعملائها.',
+      engagement: 'عمل مدفوع لوكالة تصميم',
+      role: 'بنيت الصفحة',
+      alt: 'الصفحة الرئيسية لـ MotionGrid: «Clarity, execution, and collaboration.» مع نظرة عامة على الخدمات',
+      seoTitle: 'MotionGrid: صفحة عرض لوكالة بـ React | محمد حمزة',
+      seoDescription: 'MotionGrid: صفحة React واحدة تعرض 12 مشروعًا تُرفقها وكالة تصميم بعروضها لعملائها، مع حركة شريط متحرك بـ CSS.',
+      llmsSummary: 'صفحة React واحدة تعرض 12 مشروعًا لوكالة تصميم، مع حركة شريط متحرك بـ CSS.',
     },
-    "berbanto-atelier": {
-      "oneLiner": "Eleven new store features, from category carousels to a tilted scrolling banner, all editable in Shopify’s theme editor.",
-      "roleLine": "Built all eleven features",
-      "synopsis": "Eleven new features for a client’s online store, such as category carousels, popups and a tilted scrolling banner. The store owner can edit all of them from Shopify’s visual editor.",
-      "engagement": "Client",
-      "role": "Built eleven features for the store, all editable in Shopify’s theme editor",
-      "claims": [
-        "Eleven new features"
-      ],
-      "alt": "Berbanto storefront homepage with the Berbanto Utsav 2026 offer over a photograph of a leather belt",
-      "seoTitle": "Shopify Atelier theme customization | Mohammad Hamza",
-      "seoDescription": "Eleven custom features for a Shopify store on the Atelier theme, from category carousels to a tilted scrolling banner, all editable in the theme editor.",
-      "llmsSummary": "Eleven custom features for a Shopify store on the Atelier theme, editable in the theme editor."
+    muftimaaz: {
+      oneLiner: 'موقع لعالم دين إسلامي مع بيانات قناة YouTube مخزّنة مؤقتًا وصوتيات تُبث من Cloudflare R2.',
+      roleLine: 'بنيت الموقع، عمل تطوعي',
+      synopsis: 'موقع لعالم دين إسلامي مع تكامل قناة YouTube وتخزين مؤقت لواجهة YouTube API لتقليل الطلبات، إضافة إلى بث الصوتيات عبر Cloudflare R2.',
+      engagement: 'عمل تطوعي ومجتمعي (بلا أجر)',
+      role: 'بنيت الموقع',
+      alt: 'الصفحة الرئيسية لـ Muftimaaz.com بواجهة خضراء تقدّم المفتي محمد معاذ قاسمي',
+      seoTitle: 'Muftimaaz.com: موقع Next.js مع YouTube API | محمد حمزة',
+      seoDescription: 'Muftimaaz.com: موقع Next.js لعالم دين إسلامي مع تكامل قناة YouTube وتخزين مؤقت لـ API وبث صوتيات من Cloudflare R2.',
+      llmsSummary: 'موقع Next.js لعالم دين إسلامي مع تخزين مؤقت لـ YouTube API وبث صوتيات من Cloudflare R2.',
     },
-    "hefashion": {
-      "oneLiner": "A full Shopify build for a multi-brand fashion store, with customer reviews and popularity notices on products.",
-      "roleLine": "Full store build",
-      "synopsis": "A full Shopify store build for a multi-brand fashion store, including customer reviews and popularity notices on products.",
-      "engagement": "Client",
-      "role": "Full store build on Shopify",
-      "alt": "HE Fashion storefront homepage with a yellow header, a row of product videos and a High End Fashion banner",
-      "seoTitle": "HE Fashion: Shopify fashion store build | Mohammad Hamza",
-      "seoDescription": "A full Shopify store build for HE Fashion, a multi-brand fashion store, with customer reviews and product popularity notices, built with Liquid and GraphQL.",
-      "llmsSummary": "Full Shopify store build for a multi-brand fashion store: reviews and popularity notices."
-    },
-    "downtowns-fashion": {
-      "oneLiner": "A full Shopify build for a multi-brand fashion store.",
-      "roleLine": "Full store build",
-      "synopsis": "A full Shopify store build for Downtowns Fashion, a multi-brand fashion store.",
-      "engagement": "Client",
-      "role": "Full store build on Shopify",
-      "alt": "Poster for Downtowns Fashion: the title in large type on an off-white background",
-      "seoTitle": "Downtowns Fashion: Shopify store build | Mohammad Hamza",
-      "seoDescription": "Downtowns Fashion: a full Shopify store build for a multi-brand fashion store, delivered by Mohammad Hamza as a freelance frontend and Shopify developer.",
-      "llmsSummary": "Full Shopify store build for a multi-brand fashion store."
-    },
-    "erpnext-manufacturing": {
-      "oneLiner": "A custom ERPNext app that replaced a factory’s manual production tracking and creates weekly labour vouchers. In daily use.",
-      "roleLine": "Sole developer",
-      "synopsis": "A custom app built on ERPNext that replaced a factory’s manual production tracking by reproducing the existing workflow. It records what goes into each product, the work orders and how much each worker made, then creates the weekly payment vouchers for labourers. It is in daily use at the factory.",
-      "engagement": "Client; in daily use at the factory",
-      "role": "Sole developer. Mapped the client’s manual production workflow, then built a custom frontend app to replace it using native backend APIs and functions.",
-      "highlights": [
-        "Custom doctypes and workflows for BOM, work orders and production tracking",
-        "Payment voucher generation for weekly completed quantities for labourers",
-        "Docker-based ERPNext environment with GitHub Actions CI/CD"
-      ],
-      "alt": "Poster for ERPNext for Manufacturing, a private client project: the title in large type on a dark grey background",
-      "seoTitle": "ERPNext customization for manufacturing | Mohammad Hamza",
-      "seoDescription": "A custom ERPNext app that replaced a factory’s manual production tracking: bills of materials, work orders, worker output and weekly labour vouchers.",
-      "llmsSummary": "Private work: custom ERPNext app replacing manual production tracking in a factory."
-    },
-    "agent-workflows": {
-      "oneLiner": "AI agents for marketing chores, run from a control panel, with a person approving every output. In testing, internal use.",
-      "roleLine": "Owner: designed, built and runs it",
-      "synopsis": "A team of AI assistants for marketing chores: finding leads, drafting social posts and scouting jobs. A control panel runs them, customer details live in a self-hosted ERPNext CRM, and every output is approved by a person before it goes out. Still in testing, for internal use.",
-      "engagement": "Own work",
-      "role": "Owner: designed, built and operate it",
-      "alt": "Poster for Agent Workflows, a private project: the title in large type on a green background",
-      "seoTitle": "Agent Workflows: AI agents for marketing | Mohammad Hamza",
-      "seoDescription": "A team of AI agents for marketing chores, run from a control panel with a self-hosted CRM and human approval of every output. Built with n8n and ERPNext.",
-      "llmsSummary": "Private work: AI agents for lead generation and social content with human approval, built with n8n and ERPNext."
-    },
-    "promenade-medulin": {
-      "oneLiner": "A five-language WordPress site for a holiday property in Medulin, Croatia.",
-      "roleLine": "Built the whole site: child theme, plugin, post types, translations",
-      "synopsis": "A website for a holiday property in Medulin, Croatia, available in five languages, built on WordPress with the Kadence theme and a custom child theme on top of it.",
-      "engagement": "Direct client (the property owner)",
-      "role": "Built the whole site: Kadence theme with a custom child theme, a custom plugin, custom post types and JSON translations in five languages",
-      "alt": "Promenade Medulin homepage: the waterfront restaurant and rooms with Book a room and Reserve a table buttons",
-      "seoTitle": "Promenade Medulin: multilingual WordPress site | Mohammad Hamza",
-      "seoDescription": "A five-language WordPress website for a holiday property in Medulin, Croatia, built on Kadence with a custom child theme, custom plugin and post types.",
-      "llmsSummary": "Five-language WordPress site for a holiday property in Medulin, Croatia, on Kadence with a custom child theme."
-    },
-    "bookease": {
-      "oneLiner": "A WordPress booking plugin: customers pick a free slot, get confirmation emails and reschedule from a link; staff export to CSV.",
-      "roleLine": "Built for a client",
-      "synopsis": "A booking plugin for WordPress sites. Hotels, restaurants and clinics let customers pick a free time slot, get confirmation emails, and cancel or reschedule from a link. Staff can export bookings to CSV. It is installable from GitHub: download it and install it.",
-      "engagement": "Client",
-      "role": "Built for a client",
-      "alt": "Poster for BookEase, a WordPress booking plugin: the title in large type on a black background",
-      "seoTitle": "BookEase: WordPress booking plugin | Mohammad Hamza",
-      "seoDescription": "BookEase, a WordPress booking plugin in PHP 8: free-slot selection, confirmation emails, self-service cancel and reschedule, and CSV export for staff.",
-      "llmsSummary": "WordPress booking plugin in PHP 8 with free-slot selection, confirmation emails and CSV export."
-    },
-    "motiongrid": {
-      "oneLiner": "A one-page showcase of 12 projects that a design agency attaches to its proposals.",
-      "roleLine": "Built the page, paid agency job",
-      "synopsis": "A one-page showcase of 12 projects that a design agency attaches to its client proposals.",
-      "engagement": "Paid job for a design agency",
-      "role": "Built the page",
-      "alt": "MotionGrid homepage: “Clarity, execution, and collaboration.” with a services overview",
-      "seoTitle": "MotionGrid: agency showcase page in React | Mohammad Hamza",
-      "seoDescription": "MotionGrid: a one-page React showcase of 12 projects that a design agency attaches to its client proposals, with CSS marquee animation.",
-      "llmsSummary": "One-page React showcase of 12 projects for a design agency, with CSS marquee animation."
-    },
-    "muftimaaz": {
-      "oneLiner": "A site for an Islamic scholar with cached YouTube channel data and audio streamed from Cloudflare R2.",
-      "roleLine": "Built the site, volunteer work",
-      "synopsis": "A website for an Islamic scholar with YouTube channel integration and YouTube API caching to reduce API calls, plus audio streaming through Cloudflare R2.",
-      "engagement": "Volunteer and community work (unpaid)",
-      "role": "Built the website",
-      "alt": "Muftimaaz.com homepage with a green hero introducing Mufti Muhammad Maaz Qasmi",
-      "seoTitle": "Muftimaaz.com: Next.js site with YouTube API | Mohammad Hamza",
-      "seoDescription": "Muftimaaz.com: a Next.js website for an Islamic scholar with YouTube channel integration, API caching and audio streaming from Cloudflare R2.",
-      "llmsSummary": "Next.js website for an Islamic scholar with YouTube API caching and audio streaming from Cloudflare R2."
-    }
   },
-  "earlier": {
-    "Louis Cardin": {
-      "context": "Shopify work",
-      "description": "Shopify store for a UAE-based perfume brand launched in India: story-led fragrance commerce with campaign-friendly homepage composition and strong promotional UX."
+  earlier: {
+    'Louis Cardin': {
+      context: 'أعمال Shopify',
+      description: 'متجر Shopify لعلامة عطور إماراتية أُطلقت في الهند: تجارة عطور قائمة على القصة، مع تكوين للصفحة الرئيسية ملائم للحملات وتجربة ترويجية قوية.',
     },
-    "Sedef Anatolia": {
-      "context": "Shopify work",
-      "description": "Shopify store for an inspired-perfume brand from India, balancing brand storytelling with promotion-friendly collections and checkout."
+    'Sedef Anatolia': {
+      context: 'أعمال Shopify',
+      description: 'متجر Shopify لعلامة عطور مستوحاة من الهند، يوازن بين سرد قصة العلامة ومجموعات وصفحة دفع تناسب العروض الترويجية.',
     },
-    "Slurvo": {
-      "context": "Freelance client",
-      "description": "Next.js B2B website focused on trust-building and export lead generation for pet treat manufacturing and export partnerships."
+    Slurvo: {
+      context: 'عميل بصفة العمل الحر',
+      description: 'موقع B2B على Next.js يركز على بناء الثقة وتوليد عملاء التصدير المحتملين لتصنيع حلوى الحيوانات الأليفة وشراكات التصدير.',
     },
-    "WanHam Leathers": {
-      "context": "Freelance",
-      "description": "Conversion-ready export website for leather belts, pet accessories and equestrian product lines, with an inquiry-first structure for international buyers."
+    'WanHam Leathers': {
+      context: 'عمل حر',
+      description: 'موقع تصدير جاهز للتحويل لأحزمة الجلد وإكسسوارات الحيوانات الأليفة وخطوط منتجات الفروسية، ببنية تبدأ بالاستفسار للمشترين الدوليين.',
     },
-    "Bizthon Cursor": {
-      "context": "Built at ITH Technologies",
-      "description": "VS Code extension in React enabling AI-powered coding assistance across 10+ LLMs, with in-editor UI, caching and quick model switching."
-    }
+    'Bizthon Cursor': {
+      context: 'بُني في ITH Technologies',
+      description: 'إضافة VS Code بـ React توفر مساعدة برمجية بالذكاء الاصطناعي عبر أكثر من 10 نماذج لغوية، مع واجهة داخل المحرر وتخزين مؤقت وتبديل سريع بين النماذج.',
+    },
   },
-  "experience": {
-    "founder": {
-      "role": "Shopify & WordPress Developer (Founder)",
-      "company": "Self-Employed",
-      "location": "",
-      "details": [
-        "Built and scaled a D2C e-commerce business on Shopify/WooCommerce with custom Shopify themes, custom checkout logic and SEO."
-      ]
+  experience: {
+    founder: {
+      role: 'مطوّر Shopify وWordPress (مؤسس)',
+      company: 'عمل لحسابي الخاص',
+      location: '',
+      details: ['بنيت ووسّعت نشاط تجارة إلكترونية D2C على Shopify/WooCommerce بقوالب Shopify مخصصة ومنطق دفع مخصص وتحسين لمحركات البحث.'],
     },
-    "thl": {
-      "role": "Shopify Developer / Frontend Developer",
-      "company": "House of THL",
-      "location": "U.P",
-      "details": [
-        "Built responsive Shopify themes (Liquid, HTML5, CSS3/SCSS, JavaScript ES6+) from Figma/XD designs.",
-        "Improved organic traffic by 30% through technical SEO, structured data and performance work.",
-        "Integrated Shopify APIs, third-party apps and payment systems; built cart features that lifted AOV."
-      ]
+    thl: {
+      role: 'مطوّر Shopify / مطوّر واجهات أمامية',
+      company: 'House of THL',
+      location: 'U.P',
+      details: [
+        'بنيت قوالب Shopify متجاوبة (Liquid وHTML5 وCSS3/SCSS وJavaScript ES6+) انطلاقًا من تصاميم Figma/XD.',
+        'رفعت الزيارات العضوية بنسبة 30% عبر تحسين محركات البحث التقني والبيانات المهيكلة والعمل على الأداء.',
+        'دمجت واجهات Shopify API وتطبيقات الأطراف الثالثة وأنظمة الدفع؛ وبنيت ميزات للسلة رفعت متوسط قيمة الطلب.',
+      ],
     },
-    "ith": {
-      "role": "Frontend & Web3 Engineer",
-      "company": "ITH Technologies",
-      "location": "U.P",
-      "details": [
-        "Merged multiple trading platforms into one Next.js CRM with multi-tenant access control, reducing load times by 35%.",
-        "Improved performance by 30 to 50% using SSR/SSG and code splitting.",
-        "Built DEX & CEX trading dashboards with real-time data and wallet integrations; integrated Solana exchanges (Raydium SDK, SPL tokens, RPCs).",
-        "Developed a multi-signature wallet with secure transaction workflows; worked with Node.js backend services and APIs alongside the frontend."
-      ]
+    ith: {
+      role: 'مهندس واجهات أمامية وWeb3',
+      company: 'ITH Technologies',
+      location: 'U.P',
+      details: [
+        'دمجت عدة منصات تداول في نظام CRM واحد على Next.js مع تحكم بالوصول متعدد المستأجرين، مما قلّل زمن التحميل بنسبة 35%.',
+        'حسّنت الأداء من 30 إلى 50% باستخدام SSR/SSG وتقسيم الشيفرة.',
+        'بنيت لوحات تداول DEX وCEX ببيانات فورية وتكاملات مع المحافظ؛ ودمجت منصات تبادل على Solana (Raydium SDK وSPL tokens وRPCs).',
+        'طورت محفظة متعددة التوقيعات بمسارات معاملات آمنة؛ وعملت مع خدمات Node.js الخلفية وواجهات API إلى جانب الواجهة الأمامية.',
+      ],
     },
-    "freelance": {
-      "role": "Frontend & ERP Developer (Freelance)",
-      "company": "Product & E-commerce Solutions",
-      "location": "Remote",
-      "details": [
-        "Built the CodesLytic Budget full-stack app (Next.js, Node.js, PostgreSQL) end to end as a solo developer.",
-        "Customised ERPNext/Frappe for a manufacturing client’s workflow, replacing manual processes.",
-        "Built custom Shopify apps (Remix, Polaris, Shopify CLI) integrating Admin/Storefront APIs and webhooks, plus Shopify Checkout Extensions and Shopify Functions.",
-        "Delivered Shopify OS 2.0 storefronts and modern React/Next.js applications, including 3D animated websites with Three.js and GSAP.",
-        "Testing Claude skills and AI agents to raise productivity and expand into new domains: built n8n automations for lead generation and social content.",
-        "Led projects with no predefined design direction, independently defining UI/UX, animation systems and frontend architecture, and delivered production-ready solutions for undefined problems under evolving requirements."
-      ]
-    }
+    freelance: {
+      role: 'مطوّر واجهات أمامية وERP (عمل حر)',
+      company: 'حلول المنتجات والتجارة الإلكترونية',
+      location: 'عن بُعد',
+      details: [
+        'بنيت تطبيق CodesLytic Budget المتكامل (Next.js وNode.js وPostgreSQL) من البداية إلى النهاية كمطوّر وحيد.',
+        'خصصت ERPNext/Frappe لسير عمل عميل في التصنيع، بديلًا للعمليات اليدوية.',
+        'بنيت تطبيقات Shopify مخصصة (Remix وPolaris وShopify CLI) تدمج Admin/Storefront APIs وwebhooks، إضافة إلى Shopify Checkout Extensions وShopify Functions.',
+        'سلّمت متاجر Shopify OS 2.0 وتطبيقات React/Next.js حديثة، بما فيها مواقع متحركة ثلاثية الأبعاد بـ Three.js وGSAP.',
+        'أجرّب مهارات Claude ووكلاء الذكاء الاصطناعي لرفع الإنتاجية والتوسع في مجالات جديدة: بنيت أتمتة n8n لتوليد العملاء المحتملين ومحتوى التواصل الاجتماعي.',
+        'قدت مشاريع بلا اتجاه تصميم محدد مسبقًا، وحددت بنفسي تجربة المستخدم وأنظمة الحركة وبنية الواجهة الأمامية، وسلّمت حلولًا جاهزة للإنتاج لمشكلات غير محددة في ظل متطلبات متغيرة.',
+      ],
+    },
   },
-  "skills": {
-    "titles": {
-      "frontend": "Frontend",
-      "architecture": "Architecture",
-      "3d-animation": "3D & Animation",
-      "shopify": "Shopify",
-      "web3": "Web3 & Blockchain",
-      "ecommerce-saas": "E-commerce & SaaS",
-      "erp": "ERP",
-      "devops-tools": "DevOps & Tools",
-      "ai-automation": "AI & Automation",
-      "learning-backend": "Currently learning (backend)"
+  skills: {
+    titles: {
+      frontend: 'الواجهة الأمامية',
+      architecture: 'البنية',
+      '3d-animation': 'الثلاثي الأبعاد والحركة',
+      shopify: 'Shopify',
+      web3: 'Web3 والبلوكتشين',
+      'ecommerce-saas': 'التجارة الإلكترونية وSaaS',
+      erp: 'ERP',
+      'devops-tools': 'DevOps والأدوات',
+      'ai-automation': 'الذكاء الاصطناعي والأتمتة',
+      'learning-backend': 'أتعلمه حاليًا (الواجهة الخلفية)',
     },
-    "names": {}
+    names: {
+      'responsive-design': 'تصميم متجاوب',
+      'accessibility-wcag-2-2': 'إمكانية الوصول (WCAG 2.2)',
+      'reusable-components': 'مكوّنات قابلة لإعادة الاستخدام',
+      'rest-graphql-api-integration': 'تكامل REST/GraphQL API',
+      'offline-first-sync-indexeddb-pwa': 'مزامنة تعمل دون اتصال أولًا (IndexedDB وPWA)',
+      'multi-tenant-access-control': 'تحكم بالوصول متعدد المستأجرين',
+      'performance-optimization': 'تحسين الأداء',
+      'dawn-theme-customization': 'تخصيص قالب Dawn',
+      'wallet-integrations': 'تكامل المحافظ',
+      'lead-generation': 'توليد العملاء المحتملين',
+      'content-automation-reels-linkedin': 'أتمتة المحتوى (ريلز وLinkedIn)',
+      'multi-agent-workflows-paperclip-hermes': 'سير عمل متعدد الوكلاء (Paperclip وHermes)',
+      'agile-scrum': 'Agile/Scrum',
+    },
   },
-  "profile": {
-    "title": "Senior Frontend Engineer",
-    "currentRole": "Frontend & ERP Developer (Freelance)",
-    "summary": [
-      "Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. Proficient in React, Next.js, TypeScript and Shopify, with deep expertise in Shopify Store 2.0, Shopify Functions, Shopify Extensions and custom app development.",
-      "Strong focus on performance optimization (SSR/SSG and code splitting, 30 to 50% gains), scalable architectures, reusable components, REST/GraphQL API integration, offline-first apps and conversion-driven UI/UX.",
-      "Adapts quickly to new domains (Web3, Shopify, 3D web), with strong problem-solving and self-learning capabilities. Currently learning backend development (Node.js, Express, PostgreSQL)."
+  profile: {
+    title: 'مهندس واجهات أمامية أول',
+    currentRole: 'مطوّر واجهات أمامية وERP (عمل حر)',
+    summary: [
+      'مهندس واجهات أمامية بخبرة أكثر من 6 سنوات في بناء منصات التجارة الإلكترونية وتطبيقات Web3 وواجهات ERP وتجارب الويب التفاعلية. أتقن React وNext.js وTypeScript وShopify، مع خبرة عميقة في Shopify Store 2.0 وShopify Functions وShopify Extensions وتطوير التطبيقات المخصصة.',
+      'أركز بقوة على تحسين الأداء (SSR/SSG وتقسيم الشيفرة، بمكاسب من 30 إلى 50%) والبنى القابلة للتوسع والمكوّنات القابلة لإعادة الاستخدام وتكامل REST/GraphQL API والتطبيقات التي تعمل دون اتصال أولًا وتجربة المستخدم الموجهة نحو التحويل.',
+      'أتكيف بسرعة مع مجالات جديدة (Web3 وShopify والويب ثلاثي الأبعاد)، مع قدرة قوية على حل المشكلات والتعلم الذاتي. أتعلم حاليًا تطوير الواجهة الخلفية (Node.js وExpress وPostgreSQL).',
     ],
-    "award": "Awarded “Promising Newcomer” at ITH Technologies for quickly ramping up on complex Web3 systems and delivering high-impact frontend solutions.",
-    "degree": "Bachelor of Computer Science"
-  }
+    award: 'نلت جائزة «الوافد الواعد» من ITH Technologies لسرعة إتقاني أنظمة Web3 المعقدة وتقديمي حلولًا عالية الأثر للواجهة الأمامية.',
+    degree: 'بكالوريوس علوم الحاسوب',
+  },
 };
