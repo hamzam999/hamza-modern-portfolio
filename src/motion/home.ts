@@ -30,6 +30,7 @@ export function initHome(intro: Intro): Undo | void {
       headings(main, intro);
       words(main, intro);
       counts(main, undo);
+      skillsPicker(main, undo);
       boldKeys(main);
       wipes(main, undo);
       frames(main);
@@ -207,6 +208,60 @@ function counts(main: HTMLElement, undo: Undo[]) {
       v: target, duration: 1.6, ease: 'back.out(1.15)', onUpdate: paint, onComplete: () => { o.v = target; paint(); },
       scrollTrigger: { trigger: el, start: () => `top ${innerHeight - el.offsetHeight * 0.6}px`, once: true, invalidateOnRefresh: true },
     });
+  });
+}
+
+/**
+ * Skills picker: the active category's fill slides between tabs (one indicator element, transform plus size), the new panel's pills
+ * fade in on a 30 ms stagger and its "N skills" badge counts up. Driven by aria-selected on the tabs, so React owns the state and this
+ * only dresses it. Without html.motion (reduced motion) none of this exists and the active tab is simply filled.
+ */
+function skillsPicker(main: HTMLElement, undo: Undo[]) {
+  const list = main.querySelector<HTMLElement>('.sk2__tabs');
+  const ind = list?.querySelector<HTMLElement>('.sk2__ind');
+  if (!list || !ind) return;
+  const tabs = $$('[role="tab"]', list);
+  const active = () => tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+  let shown = false;
+  const place = (animate: boolean) => {
+    const t = active();
+    if (!t || !t.offsetWidth) return; // tablist is hidden until the picker hydrates
+    const to = { x: t.offsetLeft, y: t.offsetTop, width: t.offsetWidth, height: t.offsetHeight, backgroundColor: getComputedStyle(t).getPropertyValue('--tone').trim() };
+    if (shown && animate) gsap.to(ind, { ...to, duration: 0.45, ease: ease.span, overwrite: true });
+    else gsap.set(ind, to);
+    if (!shown) { shown = true; list.dataset.ind = '1'; }
+  };
+  const ro = new ResizeObserver(() => place(false));
+  ro.observe(list);
+  tabs.forEach((t) => ro.observe(t));
+  place(false);
+  let last = active();
+  const mo = new MutationObserver(() => {
+    const t = active();
+    if (!t || t === last) return;
+    last = t;
+    place(true);
+    const panel = main.querySelector<HTMLElement>('.sk2__panel.is-active');
+    const pills = panel ? $$('.sk2__pill', panel).map((b) => b.parentElement as HTMLElement) : [];
+    gsap.fromTo(pills, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: ease.out, stagger: 0.03, overwrite: true, clearProps: 'opacity,transform' });
+    const badge = panel?.querySelector<HTMLElement>('.sk2__badge');
+    if (badge) {
+      const n = Number(badge.dataset.n);
+      const o = { v: 0 };
+      const paint = () => { badge.textContent = `${Math.round(o.v)} skills`; };
+      gsap.to(o, { v: n, duration: 0.6, ease: 'power2.out', onUpdate: paint, onComplete: () => { o.v = n; paint(); } });
+    }
+    requestAnimationFrame(() => ScrollTrigger.refresh()); // panels differ in height on phones
+  });
+  mo.observe(list, { attributes: true, attributeFilter: ['aria-selected'], subtree: true });
+  undo.push(() => {
+    mo.disconnect();
+    ro.disconnect();
+    const pills = $$('.sk2__pill', main).map((b) => b.parentElement as HTMLElement);
+    gsap.killTweensOf([ind, ...pills]);
+    gsap.set([ind, ...pills], { clearProps: 'all' });
+    delete list.dataset.ind;
+    $$('.sk2__badge', main).forEach((b) => { b.textContent = `${b.dataset.n} skills`; });
   });
 }
 

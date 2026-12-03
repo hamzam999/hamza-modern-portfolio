@@ -33,17 +33,17 @@ test.describe('@home-content', () => {
     expect(px).toBeGreaterThanOrEqual(19.5);
   });
 
-  test('@home-content skills: 10 branches, every skill visible with its seen-in links', async ({ page }) => {
+  test('@home-content skills: 10 categories, core strip, every skill present as text', async ({ page }) => {
     await page.goto('/');
     expect(skillCount).toBe(77);
     const skills = page.locator('#skills');
-    await expect(skills.locator('.sk__b')).toHaveCount(10);
-    await expect(skills.locator('.sk__l li')).toHaveCount(77);
-    expect(await skills.locator('.sk__l li').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent === null).length)).toBe(0);
-    await expect(skills.locator('.sk__l li.is-core')).toHaveCount(SKILL_BRANCHES.flatMap((b) => b.nodes).filter((n) => n.depth === 'core').length);
-    expect(await skills.locator('.sk__seen a[href^="/projects/"]').count()).toBeGreaterThanOrEqual(10);
+    await expect(skills.locator('.sk2__panel')).toHaveCount(10);
+    await expect(skills.locator('.sk2__pill')).toHaveCount(77);
+    await expect(skills.locator('.sk2__pill.is-core')).toHaveCount(SKILL_BRANCHES.flatMap((b) => b.nodes).filter((n) => n.depth === 'core').length);
+    await expect(skills.locator('.sk__core li')).toHaveCount(SKILL_BRANCHES.flatMap((b) => b.nodes).filter((n) => n.depth === 'core').length);
+    expect(await skills.locator('.sk2__panel.is-active a[href^="/projects/"]').count()).toBeGreaterThanOrEqual(3);
     expect(await skills.locator('.tech svg use').count()).toBeGreaterThan(40);
-    const px = await skills.locator('.sk__l li').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    const px = await skills.locator('.sk2__pill').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
     expect(px).toBeGreaterThanOrEqual(17.5);
   });
 

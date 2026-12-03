@@ -166,12 +166,14 @@ export const ABOUT = {
 export const SKILLS = {
   kicker: 'Skills',
   title: ['Every tool, ', { mark: 'and where I used it' }] as Rich,
-  intro: 'Skills as listed on my resume, linked to the projects where they were used.',
-  legend: 'Highlighted skills are my core ones. Logos are shown where a technology has one.',
-  seenIn: 'Seen in',
+  intro: 'Pick a category to see its tools and the projects that used them.',
+  coreTitle: 'Core stack',
+  legend: 'Yellow marks my core skills.',
+  tabsLabel: 'Skill categories',
+  usedIn: 'Used in',
+  noDirect: 'No project names this skill on its own, so these are the category projects.',
   coreLabel: 'core',
-  learningLabel: 'learning',
-  /** Career-anchor evidence ids from skills.ts: id to link text. */
+  /** Career-anchor evidence ids from skills.ts: id to plain text (the career has no detail page). */
   experience: { ith: 'Career at ITH Technologies', freelance: 'Freelance career' } as Record<string, string>,
 } as const;
 
