@@ -40,12 +40,6 @@ export function Footer() {
           </button>
         </div>
         <div className="site-footer__colophon">
-          <div className="site-footer__text">
-            {FOOTER.colophon.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-            <p>{FOOTER.credit}</p>
-          </div>
           <p className="site-footer__year">
             © {PROFILE.name} {year}
           </p>

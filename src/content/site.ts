@@ -224,10 +224,6 @@ export const FOOTER = {
     { label: 'GitHub', href: PROFILE.links.github, external: true },
     { label: 'llms.txt', href: LLMS_PATH, external: false },
   ],
-  colophon: [
-    'Set in Archivo and Newsreader. Built with React, GSAP and Lenis.',
-  ],
-  credit: 'Technology icons: Simple Icons (CC0), Devicon (MIT); logos are trademarks of their owners.',
 } as const;
 
 export const NOT_FOUND = {

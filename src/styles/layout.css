@@ -99,7 +99,6 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
 }
 @media (hover: hover) { .site-footer .site-footer__list .util-link:hover, .site-footer .site-footer__top:hover { background: var(--hi); color: var(--ink); border-color: var(--hi); } }
 .site-footer__colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--u) calc(var(--u) * 3); align-items: end; color: var(--c-muted); font-size: 0.9375rem; line-height: 1.4; }
-.site-footer__text { display: grid; gap: 0.5em; }
 .site-footer__year { text-align: right; white-space: nowrap; }
 @media (max-width: 767px) {
   .site-footer__name { font-size: 12.4cqi; }
