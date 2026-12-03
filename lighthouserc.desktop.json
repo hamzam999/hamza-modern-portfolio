@@ -3,7 +3,7 @@
     "collect": {
       "startServerCommand": "npx vite preview --port 4174 --strictPort",
       "startServerReadyPattern": "Local",
-      "url": ["http://localhost:4174/"],
+      "url": ["http://localhost:4174/", "http://localhost:4174/projects", "http://localhost:4174/projects/navig", "http://localhost:4174/arcade", "http://localhost:4174/de/", "http://localhost:4174/ar/"],
       "numberOfRuns": 3,
       "settings": { "preset": "desktop", "chromeFlags": "--no-sandbox --headless=new" }
     },
