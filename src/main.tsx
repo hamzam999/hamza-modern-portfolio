@@ -1,12 +1,26 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect, useState, type ComponentType } from 'react';
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
-import { Engine } from './engine/react';
 import { LocaleRoot } from './i18n/react';
 import { splitPath } from './i18n/locales';
 import { loadPack } from './i18n/packs';
 import './styles/app.css';
+
+// The animation engine (GSAP, ScrollTrigger, SplitText, Lenis and the page motion) is its own chunk. Its download starts now, in parallel
+// with the language pack and hydration, and it boots once the page has hydrated, so none of it sits on the critical path of the first render.
+const engineModule = import('./engine/react');
+
+/** Mounts the engine after the first client render (renders nothing, so the server markup still matches). */
+function EngineLoader() {
+  const [Engine, setEngine] = useState<ComponentType | null>(null);
+  useEffect(() => {
+    let live = true;
+    void engineModule.then((m) => { if (live) setEngine(() => m.Engine); });
+    return () => { live = false; };
+  }, []);
+  return Engine ? <Engine /> : null;
+}
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -18,7 +32,7 @@ const tree = (
     <BrowserRouter>
       <LocaleRoot>
         <App />
-        <Engine />
+        <EngineLoader />
       </LocaleRoot>
     </BrowserRouter>
   </StrictMode>

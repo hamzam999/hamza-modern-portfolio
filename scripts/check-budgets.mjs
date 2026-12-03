@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
 const KB = 1024;
-const BUDGET = { initialJs: 170 * KB, css: 30 * KB, fonts: 2, fontFilesTotal: 4, images: 3800 * KB, videoDesktop: 2.5 * 1024 * KB, videoMobile: 2 * 1024 * KB, videoPage: 7 * 1024 * KB };
+const BUDGET = { initialJs: 160 * KB, css: 30 * KB, fonts: 2, fontFilesTotal: 4, images: 3800 * KB, videoDesktop: 2.5 * 1024 * KB, videoMobile: 2 * 1024 * KB, videoPage: 7 * 1024 * KB };
 
 const manifestPath = path.join(DIST, '.vite/manifest.json');
 if (!existsSync(manifestPath)) {
@@ -36,10 +36,23 @@ const entryKey = Object.keys(manifest).find((k) => manifest[k] === entry);
 if (entryKey) walk(entryKey);
 check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0), BUDGET.initialJs);
 
+// Animation engine (GSAP, ScrollTrigger, SplitText, Lenis, page motion): its own chunk, fetched in parallel with the entry and booted after hydration
+// (src/main.tsx EngineLoader). It is off the critical path but still real JS, so it has its own cap and the entry plus engine total is capped too.
+const engineKey = Object.keys(manifest).find((k) => /(^|\/)src\/engine\/react\.tsx$/.test(manifest[k].src ?? ''));
+const engineSet = new Set();
+if (engineKey) {
+  const walkEngine = (key) => { if (engineSet.has(key) || seen.has(key) || !manifest[key]) return; engineSet.add(key); (manifest[key].imports ?? []).forEach(walkEngine); };
+  walkEngine(engineKey);
+  const engineGz = [...engineSet].reduce((n, k) => n + gz(manifest[k].file), 0);
+  check('animation engine chunk', engineGz, 75 * KB);
+  check('entry + engine (all first-load JS)', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0) + engineGz, 175 * KB);
+} else fail.push('engine chunk (src/engine/react.tsx) not split from the entry');
+const engineFiles = new Set([...engineSet].map((k) => manifest[k].file));
+
 // Lazy chunks. Project route chunk: 25 KB. Arcade: the route chunk plus every game chunk and shared chunk it pulls in, 40 KB together. Any other lazy chunk: 15 KB.
 // Total JS a page can ever load (entry closure plus every lazy chunk): 300 KB.
 {
-  const chunks = Object.values(manifest).filter((c) => c.file.endsWith('.js') && !seen.has(Object.keys(manifest).find((k) => manifest[k] === c)));
+  const chunks = Object.values(manifest).filter((c) => c.file.endsWith('.js') && !seen.has(Object.keys(manifest).find((k) => manifest[k] === c)) && !engineFiles.has(c.file));
   const isProject = (c) => /(^|\/)src\/routes\/Project\.tsx$/.test(c.src ?? '');
   const project = chunks.find(isProject);
   // Arcade: walk imports and dynamic imports from the route chunk, skipping what the entry already ships.
@@ -58,7 +71,7 @@ check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0
   if (project) check('Project route chunk', gz(project.file), 25 * KB);
   else rows.push('warn Project route chunk not split: the case page is bundled into the initial JS');
   // Language packs (src/content/i18n/pack.<lang>.ts): a page loads only its own language's pack, so each pack has its own cap
-  // and the initial JS of every non-English page (entry closure plus its pack closure) stays under 195 KB.
+  // and the initial JS of every non-English page (entry closure plus its pack closure) stays under 185 KB.
   const packKeys = Object.keys(manifest).filter((k) => /(^|\/)src\/content\/i18n\/pack\.(ar|de|es|fr)\.ts$/.test(manifest[k].src ?? ''));
   const packFiles = new Set();
   for (const k of packKeys) {
@@ -70,7 +83,7 @@ check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0
     const own = [...closure].filter((key) => !seen.has(key));
     check(`language pack ${lang} (own chunks)`, own.reduce((n, key) => n + gz(manifest[key].file), 0), 25 * KB);
     const initial = new Set([...seen, ...closure]);
-    check(`initial JS for /${lang}`, [...initial].reduce((n, key) => n + gz(manifest[key].file), 0), 195 * KB);
+    check(`initial JS for /${lang}`, [...initial].reduce((n, key) => n + gz(manifest[key].file), 0), 185 * KB);
   }
   if (packKeys.length !== 4) fail.push(`expected 4 language packs, found ${packKeys.length}`);
   for (const c of chunks.filter((x) => !isProject(x) && !arcadeFiles.has(x.file) && !packFiles.has(x.file))) check(`lazy chunk ${path.basename(c.file)}`, gz(c.file), 15 * KB);
