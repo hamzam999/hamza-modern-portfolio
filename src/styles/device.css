@@ -1,0 +1,86 @@
+/* DEVICE FRAMES: desktop, tablet and phone around a screen. The live site is laid out at the device width (.dev__stage)
+   and scaled by --s (screen width / device width, set by attach.ts). The screen has a fixed aspect-ratio: no layout shift. */
+.dev { position: relative; margin: 0; z-index: 1; transform-origin: 50% 50%; }
+.dev__screen { position: relative; overflow: hidden; background: #fff; container-type: inline-size; }
+.dev__screen > .vp { position: absolute; inset: 0; overflow: hidden; }
+.dev__screen picture, .dev__poster { display: block; width: 100%; height: 100%; }
+.dev__poster { object-fit: cover; object-position: top; }
+.dev__shot { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; }
+.dev__empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; margin: 0; text-align: center; font-weight: 700; color: var(--c-muted); background: repeating-linear-gradient(135deg, var(--cream) 0 14px, #fff 14px 28px); }
+.dev__stage { position: absolute; top: 0; left: 0; width: calc(var(--dw, 1440) * 1px); height: calc(var(--dh, 900) * 1px); transform-origin: 0 0; scale: var(--s, 0.4); opacity: 0; }
+.dev--desktop { --dw: 1440; --dh: 900; } .dev--tablet { --dw: 820; --dh: 1180; } .dev--phone { --dw: 390; --dh: 844; }
+.dev.is-live .dev__stage { opacity: 1; }
+.dev__stage iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: auto; }
+.lenis.lenis-smooth .dev__stage iframe { pointer-events: auto; } /* Lenis switches iframes off; these are meant to be used */
+.dev__stage iframe:focus-visible { outline: 3px solid var(--c-accent); outline-offset: -3px; }
+
+/* Chrome: desktop browser bar, tablet and phone bezels. */
+.dev__chrome { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 10px 4px 14px; }
+.dev__dots { display: flex; gap: 7px; }
+.dev__dots i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+.dev__url { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-xs); font-weight: 700; padding: 2px 12px; border: 2px solid var(--ink); border-radius: 99px; background: #fff; }
+.dev__tools { display: flex; gap: 6px; margin-inline-start: auto; min-width: 11.5rem; min-height: 28px; justify-content: flex-end; }
+/* Tablet and phone: the buttons sit in the bezel chin. Its height is reserved, so adding them shifts nothing. */
+.dev__tools--chin { margin: 0; min-width: 0; min-height: 40px; flex-wrap: wrap; justify-content: center; align-content: center; padding-top: 8px; }
+.dev--phone .dev__tools--chin { min-height: 72px; }
+.dev__skip:not(.on) { visibility: hidden; }
+.dev__btn { min-height: 28px; font-family: inherit; padding: 0 12px; border: 2px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); font-weight: 800; font-size: var(--t-xs); white-space: nowrap; cursor: pointer; }
+.dev__btn:focus-visible { background: var(--hi); }
+@media (hover: hover) { .dev__btn:hover { background: var(--hi); } }
+
+.dev--desktop { border: var(--bd) solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+.dev--desktop .dev__chrome { background: var(--butter); border-bottom: var(--bd) solid var(--ink); }
+.dev--tablet, .dev--phone { background: var(--ink); padding: 0 12px 12px; box-shadow: 6px 6px 0 rgb(20 19 26 / 0.25); }
+.dev--tablet { border-radius: 26px; } .dev--phone { border-radius: 34px; padding: 0 10px 12px; }
+.dev--tablet .dev__screen, .dev--phone .dev__screen { border-radius: 16px; }
+.dev--phone .dev__screen { border-radius: 22px; }
+.dev--tablet .dev__chrome, .dev--phone .dev__chrome { min-height: 30px; padding: 2px 6px; justify-content: center; }
+.dev--tablet .dev__dots, .dev--phone .dev__dots { position: absolute; inset-inline-start: 50%; top: 50%; translate: -50% -50%; gap: 0; }
+.dev--tablet .dev__dots i, .dev--phone .dev__dots i { display: none; }
+.dev--tablet .dev__dots::before, .dev--phone .dev__dots::before { content: ''; width: 36px; height: 6px; border-radius: 4px; background: rgb(255 255 255 / 0.3); }
+
+.dev__cap { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 8px 12px 10px; color: var(--c-muted); background: var(--cream); }
+.dev--tablet .dev__cap, .dev--phone .dev__cap { background: transparent; color: inherit; padding-inline: 2px; position: absolute; top: 100%; inset-inline: 0; }
+.dev__name { font-weight: 800; color: var(--ink); }
+.dev__open { font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 24px; display: inline-flex; align-items: center; }
+
+/* Home: the frame inside a work card. The phone frame replaces the desktop one on small screens. */
+.card__dev { min-width: 0; }
+.dev--sm { display: none; width: min(70%, 240px); margin-inline: auto; }
+.dev--sm .dev__tools--chin { min-height: 44px; }
+@media (max-width: 900px) { .dev--lg { display: none; } .dev--sm { display: block; } }
+.dev--phone .dev__cap { position: static; }
+
+/* Detail: three frames in one row, bottom aligned; the row reserves room so a focused frame never covers text. */
+.case-sec--live .case-sec__body { grid-column: 5 / span 6; }
+.live__row { grid-column: 1 / -1; position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(16px, 3vw, 44px); padding-block: 1.5rem 2.5rem; margin-top: var(--u); }
+.live__row .dev--desktop { width: 50%; flex: none; } .live__row .dev--tablet { width: 27%; flex: none; } .live__row .dev--phone { width: 14%; flex: none; margin-bottom: 2.25rem; }
+.live__row .dev--tablet, .live__row .dev--phone { margin-bottom: 2.25rem; }
+.live__row .dev--phone .dev__cap { position: absolute; }
+.live__row .dev--tablet .dev__cap, .live__row .dev--phone .dev__cap { top: calc(100% + 4px); padding: 0; }
+.live__row .dev--phone .dev__cap .dev__open { display: none; }
+@media (min-width: 901px) {
+  .live__row { padding-block: 4.5rem 6rem; }
+  .live__row .dev { transition: none; }
+  html.motion .live__row .dev { transition: scale 0.35s var(--ease-span), translate 0.35s var(--ease-span), opacity 0.3s, box-shadow 0.35s; }
+}
+@media (hover: hover) and (min-width: 901px) {
+  .live__row .dev:hover { scale: 1.25; z-index: 5; }
+  .live__row:has(.dev:hover) .dev:not(:hover) { opacity: 0.55; }
+}
+@media (min-width: 901px) {
+  .live__row .dev:focus-within { scale: 1.25; z-index: 5; }
+  .live__row:has(.dev:focus-within) .dev:not(:focus-within) { opacity: 0.55; }
+  .live__row .dev.is-focused, .live__row .dev.is-focused:hover, .live__row .dev.is-focused:focus-within { scale: var(--fs, 1.6); translate: var(--fx, 0) var(--fy, 0); z-index: 9; opacity: 1; }
+  .live__row.has-focus .dev:not(.is-focused) { opacity: 0.25; pointer-events: none; }
+  .live__row.has-focus { z-index: 3; }
+}
+@media (max-width: 900px) {
+  .live__row { flex-direction: column; align-items: center; gap: 2.75rem; padding-block: 1rem 2rem; }
+  .live__row .dev--desktop { width: 100%; } .live__row .dev--tablet { width: min(100%, 420px); } .live__row .dev--phone { width: min(70%, 260px); }
+  .live__row .dev--tablet, .live__row .dev--phone { margin-bottom: 1rem; }
+  .dev__expand { display: none; }
+  .case-sec--live .case-sec__body { grid-column: 1 / -1; }
+}
+/* Without script the frames show their captures and need no controls. */
+html:not(.js) .dev__tools { display: none; }

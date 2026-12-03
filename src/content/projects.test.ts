@@ -3,6 +3,7 @@ import { FEATURED as CARD_FEATURED } from './cards';
 import { EARLIER_WORK, FEATURED, PROJECTS } from './projects';
 import { SKILL_BRANCHES } from './skills';
 import { EXPERIENCES } from './experience';
+import framable from './framable.json';
 
 const slugs = new Set<string>(PROJECTS.map((p) => p.slug));
 
@@ -60,5 +61,16 @@ describe('project content', () => {
     expect(FEATURED.length).toBeGreaterThanOrEqual(1);
     for (const f of CARD_FEATURED) expect(slugs.has(f), f).toBe(true);
     expect(CARD_FEATURED).toHaveLength(6);
+  });
+
+  it('preview.url mirrors the live link, and framable.json covers every preview', () => {
+    const entries = framable.projects as Record<string, { url: string; framable: boolean | null }>;
+    for (const p of PROJECTS) {
+      const preview = (p as { preview?: { url: string } }).preview;
+      if (p.link.kind === 'live') expect(preview?.url, p.slug).toBe(p.link.url);
+      else expect(preview, p.slug).toBeUndefined();
+      if (preview) expect(entries[p.slug]?.url, p.slug).toBe(preview.url);
+      else expect(entries[p.slug], p.slug).toBeUndefined();
+    }
   });
 });

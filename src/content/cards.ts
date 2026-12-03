@@ -1,9 +1,10 @@
 // Slim projection of projects.ts for Home and Work: those routes never import projects.ts, so the full
 // case-study text stays out of their chunks. Image URLs follow the media pipeline naming.
 import manifest from './media-manifest.json';
-import type { MediaManifest, ProjectCategory } from '../types/content';
+import type { MediaManifest, Project, ProjectCategory } from '../types/content';
 import { formatRange, linkLabel, yearRange } from './format';
 import { PROJECTS } from './projects';
+import { isFramable } from './preview';
 
 const media = manifest as unknown as MediaManifest;
 
@@ -31,6 +32,10 @@ export interface Card {
   tier: 'full' | 'compact';
   /** One sourced figure for the index meter (claims, highlights or product scope in projects.ts); null when the project has none. */
   metric: { value: string; unit: string } | null;
+  /** Public site, for "Open live site" links; null when there is none. */
+  liveUrl: string | null;
+  /** The live site, only when its headers allow embedding (framable.json); otherwise null and the static capture shows. */
+  frameUrl: string | null;
 }
 
 /** One fact per capture-less project, each taken from that project's own text in projects.ts (claims, highlights, one-liner). */
@@ -53,6 +58,8 @@ const METRICS: Record<string, { value: string; unit: string }> = {
 const captureNote = (l: (typeof PROJECTS)[number]['link']): string =>
   l.kind === 'offline' ? 'Shut down, no public capture' : l.kind === 'repo' ? 'No public capture' : 'Private work, no public capture';
 
+const livePreview: Record<string, string | undefined> = Object.fromEntries((PROJECTS as readonly Project[]).map((p) => [p.slug, p.preview?.url]));
+
 export const CARDS: readonly Card[] = PROJECTS.map((p) => ({
   slug: p.slug,
   title: p.title,
@@ -72,6 +79,8 @@ export const CARDS: readonly Card[] = PROJECTS.map((p) => ({
   captureNote: media[p.slug]?.hero ? '' : captureNote(p.link),
   tier: p.tier,
   metric: METRICS[p.slug] ?? null,
+  liveUrl: p.link.kind === 'live' ? p.link.url : null,
+  frameUrl: isFramable(p.slug) ? (livePreview[p.slug] ?? null) : null,
 }));
 
 export const FEATURED = ['navig', 'codeslytic-budget', 'lammles', 'studio-solyn', 'unified-trading-crm', 'gesim'] as const;

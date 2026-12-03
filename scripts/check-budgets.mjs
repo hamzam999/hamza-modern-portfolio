@@ -92,11 +92,13 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
   check('largest full-page desktop image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-desktop.webp')).map((f) => readFileSync(f).length)), BUDGET.fullDesktop);
   check('largest full-page mobile image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-mobile.webp')).map((f) => readFileSync(f).length)), BUDGET.fullMobile);
   check('full-page layouts total (project pages)', fulls.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.fullTotal);
-  // The home page shows four full-page captures as browser-frame mockups: only as lazy images (never preloaded, never eager), at most 4, desktop layout only.
+  // The home page shows four device frames: desktop captures (non-framable sites) and phone captures (framable sites, small screens)
+  // only as lazy <img>, at most 4 of each, never preloaded. Live iframes are injected after load and idle, so none is in the HTML.
   const homeHtml = readFileSync(path.join(DIST, 'index.html'), 'utf8');
   const fullTags = homeHtml.match(/<[^>]+full-(?:desktop|mobile)\.webp[^>]*>/g) ?? [];
-  if (fullTags.length > 4) fail.push('home page references more than 4 full-page layout images');
-  if (fullTags.some((t) => !/^<img\b/.test(t) || !/loading="lazy"/.test(t) || /full-mobile/.test(t))) fail.push('home page references a full-page layout image outside a lazy desktop <img>');
+  if (fullTags.filter((t) => /full-desktop/.test(t)).length > 4 || fullTags.filter((t) => /full-mobile/.test(t)).length > 4) fail.push('home page references more than 4 full-page layout images of one kind');
+  if (fullTags.some((t) => !/^<img\b/.test(t) || !/loading="lazy"/.test(t))) fail.push('home page references a full-page layout image outside a lazy <img>');
+  if (/<iframe\b/i.test(homeHtml)) fail.push('home page HTML contains an iframe (live previews must mount after load and idle)');
 }
 
 // Test hooks must not ship in a production build (the e2e build has the testHooks chunk).
