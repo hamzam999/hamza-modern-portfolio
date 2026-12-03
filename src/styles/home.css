@@ -44,7 +44,8 @@ html.motion:not(.anim-off) .s1[data-intro] .s1__name .ch {
   animation: heroland 0.01s 4s forwards;
 }
 html.motion:not(.anim-off) .s1[data-intro] .s1__name .l2 { --lw: 0; animation: herowipe 0.01s 4s forwards; }
-html.motion:not(.anim-off) .s1[data-intro] :is(.s1__rest > *, .float) { opacity: 0; animation: herosee 0.01s 4s forwards; }
+/* The lead paragraph is NOT hidden: in the longer languages it is the largest text in the first view, so hiding it would push the LCP to the end of the intro. */
+html.motion:not(.anim-off) .s1[data-intro] :is(.s1__rest > *:not(.lead), .float) { opacity: 0; animation: herosee 0.01s 4s forwards; }
 /* Safety net only: if the script never arrives, everything settles into its final state after 4 s. */
 @keyframes heroland { to { transform: none; filter: none; } }
 @keyframes herowipe { to { --lw: 1; } }

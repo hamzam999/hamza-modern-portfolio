@@ -1,5 +1,14 @@
 # Dev status
 
+## 2026-12-03: P7 QA, bundle diet, flake fixes, docs
+
+- Branch claude/zen-davinci-pdv3qt. The site is the pastel redesign in five languages with the arcade, device previews with recordings and the favicon set (see README.md). The older sections below describe the retired "Trace" site and are kept as history only.
+- Bundle: the animation engine (GSAP, ScrollTrigger, SplitText, Lenis, home motion) is its own chunk, started in parallel with hydration (`src/main.tsx` `EngineLoader`). English initial JS 169.95 to 104.7 KB gz, non-English 184.8 to 119.5 KB; the engine chunk is 65 KB (cap 75) and entry plus engine 169.7 KB (cap 175). Budgets in `scripts/check-budgets.mjs`: 160 KB English, 185 KB other languages.
+- Tests: 166 unit; e2e on desktop-1440 (193), desktop-1024 (146), mobile-360 (137), reduced-1440 (153), nojs-1440 (76), `@throttle` 1; all green. Flake fixed at the root: the skills axe test sampled colours mid-fade (`settleSubtree` in `tests/e2e/helpers.ts`). Visual baselines: 20 Chromium PNGs (en and ar; home, projects, a case page, arcade, 404; 1440 and 390).
+- New: `npm run integrity` (crawl of dist), `scripts/axe-crawl.mjs` (70 pages, 0 serious or critical), `tests/e2e/a11y-input.spec.ts` (keyboard walk en and ar, switcher, arcade, reduced-motion and no-JS home in every language), `src/vercel-config.test.ts`.
+- Fixed: `vercel.json` still redirected `/arcade` to `/` (removed); headers now cover recordings and favicons (immutable), Permissions-Policy added; the hero lead paragraph was hidden until the intro finished, which made it the LCP on de and ar (LCP 3.5 s to 0.8 s); Arabic comma in the case breadcrumb.
+- Lighthouse (local preview, no compression): see the P7 row in docs/PLAN_V2.md. Known: mobile TBT is about 160 to 330 ms in this sandbox, from one boot task of the engine; de and ar mobile performance 0.87 to 0.89.
+
 Updated: 2026-11-26T00:00:00Z
 Plan: docs/REVAMP_PLAN.md (revision 2)
 Current phase: 6 (QA and performance done except P6-3 owner device checklist; G6 pending)

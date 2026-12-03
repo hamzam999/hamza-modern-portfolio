@@ -63,7 +63,7 @@ function heroIntro(main: HTMLElement, intro: Intro): Undo {
   if (!sec || !h1 || !rest || !document.documentElement.classList.contains('motion')) return () => {};
   const letters = $$('.ch', h1);
   const l2 = h1.querySelector<HTMLElement>('.l2');
-  const parts = $$(':scope > *', rest);
+  const parts = $$(':scope > *:not(.lead)', rest); // the lead stays visible from the first paint (it is the LCP in the longer languages)
   const floats = $$('.float', sec);
   const marks = $$('.lead mark', rest);
   const FLIGHT = 0.8; // one letter's flight, seconds

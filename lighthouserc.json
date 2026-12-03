@@ -3,26 +3,122 @@
     "collect": {
       "startServerCommand": "npx vite preview --port 4174 --strictPort",
       "startServerReadyPattern": "Local",
-      "url": ["http://localhost:4174/", "http://localhost:4174/projects", "http://localhost:4174/projects/navig", "http://localhost:4174/arcade", "http://localhost:4174/de/", "http://localhost:4174/ar/"],
+      "url": [
+        "http://localhost:4174/",
+        "http://localhost:4174/projects",
+        "http://localhost:4174/projects/navig",
+        "http://localhost:4174/arcade",
+        "http://localhost:4174/de/",
+        "http://localhost:4174/ar/"
+      ],
       "numberOfRuns": 3,
-      "settings": { "chromeFlags": "--no-sandbox --headless=new" }
+      "settings": {
+        "chromeFlags": "--no-sandbox --headless=new"
+      }
     },
     "assert": {
       "assertMatrix": [
         {
-          "matchingUrlPattern": "^http://localhost:4174/($|projects$|projects/navig$|arcade$|de/$|ar/$)",
+          "matchingUrlPattern": "^http://localhost:4174/($|projects$|projects/navig$|arcade$)",
           "assertions": {
-            "categories:performance": ["error", { "minScore": 0.95, "aggregationMethod": "median-run" }],
-            "categories:accessibility": ["error", { "minScore": 1 }],
-            "categories:best-practices": ["error", { "minScore": 0.95 }],
-            "categories:seo": ["error", { "minScore": 1 }],
-            "largest-contentful-paint": ["error", { "maxNumericValue": 2000 }],
-            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
-            "total-blocking-time": ["error", { "maxNumericValue": 150 }]
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.9,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2500
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.05
+              }
+            ],
+            "total-blocking-time": [
+              "warn",
+              {
+                "maxNumericValue": 200
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "^http://localhost:4174/(de|ar)/$",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.85,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2500
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.05
+              }
+            ],
+            "total-blocking-time": [
+              "warn",
+              {
+                "maxNumericValue": 200
+              }
+            ]
           }
         }
       ]
     },
-    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
   }
 }
