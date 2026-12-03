@@ -23,6 +23,15 @@ describe('JSON-LD', () => {
     }
   });
 
+  it('arcade is a WebPage with a two-step breadcrumb', () => {
+    const g = nodes('/arcade');
+    const page = g.find((n) => n['@type'] === 'WebPage')!;
+    expect(page.url).toMatch(/\/arcade$/);
+    expect(page.isPartOf).toEqual({ '@id': expect.stringMatching(/#website$/) });
+    const crumb = g.find((n) => n['@type'] === 'BreadcrumbList')! as { itemListElement: unknown[] };
+    expect(crumb.itemListElement).toHaveLength(2);
+  });
+
   it('home graph carries the logo ImageObject and the WebSite points at it', () => {
     const logo = nodes('/').find((n) => n['@type'] === 'ImageObject')!;
     expect(logo['@id']).toMatch(/#logo$/);

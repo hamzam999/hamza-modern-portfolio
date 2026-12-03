@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MENU, NAV } from '@/content/site';
+import { MENU, MENU_NAV } from '@/content/site';
 import { lifecycle } from '@/lib/lifecycle';
 
 interface Props {
@@ -109,9 +109,9 @@ export function Menu({ id, open, onClose }: Props) {
       </div>
       <nav aria-label="Menu" className="menu__nav">
         <ul>
-          {NAV.map((n) => (
+          {MENU_NAV.map((n) => (
             <li key={n.href} className="menu__item">
-              <Link to={n.href} className="menu__link t-xl" aria-current={n.href === '/projects' && pathname.startsWith('/projects') ? 'page' : undefined}>
+              <Link to={n.href} className="menu__link t-xl" aria-current={(n.href === '/projects' && pathname.startsWith('/projects')) || (n.href === '/arcade' && pathname === '/arcade') ? 'page' : undefined}>
                 <span>{n.label}</span>
               </Link>
             </li>

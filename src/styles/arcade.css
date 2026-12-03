@@ -1,0 +1,93 @@
+/* ARCADE: picker cards and the shared game frame. Pastel blocks, ink outlines, pill buttons. */
+.arcade { padding-top: calc(var(--header-h) + var(--u) * 4); padding-bottom: calc(var(--u) * 8); min-height: 80svh; }
+.arcade__head { align-items: end; row-gap: var(--u); padding-bottom: calc(var(--u) * 3); }
+.arcade__h1 { grid-column: 1 / span 8; }
+.arcade__lead { grid-column: 1 / span 7; color: var(--c-muted); max-width: 34ch; }
+@media (max-width: 767px) { .arcade__h1, .arcade__lead { grid-column: 1 / -1; } }
+.arcade__picker, .arcade__game { display: block; }
+
+/* Picker */
+.arc-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1099px) { .arc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .arc-cards { grid-template-columns: minmax(0, 1fr); } }
+.arc-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border: var(--bd) solid var(--ink); border-radius: var(--r); background: var(--tone, var(--mint)); }
+.arc-card[data-tone='mint'], .arc-game[data-tone='mint'] { --tone: var(--mint); }
+.arc-card[data-tone='butter'], .arc-game[data-tone='butter'] { --tone: var(--butter); }
+.arc-card[data-tone='aqua'], .arc-game[data-tone='aqua'] { --tone: var(--aqua); }
+.arc-card[data-tone='lilac'], .arc-game[data-tone='lilac'] { --tone: var(--lilac); }
+.arc-card__art { width: 100%; height: auto; max-height: 120px; margin-bottom: 8px; border-radius: 18px; background: rgb(255 255 255 / 0.55); border: 2px solid var(--ink); }
+.arc-card__name { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
+.arc-card__line { font-size: 1rem; line-height: 1.35; max-width: none; }
+.arc-card__best { margin-top: auto; padding-top: 6px; color: var(--ink); font-size: 0.8125rem; }
+.arc-card__play { margin-top: 6px; align-self: flex-start; }
+/* The whole card is the target: the button's box stretches over it. */
+.arc-card__play::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.arc-card__nojs { display: none; font-weight: 700; }
+html:not(.js) .arc-card__nojs { display: block; }
+html:not(.js) .arc-card__play { display: none; }
+html:not(.js) .arc-card__best { display: none; }
+.arc-picker__status { min-height: 1.5em; margin-top: 12px; font-weight: 700; }
+
+/* Buttons: the home pills */
+.arc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; min-height: 48px; padding: 0 22px; border: var(--bd) solid var(--ink); border-radius: 99px;
+  background: #fff; color: var(--ink); font: inherit; font-weight: 800; font-size: 1rem; line-height: 1.1; cursor: pointer; touch-action: manipulation;
+}
+.arc-btn--primary { background: var(--ink); color: var(--cream); }
+.arc-btn--ghost { background: transparent; }
+.arc-btn[aria-pressed='true'] { background: var(--hi); }
+.arc-btn:disabled { opacity: 0.55; cursor: progress; }
+.arc-btn:focus-visible, .arc-canvas:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.arc-card__play:focus-visible { outline-offset: 4px; }
+@media (hover: hover) {
+  .arc-btn:not(:disabled):hover { background: var(--hi); color: var(--ink); }
+  .arc-btn--primary:not(:disabled):hover { background: var(--peach); }
+  html.motion .arc-btn { transition: background-color 0.2s, transform 0.2s var(--ease-soft); }
+  html.motion .arc-btn:not(:disabled):hover { transform: translateY(-2px) rotate(-1deg); }
+  .arc-card:hover .arc-card__play { background: var(--hi); color: var(--ink); }
+}
+
+/* Game frame: stage on the left, panel on the right (stacked on phones) */
+.arc-game { padding: clamp(14px, 2vw, 24px); border: var(--bd) solid var(--ink); border-radius: var(--r); background: var(--tone, var(--mint)); }
+.arc-game__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 16px; }
+.arc-game__name { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; font-stretch: 108%; }
+.arc-game__name:focus { outline: none; }
+.arc-game__body { display: grid; grid-template-columns: auto minmax(260px, 340px); justify-content: center; gap: 24px; align-items: start; }
+@media (max-width: 899px) { .arc-game__body { grid-template-columns: minmax(0, 1fr); } }
+
+.arc-stage {
+  position: relative; width: min(calc(100vw - 420px), calc((100svh - 220px) * var(--ar, 1)), 760px); min-width: 260px; margin-inline: auto;
+  border: var(--bd) solid var(--ink); border-radius: 20px; overflow: hidden; background: var(--tone, var(--mint)); box-shadow: 6px 6px 0 var(--ink);
+}
+@media (max-width: 899px) { .arc-stage { width: min(100%, calc((100svh - 300px) * var(--ar, 1)), 560px); min-width: 0; } }
+.arc-canvas { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 1); background: var(--tone, var(--mint)); touch-action: auto; cursor: default; }
+/* Touch scrolling is taken over only while a game runs, and only on the board. */
+.arc-stage[data-playing] .arc-canvas { touch-action: none; cursor: none; }
+.arc-over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; background: rgb(247 243 234 / 0.82); pointer-events: none; }
+.arc-over__t { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; font-stretch: 112%; line-height: 1; }
+.arc-over__s { font-weight: 700; font-size: 1.0625rem; }
+
+.arc-side { display: grid; gap: 14px; align-content: start; }
+.arc-hud { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0; padding: 12px 16px; border: var(--bd) solid var(--ink); border-radius: 18px; background: var(--cream); }
+.arc-hud__i { display: inline-flex; flex-direction: column; }
+.arc-hud__k { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-muted); }
+.arc-hud__v { font-family: var(--f-num); font-size: 1.75rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.arc-hud__x { flex-basis: 100%; font-weight: 700; font-size: 0.9375rem; }
+.arc-status { min-height: 3em; margin: 0; font-weight: 700; font-size: 0.9375rem; line-height: 1.35; max-width: none; }
+.arc-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+.arc-hint { margin: 0; font-size: 0.9375rem; line-height: 1.4; max-width: none; }
+
+/* On-screen pad: phones and any touch screen. Large targets, no text selection. */
+.arc-pad { display: none; gap: 10px; user-select: none; -webkit-user-select: none; }
+@media (pointer: coarse), (max-width: 700px) {
+  .arc-pad { display: grid; }
+  .arc-pad[data-pad='lr'], .arc-pad[data-pad='ud'] { grid-template-columns: 1fr 1fr; }
+  .arc-pad[data-pad='dpad'] { grid-template-columns: repeat(3, 1fr); grid-template-areas: '. up .' 'left down right'; max-width: 280px; margin-inline: auto; }
+  .arc-pad[data-pad='dpad'] .arc-pad__b--up { grid-area: up; } .arc-pad[data-pad='dpad'] .arc-pad__b--left { grid-area: left; } .arc-pad[data-pad='dpad'] .arc-pad__b--down { grid-area: down; } .arc-pad[data-pad='dpad'] .arc-pad__b--right { grid-area: right; }
+}
+.arc-pad__b {
+  min-height: 64px; min-width: 64px; border: var(--bd) solid var(--ink); border-radius: 22px; background: #fff; color: var(--ink); font: inherit; font-size: 1.75rem; font-weight: 800;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.arc-pad__b:active { background: var(--hi); }
+.arc-pad__b:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

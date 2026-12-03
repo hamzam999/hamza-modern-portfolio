@@ -12,6 +12,9 @@ export const NAV = [
   { label: 'Contact', href: '/#contact' },
 ] as const;
 
+/** The phone menu lists the main links plus the arcade (the top bar keeps its three). */
+export const MENU_NAV = [...NAV, { label: 'Arcade', href: '/arcade' }] as const;
+
 export const HIRE = { logo: '\u0621', logoLabel: 'Mohammad Hamza', label: 'Hire me', href: '/#contact' } as const;
 
 /** Owner-unconfirmed lines. They carry `placeholder: true` and render only in the dev server (or when this flag is set). */
@@ -218,12 +221,21 @@ export const CONTACT = {
   },
 } as const;
 
+/** Small card under the contact cards on the home page. */
+export const ARCADE_TEASER = {
+  title: 'Take a break',
+  text: 'Four small games: Pong, Brick Breaker, Snake and Dodge.',
+  cta: 'Open the arcade',
+  href: '/arcade',
+} as const;
+
 export const FOOTER = {
   name: 'Mohammad Hamza',
   roleLine: `${PROFILE.title}, ${PROFILE.location}, remote.`,
   backToTop: 'Back to top',
   links: [
     { label: 'All projects', href: '/projects', external: false, internal: true },
+    { label: 'Arcade', href: '/arcade', external: false, internal: true },
     { label: PROFILE.email, href: `mailto:${PROFILE.email}`, external: false },
     { label: 'LinkedIn', href: PROFILE.links.linkedin, external: true },
     { label: 'GitHub', href: PROFILE.links.github, external: true },

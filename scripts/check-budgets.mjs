@@ -36,15 +36,28 @@ const entryKey = Object.keys(manifest).find((k) => manifest[k] === entry);
 if (entryKey) walk(entryKey);
 check('initial JS for /', [...seen].reduce((n, k) => n + gz(manifest[k].file), 0), BUDGET.initialJs);
 
-// Lazy chunks. Project route chunk: 25 KB. Any other lazy chunk: 15 KB.
+// Lazy chunks. Project route chunk: 25 KB. Arcade: the route chunk plus every game chunk and shared chunk it pulls in, 40 KB together. Any other lazy chunk: 15 KB.
 // Total JS a page can ever load (entry closure plus every lazy chunk): 300 KB.
 {
   const chunks = Object.values(manifest).filter((c) => c.file.endsWith('.js') && !seen.has(Object.keys(manifest).find((k) => manifest[k] === c)));
   const isProject = (c) => /(^|\/)src\/routes\/Project\.tsx$/.test(c.src ?? '');
   const project = chunks.find(isProject);
+  // Arcade: walk imports and dynamic imports from the route chunk, skipping what the entry already ships.
+  const arcadeKey = Object.keys(manifest).find((k) => /(^|\/)src\/routes\/Arcade\.tsx$/.test(manifest[k].src ?? ''));
+  const arcadeSet = new Set();
+  if (arcadeKey) {
+    const walkArcade = (key) => {
+      if (arcadeSet.has(key) || seen.has(key) || !manifest[key]) return;
+      arcadeSet.add(key);
+      [...(manifest[key].imports ?? []), ...(manifest[key].dynamicImports ?? [])].forEach(walkArcade);
+    };
+    walkArcade(arcadeKey);
+    check(`Arcade route + ${arcadeSet.size - 1} game/shared chunks`, [...arcadeSet].reduce((n, k) => n + gz(manifest[k].file), 0), 40 * KB);
+  } else rows.push('warn Arcade route chunk not split');
+  const arcadeFiles = new Set([...arcadeSet].map((k) => manifest[k].file));
   if (project) check('Project route chunk', gz(project.file), 25 * KB);
   else rows.push('warn Project route chunk not split: the case page is bundled into the initial JS');
-  for (const c of chunks.filter((x) => !isProject(x))) check(`lazy chunk ${path.basename(c.file)}`, gz(c.file), 15 * KB);
+  for (const c of chunks.filter((x) => !isProject(x) && !arcadeFiles.has(x.file))) check(`lazy chunk ${path.basename(c.file)}`, gz(c.file), 15 * KB);
   const allJs = readdirSync(path.join(DIST, 'assets')).filter((f) => f.endsWith('.js'));
   check('total JS per page (upper bound)', allJs.reduce((n, f) => n + gz(`assets/${f}`), 0), 300 * KB);
 }
@@ -119,7 +132,7 @@ for (const f of files.filter((x) => TEXT.test(x))) {
   if (/\.(html|txt|md|xml)$/.test(rel) && /\bXP\b|Passport|level-(?:origin|contact)|aq:v1|Archive Quest/.test(text)) fail.push(`game wording in dist/${rel}`);
   if (/cobalt/i.test(text) && !/\.(js|css)$/.test(rel)) fail.push(`old accent name in dist/${rel}`);
 }
-for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og/default.png', 'og/projects.png', '404.html', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png']) {
+for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og/default.png', 'og/projects.png', 'og/arcade.png', '404.html', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png']) {
   if (!existsSync(path.join(DIST, f))) fail.push(`dist/${f} missing`);
 }
 // Round 4: the committed public/ copies of the generated text files must equal the freshly generated dist/ ones
@@ -139,8 +152,8 @@ for (const f of files.filter((x) => x.includes(`${path.sep}og${path.sep}`) && x.
   if (readFileSync(f).length > 300 * KB) fail.push(`OG image over 300 KB: ${path.relative(DIST, f)}`);
 }
 
-// Removed game: its OG cards must be gone, and the SSR bundle must stay free of browser-only motion libraries.
-for (const f of ['og/arcade.png', 'og/interview.png']) if (existsSync(path.join(DIST, f))) fail.push(`dist/${f} must not exist`);
+// Removed game: its OG card must be gone, and the SSR bundle must stay free of browser-only motion libraries.
+for (const f of ['og/interview.png']) if (existsSync(path.join(DIST, f))) fail.push(`dist/${f} must not exist`);
 {
   const ssr = path.join(ROOT, 'dist-ssr/entry-server.js');
   if (!existsSync(ssr)) fail.push('dist-ssr/entry-server.js missing (run the SSR build)');

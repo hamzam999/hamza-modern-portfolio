@@ -175,11 +175,34 @@ function projectsIndex(): Json {
   ]);
 }
 
+/** A plain page (the arcade): WebPage plus breadcrumb, tied to the site and the person. */
+function plainPage(path: string, crumbName: string): Json {
+  const m = getRouteMeta(path);
+  return graph([
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}${path}#page`,
+      url: `${SITE_URL}${path}`,
+      name: m.title,
+      description: m.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': ID.website },
+      author: { '@id': ID.person },
+      dateModified: CONTENT_UPDATED,
+    },
+    crumbs([['Home', '/'], [crumbName, path]]),
+    websiteNode(),
+    logoNode(),
+    personStub,
+  ]);
+}
+
 /** JSON-LD document for a route, or null when the route is not indexable (404). */
 export function getJsonLd(route: string): Json | null {
   const path = route.length > 1 ? route.replace(/\/$/, '') : route;
   if (path === '/') return home();
   if (path === '/projects') return projectsIndex();
+  if (path === '/arcade') return plainPage('/arcade', 'Arcade');
   if (path.startsWith('/projects/')) return project(path.slice('/projects/'.length));
   return null;
 }

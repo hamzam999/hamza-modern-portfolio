@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CONTACT, shown } from '@/content/site';
+import { ARCADE_TEASER as A, CONTACT, shown } from '@/content/site';
 
 /** Contact: the address as a big pill, then one card for a project and one for a team. */
 export function Contact() {
@@ -70,6 +70,13 @@ export function Contact() {
             </p>
           </div>
         </div>
+        <aside className="arcade-teaser" aria-labelledby="arcade-teaser-title">
+          <div>
+            <h3 id="arcade-teaser-title">{A.title}</h3>
+            <p>{A.text}</p>
+          </div>
+          <Link className="btn ghost arcade-teaser__cta" to={A.href}>{A.cta}</Link>
+        </aside>
       </div>
     </section>
   );

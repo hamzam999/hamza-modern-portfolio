@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { PROJECTS } from '../../src/content/projects';
 
 const SITE = 'https://erhamza.tech';
-const INDEXABLE = ['/', '/projects', ...PROJECTS.map((p) => `/projects/${p.slug}`)];
+const INDEXABLE = ['/', '/projects', '/arcade', ...PROJECTS.map((p) => `/projects/${p.slug}`)];
 const attr = (html: string, re: RegExp) => html.match(re)?.[1];
 
 for (const route of INDEXABLE) {
@@ -44,7 +44,7 @@ for (const route of INDEXABLE) {
 }
 
 test('@seo og images exist and stay under 300 KB', async ({ request }) => {
-  const paths = ['/og/default.png', '/og/projects.png'];
+  const paths = ['/og/default.png', '/og/projects.png', '/og/arcade.png'];
   for (const p of PROJECTS) {
     const html = await (await request.get(`/projects/${p.slug}`)).text();
     paths.push(new URL(/<meta property="og:image" content="([^"]+)"/.exec(html)![1]!).pathname);
@@ -126,21 +126,23 @@ test('@seo private and shut-down projects have no outbound sameAs in JSON-LD', a
   }
 });
 
-test('@seo old game routes and OG cards are gone', async ({ request }) => {
-  for (const p of ['/arcade', '/interview-framework']) expect((await request.get(p)).status(), p).toBe(404);
-  for (const p of ['/og/arcade.png', '/og/interview.png']) {
+test('@seo old game routes and OG cards are gone, the new arcade is live', async ({ request }) => {
+  expect((await request.get('/interview-framework')).status()).toBe(404);
+  expect((await request.get('/arcade')).status()).toBe(200);
+  for (const p of ['/og/interview.png']) {
     const res = await request.get(p);
     expect(res.headers()['content-type'] ?? '', p).not.toMatch(/image\/png/);
   }
 });
 
-test('@seo sitemap lists exactly 20 URLs: home, projects index and the 18 projects', async ({ request }) => {
+test('@seo sitemap lists exactly 21 URLs: home, projects index, arcade and the 18 projects', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   const pages = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
-  expect(pages).toHaveLength(20);
+  expect(pages).toHaveLength(21);
   expect(PROJECTS).toHaveLength(18);
   expect(pages).toContain('/');
   expect(pages).toContain('/projects');
+  expect(pages).toContain('/arcade');
   expect(pages).not.toContain('/404');
 });
 

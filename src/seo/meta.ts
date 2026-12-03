@@ -20,6 +20,7 @@ const ogFile = (slug: string) => ((media[slug]?.hero?.widths.length ?? 0) > 0 ? 
 const OG_ALT = {
   default: 'Mohammad Hamza, senior frontend engineer: portfolio card',
   projects: 'Work by Mohammad Hamza: Shopify, Web3, 3D and full-stack projects',
+  arcade: 'Arcade: four small browser games, Pong, Brick Breaker, Snake and Dodge',
 } as const;
 
 const STATIC: Record<string, Omit<RouteMeta, 'canonical' | 'og'> & { path: string | null; og: { type: 'profile' | 'website'; file: string; alt: string } | null }> = {
@@ -39,12 +40,19 @@ const STATIC: Record<string, Omit<RouteMeta, 'canonical' | 'og'> & { path: strin
       `${PROJECTS.length} projects by Mohammad Hamza: Shopify checkouts and storefronts, Web3 dashboards and wallets, Three.js sites, Next.js and ERPNext products, WordPress builds.`,
     robots: 'index, follow',
   },
+  '/arcade': {
+    path: '/arcade',
+    og: { type: 'website', file: 'arcade', alt: OG_ALT.arcade },
+    title: 'Arcade: four small games | Mohammad Hamza',
+    description: 'Take a break with four small browser games: Pong, Brick Breaker, Snake and Dodge. Keyboard, mouse and touch controls. Scores stay in your browser.',
+    robots: 'index, follow',
+  },
   '/404': { path: null, og: null, title: 'Page not found | Mohammad Hamza', description: '', robots: 'noindex' },
 };
 
-/** Every prerendered route: `/`, `/projects`, one page per project, `/404`. */
+/** Every prerendered route: `/`, `/projects`, `/arcade`, one page per project, `/404`. */
 export function getAllRoutes(): string[] {
-  return ['/', '/projects', ...PROJECTS.map((p) => `/projects/${p.slug}`), '/404'];
+  return ['/', '/projects', '/arcade', ...PROJECTS.map((p) => `/projects/${p.slug}`), '/404'];
 }
 
 export function getRouteMeta(pathname: string): RouteMeta {

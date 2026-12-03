@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { waitReady } from './helpers';
 
-const ROUTES = ['/', '/projects', '/projects/navig', '/projects/unified-trading-crm', '/no-such-page'] as const;
+const ROUTES = ['/', '/projects', '/arcade', '/projects/navig', '/projects/unified-trading-crm', '/no-such-page'] as const;
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 
 // Zero serious or critical violations; minor and moderate are reported but do not fail.

@@ -40,6 +40,7 @@ async function emit(rel, tree) {
 const sizes = [];
 const site = [
   ['default.png', { title: 'Mohammad Hamza', line: 'Senior frontend engineer', focus: '3D websites · Shopify checkouts · React and Next.js apps', logo }],
+  ['arcade.png', { title: 'Arcade', line: 'Four small games to take a break', focus: 'Pong · Brick Breaker · Snake · Dodge', logo }],
   ['projects.png', { title: 'Work', line: `${PROJECTS.length} projects by Mohammad Hamza`, focus: 'Shopify · Web3 · 3D · Full-stack', logo }],
 ];
 for (const [file, props] of site) {

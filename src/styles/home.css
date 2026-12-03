@@ -498,3 +498,10 @@ html.motion:not(.anim-off) .home h2, html.motion:not(.anim-off) .lead mark { --h
 /* Linked project mentions: focus and prose links. */
 .float:focus-visible { z-index: 3; }
 @media (min-width: 768px) { .cat__t { font-size: clamp(32px, 3.2vw, 44px); } }
+
+/* Arcade teaser under the contact cards: a small mint card with one pill link. */
+.arcade-teaser { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; max-width: 920px; margin-top: 16px; padding: 18px 26px; background: var(--mint); border: var(--bd) solid var(--ink); border-radius: var(--r); }
+.arcade-teaser h3 { text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.12em; margin-bottom: 4px; font-weight: 800; }
+.arcade-teaser p { font-size: clamp(18px, 1.4vw, 23px); line-height: 1.3; }
+.arcade-teaser__cta { background: var(--cream); min-height: 48px; padding: 10px 24px; }
+@media (hover: hover) { .arcade-teaser__cta:hover { background: var(--hi); } }

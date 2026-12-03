@@ -69,7 +69,7 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml
 const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const indexable = (S.getAllRoutes()).filter((r) => getRouteMeta(r).robots !== 'noindex');
 const lastmod = (r) => {
-  if (r === '/' || r === '/projects') return S.CONTENT_UPDATED;
+  if (r === '/' || r === '/projects' || r === '/arcade') return S.CONTENT_UPDATED;
   return PROJECTS.find((p) => `/projects/${p.slug}` === r).updated;
 };
 const urls = indexable.map((r) => {
@@ -127,6 +127,7 @@ ${sections}
 ## Optional
 
 - [Full project archive](${SITE_URL}/projects), including an "Earlier work" list of older client sites and tools (${EARLIER_WORK.map((e) => e.name).join(', ')}) that are no longer online
+- [Arcade](${SITE_URL}/arcade): four small browser games (Pong, Brick Breaker, Snake and Dodge) with keyboard, mouse and touch controls; scores stay in the browser
 - [Full text for language models](${SITE_URL}/llms-full.txt)
 - [GitHub](${PROFILE.links.github})
 - [LinkedIn](${PROFILE.links.linkedin})
