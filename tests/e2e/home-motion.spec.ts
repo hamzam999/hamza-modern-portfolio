@@ -49,8 +49,8 @@ test.describe('@home-motion', () => {
     await page.evaluate(() => scrollTo(0, document.getElementById('how')!.getBoundingClientRect().top + scrollY + 200));
     await expect.poll(() => page.locator('nav[aria-label="Sections"] a[aria-current="location"]').getAttribute('aria-label')).toBe('Method');
     if ((info.project.use.viewport?.width ?? 0) > 900) {
-      // 3 + 11: pinned titles and the sticky stack only exist on wide screens.
-      expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBeGreaterThanOrEqual(3);
+      // 3 + 11 (the hero no longer pins): pinned titles and the sticky stack only exist on wide screens.
+      expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBeGreaterThanOrEqual(2);
     } else {
       // Phones pin nothing: the hero is a plain hero.
       expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBe(0);
