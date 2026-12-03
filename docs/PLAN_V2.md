@@ -46,23 +46,25 @@ Binding rules (unchanged): no invented facts or metrics; no phone number; no em 
 - One blind Opus jury pass, fix list, one more pass only if a category is below 7. Stop looping after two passes and report.
 
 ### P8 A/B test with micro-frontends (new)
+Decisions (owner, 2026-12-03): variant A (current master) is the default; variant B is opt-in until the test starts, then visitors are split 50/50 by the router; if B wins, the router default flips to B. The three owner inputs (Vercel projects, domain assignment, A-patch consent) are deferred until P8 is reached; do not ask for them earlier.
 Goal: run the current master site (variant A, untouched) against this redesign (variant B) on the same domain and measure which converts better.
 - Repos: master of `hamzam999/hamza-modern-portfolio` stays as it is and keeps serving variant A. `hamzam999/hamza-portoflio-v2` (empty) receives this branch's code as its `master` (variant B) once the owner approves the push access request. Both repos hold the redesign code; only B deploys it.
 - Architecture: two independent static deployments (A and B) behind a tiny router project (third repo or a folder in v2, deployed on the production domain). The router is a Vercel Edge Middleware (`@vercel/edge`, `middleware.ts`): on first visit it picks a variant (50/50 by default, configurable via env `AB_SPLIT`), stores it in a first-party cookie `ab_variant` (365 days), and rewrites the request to the chosen deployment's URL (`A_ORIGIN` or `B_ORIGIN`, env vars), keeping the public URL the same. Sticky per visitor, so a returning visitor always sees the same variant. Query override `?variant=a|b` for QA. Known bots (Googlebot, Bingbot, social preview crawlers) always get A so SEO and link previews stay stable; each variant sets the same canonical URL and `noindex` is not used.
 - Measurement: each variant sends `ab_variant` as a Clarity custom tag and a GTM `dataLayer` event (`ab_view`) after consent, plus conversion events: `cta_start_project`, `cta_hire_me`, `email_copy`, `email_click`, `linkedin_click`, `project_open`, `scroll_75`, `time_60s`. Both codebases need the same event names; A needs a small, separate patch on a branch (master stays untouched; the patch lives in the router as a script injected at the edge only if the owner approves, otherwise A is measured through the router's own page-view and outbound-link redirect events).
 - Deliverables: router project with README (env vars, how to deploy, how to read results in Clarity/GTM), the B deployment config for v2, an events spec shared by both variants, and a decision rule (for example 1,000 visits per variant or 4 weeks, primary metric: contact click rate).
-- Needs from the owner: Vercel project for B and for the router, domain assignment, whether the A patch may be injected, and consent that tests run only after the cookie banner is accepted.
+- Google Analytics 4 tracking (the site already loads GTM then GA4 through `src/lib/analytics.ts` after consent): both variants push `ab_assignment` to the `dataLayer` on first view with `{ab_variant: 'a'|'b'}` and set `ab_variant` as a GA4 user property (GTM: GA4 Configuration tag, Fields to Set / User Properties `ab_variant` = dataLayer variable). Conversion events use the same names in both variants (`cta_start_project`, `cta_hire_me`, `email_copy`, `email_click`, `linkedin_click`, `project_open`, `scroll_75`, `time_60s`) and are marked as key events in GA4. In GA4 the owner creates a custom dimension `ab_variant` (scope: user) and a second one scoped to events, then compares variants in Explore (free form: rows = ab_variant, values = users, sessions, engagement rate, key events per user). GA4 does not compute significance: use the event counts in an A/B significance calculator, or export to BigQuery. Same GA4 property and measurement ID on both variants so a visitor is one user.
+- P9 (after everything else, ask the owner first): a small "Switch to the other version" button on both variants for manual switching (sets the `ab_variant` cookie via the router and reloads). Variant A is untouched master, so adding the button to A needs the owner's explicit yes; do not build it before asking.
 
 ## Order and dependencies
-P1, P2 (independent of P3), P3, P4 (needs P3 card), P5, P6, P7, then P8. P1 to P6 may be split across two agents only if they touch disjoint files; default is one agent at a time.
+P1, P2 (independent of P3), P3, P4 (needs P3 card), P5, P6, P7, then P8, then P9 (ask first). P1 to P6 may be split across two agents only if they touch disjoint files; default is one agent at a time.
 
-## Watchdog
-Two scheduled tasks (every 30 minutes, at :05 and :35) fire into this session from 17:35 IST on 2026-12-03. Each tick: read the status table below, list agents, resume the stopped agent if the usage limit has reset, otherwise start the next package with a Sonnet agent; never run two writing agents at once; commit and push after each package; when P8 is done or after P7 and a blocking owner question, disable both tasks and report.
+## Watchdog (event-driven, no polling)
+No recurring checks. The main session runs one package agent at a time. When a package agent ends, the main session commits, pushes, updates the status table and starts the next package. When an agent stops on a usage limit, its failure message names the reset time: the main session then schedules ONE one-shot wake-up at reset time plus 5 minutes (`send_later`), and that wake-up resumes the same agent with SendMessage (or starts the next package if none is running). That is one wake-up per five-hour session instead of one every 30 minutes, so almost no credits are spent waiting. Safety net: if a session restarts, scheduled one-shots survive; the first message after any restart re-reads this file and `git status` and continues from the first pending package. The chain stops after P7, at P8 owner input, or when the owner says stop.
 
 ## Status table (agents update this)
 | Package | Status | Commit | Notes |
 |---|---|---|---|
-| P1 Header logo and palette | pending | | |
+| P1 Header logo and palette | in progress | | |
 | P2 Hero letters intro | pending | | |
 | P3 Device frames and live previews | pending | | |
 | P4 Links and categories | pending | | |
@@ -70,3 +72,4 @@ Two scheduled tasks (every 30 minutes, at :05 and :35) fire into this session fr
 | P6 Process and roadmap | pending | | |
 | P7 QA and jury | pending | | |
 | P8 A/B router and v2 repo | pending | | |
+| P9 Version switch button | pending, ask owner first | | |
