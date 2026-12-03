@@ -6,7 +6,7 @@
 .dev__screen picture, .dev__poster { display: block; width: 100%; height: 100%; }
 .dev__poster { object-fit: cover; object-position: top; }
 .dev__shot { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; }
-.dev__empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; margin: 0; text-align: center; font-weight: 700; color: var(--c-muted); background: repeating-linear-gradient(135deg, var(--cream) 0 14px, #fff 14px 28px); }
+.dev__empty { position: absolute; inset: 0; max-width: none; display: grid; place-items: center; padding: 1rem; margin: 0; text-align: center; font-weight: 700; color: var(--c-muted); background: repeating-linear-gradient(135deg, var(--cream) 0 14px, #fff 14px 28px); }
 .dev__stage { position: absolute; top: 0; left: 0; width: calc(var(--dw, 1440) * 1px); height: calc(var(--dh, 900) * 1px); transform-origin: 0 0; scale: var(--s, 0.4); opacity: 0; }
 .dev--desktop { --dw: 1440; --dh: 900; } .dev--tablet { --dw: 820; --dh: 1180; } .dev--phone { --dw: 390; --dh: 844; }
 .dev.is-live .dev__stage { opacity: 1; }
@@ -46,6 +46,7 @@
 
 /* Home: the frame inside a work card. The phone frame replaces the desktop one on small screens. */
 .card__dev { min-width: 0; }
+@media (max-width: 900px) { .card__dev { margin-bottom: 1.25rem; } }
 .dev--sm { display: none; width: min(70%, 240px); margin-inline: auto; }
 .dev--sm .dev__tools--chin { min-height: 44px; }
 @media (max-width: 900px) { .dev--lg { display: none; } .dev--sm { display: block; } }
@@ -60,7 +61,7 @@
 .live__row .dev--tablet .dev__cap, .live__row .dev--phone .dev__cap { top: calc(100% + 4px); padding: 0; }
 .live__row .dev--phone .dev__cap .dev__open { display: none; }
 @media (min-width: 901px) {
-  .live__row { padding-block: 4.5rem 6rem; }
+  .live__row { padding-block: 3.5rem 6rem; }
   .live__row .dev { transition: none; }
   html.motion .live__row .dev { transition: scale 0.35s var(--ease-span), translate 0.35s var(--ease-span), opacity 0.3s, box-shadow 0.35s; }
 }

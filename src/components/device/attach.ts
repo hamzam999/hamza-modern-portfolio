@@ -103,9 +103,14 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     const el = it.el;
     if (on) {
       const row = el.offsetParent as HTMLElement;
-      const s = Math.min(FOCUS_SCALE, (row.clientWidth - 16) / el.offsetWidth);
-      el.style.setProperty('--fx', `${row.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2)}px`);
-      el.style.setProperty('--fy', `${row.clientHeight / 2 - (el.offsetTop + el.offsetHeight / 2)}px`);
+      // About 1.6, but never taller or wider than the row: the focused device stays inside it and covers no text.
+      const s = Math.min(FOCUS_SCALE, (row.clientWidth - 16) / el.offsetWidth, (row.clientHeight - 16) / el.offsetHeight);
+      const cx = el.offsetLeft + el.offsetWidth / 2;
+      const cy = el.offsetTop + el.offsetHeight / 2;
+      const half = (el.offsetHeight * s) / 2;
+      const ty = Math.min(Math.max(row.clientHeight / 2, half + 8), row.clientHeight - half - 8);
+      el.style.setProperty('--fx', `${row.clientWidth / 2 - cx}px`);
+      el.style.setProperty('--fy', `${ty - cy}px`);
       el.style.setProperty('--fs', String(s));
     }
     el.classList.toggle('is-focused', on);

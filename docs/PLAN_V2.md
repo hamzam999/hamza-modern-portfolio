@@ -105,7 +105,7 @@ No recurring checks. The main session runs one package agent at a time. When a p
 |---|---|---|---|
 | P1 Header logo and palette | done | 72b03ea | Hamza glyph via Noto Sans Arabic 700 subset (736 B, inlined, not preloaded); --rose replaced by --aqua #cdeff0 |
 | P2 Hero letters intro | done | (see git log) | Letters assemble via SSR letter spans + home.ts heroIntro; name 135/217 px at 1440 (HAMZA 1.6x, widths 978/922 = 0.94); mobile LCP 1.0 s throttled, CLS 0 |
-| P3 Device frames and live previews | pending | | |
+| P3 Device frames and live previews | done | (see git log) | DeviceFrame + attach chunk (2.0 KB gz); framable.json checked 2026-12-03: live-framable navig, gesim, studio-solyn, promenade-medulin, motiongrid, muftimaaz; blocked: codeslytic-budget, lammles, nighat-ahmad-official, berbanto-atelier, hefashion, downtowns-fashion. Rerun `node scripts/check-framable.mjs` when sites change. |
 | P4 Links and categories | pending | | |
 | P5 Skills redesign | pending | | |
 | P6 Process and roadmap | pending | | |
