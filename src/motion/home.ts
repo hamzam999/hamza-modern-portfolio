@@ -77,17 +77,17 @@ function heroIntro(main: HTMLElement, intro: Intro): Undo {
   sec.removeAttribute('data-intro');
 
   const settle = () => {
-    gsap.set(letters, { clearProps: 'transform,filter' });
+    gsap.set(letters, { clearProps: 'all' });
     gsap.set([...parts, ...floats], { clearProps: 'opacity,transform' });
     if (l2) gsap.set(l2, { '--lw': 1 });
     if (marks.length) gsap.set(marks, { '--hw': 1 });
   };
-  const tl = gsap.timeline({ onComplete: settle });
+  const tl = gsap.timeline({ paused: true, onComplete: settle }); // played by the page intro; its own clock so an early finish sticks
   tl.to(letters, { x: 0, y: 0, rotation: 0, scale: 1, filter: 'blur(0px)', duration: FLIGHT, ease: 'power4.out', stagger: (i: number) => delays[i] ?? 0 }, 0);
   if (l2) tl.to(l2, { '--lw': 1, duration: 0.45, ease: ease.span }, landed - 0.25);
   tl.to([...parts, ...floats], { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, landed + 0.3);
   if (marks.length) tl.to(marks, { '--hw': 1, duration: 0.7, stagger: 0.2, ease: ease.span }, landed + 0.8);
-  intro.add(tl, 0);
+  intro.add(() => { tl.play(); }, 0);
 
   // Any scroll or input before the end finishes the intro now, so nothing waits on it.
   const EVENTS = ['wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'] as const;

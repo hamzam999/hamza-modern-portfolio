@@ -52,8 +52,8 @@ test.describe('@home-motion', () => {
       // 3 + 11: pinned titles and the sticky stack only exist on wide screens.
       expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBeGreaterThanOrEqual(3);
     } else {
-      // Phones pin only the hero (the zoom intro).
-      expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBe(1);
+      // Phones pin nothing: the hero is a plain hero.
+      expect(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length)).toBe(0);
     }
   });
 
