@@ -48,9 +48,8 @@ html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__name .ch {
   /* Gentle scatter (a short drift, a small turn, no blur): each letter eases into place with a long expo-out so the landing is soft and never snaps. */
   transform: translate3d(calc(var(--x) * 16vw), calc(var(--y) * 12vh), 0) rotate(calc(var(--r) * 0.4deg)) scale(calc(1 + (var(--s) - 1) * 0.45));
   animation: heroland 1.5s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--d) * 1s) both;
-  will-change: transform; backface-visibility: hidden;
 }
-html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__name .l2 { animation: herowipe 0.8s cubic-bezier(0.65, 0, 0.35, 1) 1.7s both; }
+html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__name .l2::before { animation: herowipe 0.8s cubic-bezier(0.65, 0, 0.35, 1) 1.7s both; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .lead mark { animation: heromark 0.8s cubic-bezier(0.65, 0, 0.35, 1) 2.1s both; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] :is(.s1__rest > *:not(.lead), .float) { animation: herosee 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(1.8s + var(--i, 0) * 0.09s) both; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__rest > :nth-child(3) { --i: 1; }
@@ -59,7 +58,7 @@ html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__rest > :nth-chil
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .float.f1 { --i: 2; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .float.f2 { --i: 3; }
 @keyframes heroland { from { transform: translate3d(calc(var(--x) * 16vw), calc(var(--y) * 12vh), 0) rotate(calc(var(--r) * 0.4deg)) scale(calc(1 + (var(--s) - 1) * 0.45)); } to { transform: none; } }
-@keyframes herowipe { from { --lw: 0; } to { --lw: 1; } }
+@keyframes herowipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes heromark { from { --hw: 0; } to { --hw: 1; } }
 @keyframes herosee { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 .s1__role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 26px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1rem; font-weight: 800; }
