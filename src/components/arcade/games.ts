@@ -1,13 +1,17 @@
-/** Arcade registry (plan 8.1). Reel Pong is rendered inline by the page so its text is prerendered; later games use `load`. */
+import type { GameModule } from './runner';
+
+/** The four arcade games. Reel Pong renders inline from the Arcade chunk (its text is prerendered); the other three load only when picked. */
 export interface ArcadeGame {
-  id: string;
+  id: 'reel-pong' | 'bricks' | 'snake' | 'dodge';
   title: string;
-  status: 'live' | 'soon';
-  load?: () => Promise<{ default: React.ComponentType }>;
+  /** One true line of what the game is. */
+  blurb: string;
+  load?: () => Promise<GameModule>;
 }
 
 export const GAMES: readonly ArcadeGame[] = [
-  { id: 'reel-pong', title: 'Reel Pong', status: 'live' },
-  { id: 'reel-02', title: 'Reel 02', status: 'soon' },
-  { id: 'reel-03', title: 'Reel 03', status: 'soon' },
+  { id: 'reel-pong', title: 'Reel Pong', blurb: 'Pong against the CPU. First to 5.' },
+  { id: 'bricks', title: 'Brick Breaker', blurb: 'Squash a wall of bugs. Three balls.', load: () => import('./games/bricks') },
+  { id: 'snake', title: 'Snake', blurb: 'Collect tech tiles. Grow, speed up.', load: () => import('./games/snake') },
+  { id: 'dodge', title: 'Dodge', blurb: 'Slide under falling blocks.', load: () => import('./games/dodge') },
 ];

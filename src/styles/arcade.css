@@ -5,11 +5,28 @@
   background: var(--sheet); font-size: var(--fs-small); font-weight: 500;
 }
 .arcade__grid { display: grid; gap: var(--space-5); margin-top: var(--space-6); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .arcade__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } }
-.arcade__side { display: grid; gap: var(--space-5); align-content: start; }
-.arcade__slot { padding: var(--space-5); border: 1px dashed var(--line-strong); border-radius: var(--r-2); min-height: 140px; display: flex; flex-direction: column; justify-content: space-between; }
-.arcade__slot-title { font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
-.arcade__slot-note { margin: var(--space-4) 0 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--muted-strong); }
+@media (min-width: 900px) {
+  .arcade__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+  .arcade__main { grid-column: 1; grid-row: 1; }
+  .arcade__picker { grid-column: 2; grid-row: 1; }
+}
+.arcade__main { min-width: 0; }
+.arcade__loading { margin: 0; padding: var(--space-5); border: 1px dashed var(--line-strong); border-radius: var(--r-2); min-height: 240px; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--muted-strong); }
+.arcade__picker-title { margin: 0 0 var(--space-3); font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--muted-strong); }
+.arcade__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .arcade__list { grid-template-columns: minmax(0, 1fr); } }
+.arcade__card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: 96px; padding: var(--space-4);
+  text-align: start; font: inherit; color: var(--ink); background: var(--paper); border: 1px dashed var(--line-strong); border-radius: var(--r-2); cursor: pointer;
+  transition: background-color var(--dur-press) var(--ease), border-color var(--dur-press) var(--ease), transform var(--dur-press) var(--ease);
+}
+.arcade__card-t { font-size: var(--fs-ui); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.arcade__card-b { font-size: var(--fs-small); line-height: 1.35; color: var(--muted-strong); }
+.arcade__card[aria-pressed='true'] { background: var(--sheet); border-style: solid; border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.arcade__card[aria-pressed='true'] .arcade__card-t { color: var(--accent); }
+.arcade__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) { .arcade__card:hover { border-color: var(--accent); } }
+.arcade__card:active { transform: scale(0.98); }
 .arcade__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-7) 0 0; font-weight: 500; }
 .arcade__links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 
@@ -49,3 +66,25 @@
 .pong__toggle input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
 .pong__note { margin: var(--space-2) 0 0; font-size: var(--fs-small); color: var(--muted-strong); }
 .pong__how { margin: var(--space-4) 0 0; max-width: 62ch; font-family: var(--font-read); font-size: var(--fs-small); line-height: 1.55; color: var(--ink); }
+
+/* Brick Breaker, Snake and Dodge share the Reel Pong card; these rules add the pieces only they use. */
+.arc__hud { flex-wrap: wrap; }
+.arc__stage { flex-direction: column; align-items: center; }
+.arc__canvas { aspect-ratio: var(--ar, 4 / 3); width: min(100%, calc((100svh - var(--topbar-h) - 220px) * var(--ar, 1.33))); min-width: 240px; max-width: 100%; margin-inline: auto; }
+.arc__fail { margin: 0; padding: var(--space-5); border: 1px dashed var(--vermilion-ink); color: var(--vermilion-ink); font-weight: 600; }
+.arc__pad { display: none; margin: var(--space-3) auto 0; width: max-content; gap: var(--space-2); }
+.arc__pad[data-pad='lr'] { grid-template-columns: repeat(2, 120px); }
+.arc__pad[data-pad='dpad'] { grid-template-columns: repeat(3, 64px); grid-template-areas: '. up .' 'left down right'; }
+@media (pointer: coarse), (max-width: 640px) { .arc__pad { display: grid; } }
+.arc__padb {
+  display: flex; align-items: center; justify-content: center; min-height: 56px; font: inherit; font-size: 1.5rem; font-weight: 700; color: var(--accent);
+  background: var(--paper); border: 1px solid var(--accent); border-radius: var(--r-1); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer;
+  transition: background-color var(--dur-press) var(--ease), color var(--dur-press) var(--ease);
+}
+.arc__padb:active { background: var(--accent); color: var(--sheet); }
+.arc__padb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.arc__padb--up { grid-area: up; }
+.arc__padb--left { grid-area: left; }
+.arc__padb--down { grid-area: down; }
+.arc__padb--right { grid-area: right; }
+.arc .pong__controls .btn { min-width: 44px; }

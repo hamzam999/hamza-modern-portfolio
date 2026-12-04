@@ -48,10 +48,10 @@ export class Fx {
   }
 }
 
-/** Palette for canvas drawing: the same values as the CSS tokens, which a canvas cannot read directly. */
+/** Palette for canvas drawing: the Archive Quest tokens as literals, because a canvas cannot read CSS variables. */
 export const COLORS = {
-  cream: '#f7f3ea', ink: '#14131a', hi: '#ffe27a', blue: '#cfdcff', peach: '#ffdcc4', mint: '#d2efdf', butter: '#fff0b8', lilac: '#e6d9f5', aqua: '#cdeff0',
-  accent: '#e8472b', white: '#ffffff',
+  paper: '#ECE8E0', sheet: '#F3F0EA', ink: '#141414', accent: '#17603F', deep: '#0F4A31', vermilion: '#D9432B',
+  moss: '#CFDDD3', tape: '#E2D9C6', rose: '#EFCBC2', sand: '#F6E7B8', slate: '#D5D8DC',
 } as const;
 
 /** Rounded rectangle path (Path2D-free, works everywhere). */
