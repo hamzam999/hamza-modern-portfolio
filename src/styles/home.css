@@ -561,7 +561,10 @@ html.motion:not(.anim-off) .fb__used { transform: scaleX(0); }
    Process: a descending staircase. Tops step down one stair per column (margin, so the drawn line still reads the real boxes), bottoms stay aligned, and each
    numeral grows to poster size and breaks the top edge of its card. Proof: a poster wall, each tile hand-tilted and nudged off the grid. Contact: the
    address is the headline. All of it is plain CSS and complete without script. */
+/* The heading owns a band above the staircase: opaque, above the cards, and the first numeral (it rises 0.34em over its card) starts well below it. */
+.s4 h2 { position: relative; z-index: 3; margin-bottom: clamp(28px, 4vw, 72px); }
 @media (min-width: 1000px) {
+  .s4 .mt { margin-top: clamp(88px, 8.4vw, 128px); }
   .mt { row-gap: 104px; }
   .m { padding-top: clamp(84px, 8vw, 128px); }
   .m:nth-child(3n) { margin-top: 44px; }
