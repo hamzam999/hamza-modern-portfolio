@@ -189,6 +189,7 @@ export const ar: Catalogue = {
     extras: 'إضافات',
     email: 'البريد',
     languages: 'اللغات',
+    tryNew: 'جرّب النسخة الجديدة',
     icons: 'أيقونات التقنيات: Simple Icons (CC0) وDevicon (MIT)، والشعارات علامات تجارية لأصحابها.',
     built: 'بخطوط Inter Tight وNewsreader. بُني بـReact وVite. © {year} {name}.',
   },

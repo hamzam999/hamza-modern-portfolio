@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { LEVELS } from '@/content/levels';
 import { SOCIAL_LINKS } from '@/content/profile';
 import { selectUnlockedArcade, useGame } from '@/game/store';
@@ -7,6 +8,8 @@ import { useFeatured, useProfile } from '@/i18n/localize';
 import { Link, useHref, useLocation } from '@/i18n/router';
 import { useLocale, useT } from '@/i18n/react';
 import { HamzaMark } from '@/components/brand/HamzaMark';
+import { AB_SWITCH_ON, abSwitchHref } from '@/lib/abSwitch';
+import { trackEvent } from '@/lib/analytics';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ResetProgress, SettingsToggles } from './Settings';
 
@@ -17,9 +20,12 @@ const door = () => {
 const firstSentence = (s: string) => (s.split('. ')[0] ?? s).replace(/\.$/, '') + '.';
 
 export function Footer() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const t = useT();
   const f = t.footer;
+  // The prerendered HTML has no query or hash; add them after hydration so the first render matches the server.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const locale = useLocale();
   const href = useHref();
   const PROFILE = useProfile();
@@ -99,6 +105,14 @@ export function Footer() {
           <h2 className="footer__title">{f.languages}</h2>
           <LanguageSwitcher variant="list" />
         </div>
+        {AB_SWITCH_ON && (
+          <p className="footer__ab">
+            <a className="ab-switch" href={abSwitchHref(localePath(locale, pathname), mounted ? search : '', mounted ? hash : '')} onClick={() => trackEvent({ event: 'ab_switch', ab_from: 'a', ab_to: 'b' })}>
+              {f.tryNew}
+              <svg aria-hidden="true" className="ab-switch__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg>
+            </a>
+          </p>
+        )}
         <div className="footer__settings">
           <SettingsToggles />
           <ResetProgress />

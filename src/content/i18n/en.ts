@@ -185,6 +185,7 @@ export const en = {
     extras: 'Extras',
     email: 'Email',
     languages: 'Languages',
+    tryNew: 'Try the new version',
     icons: 'Technology icons: Simple Icons (CC0), Devicon (MIT); logos are trademarks of their owners.',
     built: 'Set in Inter Tight and Newsreader. Built with React and Vite. © {year} {name}.',
   },

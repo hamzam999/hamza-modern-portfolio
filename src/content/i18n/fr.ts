@@ -188,6 +188,7 @@ export const fr: Catalogue = {
     extras: 'Bonus',
     email: 'E-mail',
     languages: 'Langues',
+    tryNew: 'Essayer la nouvelle version',
     icons: 'Icônes de technologies : Simple Icons (CC0), Devicon (MIT) ; les logos sont des marques de leurs propriétaires.',
     built: 'Composé en Inter Tight et Newsreader. Construit avec React et Vite. © {year} {name}.',
   },

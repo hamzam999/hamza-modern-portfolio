@@ -84,3 +84,8 @@ export function grantConsent() {
 export function denyConsent() {
   writeConsent('denied');
 }
+
+/** Pushes one event to the GTM data layer, only when analytics is on and the visitor accepted. Otherwise a no-op. */
+export function trackEvent(event: Record<string, string>) {
+  if (loaded && readConsent() === 'granted') (window.dataLayer = window.dataLayer || []).push(event);
+}
