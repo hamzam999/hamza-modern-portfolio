@@ -5,6 +5,7 @@
 .work__count { grid-column: 9 / -1; justify-self: end; color: var(--c-muted); }
 
 .work__filter { min-height: 5.75rem; align-content: start; padding-bottom: var(--u); }
+.work__filter-wrap { grid-column: 1 / -1; position: relative; min-width: 0; }
 .work__filter-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 0.25rem; }
 /* Filter chips: the home pills (2.5px outline, fully rounded, bold label), yellow when active. */
 .filter-btn {
@@ -72,6 +73,18 @@
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 4.5rem), transparent); }
   html[dir='rtl'] .work__filter-bar { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 4.5rem), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 4.5rem), transparent); }
   .filter-btn { flex: none; scroll-snap-align: start; }
+  /* An arrow chip at the end edge while more chips lie past it (hidden at the end). Decorative; the chips themselves stay reachable by touch and keyboard. */
+  .work__filter-wrap::after {
+    content: ''; position: absolute; inset-inline-end: 0.35rem; top: 50%; width: 2.25rem; height: 2.25rem; margin-top: -1.125rem; border: var(--bd) solid var(--ink); border-radius: 99px; box-shadow: 3px 3px 0 var(--ink);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314131a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 1rem no-repeat;
+    pointer-events: none; opacity: 0; transition: opacity 0.2s;
+  }
+  html[dir='rtl'] .work__filter-wrap::after { transform: scaleX(-1); }
+  .work__filter-wrap[data-more]::after { opacity: 1; }
+  html.motion .work__filter-wrap[data-more]::after { animation: chipnudge 1.6s var(--ease-soft) 0.6s 2; }
+  html.motion[dir='rtl'] .work__filter-wrap[data-more]::after { animation-name: chipnudge-rtl; }
+  @keyframes chipnudge { 50% { translate: 5px 0; } }
+  @keyframes chipnudge-rtl { 50% { translate: -5px 0; } }
   .work-row__link { row-gap: 0.5rem; }
   .work-row__fig { grid-column: 1 / -1; grid-row: 1; width: 100%; justify-self: stretch; clip-path: none; filter: none; }
   .work-row__title, .work-row__text { grid-column: 1 / -1; }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { tpl } from '@/i18n/react';
 import { FEATURED, PROJECT_COUNT, type Card } from '@/content/cards';
 import { fmt } from '@/i18n/locales';
@@ -22,6 +22,18 @@ export default function Work() {
   const [ready, setReady] = useState(false); // filter bar renders after hydration only
   const [filter, setFilter] = useState<ProjectCategory | 'all'>('all');
   useEffect(() => setReady(true), []);
+  // On a phone the chips scroll sideways: while more lies past the end edge (either direction, RTL included) an arrow chip says so.
+  const barRef = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const check = () => setMore(Math.abs(bar.scrollLeft) + bar.clientWidth < bar.scrollWidth - 6);
+    check();
+    bar.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { bar.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [ready]);
   const shown = useMemo(() => ORDERED.filter((c) => filter === 'all' || c.category === filter).length, [filter, ORDERED]);
 
   return (
@@ -34,7 +46,8 @@ export default function Work() {
       </header>
       <div className="work__filter grid grid--cap">
         {ready && (
-          <div className="work__filter-bar" role="group" aria-label={t.index.filterLabel}>
+          <div className="work__filter-wrap" data-more={more ? '' : undefined}>
+          <div className="work__filter-bar" ref={barRef} role="group" aria-label={t.index.filterLabel}>
             {(['all', ...CATEGORIES] as const).map((k) => (
               <button
                 key={k}
@@ -46,6 +59,7 @@ export default function Work() {
                 {k === 'all' ? t.index.all : t.cards.categories[k]}
               </button>
             ))}
+          </div>
           </div>
         )}
         <p className="sr-only" role="status" aria-live="polite">
