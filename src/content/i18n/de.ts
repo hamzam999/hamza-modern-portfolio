@@ -286,7 +286,7 @@ export const de: Catalogue = {
   },
 
   meta: {
-    homeTitle: 'Mohammad Hamza · Senior Frontend Developer (React, Next.js)',
+    homeTitle: 'Mohammad Hamza · Senior-Frontend-Entwickler (React, Next.js)',
     homeDescription: 'Senior Frontend Engineer aus Indien mit 6+ Jahren Erfahrung in React- und Next.js-Apps, Shopify-Storefronts, Web3-Dashboards und Three.js-Websites. Remote.',
     projectsTitle: 'Projektarchiv: React, Shopify, Web3 und 3D | Mohammad Hamza',
     projectsDescription: '{n} Projekte von Mohammad Hamza: Shopify-Checkouts und -Storefronts, Web3-Dashboards und Wallets, Three.js-Websites, Next.js- und ERPNext-Produkte, WordPress-Projekte.',
