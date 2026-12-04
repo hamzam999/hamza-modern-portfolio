@@ -54,3 +54,6 @@ html[lang='ar'] .home :is(p, li, dd, dt, .ab__facts > div) { line-height: 1.65; 
 html[lang='ar'] .home :is(.lead, .s1__role) { line-height: 1.6; }
 html[lang='ar'] .home :is(h3, h4, .rm__when, .sk2__tab, .m h3, .pr .n small) { line-height: 1.4; }
 html[lang='ar'] .home :is(.ab__bio b, .alt mark) { padding-block: 0.06em; padding-inline: 0.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Contact heading: the longest German, Spanish and French words must fit a 360 px phone without overflow. */
+@media (max-width: 640px) { html:not([lang='en']):not([lang='ar']) .s6 h2 { font-size: clamp(34px, 10.4vw, 184px); overflow-wrap: break-word; } }
