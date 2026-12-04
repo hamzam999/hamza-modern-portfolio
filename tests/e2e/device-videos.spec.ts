@@ -47,7 +47,7 @@ test.describe('@videos home', () => {
     await scrollToCard(page, 'navig');
     await page.locator('#work .dev--desktop .dev__screen:visible').first().hover();
     await expect(page.locator('#work video')).toHaveCount(1, { timeout: 10_000 });
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(3400); // the hero intro (about 3 s) is over, so axe never sees half-faded text
     expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBe(0);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
