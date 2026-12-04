@@ -146,7 +146,7 @@ export const es: Catalogue = {
 
   skills: {
     kicker: 'Habilidades',
-    title: R('Cada herramienta, ', { mark: 'y dónde la usé' }),
+    title: R('Cada herramienta, y ', { mark: 'dónde la usé' }),
     intro: 'Elige una categoría para ver sus herramientas y los proyectos que las usaron.',
     coreTitle: 'Stack principal',
     legend: 'El amarillo marca mis habilidades principales.',

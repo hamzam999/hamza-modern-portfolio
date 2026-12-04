@@ -23,7 +23,9 @@ test.describe('@process-roadmap', () => {
     await expect(how).toContainText('training for each module');
     const text = (await how.textContent()) ?? '';
     expect(text).not.toMatch(/[–—]/);
-    await expect(how.locator('.m mark')).toHaveCount(6);
+    // Marks hold phrases only, so a comma inside a highlight splits it in two (step 3: 'one solution' and 'or several').
+    expect(await how.locator('.m mark').count()).toBeGreaterThanOrEqual(6);
+    for (let i = 0; i < 6; i++) await expect(how.locator('.m').nth(i).locator('mark').first()).toBeVisible();
   });
 
   test('@process detail text is at least 20 px on desktop and 18 px on phones, grid is 3 by 2 on wide screens', async ({ page }, info) => {

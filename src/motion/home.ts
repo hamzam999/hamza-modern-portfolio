@@ -95,6 +95,24 @@ function rail(motion: boolean): Undo {
   return stopMeter;
 }
 
+/**
+ * A line break inside a highlighted phrase leaves a hanging space (or an empty clone of the mark) at the line's end, painted as a yellow sliver.
+ * Drop empty marks and trim the end of every line so only words carry the marker.
+ */
+function tidyLines(lines: HTMLElement[]) {
+  lines.forEach((ln) => {
+    // An empty clone of a mark keeps its whitespace, as plain text.
+    ln.querySelectorAll('mark').forEach((m) => { if (!m.textContent?.trim()) m.replaceWith(document.createTextNode(m.textContent ?? '')); });
+    ln.querySelectorAll('mark').forEach((m) => {
+      const t = m.lastChild;
+      const sp = t && t.nodeType === Node.TEXT_NODE ? /\s+$/.exec((t as Text).data)?.[0] : undefined;
+      if (!sp || m.nextSibling) return; // only a mark that ends the line; the space moves out of the painted box and stays in the text
+      (t as Text).data = (t as Text).data.slice(0, -sp.length);
+      m.after(document.createTextNode(sp));
+    });
+  });
+}
+
 /** 1 + 2. Display headings: line mask reveal, then the highlighter wipes across the marks. */
 function headings(main: HTMLElement, intro: Intro) {
   $$('[data-lines]', main).forEach((el) => {
@@ -105,6 +123,7 @@ function headings(main: HTMLElement, intro: Intro) {
     SplitText.create(el, {
       type: 'lines', mask: 'lines', autoSplit: true, aria: 'none', linesClass: 'split-ln', maskClass: 'split-mask',
       onSplit(self) {
+        tidyLines(self.lines as HTMLElement[]);
         gsap.set(el, { visibility: 'visible' });
         if (s.done) return;
         s.tween = gsap.fromTo(self.lines, { yPercent: 110 }, {
