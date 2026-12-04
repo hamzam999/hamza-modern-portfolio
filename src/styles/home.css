@@ -493,8 +493,7 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
 /* Side rail (home only): real anchors, a line that fills with scroll progress, the active dot grows and its label
    slides in beside it (always on from 1200 px, hover or focus below). Each dot is a 24 px target around a 14 px ring. */
 .prog { position: fixed; top: 0; left: 0; right: 0; height: 8px; opacity: 0; z-index: calc(var(--z-header) + 20); pointer-events: none; direction: ltr; }
-/* The page's progress is a 16.7 ms frame ruler: one tick per millisecond, the red mark at 6.94 ms (the NAVIG frame time), and a live readout of the real frame time. */
-.prog::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgb(20 19 26 / 0.55) 0 1px, transparent 1px calc(100% / 16.7)); mask-image: linear-gradient(transparent 0, transparent 5px, #000 5px); -webkit-mask-image: linear-gradient(transparent 0, transparent 5px, #000 5px); }
+/* The page's progress: a thin red bar under the header (no tick marks). */
 .prog__bar { position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 .dots { position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: calc(var(--z-header) + 5); display: grid; gap: 6px; }
 .dots__track { position: absolute; z-index: 0; top: 12px; bottom: 12px; left: 50%; width: 4px; margin-inline-start: -2px; background: var(--c-line-strong); border-radius: 2px; overflow: hidden; }
