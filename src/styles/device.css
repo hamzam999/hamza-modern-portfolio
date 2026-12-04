@@ -108,6 +108,7 @@ html.motion .dev__video { transition: opacity 0.35s; }
 
 /* Detail: three frames in one row, bottom aligned; the row reserves room so a focused frame never covers text. */
 .case-sec--live .case-sec__body { grid-column: 5 / span 6; }
+.live__row .dev { transform-origin: 50% 100%; }
 .live__row { grid-column: 1 / -1; position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(16px, 3vw, 44px); padding-block: 1.5rem 2.5rem; margin-top: var(--u); }
 /* Widths keep the devices at one scale: 1440 : 886 : 476 native. */
 .live__row .dev--desktop { width: 46%; flex: none; } .live__row .dev--tablet { width: 28%; flex: none; } .live__row .dev--phone { width: 15.2%; flex: none; }

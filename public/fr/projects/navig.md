@@ -9,7 +9,7 @@
 - Lien: https://navig-app.vercel.app/
 - Page: https://erhamza.tech/fr/projects/navig
 
-Un site visuellement riche pour un produit d’intelligence crypto et IA. Au défilement, une scène 3D de plus de 25 000 particules lumineuses se remodèle en vagues océaniques, cascades et flux de données, et tourne à 144 images par seconde.
+Un site visuellement riche pour un produit d’intelligence crypto et IA. Au défilement, une scène 3D de plus de 25 000 particules lumineuses se remodèle en vagues océaniques, cascades et flux de données, et tourne à 144 images par seconde.
 
 ## Points forts
 
@@ -18,6 +18,6 @@ Un site visuellement riche pour un produit d’intelligence crypto et IA. Au dé
 
 ## Résultats
 
-- Plus de 25 000 particules gérées par le GPU à 144 FPS (indiqué par le propriétaire)
+- Plus de 25 000 particules gérées par le GPU à 144 FPS (indiqué par le propriétaire)
 
 Par Mohammad Hamza: https://erhamza.tech/fr

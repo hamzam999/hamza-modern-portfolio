@@ -118,7 +118,8 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
       // About 1.6, but never taller or wider than the row: the focused device stays inside it and covers no text.
       const s = Math.min(FOCUS_SCALE, (row.clientWidth - 16) / el.offsetWidth, (row.clientHeight - 16) / el.offsetHeight);
       const cx = el.offsetLeft + el.offsetWidth / 2;
-      const cy = el.offsetTop + el.offsetHeight / 2;
+      // The device scales about the middle of its bottom edge (device.css), so the buttons under it stay under the pointer.
+      const cy = el.offsetTop + el.offsetHeight - (el.offsetHeight * s) / 2;
       const half = (el.offsetHeight * s) / 2;
       const ty = Math.min(Math.max(row.clientHeight / 2, half + 8), row.clientHeight - half - 8);
       el.style.setProperty('--fx', `${row.clientWidth / 2 - cx}px`);

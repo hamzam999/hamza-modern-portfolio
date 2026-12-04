@@ -22,6 +22,6 @@ Une application de budget qui continue de fonctionner sans internet et se synchr
 
 ## Résultats
 
-- Plus de 1 500 cas de test unitaires et d’intégration et plus de 160 cas de test E2E (indiqué par le propriétaire)
+- Plus de 1 500 cas de test unitaires et d’intégration et plus de 160 cas de test E2E (indiqué par le propriétaire)
 
 Par Mohammad Hamza: https://erhamza.tech/fr

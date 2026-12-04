@@ -293,11 +293,20 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
 .sk2__used a, .sk2__plain { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 2px solid var(--ink); border-radius: 99px; font-size: 18px; font-weight: 800; line-height: 1.2; }
 .sk2__used a { background: var(--tone); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .sk2__plain { background: transparent; border-style: dashed; }
+html.motion .sk2__tab, html.motion .sk2__pill, html.motion .sk2__used a { transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease-span), box-shadow 0.2s; }
 @media (hover: hover) {
   .sk2__tab:hover { background: var(--tone); }
   .sk2__pill:hover { background: var(--hi); }
   .sk2__pill[aria-pressed='true']:hover { background: var(--ink); }
   .sk2__used a:hover { background: var(--hi); }
+  /* Shared fill, lift and tilt for the skills controls; the selected tab and the pressed pill get an extra cue (a hard shadow) so a hover on them is never a no-op. */
+  .sk2__tab:hover { box-shadow: 0 3px 0 var(--ink); }
+  .sk2__pill:hover, .sk2__used a:hover { box-shadow: 0 3px 0 var(--ink); }
+  .sk2__pill[aria-pressed='true']:hover { box-shadow: 0 4px 0 var(--hi); }
+  html.motion .sk2__tab:hover { transform: translateY(-2px) rotate(-0.6deg); }
+  html.motion .sk2__pill:hover, html.motion .sk2__used a:hover { transform: translateY(-3px) rotate(-1.5deg); }
+  html.motion .sk2__pill[aria-pressed='true']:hover { transform: translateY(-4px) rotate(1.5deg); }
+html.motion .sk2__tab:active, html.motion .sk2__pill:active, html.motion .sk2__used a:active { transform: translateY(1px) scale(0.97); }
 }
 .sk2__tab:focus-visible, .sk2__pill:focus-visible, .sk2__used a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 900px) {
@@ -547,3 +556,36 @@ html .dots.at-end { opacity: 0; pointer-events: none; visibility: hidden; }
 .fb__used { position: absolute; inset: 0 auto 0 0; width: calc(6.94 / 16.7 * 100%); background: var(--accent); transform-origin: left; border-inline-end: var(--bd) solid var(--ink); }
 .fb figcaption { margin-top: 12px; font-weight: 700; font-size: clamp(18px, 1.4vw, 22px); }
 html.motion:not(.anim-off) .fb__used { transform: scaleX(0); }
+
+/* ---- Round 2 compositions (same tokens, no new assets) ----
+   Process: a descending staircase. Tops step down one stair per column (margin, so the drawn line still reads the real boxes), bottoms stay aligned, and each
+   numeral grows to poster size and breaks the top edge of its card. Proof: a poster wall, each tile hand-tilted and nudged off the grid. Contact: the
+   address is the headline. All of it is plain CSS and complete without script. */
+@media (min-width: 1000px) {
+  .mt { row-gap: 104px; }
+  .m { padding-top: clamp(84px, 8vw, 128px); }
+  .m:nth-child(3n) { margin-top: 44px; }
+  .m:nth-child(3n + 1) { margin-top: 88px; }
+  .m .n { position: absolute; top: -0.34em; inset-inline-end: 0.1em; z-index: 2; font-size: clamp(150px, 14vw, 230px); line-height: 0.8; pointer-events: none; }
+  .m:nth-child(3n) .n { color: var(--ink); }
+  .pf { padding-bottom: 36px; gap: 22px; }
+  .pf li { transition-property: transform, background-color, box-shadow; }
+  .pf li:nth-child(1) { rotate: -1.4deg; }
+  .pf li:nth-child(2) { rotate: 1deg; translate: 0 30px; box-shadow: 8px 8px 0 var(--ink); }
+  .pf li:nth-child(3) { rotate: -0.7deg; translate: 0 -10px; }
+  .pf li:nth-child(4) { rotate: 0.9deg; translate: 0 6px; }
+  .pf li:nth-child(5) { rotate: -1.1deg; translate: 0 36px; box-shadow: 8px 8px 0 var(--ink); }
+  .pf b { font-size: clamp(84px, 10.6vw, 176px); }
+}
+.mail {
+  min-height: 0; padding: 0.04em 0.08em; margin-top: 28px; border-radius: 0.1em; background: linear-gradient(var(--hi), var(--hi)) 0 90% / 100% 0.3em no-repeat;
+  color: var(--ink); font-size: clamp(30px, 6.1vw, 100px); font-weight: 900; font-stretch: 112%; letter-spacing: -0.045em; line-height: 0.98;
+}
+.mailrow .mail { margin-top: 28px; }
+.mail:focus-visible { outline-offset: 6px; }
+@media (hover: hover) {
+  .mail:hover { background: linear-gradient(var(--hi), var(--hi)) 0 90% / 100% 100% no-repeat; }
+  html.motion .mail:hover { transform: translateY(-3px) rotate(-0.6deg); }
+}
+html.motion .mail { transition-property: transform, background-size, box-shadow; background-size: 100% 0.3em; }
+@media (hover: hover) { html.motion .mail:hover { background-size: 100% 100%; } }

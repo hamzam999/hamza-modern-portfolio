@@ -13,7 +13,7 @@ Ce site est son portfolio. Chaque projet ci-dessous a sa propre page avec un ré
 
 ## Projets : Web interactif
 
-- [NAVIG](https://erhamza.tech/fr/projects/navig): Site Three.js et GLSL piloté par le défilement avec plus de 25 000 particules gérées par le GPU à 144 FPS
+- [NAVIG](https://erhamza.tech/fr/projects/navig): Site Three.js et GLSL piloté par le défilement avec plus de 25 000 particules gérées par le GPU à 144 FPS
 - [Studio Solyn](https://erhamza.tech/fr/projects/studio-solyn): Écrans mobiles conçus et construits dans Framer pour le site d’un studio de design produit
 - [MotionGrid](https://erhamza.tech/fr/projects/motiongrid): Vitrine React d’une page présentant 12 projets pour une agence de design, avec animation marquee en CSS
 
