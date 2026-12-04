@@ -25,7 +25,8 @@ test.describe('ab switch off (default build)', () => {
     await expect(page.locator('.ab-switch, [data-ab="ab_switch"], a[href*="variant=a"]')).toHaveCount(0);
     for (const l of LOCALES) {
       const html = await (await request.get(localePath(l, '/'))).text();
-      expect(html).not.toContain('ab-switch');
+      expect(html).not.toMatch(/class="[^"]*ab-switch/);
+      expect(html).not.toContain('data-ab="ab_switch"');
       expect(html).not.toContain('variant=a');
     }
   });
@@ -75,9 +76,9 @@ test.describe('ab switch on', () => {
     }
   });
 
-  test('the header pill shows from 1000 px only, and nothing overflows in any language', async ({ page }, info) => {
+  test('the header pill shows from 1200 px only, and nothing overflows in any language', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop-1440', 'sets its own viewport');
-    for (const w of [390, 768, 999, 1000, 1024, 1100, 1280, 1440]) {
+    for (const w of [390, 768, 1000, 1024, 1100, 1199, 1200, 1280, 1440]) {
       for (const l of LOCALES) {
         await page.setViewportSize({ width: w, height: 800 });
         await page.goto(localePath(l, '/'));
@@ -98,15 +99,16 @@ test.describe('ab switch on', () => {
             out: rects.filter((b) => b.left < -0.5 || b.right > vw + 0.5).length,
             gap: rtl ? start.left - end.right : end.left - start.right,
             navRows: new Set(nav).size,
+            maxH: Math.max(...rects.map((b) => b.height)),
           };
         });
         const where = `${l} @ ${w}`;
-        expect(r.pill, where).toBe(w >= 1000);
+        expect(r.pill, where).toBe(w >= 1200);
         expect(r.over, where).toBeLessThanOrEqual(0);
         expect(r.out, where).toBe(0);
         expect(r.gap, where).toBeGreaterThanOrEqual(8);
         expect(r.navRows, where).toBeLessThanOrEqual(1);
-        if (r.pill) expect(r.pillH, where).toBeLessThanOrEqual(48);
+        expect(r.maxH, where).toBeLessThanOrEqual(48);
         // footer: no page overflow either
         const foot = await page.evaluate(() => {
           const vw = document.documentElement.clientWidth;

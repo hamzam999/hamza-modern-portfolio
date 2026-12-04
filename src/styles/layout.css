@@ -131,10 +131,10 @@ html.motion :is(.site-footer .util-link, .site-footer__top, .pill, .lang-sw__opt
 }
 html.motion :is(.site-footer .util-link, .site-footer__top, .pill, .hire, .btn, .arc-btn):active { transform: translateY(1px) scale(0.97); }
 
-/* "Switch to the classic version" (build flag VITE_AB_SWITCH=1). Header pill from 1000 px, always in the footer. Same pill language as the rest:
+/* "Switch to the classic version" (build flag VITE_AB_SWITCH=1). Header pill from 1200 px (below that German and French squeeze the Hire me pill), always in the footer. Same pill language as the rest:
    hover fills, small tilt with motion, press shrinks (shared rules above). The label may wrap in long languages; the 44 px target holds. */
 .ab-switch--header { display: none; }
 .site-header a.ab-switch.ab-switch--header { white-space: nowrap; font-size: 0.8125rem; padding: 0 14px; }
-@media (min-width: 1000px) { .ab-switch--header { display: inline-flex; } }
+@media (min-width: 1200px) { .ab-switch--header { display: inline-flex; } }
 .ab-switch { text-decoration: none; }
 .site-footer .site-footer__list .ab-switch { white-space: normal; text-align: center; }
