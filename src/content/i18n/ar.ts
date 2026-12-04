@@ -206,36 +206,11 @@ export const ar: Catalogue = {
     cancel: 'إلغاء',
   },
 
-  passport: {
-    title: 'جواز السفر',
-    close: 'إغلاق جواز السفر',
-    intro: 'رحلتك حتى الآن: نقاط خبرة وختم لكل مستوى. لا شيء مقفل.',
-    frames: '{xp} من {max} إطارًا',
-    playOff: ' (وضع اللعب متوقف، لذلك توقف التقدم)',
-    xpSr: ' إجمالي نقاط الخبرة: {n}.',
-    complete: 'اكتملت الرحلة.',
-    completeRest: ' اجتزت المستويات الستة كلها.',
-    slot: 'المستوى {n}، {name}: {status}',
-    cleared: 'اجتزته في {date}',
-    notYet: 'ليس بعد',
-    arcadeSlot: 'الأركيد، بطل Reel Pong: {status}',
-    won: 'فزت في {date}',
-  },
-
   xp: {
     fr: 'FR',
     open: 'افتح جواز السفر، {xp} إطارًا',
     newStamp: '، ختم جديد',
     title: '{xp} من {max} إطارًا. افتح جواز سفرك.',
-  },
-
-  stamp: {
-    rim: 'اجتياز المستوى {nn}',
-    rimArcade: 'بطل REEL PONG',
-    emptyLevel: 'ختم المستوى {n}، لم يُكسب بعد',
-    emptyArcade: 'ختم Reel Pong، لم يُكسب بعد',
-    doneLevel: 'تم اجتياز المستوى {n}',
-    doneArcade: 'بطل Reel Pong',
   },
 
   game: {
@@ -249,27 +224,6 @@ export const ar: Catalogue = {
     title: 'شريط مفقود',
     body: 'هذا الشريط ليس في الأرشيف. ربما تغيّر اسمه أو لم يكن موجودًا أصلًا.',
     home: 'الرئيسية',
-  },
-
-  meta: {
-    homeTitle: 'محمد حمزة · مطوّر واجهات أمامية أول (React وNext.js)',
-    homeDescription: 'مهندس واجهات أمامية أول في الهند بخبرة تزيد على 6 سنوات في تطبيقات React وNext.js ومتاجر Shopify ولوحات Web3 ومواقع Three.js. عن بُعد.',
-    projectsTitle: 'أرشيف المشاريع: React وShopify وWeb3 وثلاثي الأبعاد | محمد حمزة',
-    projectsDescription: '{n} مشروعًا لمحمد حمزة: صفحات دفع ومتاجر Shopify، ولوحات ومحافظ Web3، ومواقع Three.js، ومنتجات Next.js وERPNext، ومواقع WordPress.',
-    arcadeTitle: 'الأركيد: Pong وBrick Breaker وSnake وDodge | محمد حمزة',
-    arcadeDescription: 'العب أربع ألعاب صغيرة بُنيت لهذا المعرض: Reel Pong وBrick Breaker وSnake وDodge. تدعم اللمس والفأرة ولوحة المفاتيح.',
-    interviewTitle: 'أسئلة مقابلات الواجهات الأمامية: React وNext.js وJS | محمد حمزة',
-    interviewDescription: 'مجموعة قابلة للبحث من أسئلة مقابلات الواجهات الأمامية وإجابات قصيرة عن JavaScript وTypeScript وReact وNext.js وAngular وShopify. الإجابات بالإنجليزية.',
-    notFoundTitle: 'شريط مفقود | محمد حمزة',
-    ogAltDefault: 'واجهة معرض أعمال محمد حمزة، مهندس واجهات أمامية أول: اسمه ولقبه بجانب مجموعة من نسخ المشاريع',
-    ogAltProjects: 'أرشيف مشاريع محمد حمزة: Shopify وWeb3 وثلاثي الأبعاد ومشاريع متكاملة',
-    ogAltArcade: 'الأركيد في معرض أعمال محمد حمزة: Reel Pong وBrick Breaker وSnake وDodge',
-    ogAltInterview: 'أسئلة مقابلات الواجهات الأمامية عن JavaScript وReact وNext.js',
-    crumbHome: 'الرئيسية',
-    crumbProjects: 'المشاريع',
-    profileName: 'محمد حمزة · مطوّر واجهات أمامية أول',
-    logoCaption: 'شعار محمد حمزة: حرف الهمزة على تذكرة خضراء',
-    ogLocale: 'ar_AR',
   },
 
   shelf: {
@@ -330,6 +284,52 @@ export const ar: Catalogue = {
     visitHost: 'زيارة {host}',
     closeLb: 'إغلاق التصميم بالحجم الكامل',
     lbScroll: 'التصميم بالحجم الكامل، قابل للتمرير',
+  },
+
+  meta: {
+    homeTitle: 'محمد حمزة · مطوّر واجهات أمامية أول (React وNext.js)',
+    homeDescription: 'مهندس واجهات أمامية أول في الهند بخبرة تزيد على 6 سنوات في تطبيقات React وNext.js ومتاجر Shopify ولوحات Web3 ومواقع Three.js. عن بُعد.',
+    projectsTitle: 'أرشيف المشاريع: React وShopify وWeb3 وثلاثي الأبعاد | محمد حمزة',
+    projectsDescription: '{n} مشروعًا لمحمد حمزة: صفحات دفع ومتاجر Shopify، ولوحات ومحافظ Web3، ومواقع Three.js، ومنتجات Next.js وERPNext، ومواقع WordPress.',
+    arcadeTitle: 'الأركيد: Pong وBrick Breaker وSnake وDodge | محمد حمزة',
+    arcadeDescription: 'العب أربع ألعاب صغيرة بُنيت لهذا المعرض: Reel Pong وBrick Breaker وSnake وDodge. تدعم اللمس والفأرة ولوحة المفاتيح.',
+    interviewTitle: 'أسئلة مقابلات الواجهات الأمامية: React وNext.js وJS | محمد حمزة',
+    interviewDescription: 'مجموعة قابلة للبحث من أسئلة مقابلات الواجهات الأمامية وإجابات قصيرة عن JavaScript وTypeScript وReact وNext.js وAngular وShopify. الإجابات بالإنجليزية.',
+    notFoundTitle: 'شريط مفقود | محمد حمزة',
+    ogAltDefault: 'واجهة معرض أعمال محمد حمزة، مهندس واجهات أمامية أول: اسمه ولقبه بجانب مجموعة من نسخ المشاريع',
+    ogAltProjects: 'أرشيف مشاريع محمد حمزة: Shopify وWeb3 وثلاثي الأبعاد ومشاريع متكاملة',
+    ogAltArcade: 'الأركيد في معرض أعمال محمد حمزة: Reel Pong وBrick Breaker وSnake وDodge',
+    ogAltInterview: 'أسئلة مقابلات الواجهات الأمامية عن JavaScript وReact وNext.js',
+    crumbHome: 'الرئيسية',
+    crumbProjects: 'المشاريع',
+    profileName: 'محمد حمزة · مطوّر واجهات أمامية أول',
+    logoCaption: 'شعار محمد حمزة: حرف الهمزة على تذكرة خضراء',
+    ogLocale: 'ar_AR',
+  },
+
+  passport: {
+    title: 'جواز السفر',
+    close: 'إغلاق جواز السفر',
+    intro: 'رحلتك حتى الآن: نقاط خبرة وختم لكل مستوى. لا شيء مقفل.',
+    frames: '{xp} من {max} إطارًا',
+    playOff: ' (وضع اللعب متوقف، لذلك توقف التقدم)',
+    xpSr: ' إجمالي نقاط الخبرة: {n}.',
+    complete: 'اكتملت الرحلة.',
+    completeRest: ' اجتزت المستويات الستة كلها.',
+    slot: 'المستوى {n}، {name}: {status}',
+    cleared: 'اجتزته في {date}',
+    notYet: 'ليس بعد',
+    arcadeSlot: 'الأركيد، بطل Reel Pong: {status}',
+    won: 'فزت في {date}',
+  },
+
+  stamp: {
+    rim: 'اجتياز المستوى {nn}',
+    rimArcade: 'بطل REEL PONG',
+    emptyLevel: 'ختم المستوى {n}، لم يُكسب بعد',
+    emptyArcade: 'ختم Reel Pong، لم يُكسب بعد',
+    doneLevel: 'تم اجتياز المستوى {n}',
+    doneArcade: 'بطل Reel Pong',
   },
 
   interview: {

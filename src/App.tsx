@@ -2,10 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { LocaleRoot } from '@/i18n/react';
 import { useLocation } from '@/i18n/router';
-import { Cursor } from '@/components/ui/Cursor';
 import { Grain } from '@/components/ui/Grain';
 import { SkipLink } from '@/components/ui/SkipLink';
-import { Toast } from '@/components/ui/Toast';
 import { Footer } from '@/components/hud/Footer';
 import { Ruler } from '@/components/hud/Ruler';
 import { TopBar } from '@/components/hud/TopBar';
@@ -24,6 +22,8 @@ if (typeof window !== 'undefined') {
   if (st?.usr?.backgroundLocation) window.history.replaceState({ ...st, usr: null }, '');
 }
 
+const Cursor = lazy(() => import('@/components/ui/Cursor').then((m) => ({ default: m.Cursor })));
+const Toast = lazy(() => import('@/components/ui/Toast').then((m) => ({ default: m.Toast })));
 const DetailSheet = lazy(() => import('@/components/shelf/DetailSheet'));
 const CookieBanner = lazy(() => import('@/components/ui/CookieBanner').then((m) => ({ default: m.CookieBanner })));
 const LanguageHint = lazy(() => import('@/components/ui/LanguageHint'));
@@ -79,6 +79,8 @@ function Shell() {
   const pageLocation = state?.backgroundLocation ?? location;
   const isHome = pageLocation.pathname === '/';
   const announcement = useGame((s) => s.announcement);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   useSyncMotionClass();
   useRouteEffects();
 
@@ -106,10 +108,18 @@ function Shell() {
       )}
       <Footer />
       {isHome && <Ruler />}
-      <Toast />
+      {mounted && (
+        <Suspense fallback={null}>
+          <Toast />
+        </Suspense>
+      )}
       <ConsentLoader />
       <Grain />
-      <Cursor />
+      {mounted && (
+        <Suspense fallback={null}>
+          <Cursor />
+        </Suspense>
+      )}
       <div id="game-status" className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>

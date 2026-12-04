@@ -205,36 +205,11 @@ export const de: Catalogue = {
     cancel: 'Abbrechen',
   },
 
-  passport: {
-    title: 'Pass',
-    close: 'Pass schließen',
-    intro: 'Dein bisheriger Lauf: XP und ein Stempel für jedes Level. Nichts ist gesperrt.',
-    frames: '{xp} von {max} Bildern',
-    playOff: ' (Der Spielmodus ist aus, der Fortschritt pausiert)',
-    xpSr: ' Erfahrungspunkte insgesamt: {n}.',
-    complete: 'Lauf abgeschlossen.',
-    completeRest: ' Alle sechs Levels geschafft.',
-    slot: 'Level {n}, {name}: {status}',
-    cleared: 'geschafft am {date}',
-    notYet: 'noch nicht',
-    arcadeSlot: 'Arcade, Reel-Pong-Champion: {status}',
-    won: 'gewonnen am {date}',
-  },
-
   xp: {
     fr: 'FR',
     open: 'Pass öffnen, {xp} Bilder',
     newStamp: ', neuer Stempel',
     title: '{xp} von {max} Bildern. Öffne deinen Pass.',
-  },
-
-  stamp: {
-    rim: 'LEVEL {nn} GESCHAFFT',
-    rimArcade: 'REEL-PONG-CHAMPION',
-    emptyLevel: 'Stempel für Level {n}, noch nicht verdient',
-    emptyArcade: 'Reel-Pong-Stempel, noch nicht verdient',
-    doneLevel: 'Level {n} geschafft',
-    doneArcade: 'Reel-Pong-Champion',
   },
 
   game: {
@@ -248,27 +223,6 @@ export const de: Catalogue = {
     title: 'Verlorene Rolle',
     body: 'Diese Kassette ist nicht im Archiv. Sie wurde vielleicht umbenannt oder hat nie existiert.',
     home: 'Startseite',
-  },
-
-  meta: {
-    homeTitle: 'Mohammad Hamza · Senior Frontend Developer (React, Next.js)',
-    homeDescription: 'Senior Frontend Engineer aus Indien mit 6+ Jahren Erfahrung in React- und Next.js-Apps, Shopify-Storefronts, Web3-Dashboards und Three.js-Websites. Remote.',
-    projectsTitle: 'Projektarchiv: React, Shopify, Web3 und 3D | Mohammad Hamza',
-    projectsDescription: '{n} Projekte von Mohammad Hamza: Shopify-Checkouts und -Storefronts, Web3-Dashboards und Wallets, Three.js-Websites, Next.js- und ERPNext-Produkte, WordPress-Projekte.',
-    arcadeTitle: 'Arcade: Pong, Brick Breaker, Snake, Dodge | Mohammad Hamza',
-    arcadeDescription: 'Spiele vier kleine Spiele, die für dieses Portfolio gebaut wurden: Reel Pong, Brick Breaker, Snake und Dodge. Touch, Maus und Tastatur werden unterstützt.',
-    interviewTitle: 'Frontend-Interviewfragen: React, Next.js, JS | Mohammad Hamza',
-    interviewDescription: 'Eine durchsuchbare Sammlung von Frontend-Interviewfragen mit kurzen Antworten zu JavaScript, TypeScript, React, Next.js, Angular und Shopify. Die Antworten sind auf Englisch.',
-    notFoundTitle: 'Verlorene Rolle | Mohammad Hamza',
-    ogAltDefault: 'Das Hero-Bild des Portfolios von Mohammad Hamza, Senior Frontend Engineer: sein Name und Titel neben einer Collage aus Projektabzügen',
-    ogAltProjects: 'Projektarchiv von Mohammad Hamza: Shopify, Web3, 3D und Full-Stack-Arbeiten',
-    ogAltArcade: 'Die Arcade im Portfolio von Mohammad Hamza: Reel Pong, Brick Breaker, Snake und Dodge',
-    ogAltInterview: 'Frontend-Interviewfragen zu JavaScript, React und Next.js',
-    crumbHome: 'Startseite',
-    crumbProjects: 'Projekte',
-    profileName: 'Mohammad Hamza · Senior Frontend Developer',
-    logoCaption: 'Logo von Mohammad Hamza: der urdische Buchstabe Hamza auf einem grünen Ticket',
-    ogLocale: 'de_DE',
   },
 
   shelf: {
@@ -329,6 +283,52 @@ export const de: Catalogue = {
     visitHost: '{host} besuchen',
     closeLb: 'Layout in voller Größe schließen',
     lbScroll: 'Layout in voller Größe, scrollbar',
+  },
+
+  meta: {
+    homeTitle: 'Mohammad Hamza · Senior Frontend Developer (React, Next.js)',
+    homeDescription: 'Senior Frontend Engineer aus Indien mit 6+ Jahren Erfahrung in React- und Next.js-Apps, Shopify-Storefronts, Web3-Dashboards und Three.js-Websites. Remote.',
+    projectsTitle: 'Projektarchiv: React, Shopify, Web3 und 3D | Mohammad Hamza',
+    projectsDescription: '{n} Projekte von Mohammad Hamza: Shopify-Checkouts und -Storefronts, Web3-Dashboards und Wallets, Three.js-Websites, Next.js- und ERPNext-Produkte, WordPress-Projekte.',
+    arcadeTitle: 'Arcade: Pong, Brick Breaker, Snake, Dodge | Mohammad Hamza',
+    arcadeDescription: 'Spiele vier kleine Spiele, die für dieses Portfolio gebaut wurden: Reel Pong, Brick Breaker, Snake und Dodge. Touch, Maus und Tastatur werden unterstützt.',
+    interviewTitle: 'Frontend-Interviewfragen: React, Next.js, JS | Mohammad Hamza',
+    interviewDescription: 'Eine durchsuchbare Sammlung von Frontend-Interviewfragen mit kurzen Antworten zu JavaScript, TypeScript, React, Next.js, Angular und Shopify. Die Antworten sind auf Englisch.',
+    notFoundTitle: 'Verlorene Rolle | Mohammad Hamza',
+    ogAltDefault: 'Das Hero-Bild des Portfolios von Mohammad Hamza, Senior Frontend Engineer: sein Name und Titel neben einer Collage aus Projektabzügen',
+    ogAltProjects: 'Projektarchiv von Mohammad Hamza: Shopify, Web3, 3D und Full-Stack-Arbeiten',
+    ogAltArcade: 'Die Arcade im Portfolio von Mohammad Hamza: Reel Pong, Brick Breaker, Snake und Dodge',
+    ogAltInterview: 'Frontend-Interviewfragen zu JavaScript, React und Next.js',
+    crumbHome: 'Startseite',
+    crumbProjects: 'Projekte',
+    profileName: 'Mohammad Hamza · Senior Frontend Developer',
+    logoCaption: 'Logo von Mohammad Hamza: der urdische Buchstabe Hamza auf einem grünen Ticket',
+    ogLocale: 'de_DE',
+  },
+
+  passport: {
+    title: 'Pass',
+    close: 'Pass schließen',
+    intro: 'Dein bisheriger Lauf: XP und ein Stempel für jedes Level. Nichts ist gesperrt.',
+    frames: '{xp} von {max} Bildern',
+    playOff: ' (Der Spielmodus ist aus, der Fortschritt pausiert)',
+    xpSr: ' Erfahrungspunkte insgesamt: {n}.',
+    complete: 'Lauf abgeschlossen.',
+    completeRest: ' Alle sechs Levels geschafft.',
+    slot: 'Level {n}, {name}: {status}',
+    cleared: 'geschafft am {date}',
+    notYet: 'noch nicht',
+    arcadeSlot: 'Arcade, Reel-Pong-Champion: {status}',
+    won: 'gewonnen am {date}',
+  },
+
+  stamp: {
+    rim: 'LEVEL {nn} GESCHAFFT',
+    rimArcade: 'REEL-PONG-CHAMPION',
+    emptyLevel: 'Stempel für Level {n}, noch nicht verdient',
+    emptyArcade: 'Reel-Pong-Stempel, noch nicht verdient',
+    doneLevel: 'Level {n} geschafft',
+    doneArcade: 'Reel-Pong-Champion',
   },
 
   interview: {

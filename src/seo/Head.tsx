@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getRouteMeta } from './meta';
 
 function setMeta(selector: string, create: () => HTMLElement, attr: string, value: string | null) {
   let el = document.head.querySelector<HTMLElement>(selector);
@@ -17,7 +16,10 @@ export function Head() {
   // The real pathname (with the language prefix): getRouteMeta reads the language from it.
   const { pathname } = useLocation();
   useEffect(() => {
-    const m = getRouteMeta(pathname);
+    let live = true;
+    void import('./meta').then(({ getRouteMeta }) => {
+      if (!live) return;
+      const m = getRouteMeta(pathname);
     document.title = m.title;
     const meta = (name: string) => () => Object.assign(document.createElement('meta'), { name });
     setMeta('meta[name="description"]', meta('description'), 'content', m.description || null);
@@ -28,6 +30,8 @@ export function Head() {
       const link = Object.assign(document.createElement('link'), { rel: 'alternate', hreflang: a.locale, href: a.href });
       document.head.appendChild(link);
     }
+    });
+    return () => { live = false; };
   }, [pathname]);
   return null;
 }

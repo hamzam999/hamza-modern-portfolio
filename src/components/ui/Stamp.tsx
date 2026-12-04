@@ -1,3 +1,4 @@
+import '@/content/i18n/en.register';
 import { useId } from 'react';
 import { HAMZA } from '@/components/brand/hamza-path';
 import type { LevelNum } from '@/game/rules';
