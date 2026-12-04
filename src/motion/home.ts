@@ -26,7 +26,7 @@ export function initHome(intro: Intro): Undo | void {
     const mm = motion ? gsap.matchMedia() : null;
     if (mm) undo.push(() => mm.revert());
     if (motion) undo.push(heroIntro(main, intro));
-    rail();
+    undo.push(rail(motion));
     if (mm) relayout(main, undo);
     if (mm) {
       headings(main, intro);
@@ -37,6 +37,7 @@ export function initHome(intro: Intro): Undo | void {
       marquee(main, undo);
       typewriter(main, undo);
       roadmap(main);
+      frameStrip(main);
       mm.add('(min-width: 1000px)', () => processLine(main, true));
       mm.add('(max-width: 999px)', () => processLine(main, false));
       mm.add('(min-width: 901px)', () => { pinTitles(main); stack(main); });
@@ -105,17 +106,38 @@ function heroIntro(main: HTMLElement, intro: Intro): Undo {
 }
 
 /** 9. Side rail: aria-current follows the section, the line fills between dots, the top bar follows page progress. */
-function rail() {
+function rail(motion: boolean): Undo {
   const dots = $$<HTMLAnchorElement>('.dots a');
   const fill = document.querySelector<HTMLElement>('.dots__fill');
   const prog = document.querySelector<HTMLElement>('.prog');
+  const bar = prog?.querySelector<HTMLElement>('.prog__bar') ?? null;
+  const readout = prog?.querySelector<HTMLElement>('.prog__ms') ?? null;
+  const ms = readout?.querySelector('b') ?? null;
+  let stopMeter: Undo = () => {};
+  if (motion && readout && ms) {
+    // The real frame time, smoothed, from the one GSAP clock; it is written about four times a second so it stays readable.
+    let avg = 16.7;
+    let since = 0;
+    const tick = (_t: number, dt: number) => {
+      if (document.hidden || dt <= 0 || dt > 250) return;
+      avg += (dt - avg) * 0.08;
+      since += dt;
+      if (since < 250) return;
+      since = 0;
+      ms.textContent = avg.toFixed(1);
+      readout.classList.toggle('is-over', avg > 16.7 * 1.25);
+    };
+    gsap.ticker.add(tick);
+    stopMeter = () => gsap.ticker.remove(tick);
+  }
   const secs = SECTIONS.map((s) => document.getElementById(s.id));
   if (prog) {
-    gsap.set(prog, { opacity: 1, scaleX: 0 });
-    const set = gsap.quickSetter(prog, 'scaleX');
+    gsap.set(prog, { opacity: 1 });
+    gsap.set(bar ?? prog, { scaleX: 0 });
+    const set = gsap.quickSetter(bar ?? prog, 'scaleX');
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => set(self.progress) });
   }
-  if (!dots.length) return;
+  if (!dots.length) return stopMeter;
   const nav = document.querySelector<HTMLElement>('.dots');
   const end = document.getElementById('contact') ?? document.querySelector<HTMLElement>('footer');
   const setCurrent = (i: number) => {
@@ -127,7 +149,7 @@ function rail() {
     const st = ScrollTrigger.create({ trigger: el, start: 'top 50%', end: 'bottom 50%', onToggle: (self) => { if (self.isActive) setCurrent(i); } });
     if (st.isActive) setCurrent(i);
   });
-  if (!fill) return;
+  if (!fill) return stopMeter;
   const n = secs.length;
   gsap.set(fill, { autoAlpha: 1, scaleY: 0 });
   for (let i = 0; i < n - 1; i++) {
@@ -139,6 +161,7 @@ function rail() {
       scrollTrigger: { trigger: a, endTrigger: b, start: i === 0 ? 0 : 'top 50%', end: 'top 50%', scrub: true },
     });
   }
+  return stopMeter;
 }
 
 /** 1 + 2. Display headings: line mask reveal, then the highlighter wipes across the marks. */
@@ -492,4 +515,11 @@ function stack(main: HTMLElement) {
       scrollTrigger: { trigger: next, start: 'top bottom', end: `top top+=${STICKY_TOP}`, scrub: true },
     });
   });
+}
+
+/** The frame budget strip fills to 6.94 ms of 16.7 once, the first time it scrolls into view. */
+function frameStrip(main: HTMLElement) {
+  const used = main.querySelector<HTMLElement>('.fb__used');
+  if (!used) return;
+  gsap.to(used, { scaleX: 1, duration: 0.9, ease: ease.span, scrollTrigger: { trigger: '.fb', start: 'top 85%', once: true } });
 }

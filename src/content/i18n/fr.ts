@@ -34,7 +34,7 @@ export const fr: Catalogue = {
     hire: 'Me contacter',
     logoLabel: 'Mohammad Hamza, accueil',
     sections: { hero: 'Intro', about: 'À propos', build: 'Ce que je construis', work: 'Réalisations', skills: 'Compétences', how: 'Méthode', experience: 'Expérience', contact: 'Contact' },
-    curtain: { home: 'Accueil', work: 'Réalisations', arcade: 'Arcade' },
+    curtain: { home: 'Accueil', work: 'Réalisations', arcade: 'Arcade', ready: 'prêt en {ms} ms' },
     motion: { on: 'Animations : oui', off: 'Animations : non', system: 'Animations : non (réglage du système)' },
     footer: {
       roleLine: 'Ingénieur frontend senior, Inde, à distance.',
@@ -97,6 +97,7 @@ export const fr: Catalogue = {
       { big: '190+', unit: 'pays de données eSIM', title: 'GeSIM', text: 'Le premier MVP web d’une application eSIM Web3 : connexion du wallet, achats et statut des transactions.', alt: 'GeSIM, page entière' },
     ],
     moreLabel: 'Tous les projets, par type de mission',
+    frameNote: 'Une image dure 16,7 ms à 60 FPS et 6,94 ms à 144 FPS. La scène de NAVIG tourne à 144.',
     earlierLabel: 'Réalisations précédentes',
     projectOne: '{n} projet',
     projectMany: '{n} projets',

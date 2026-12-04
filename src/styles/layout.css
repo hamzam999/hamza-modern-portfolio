@@ -109,3 +109,13 @@ html.motion .hire, html.motion .pill, html.motion .site-header__nav .nav-link { 
 .site-footer__colophon [data-motion-toggle-slot] { grid-column: 1 / -1; min-height: 1.5rem; display: flex; align-items: center; }
 .motion-toggle { min-height: 24px; min-width: 24px; padding-block: 0.15rem; }
 .motion-toggle:disabled { color: var(--c-muted); text-decoration: none; cursor: default; }
+
+/* Remaining controls: lift and tilt on hover, a small press on active, never colour alone. */
+html.motion :is(.site-footer .util-link, .site-footer__top, .pill, .lang-sw__opt, .bx__go, .chipbar__all) { transition: transform 0.25s var(--ease-span), background-color 0.25s, color 0.25s, box-shadow 0.25s; }
+@media (hover: hover) {
+  html.motion :is(.site-footer .util-link, .site-footer__top):hover { transform: translateY(-3px) rotate(-1.5deg); }
+  html.motion .pill:hover { transform: rotate(-2deg) scale(1.04); }
+  html.motion .lang-sw__opt:hover { transform: translateX(3px); }
+  html.motion .bx__go:hover { transform: translateY(-3px) rotate(-1deg); }
+}
+html.motion :is(.site-footer .util-link, .site-footer__top, .pill, .hire, .btn, .arc-btn):active { transform: translateY(1px) scale(0.97); }

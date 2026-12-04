@@ -3,12 +3,14 @@
 import { gsap } from 'gsap';
 import { ease, setTransition } from '@/engine';
 import { splitPath } from '@/i18n/locales';
+import { fmt } from '@/i18n/locales';
 import { packOr } from '@/i18n/packs';
 
 type Pending = { x: number; y: number; source: HTMLElement | null; path: string; title: string };
 let pending: Pending | null = null;
 let origin: 'left' | 'right' = 'left';
 let ghost: HTMLElement | null = null;
+let clickedAt = 0;
 
 const CASE = /^\/(?:(?:ar|de|es|fr)\/)?projects\/[^/]+\/?$/;
 const pretty = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
@@ -77,11 +79,13 @@ function makeGhost(src: HTMLElement): HTMLElement | null {
 const parts = (c: HTMLElement) => ({
   panel: c.querySelector<HTMLElement>('.curtain__panel')!,
   label: c.querySelector<HTMLElement>('.curtain__label')!,
+  ms: c.querySelector<HTMLElement>('.curtain__ms'),
 });
 
 function leave(c: HTMLElement) {
   const { panel, label } = parts(c);
   const p = pending;
+  clickedAt = performance.now();
   gsap.killTweensOf([panel, label]);
   const g = p && CASE.test(p.path) && p.source ? makeGhost(p.source) : null;
   if (g && p) {
@@ -107,14 +111,16 @@ function leave(c: HTMLElement) {
 }
 
 async function enter(c: HTMLElement) {
-  const { panel, label } = parts(c);
+  const { panel, label, ms } = parts(c);
   const reset = () => {
+    if (ms) { ms.textContent = ''; gsap.set(ms, { clearProps: 'all' }); }
     ghost?.remove(); ghost = null;
     c.classList.remove('is-flip');
     gsap.set([panel, label], { clearProps: 'all' });
     label.textContent = '';
     gsap.set(c, { autoAlpha: 0 });
     pending = null;
+    clickedAt = 0;
   };
   if (ghost) {
     // The case hero is already at the ghost's rect; wait for its image, then fade the ghost out.
@@ -127,9 +133,14 @@ async function enter(c: HTMLElement) {
   }
   const flip = origin === 'left' ? 'right' : 'left';
   gsap.set(panel, { transformOrigin: `${flip} center` });
+  // The page is mounted: the real time since the click (leave wipe plus route load) is shown on the label for a beat, in the 16.7 ms frame-budget idiom.
+  const took = clickedAt ? Math.round(performance.now() - clickedAt) : 0;
+  const hold = ms && took > 0 ? 0.3 : 0;
+  if (ms && hold) { ms.textContent = fmt(packOr(splitPath(location.pathname).locale).t.ui.curtain.ready, { ms: took }); gsap.set(ms, { autoAlpha: 1 }); }
   return gsap.timeline()
-    .to(label, { autoAlpha: 0, duration: 0.2, ease: 'none' }, 0)
-    .to(panel, { scaleX: 0, duration: 0.8, ease: ease.inOut }, 0.1)
+    .to(label, { autoAlpha: 0, duration: 0.2, ease: 'none' }, hold)
+    .to(ms ?? label, { autoAlpha: 0, duration: 0.2, ease: 'none' }, hold)
+    .to(panel, { scaleX: 0, duration: 0.8, ease: ease.inOut }, hold + 0.1)
     .add(reset);
 }
 

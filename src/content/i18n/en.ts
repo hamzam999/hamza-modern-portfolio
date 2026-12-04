@@ -21,7 +21,7 @@ export const en = {
     logoLabel: 'Mohammad Hamza, home',
     /** Section names for the dots rail, in page order (ids live in site.ts). */
     sections: { hero: 'Intro', about: 'About', build: 'What I build', work: 'Work', skills: 'Skills', how: 'Method', experience: 'Experience', contact: 'Contact' },
-    curtain: { home: 'Home', work: 'Work', arcade: 'Arcade' },
+    curtain: { home: 'Home', work: 'Work', arcade: 'Arcade', ready: 'ready in {ms} ms' },
     motion: { on: 'Motion: on', off: 'Motion: off', system: 'Motion: off (system setting)' },
     footer: {
       roleLine: 'Senior Frontend Engineer, India, remote.',
@@ -84,6 +84,7 @@ export const en = {
       { big: '190+', unit: 'countries of eSIM data', title: 'GeSIM', text: 'The first web MVP of a Web3 eSIM app: wallet connection, purchases and transaction status.', alt: 'GeSIM, full page' },
     ],
     moreLabel: 'Every project, by kind of work',
+    frameNote: 'A frame lasts 16.7 ms at 60 FPS and 6.94 ms at 144 FPS. The NAVIG scene runs at 144.',
     earlierLabel: 'Earlier work',
     projectOne: '{n} project',
     projectMany: '{n} projects',

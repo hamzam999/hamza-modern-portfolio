@@ -470,7 +470,15 @@ html.motion .mq > div { animation: mq 30s linear infinite; }
 
 /* Side rail (home only): real anchors, a line that fills with scroll progress, the active dot grows and its label
    slides in beside it (always on from 1200 px, hover or focus below). Each dot is a 24 px target around a 14 px ring. */
-.prog { position: fixed; top: 0; left: 0; right: 0; height: 5px; background: var(--accent); transform-origin: left; opacity: 0; z-index: calc(var(--z-header) + 20); pointer-events: none; }
+.prog { position: fixed; top: 0; left: 0; right: 0; height: 8px; opacity: 0; z-index: calc(var(--z-header) + 20); pointer-events: none; direction: ltr; }
+/* The page's progress is a 16.7 ms frame ruler: one tick per millisecond, the red mark at 6.94 ms (the NAVIG frame time), and a live readout of the real frame time. */
+.prog::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgb(20 19 26 / 0.55) 0 1px, transparent 1px calc(100% / 16.7)); mask-image: linear-gradient(transparent 0, transparent 5px, #000 5px); -webkit-mask-image: linear-gradient(transparent 0, transparent 5px, #000 5px); }
+.prog__bar { position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.prog__ms { display: none; position: fixed; top: 12px; left: 76px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: var(--c-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prog__ms b { color: var(--ink); font-weight: 800; }
+.prog__ms.is-over b { color: var(--accent); }
+html.motion .prog__ms { display: block; }
+@media (max-width: 899px) { .prog__ms { display: none !important; } }
 .dots { position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: calc(var(--z-header) + 5); display: grid; gap: 6px; }
 .dots__track { position: absolute; z-index: 0; top: 12px; bottom: 12px; left: 50%; width: 4px; margin-inline-start: -2px; background: var(--c-line-strong); border-radius: 2px; overflow: hidden; }
 .dots__fill { position: absolute; inset: 0; background: var(--ink); transform-origin: top; visibility: hidden; }
@@ -523,3 +531,12 @@ html .dots.at-end { opacity: 0; pointer-events: none; visibility: hidden; }
 
 /* Inline text links keep a 24 px tall target: padding on an inline box grows the hit area, not the line. */
 .home :is(p, li) a:not([class]), .rm__d a, .rm__award a { padding-block: 0.22em; }
+
+/* Frame budget strip between the work cards and the list: 16.7 ms of ticks, the first 6.94 ms inked in. Decorative; the caption carries the fact. */
+.fb { margin: 56px 0 0; max-width: 1100px; direction: ltr; }
+[dir='rtl'] .fb figcaption { direction: rtl; }
+.fb__ruler { position: relative; height: 44px; border: var(--bd) solid var(--ink); border-radius: 14px; background: #fff; overflow: hidden;
+  background-image: repeating-linear-gradient(90deg, transparent 0 calc(100% / 16.7 - 2px), var(--ink) calc(100% / 16.7 - 2px) calc(100% / 16.7)); }
+.fb__used { position: absolute; inset: 0 auto 0 0; width: calc(6.94 / 16.7 * 100%); background: var(--accent); transform-origin: left; border-inline-end: var(--bd) solid var(--ink); }
+.fb figcaption { margin-top: 12px; font-weight: 700; font-size: clamp(18px, 1.4vw, 22px); }
+html.motion:not(.anim-off) .fb__used { transform: scaleX(0); }

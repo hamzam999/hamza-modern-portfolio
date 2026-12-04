@@ -37,7 +37,7 @@ export const ar: Catalogue = {
     hire: 'وظّفني',
     logoLabel: 'محمد حمزة، الصفحة الرئيسية',
     sections: { hero: 'مقدمة', about: 'نبذة', build: 'ما أبنيه', work: 'الأعمال', skills: 'المهارات', how: 'المنهجية', experience: 'الخبرة', contact: 'تواصل' },
-    curtain: { home: 'الرئيسية', work: 'الأعمال', arcade: 'الأركيد' },
+    curtain: { home: 'الرئيسية', work: 'الأعمال', arcade: 'الأركيد', ready: 'جاهزة خلال {ms} ms' },
     motion: { on: 'الحركة: مفعّلة', off: 'الحركة: متوقفة', system: 'الحركة: متوقفة (إعداد النظام)' },
     footer: {
       roleLine: 'مهندس واجهات أمامية أول، الهند، عن بُعد.',
@@ -100,6 +100,7 @@ export const ar: Catalogue = {
       { big: '190+', unit: 'دولة لبيانات eSIM', title: 'GeSIM', text: 'أول نسخة ويب أولية (MVP) لتطبيق eSIM على Web3: ربط المحفظة والمشتريات وحالة المعاملات.', alt: 'GeSIM، الصفحة كاملة' },
     ],
     moreLabel: 'كل المشاريع حسب نوع العمل',
+    frameNote: 'يستغرق الإطار الواحد 16.7 ms عند 60 إطارًا في الثانية و6.94 ms عند 144 إطارًا. ويعمل مشهد NAVIG بسرعة 144.',
     earlierLabel: 'أعمال سابقة',
     projectOne: 'مشروع واحد',
     projectMany: '{n} مشاريع',

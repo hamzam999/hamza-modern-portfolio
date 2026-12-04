@@ -61,6 +61,12 @@ export function Work() {
             );
           })}
         </div>
+        <figure className="fb">
+          <div className="fb__ruler" aria-hidden="true">
+            <i className="fb__used" />
+          </div>
+          <figcaption>{WORK.frameNote}</figcaption>
+        </figure>
         <h3 className="more-h">{WORK.moreLabel}</h3>
         <ul className="cats">
           {CATEGORY_GROUPS.map((g) => (

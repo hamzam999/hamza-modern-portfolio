@@ -8,3 +8,9 @@
 #curtain.is-flip .curtain__label { display: none; }
 .flip-ghost { position: fixed; object-fit: cover; z-index: 1; margin: 0; max-width: none; max-height: none; }
 .flip-ghost.type-cover { overflow: hidden; }
+/* "ready in N ms": measured from the click to the mounted page, shown under the page name while the wipe holds. */
+.curtain__ms {
+  position: absolute; inset-inline-start: var(--gutter); bottom: calc(var(--gutter) + var(--t-l) * 1.3); margin: 0; color: var(--cream); opacity: 0;
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; unicode-bidi: plaintext;
+}
+#curtain.is-flip .curtain__ms { display: none; }

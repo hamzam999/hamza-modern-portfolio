@@ -34,7 +34,7 @@ export const de: Catalogue = {
     hire: 'Jetzt anfragen',
     logoLabel: 'Mohammad Hamza, Startseite',
     sections: { hero: 'Intro', about: 'Über mich', build: 'Was ich baue', work: 'Arbeiten', skills: 'Skills', how: 'Methode', experience: 'Erfahrung', contact: 'Kontakt' },
-    curtain: { home: 'Startseite', work: 'Arbeiten', arcade: 'Arcade' },
+    curtain: { home: 'Startseite', work: 'Arbeiten', arcade: 'Arcade', ready: 'bereit in {ms} ms' },
     motion: { on: 'Animation: an', off: 'Animation: aus', system: 'Animation: aus (Systemeinstellung)' },
     footer: {
       roleLine: 'Senior Frontend Engineer, Indien, remote.',
@@ -97,6 +97,7 @@ export const de: Catalogue = {
       { big: '190+', unit: 'Länder mit eSIM-Daten', title: 'GeSIM', text: 'Das erste Web-MVP einer Web3-eSIM-App: Wallet-Verbindung, Käufe und Transaktionsstatus.', alt: 'GeSIM, ganze Seite' },
     ],
     moreLabel: 'Alle Projekte, nach Art der Arbeit',
+    frameNote: 'Ein Bild dauert bei 60 FPS 16,7 ms und bei 144 FPS 6,94 ms. Die NAVIG-Szene läuft mit 144.',
     earlierLabel: 'Frühere Arbeiten',
     projectOne: '{n} Projekt',
     projectMany: '{n} Projekte',
