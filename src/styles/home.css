@@ -386,7 +386,7 @@ html.motion:not(.anim-off) .rm__dot--now::after { animation: rmpulse 1.9s cubic-
 }
 
 /* 6 contact */
-.s6 { background: var(--lilac); --prev: var(--butter); min-height: 92svh; display: grid; align-items: center; }
+.s6 { background: var(--lilac); --prev: var(--butter); min-height: 92svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
 .s6 h2 { font-size: clamp(54px, 11vw, 184px); }
 .mail {
   display: inline-flex; align-items: center; min-height: 56px; margin-top: 32px; background: var(--ink); color: var(--cream); padding: 16px 34px;

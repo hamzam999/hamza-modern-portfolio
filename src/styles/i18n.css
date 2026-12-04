@@ -49,3 +49,8 @@ html[lang='ar'] .lead { line-height: 1.6; }
 html[lang='ar'] .home mark { -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-block: 0.06em; padding-inline: 0.14em; background-position: 0 85%; background-size: calc(var(--hw, 1) * 100%) 70%; }
 html[lang='ar'] .chips li { padding-inline: 5px 16px; }
 html[lang='ar'] .chips li:not(:has(.tech)) { padding-inline-start: 16px; }
+/* Arabic body copy anywhere on the home page: no line is set tighter than 1.6, so stacked highlights and joined letters never touch. */
+html[lang='ar'] .home :is(p, li, dd, dt, .ab__facts > div) { line-height: 1.65; }
+html[lang='ar'] .home :is(.lead, .s1__role) { line-height: 1.6; }
+html[lang='ar'] .home :is(h3, h4, .rm__when, .sk2__tab, .m h3, .pr .n small) { line-height: 1.4; }
+html[lang='ar'] .home :is(.ab__bio b, .alt mark) { padding-block: 0.06em; padding-inline: 0.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
