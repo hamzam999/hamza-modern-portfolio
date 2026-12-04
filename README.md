@@ -41,6 +41,8 @@ All site content is typed data in `src/content/` (types in `src/types/content.ts
 
 ## Hosting
 
+A/B router: set the build variable `VITE_AB_SWITCH=1` (see `.env.example`) on the deployment that sits behind the router to show a footer link "Try the new version" (current page plus `?variant=b`, five languages). Unset by default, so standalone deploys have no such markup. When set, a click also pushes `ab_switch` (`ab_from: a`, `ab_to: b`) to the data layer, only after cookie consent.
+
 Static output in `dist/`, configured for Vercel by `vercel.json` (clean URLs, caching, real 404). Confirm a 404 status for unknown paths on the first deploy.
 
 ## Technology icons
