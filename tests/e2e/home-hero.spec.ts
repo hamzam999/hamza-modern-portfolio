@@ -86,7 +86,7 @@ test.describe('@home-hero', () => {
     });
   });
 
-  test('@home-hero the rest of the hero fades up after the letters land, and the whole intro is over within 1.9 s', async ({ page }, info) => {
+  test('@home-hero the rest of the hero fades up after the letters land, and the whole intro is over within 3.4 s', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop-1440', 'one wide project');
     await page.goto('/');
     await waitReady(page);
@@ -96,9 +96,9 @@ test.describe('@home-hero', () => {
     await page.waitForTimeout(3800);
     expect(Number(await cta.evaluate((e) => getComputedStyle(e).opacity))).toBe(1);
     await expect(page.locator('#hero .lead')).toBeVisible();
-    // The intro is CSS only: a second load is final about 1.2 s after the first paint, with no script needed.
+    // The intro is CSS only: a second load is final about 3 s after the first paint, with no script needed.
     await page.reload();
-    await page.waitForTimeout(1900);
+    await page.waitForTimeout(3400);
     expect(Number(await cta.evaluate((e) => getComputedStyle(e).opacity))).toBe(1);
     expect(await page.locator('#hero h1 .ch').evaluateAll((els) => els.every((e) => getComputedStyle(e).transform === 'none'))).toBe(true);
   });

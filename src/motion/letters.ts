@@ -5,7 +5,7 @@
 export interface LetterPose { x: number; y: number; r: number; s: number; b: number; d: number }
 
 /** Seconds between two consecutive letters taking off. */
-export const LETTER_STAGGER = 0.025;
+export const LETTER_STAGGER = 0.045;
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
