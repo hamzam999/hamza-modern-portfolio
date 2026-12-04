@@ -48,3 +48,9 @@ next-env.d.ts
 /test-results
 /playwright-report
 .lighthouseci*/
+
+# A/B router (standalone project)
+ab-router/node_modules
+ab-router/.vercel
+ab-router/.env*
+!ab-router/.env.example

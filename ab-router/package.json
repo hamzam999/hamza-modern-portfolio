@@ -1,0 +1,17 @@
+{
+  "name": "ab-router",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Edge Middleware that splits visitors between portfolio variant A and variant B. Standalone Vercel project (Root Directory: ab-router).",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "significance": "node scripts/significance.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "~5.8.2",
+    "vitest": "5.1.2"
+  }
+}
