@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import type { Project } from '@/types/content';
 import { PROFILE } from '../profile';
 import { EARLIER_WORK, PROJECTS } from '../projects';
 import { EXPERIENCES } from '../experience';
@@ -78,12 +79,13 @@ describe('catalogues', () => {
     it(`${l}: projects, earlier work, experience, skills and profile are complete`, () => {
       const d = DATA[l];
       expect(Object.keys(d.projects).sort()).toEqual(PROJECTS.map((p) => p.slug).sort());
-      for (const p of PROJECTS) {
-        const x = d.projects[p.slug];
+      for (const p0 of PROJECTS) {
+        const p = p0 as Project;
+        const x = d.projects[p.slug as keyof typeof d.projects];
         expect(Boolean(x.role), `${p.slug} role`).toBe(Boolean(p.role));
         expect(x.highlights?.length).toBe(p.highlights?.length);
         expect(x.claims?.length).toBe(p.claims?.length);
-        expect(x.productScope?.length).toBe((p as { productScope?: readonly string[] }).productScope?.length);
+        expect(x.productScope?.length).toBe(p.productScope?.length);
         expect(x.seoTitle.length).toBeLessThanOrEqual(70);
       }
       expect(Object.keys(d.earlier).sort()).toEqual(EARLIER_WORK.map((w) => w.name).sort());
