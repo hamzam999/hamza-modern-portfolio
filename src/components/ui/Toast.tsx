@@ -36,7 +36,7 @@ export function Toast() {
   return (
     <div className="toast" aria-hidden="true">
       <span className="toast__mask">
-        <span className="toast__chip" data-phase={phase}>
+        <span className="toast__chip" data-phase={phase} dir="ltr">
           +{amount} {unit}
           {label && <span className="toast__label"> · {label}</span>}
         </span>
