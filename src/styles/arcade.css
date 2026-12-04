@@ -83,8 +83,8 @@
 }
 .arc__padb:active { background: var(--accent); color: var(--sheet); }
 .arc__padb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.arc__padb--up { grid-area: up; }
-.arc__padb--left { grid-area: left; }
-.arc__padb--down { grid-area: down; }
-.arc__padb--right { grid-area: right; }
+.arc__pad[data-pad='dpad'] .arc__padb--up { grid-area: up; }
+.arc__pad[data-pad='dpad'] .arc__padb--left { grid-area: left; }
+.arc__pad[data-pad='dpad'] .arc__padb--down { grid-area: down; }
+.arc__pad[data-pad='dpad'] .arc__padb--right { grid-area: right; }
 .arc .pong__controls .btn { min-width: 44px; }
