@@ -10,11 +10,11 @@ export const reviewed = { ui: false, home: false } as const;
 export const es: Catalogue = {
   meta: {
     homeTitle: 'Mohammad Hamza, ingeniero frontend para web 3D y Shopify',
-    homeDescription: 'Mohammad Hamza crea sitios web 3D, tiendas y checkouts de Shopify, y apps con React y Next.js para marcas y equipos de producto. En remoto desde la India, más de 6 años de experiencia.',
+    homeDescription: 'Mohammad Hamza crea sitios 3D, tiendas y checkouts de Shopify y apps con React y Next.js para marcas y equipos. Remoto desde la India, 6+ años de experiencia.',
     projectsTitle: 'Trabajos: {n} proyectos de Mohammad Hamza',
-    projectsDescription: '{n} proyectos de Mohammad Hamza: checkouts y tiendas de Shopify, paneles y wallets Web3, sitios con Three.js, productos con Next.js y ERPNext, proyectos WordPress.',
+    projectsDescription: '{n} proyectos de Mohammad Hamza: checkouts y tiendas de Shopify, paneles y wallets Web3, sitios con Three.js, productos con Next.js y ERPNext, WordPress.',
     arcadeTitle: 'Arcade: cuatro juegos pequeños | Mohammad Hamza',
-    arcadeDescription: 'Haz una pausa con cuatro juegos pequeños en el navegador: Pong, Brick Breaker, Snake y Dodge. Controles con teclado, ratón y táctil. Las puntuaciones se quedan en tu navegador.',
+    arcadeDescription: 'Cuatro juegos pequeños en el navegador: Pong, Brick Breaker, Snake y Dodge. Controles con teclado, ratón y táctil. Las puntuaciones se quedan en tu navegador.',
     notFoundTitle: 'Página no encontrada | Mohammad Hamza',
     ogAltDefault: 'Mohammad Hamza, ingeniero frontend sénior: tarjeta del portafolio',
     ogAltProjects: 'Trabajos de Mohammad Hamza: proyectos de Shopify, Web3, 3D y full-stack',

@@ -29,6 +29,11 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
   const scope = project.productScope;
   const note = CASE_IDEAS[project.slug];
   const idea = note && (!note.placeholder || import.meta.env.DEV) ? note : null;
+  // Block numbers follow what is shown, so a hidden block never leaves a gap (01, 02, 03 even without an idea block).
+  const shown = [true, !!idea, !!(project.highlights && project.highlights.length > 0), !!(project.claims && project.claims.length > 0)];
+  const nums: string[] = [];
+  let n = 0;
+  shown.forEach((on) => { nums.push(on ? String(++n).padStart(2, '0') : ''); });
   return (
     <main id="main" tabIndex={-1} className="case case--full">
       <CaseHero card={card} />
@@ -45,20 +50,21 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
         <h2 id="story-h" className="sr-only">{k.fourParts}</h2>
         <div className="case-blocks">
           <section className="case-block" aria-labelledby="problem-h">
-            <p className="case-block__k num" aria-hidden="true">01</p>
+            <p className="case-block__k num" aria-hidden="true">{nums[0]}</p>
             <h3 id="problem-h" className="t-m case-block__h">{k.problem}</h3>
+            {project.engagement && <p className="case-block__t case-block__lead">{project.engagement}</p>}
             <p className="case-block__t">{project.synopsis}</p>
           </section>
           {idea && (
             <section className={`case-block${idea.placeholder ? ' case-block--placeholder' : ''}`} aria-labelledby="idea-h">
-              <p className="case-block__k num" aria-hidden="true">02</p>
+              <p className="case-block__k num" aria-hidden="true">{nums[1]}</p>
               <h3 id="idea-h" className="t-m case-block__h">{k.idea}</h3>
               <p className="case-block__t">{idea.text}</p>
             </section>
           )}
           {project.highlights && project.highlights.length > 0 && (
             <section className="case-block" aria-labelledby="decisions-h">
-              <p className="case-block__k num" aria-hidden="true">03</p>
+              <p className="case-block__k num" aria-hidden="true">{nums[2]}</p>
               <h3 id="decisions-h" className="t-m case-block__h">{k.decisions}</h3>
               <ul className="case-list">{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
               <p className="case-block__t case-block__own"><span className="muted">{k.myPart}</span>{project.role}</p>
@@ -67,7 +73,7 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
           )}
           {project.claims && project.claims.length > 0 && (
             <section className="case-block" aria-labelledby="outcome-h">
-              <p className="case-block__k num" aria-hidden="true">04</p>
+              <p className="case-block__k num" aria-hidden="true">{nums[3]}</p>
               <h3 id="outcome-h" className="t-m case-block__h">{k.result}</h3>
               <ul className="case-list">
                 {project.claims.map((c) => <li key={c.text}><Num text={c.text} /></li>)}

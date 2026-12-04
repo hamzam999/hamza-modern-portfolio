@@ -43,6 +43,11 @@
   [dir='rtl'] .rm:not([data-ready])::before { left: auto; right: 15px; }
   [dir='rtl'] .mt__line { inset: 0 -14px 0 auto; }
 }
+@media (max-width: 480px) {
+  [dir='rtl'] .rm__dot, [dir='rtl'] .rm__i:nth-child(even) .rm__dot { left: auto; right: 8px; margin: -10px -10px 0 0; }
+  [dir='rtl'] .rm__dot--now { margin: -13px -13px 0 0; }
+  [dir='rtl'] .rm__i::before, [dir='rtl'] .rm__i:nth-child(even)::before, [dir='rtl'] .rm:not([data-ready])::before { left: auto; right: 8px; }
+}
 /* Process line and skill picker indicator are laid out from the left by script; keep them physical. */
 [dir='rtl'] :is(.mt__line, .sk2__ind) { direction: ltr; }
 [dir='rtl'] .next-bar__fig { inset: 0 auto 0 0; }

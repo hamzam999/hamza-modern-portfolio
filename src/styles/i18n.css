@@ -42,3 +42,10 @@ html[lang='ar'] .s1__name { font-size: clamp(48px, 9.2vw, 148px); line-height: 1
 html[lang='ar'] em { font-style: normal; font-family: inherit; }
 html[lang='ar'] .s1__name .l2 { --hz: 1.08; transform: rotate(-1.2deg); padding: 0 0.18em; }
 html:not([lang='en']) :is(h1, h2, h3, h4, a, bdi, .num) { hyphens: manual; }
+
+/* Arabic highlights and chips: tall lines so the marker never touches the next line, logical padding, repeated marker boxes on wrapped lines. */
+html[lang='ar'] :is(.lead, .s1__role, .m p, .pr p, .rm__d li, .tg li, .chips li, .btn, .kick) { line-height: 1.5; }
+html[lang='ar'] .lead { line-height: 1.6; }
+html[lang='ar'] .home mark { -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-block: 0.06em; padding-inline: 0.14em; background-position: 0 85%; background-size: calc(var(--hw, 1) * 100%) 70%; }
+html[lang='ar'] .chips li { padding-inline: 5px 16px; }
+html[lang='ar'] .chips li:not(:has(.tech)) { padding-inline-start: 16px; }

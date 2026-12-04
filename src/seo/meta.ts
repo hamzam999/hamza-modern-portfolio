@@ -25,6 +25,26 @@ export interface RouteMeta {
   alternates: Alternate[];
 }
 
+/**
+ * Search results cut descriptions near 160 characters. A longer text loses its last sentence first, then its last clause
+ * (cut at a comma, semicolon or colon), so it still ends in a full stop. Texts that already fit are returned untouched.
+ */
+export function fitDescription(text: string, max = 160): string {
+  if (text.length <= max) return text;
+  let out = text;
+  while (out.length > max) {
+    const sentences = out.match(/[^.!?。]+[.!?。]\s*/g);
+    if (sentences && sentences.length > 1) {
+      out = sentences.slice(0, -1).join('').trim();
+      continue;
+    }
+    const cut = Math.max(out.lastIndexOf(', ', max - 1), out.lastIndexOf('; ', max - 1), out.lastIndexOf('، ', max - 1));
+    if (cut < 60) { out = out.slice(0, out.lastIndexOf(' ', max - 2)).replace(/[,;:،]$/, '') + '.'; break; }
+    out = out.slice(0, cut).replace(/[.,;:،]$/, '') + '.';
+  }
+  return out;
+}
+
 const media = manifest as MediaManifest;
 /** Projects with a captured hero use a 1200x630 crop of it as og:image (`.jpg`); the others get a generated card (`.png`). */
 const ogFile = (slug: string) => ((media[slug]?.hero?.widths.length ?? 0) > 0 ? `${slug}.jpg` : `${slug}.png`);
@@ -66,7 +86,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
   if (found) {
     const project = localizeProject(found, d);
     return {
-      ...base, title: project.seo.title, description: project.seo.description, robots: 'index, follow', canonical: absoluteUrl(locale, path),
+      ...base, title: project.seo.title, description: fitDescription(project.seo.description), robots: 'index, follow', canonical: absoluteUrl(locale, path),
       alternates: getAlternates(path),
       og: { type: 'article', image: `${SITE_URL}/og/projects/${ogFile(found.slug)}`, imageAlt: project.media.alt },
     };

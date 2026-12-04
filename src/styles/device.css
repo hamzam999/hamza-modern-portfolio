@@ -84,7 +84,10 @@
 .dev__skip:not(.on) { display: none; }
 .dev__btn { min-height: 28px; font-family: inherit; padding: 0 12px; border: 2px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); font-weight: 800; font-size: var(--t-xs); white-space: nowrap; cursor: pointer; }
 .dev__btn:focus-visible { background: var(--hi); }
-@media (hover: hover) { .dev__btn:hover { background: var(--hi); } }
+html.motion .dev__btn { transition: transform 0.2s var(--ease-span), background-color 0.2s, box-shadow 0.2s; }
+.dev__btn:active { transform: translateY(1px) scale(0.97); }
+.dev__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) { .dev__btn:hover { background: var(--hi); box-shadow: 0 3px 0 var(--ink); } html.motion .dev__btn:hover { transform: translateY(-3px) rotate(-1.5deg); } }
 .dev[data-expand] .dev__body { cursor: zoom-in; } .dev.is-focused .dev__body { cursor: zoom-out; }
 
 .dev__cap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 12px; padding: 2px 4px 0; color: var(--c-muted); }
@@ -110,7 +113,7 @@ html.motion .dev__video { transition: opacity 0.35s; }
 .live__row .dev--desktop { width: 46%; flex: none; } .live__row .dev--tablet { width: 28%; flex: none; } .live__row .dev--phone { width: 15.2%; flex: none; }
 .live__row .dev--phone .dev__cap .dev__open { display: none; }
 @media (min-width: 901px) {
-  .live__row { padding-block: 3.5rem 6rem; }
+  .live__row { padding-block: 2.5rem 3rem; }
   .live__row .dev { transition: none; }
   html.motion .live__row .dev { transition: scale 0.35s var(--ease-span), translate 0.35s var(--ease-span), opacity 0.3s, box-shadow 0.35s; }
 }
