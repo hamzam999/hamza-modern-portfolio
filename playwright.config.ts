@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { chromium, defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
+const PORT = Number(process.env.E2E_PORT) || 4173;
 
 /** Browsers present in the local Playwright cache. Projects whose browser is missing are skipped. */
 const browsersPath = process.env.PLAYWRIGHT_BROWSERS_PATH ?? `${process.env.HOME ?? ''}/.cache/ms-playwright`;
