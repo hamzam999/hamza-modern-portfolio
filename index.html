@@ -16,6 +16,9 @@
   var off = false; try { off = localStorage.getItem('motion:v1') === 'off'; } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!off && !reduce) c.add('motion');
+  // Slow connections and very low-memory devices skip the scattered-letters intro and get the final hero at once.
+  var n = navigator, cn = n.connection;
+  if (cn && (cn.saveData || /^(slow-2g|2g|3g)$/.test(cn.effectiveType || '')) || (n.deviceMemory && n.deviceMemory <= 2)) c.add('intro-off');
 })();
     </script>
     <!--app-head-->

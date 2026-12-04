@@ -8,6 +8,7 @@ import { onPage } from '@/engine';
 import { idle, startIdle } from './idle';
 import { initHome } from './home';
 import { initTransition } from './transition';
+import { startMeter } from './meter';
 
 export function setupMotion() {
   gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
@@ -15,6 +16,7 @@ export function setupMotion() {
   startIdle();
   initTransition();
   startDroppedFrame();
+  startMeter();
   onPage(({ intro }) => initHome(intro));
 }
 

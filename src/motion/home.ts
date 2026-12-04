@@ -1,7 +1,7 @@
 // Home page scroll animations. Everything is created inside onPage() (see setup.ts), so the engine's gsap.context reverts
 // it on navigation; the few DOM edits GSAP does not track are undone by the cleanup this returns.
 // Hidden starting states are CSS under html.motion:not(.anim-off). If anything below throws, .anim-off is added and the
-// page shows its final, plain state. Reduced motion (no html.motion) only gets the rail and the progress bar, with no easing.
+// page shows its final, plain state. The hero intro is CSS only (home.css). Reduced motion (no html.motion) only gets the rail and the progress bar, with no easing.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -25,7 +25,6 @@ export function initHome(intro: Intro): Undo | void {
   try {
     const mm = motion ? gsap.matchMedia() : null;
     if (mm) undo.push(() => mm.revert());
-    if (motion) undo.push(heroIntro(main, intro));
     undo.push(rail(motion));
     if (mm) relayout(main, undo);
     if (mm) {
@@ -50,86 +49,13 @@ export function initHome(intro: Intro): Undo | void {
   return () => undo.splice(0).reverse().forEach((u) => u());
 }
 
-/**
- * 0. Hero intro: the letters of MOHAMMAD / HAMZA start scattered inside the hero (poses rendered into each letter's custom properties by
- * Hero.tsx, so the first paint already shows the text), then fly into place in a shuffled order, about 1.1 s in all. The blue highlight behind
- * HAMZA wipes in as the last letters land; 300 ms after they land the role line, offer line, chips, buttons and the captures fade up one by one.
- * Only transform, filter and opacity move, and the letters are cleared back to their natural state at the end. A scroll, key press or touch
- * before the end finishes the intro on the spot. It is part of the page intro timeline: one clock, one revert.
- */
-function heroIntro(main: HTMLElement, intro: Intro): Undo {
-  const sec = main.querySelector<HTMLElement>('#hero');
-  const h1 = sec?.querySelector<HTMLElement>('.s1__name');
-  const rest = sec?.querySelector<HTMLElement>('.s1__rest');
-  if (!sec || !h1 || !rest || !document.documentElement.classList.contains('motion')) return () => {};
-  const letters = $$('.ch', h1);
-  const l2 = h1.querySelector<HTMLElement>('.l2');
-  const parts = $$(':scope > *:not(.lead)', rest); // the lead stays visible from the first paint (it is the LCP in the longer languages)
-  const floats = $$('.float', sec);
-  const marks = $$('.lead mark', rest);
-  const FLIGHT = 0.8; // one letter's flight, seconds
-  const delays = letters.map((el) => parseFloat(el.style.getPropertyValue('--d')) || 0);
-  const landed = Math.max(0, ...delays) + FLIGHT; // about 1.1 s
-
-  // Take over from the stylesheet's scattered pose in the same frame: the same numbers go inline, then [data-intro] goes.
-  letters.forEach((el) => {
-    gsap.set(el, { x: gsap.getProperty(el, 'x'), y: gsap.getProperty(el, 'y'), rotation: gsap.getProperty(el, 'rotation'), scale: gsap.getProperty(el, 'scaleX'), filter: getComputedStyle(el).filter });
-  });
-  gsap.set([...parts, ...floats], { opacity: 0, y: 28 });
-  if (l2) gsap.set(l2, { '--lw': 0 });
-  if (marks.length) gsap.set(marks, { '--hw': 0 });
-  sec.removeAttribute('data-intro');
-
-  const settle = () => {
-    gsap.set(letters, { clearProps: 'all' });
-    gsap.set([...parts, ...floats], { clearProps: 'opacity,transform' });
-    if (l2) gsap.set(l2, { '--lw': 1 });
-    if (marks.length) gsap.set(marks, { '--hw': 1 });
-  };
-  const tl = gsap.timeline({ paused: true, onComplete: settle }); // played by the page intro; its own clock so an early finish sticks
-  tl.to(letters, { x: 0, y: 0, rotation: 0, scale: 1, filter: 'blur(0px)', duration: FLIGHT, ease: 'power4.out', stagger: (i: number) => delays[i] ?? 0 }, 0);
-  if (l2) tl.to(l2, { '--lw': 1, duration: 0.45, ease: ease.span }, landed - 0.25);
-  tl.to([...parts, ...floats], { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.05 }, landed + 0.3);
-  if (marks.length) tl.to(marks, { '--hw': 1, duration: 0.5, stagger: 0.12, ease: ease.span }, landed + 0.45);
-  intro.add(() => { tl.play(); }, 0);
-
-  // Any scroll or input before the end finishes the intro now, so nothing waits on it.
-  const EVENTS = ['wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'] as const;
-  const stop = () => EVENTS.forEach((e) => window.removeEventListener(e, finish));
-  const finish = (e: Event) => {
-    if (e.type === 'scroll' && scrollY < 8) return; // the scroll reset at boot is not the visitor
-    stop();
-    if (tl.progress() < 1) tl.progress(1, false);
-  };
-  EVENTS.forEach((e) => window.addEventListener(e, finish, { passive: true }));
-  return stop;
-}
-
 /** 9. Side rail: aria-current follows the section, the line fills between dots, the top bar follows page progress. */
 function rail(motion: boolean): Undo {
   const dots = $$<HTMLAnchorElement>('.dots a');
   const fill = document.querySelector<HTMLElement>('.dots__fill');
   const prog = document.querySelector<HTMLElement>('.prog');
   const bar = prog?.querySelector<HTMLElement>('.prog__bar') ?? null;
-  const readout = prog?.querySelector<HTMLElement>('.prog__ms') ?? null;
-  const ms = readout?.querySelector('b') ?? null;
-  let stopMeter: Undo = () => {};
-  if (motion && readout && ms) {
-    // The real frame time, smoothed, from the one GSAP clock; it is written about four times a second so it stays readable.
-    let avg = 16.7;
-    let since = 0;
-    const tick = (_t: number, dt: number) => {
-      if (document.hidden || dt <= 0 || dt > 250) return;
-      avg += (dt - avg) * 0.08;
-      since += dt;
-      if (since < 250) return;
-      since = 0;
-      ms.textContent = avg.toFixed(1);
-      readout.classList.toggle('is-over', avg > 16.7 * 1.25);
-    };
-    gsap.ticker.add(tick);
-    stopMeter = () => gsap.ticker.remove(tick);
-  }
+  const stopMeter: Undo = () => {};
   const secs = SECTIONS.map((s) => document.getElementById(s.id));
   if (prog) {
     gsap.set(prog, { opacity: 1 });

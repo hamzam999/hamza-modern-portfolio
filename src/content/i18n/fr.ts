@@ -79,9 +79,9 @@ export const fr: Catalogue = {
     title: R('Quatre types de missions ', { mark: 'pour lesquelles on me confie des projets' }),
     hint: 'Survolez ou touchez pour voir le détail',
     cards: [
-      { title: 'Sites 3D et WebGL', big: '25K+', line: 'Des particules qui changent de forme au défilement, à 144 FPS.', detail: R({ mark: 'NAVIG' }, ' : un site produit pour la crypto et l’IA. Plus de 25 000 particules GPU deviennent des vagues, des cascades et des flux de données. Three.js, GLSL, GSAP. J’étais l’unique développeur frontend.') },
+      { title: 'Sites 3D et WebGL', big: '25K+', line: 'Des particules qui changent de forme au défilement, à 144 FPS.', detail: R({ mark: 'NAVIG' }, ' : un site produit pour la crypto et l’IA. Plus de 25 000 particules GPU deviennent des vagues, des cascades et des flux de données. Three.js, GLSL, GSAP. J’étais l’unique développeur frontend.') },
       { title: 'Shopify, de bout en bout', big: '11', line: 'Thèmes, Functions et extensions de checkout.', detail: R({ mark: 'Berbanto' }, ' a reçu 11 nouvelles fonctionnalités de boutique, toutes modifiables dans l’éditeur de thème. Le checkout de ', { mark: 'Lammle’s' }, ' valide les clients et ajuste la livraison et le paiement avant qu’ils ne paient.') },
-      { title: 'Applications offline first', big: '1.5K', line: 'Elles fonctionnent sans réseau et se synchronisent au retour de la connexion.', detail: R({ mark: 'CodesLytic Budget' }, ' : plusieurs devises, dépenses partagées, règlement par UPI. Plus de 1 500 tests unitaires et d’intégration, plus de 160 tests E2E.') },
+      { title: 'Applications offline first', big: '1.5K', line: 'Elles fonctionnent sans réseau et se synchronisent au retour de la connexion.', detail: R({ mark: 'CodesLytic Budget' }, ' : plusieurs devises, dépenses partagées, règlement par UPI. Plus de 1 500 tests unitaires et d’intégration, plus de 160 tests E2E.') },
       { title: 'Interfaces Web3', big: '190+', line: 'Wallets, écrans de trading, données eSIM.', detail: R({ mark: 'GeSIM' }, ' vend des données eSIM dans plus de 190 pays. Également des tableaux de bord de trading et un wallet multisignature dans le style de Safe.') },
       { title: 'ERP pour les usines', big: 'Au quotidien', line: 'Une application ERPNext sur mesure, utilisée chaque jour.', detail: R('A remplacé le suivi manuel de la production et génère automatiquement chaque semaine les ', { mark: 'bons de paie des ouvriers' }, '. Projet privé, utilisé tous les jours à l’usine.') },
     ],
@@ -91,8 +91,8 @@ export const fr: Catalogue = {
     kicker: 'Réalisations choisies',
     title: R('De vrais produits. ', { mark: 'De vrais chiffres.' }),
     cards: [
-      { big: '144', unit: 'images par seconde', title: 'NAVIG', text: 'Un site produit pour la crypto et l’IA où plus de 25 000 particules lumineuses changent de forme au défilement. Unique développeur frontend.', alt: 'Site web de NAVIG, page entière' },
-      { big: '1 500+', unit: 'tests automatisés', title: 'CodesLytic Budget', text: 'Un budget qui fonctionne hors ligne, gère plusieurs devises et répartit les dépenses partagées. Construit de bout en bout.', alt: 'CodesLytic Budget, page entière' },
+      { big: '144', unit: 'images par seconde', title: 'NAVIG', text: 'Un site produit pour la crypto et l’IA où plus de 25 000 particules lumineuses changent de forme au défilement. Unique développeur frontend.', alt: 'Site web de NAVIG, page entière' },
+      { big: '1 500+', unit: 'tests automatisés', title: 'CodesLytic Budget', text: 'Un budget qui fonctionne hors ligne, gère plusieurs devises et répartit les dépenses partagées. Construit de bout en bout.', alt: 'CodesLytic Budget, page entière' },
       { big: 'En ligne', unit: 'en production', title: 'Checkout de Lammle’s', text: 'Des modifications du checkout qui valident les informations et ajustent les options de livraison et de paiement avant que le client ne paie.', alt: 'Checkout de Lammle’s, page entière' },
       { big: '190+', unit: 'pays de données eSIM', title: 'GeSIM', text: 'Le premier MVP web d’une application eSIM Web3 : connexion du wallet, achats et statut des transactions.', alt: 'GeSIM, page entière' },
     ],

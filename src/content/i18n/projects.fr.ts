@@ -8,20 +8,20 @@ export const reviewed = { projects: false, experience: false } as const;
 export const data: DataText = {
   projects: {
     navig: {
-      oneLiner: 'Un site produit pour la crypto et l’IA où plus de 25 000 particules lumineuses se transforment en vagues, cascades et flux de données au défilement, à 144 images par seconde.',
+      oneLiner: 'Un site produit pour la crypto et l’IA où plus de 25 000 particules lumineuses se transforment en vagues, cascades et flux de données au défilement, à 144 images par seconde.',
       roleLine: 'Unique développeur frontend, responsable de l’architecture et de la direction artistique',
-      synopsis: 'Un site visuellement riche pour un produit d’intelligence crypto et IA. Au défilement, une scène 3D de plus de 25 000 particules lumineuses se remodèle en vagues océaniques, cascades et flux de données, et tourne à 144 images par seconde.',
+      synopsis: 'Un site visuellement riche pour un produit d’intelligence crypto et IA. Au défilement, une scène 3D de plus de 25 000 particules lumineuses se remodèle en vagues océaniques, cascades et flux de données, et tourne à 144 images par seconde.',
       engagement: 'Projet client en freelance',
       role: 'Unique développeur frontend. J’ai pris en charge l’architecture frontend et la direction artistique à partir d’un brief produit abstrait.',
       highlights: [
         'Expérience web 3D cinématographique pilotée par le défilement, construite autour d’une scène de particules gérée par le GPU',
         'États visuels procéduraux basés sur des shaders et travail de mélange WebGL',
       ],
-      claims: ['Plus de 25 000 particules gérées par le GPU à 144 FPS'],
+      claims: ['Plus de 25 000 particules gérées par le GPU à 144 FPS'],
       alt: 'Page d’accueil de NAVIG : le titre « The truth layer for crypto narratives » au-dessus d’un champ de particules lumineuses',
       seoTitle: 'NAVIG : site de particules Three.js et GLSL | Mohammad Hamza',
-      seoDescription: 'NAVIG, un site Three.js et GLSL piloté par le défilement pour un produit crypto et IA : plus de 25 000 particules se transforment en vagues et flux de données. Réalisé par Mohammad Hamza.',
-      llmsSummary: 'Site Three.js et GLSL piloté par le défilement avec plus de 25 000 particules gérées par le GPU à 144 FPS.',
+      seoDescription: 'NAVIG, un site Three.js et GLSL piloté par le défilement pour un produit crypto et IA : plus de 25 000 particules se transforment en vagues et flux de données. Réalisé par Mohammad Hamza.',
+      llmsSummary: 'Site Three.js et GLSL piloté par le défilement avec plus de 25 000 particules gérées par le GPU à 144 FPS.',
     },
     'codeslytic-budget': {
       oneLiner: 'Une application de budget qui fonctionne hors ligne, gère plusieurs devises et répartit les dépenses partagées, avec règlement par UPI.',
@@ -36,7 +36,7 @@ export const data: DataText = {
         'Montants stockés en unités mineures entières avec un noyau de domaine TypeScript partagé ; jetons de rafraîchissement rotatifs, Argon2, contrôles CSRF et contrôle d’accès multi-tenant (isolation des données par utilisateur)',
         'CI/CD avec GitHub Actions et déploiement Docker sur AWS EC2 avec retour arrière automatique',
       ],
-      claims: ['Plus de 1 500 cas de test unitaires et d’intégration et plus de 160 cas de test E2E'],
+      claims: ['Plus de 1 500 cas de test unitaires et d’intégration et plus de 160 cas de test E2E'],
       alt: 'Page d’accueil de CodesLytic Budget : « Your money, sorted. Even offline. » à côté d’un téléphone affichant l’écran d’accueil de l’application',
       seoTitle: 'CodesLytic Budget : application offline first Next.js | Mohammad Hamza',
       seoDescription: 'CodesLytic Budget : une application de budget offline first en Next.js, multidevise, avec factures récurrentes et partage de dépenses par UPI, couverte par plus de 160 tests de bout en bout.',

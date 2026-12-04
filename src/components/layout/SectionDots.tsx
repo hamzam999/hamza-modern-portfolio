@@ -12,7 +12,6 @@ export function SectionDots() {
     <>
       <div className="prog" aria-hidden="true">
         <i className="prog__bar" />
-        <span className="prog__ms num"><b>0.0</b> ms / 16.7</span>
       </div>
       <nav className="dots" aria-label={t.ui.sectionsNav}>
         <span className="dots__track" aria-hidden="true">
