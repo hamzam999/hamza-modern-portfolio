@@ -29,8 +29,8 @@ export default function NotFound() {
         <h1 className="nf__title t-xl">{NOT_FOUND.title}</h1>
         <p className="nf__body t-m">{NOT_FOUND.body}</p>
         <p className="nf__links t-body">
-          <Link to="/" className="link nf__link">{NOT_FOUND.home}</Link>
-          <Link to="/projects" className="link nf__link">{NOT_FOUND.work}</Link>
+          <Link to="/" className="btn nf__link">{NOT_FOUND.home}</Link>
+          <Link to="/projects" className="btn ghost nf__link">{NOT_FOUND.work}</Link>
         </p>
       </div>
     </main>

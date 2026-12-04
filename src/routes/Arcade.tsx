@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import '@/content/i18n/en.register';
 import { GameFrame } from '@/components/arcade/GameFrame';
 import { readBest } from '@/components/arcade/best';
@@ -7,6 +7,17 @@ import { GameIcon } from '@/components/arcade/icons';
 import type { CreateRunner } from '@/components/arcade/runner';
 import { fmt } from '@/i18n/locales';
 import { useT } from '@/i18n/react';
+
+/** Decorative frame budget per card: a 16.7 ms ruler with ticks and a filled share. No claim is made about the game; `aria-hidden`. */
+const FB_USED: Record<string, number> = { pong: 0.28, bricks: 0.46, snake: 0.34, dodge: 0.58 };
+function FrameBudget({ used }: { used: number }) {
+  return (
+    <span className="arc-card__fb" aria-hidden="true" style={{ '--fb': used } as CSSProperties}>
+      <i className="arc-card__fbbar" />
+      <b className="num">16.7 ms</b>
+    </span>
+  );
+}
 
 interface Open { info: GameInfo; create: CreateRunner }
 
@@ -40,10 +51,12 @@ export default function Arcade() {
 
   return (
     <main id="main" tabIndex={-1} className="arcade">
-      <header className="arcade__head grid grid--cap">
-        <h1 className="t-xl arcade__h1">{A.title}</h1>
-        <p className="t-m arcade__lead">{A.lead}</p>
-      </header>
+      <div className="arcade__band">
+        <header className="arcade__head grid grid--cap">
+          <h1 className="t-xl arcade__h1">{A.title}</h1>
+          <p className="t-m arcade__lead">{A.lead}</p>
+        </header>
+      </div>
       {open ? (
         <div className="arcade__game grid grid--cap">
           <GameFrame key={open.info.id} id={open.info.id} name={open.info.name} tone={open.info.tone} create={open.create} onExit={() => setOpen(null)} />
@@ -54,6 +67,7 @@ export default function Arcade() {
             {GAMES.map((g) => (
               <li key={g.id} className="arc-card" data-tone={g.tone}>
                 <GameIcon id={g.id} />
+                <FrameBudget used={FB_USED[g.id] ?? 0.5} />
                 <h2 className="arc-card__name t-l">{g.name}</h2>
                 <p className="arc-card__line">{A.games[g.id]}</p>
                 <p className="arc-card__best num">{(bests[g.id] ?? 0) > 0 ? fmt(A.best, { n: bests[g.id]! }) : A.noScore}</p>

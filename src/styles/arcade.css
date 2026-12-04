@@ -1,16 +1,19 @@
 /* ARCADE: picker cards and the shared game frame. Pastel blocks, ink outlines, pill buttons. */
-.arcade { padding-top: calc(var(--header-h) + var(--u) * 4); padding-bottom: calc(var(--u) * 8); min-height: 80svh; }
-.arcade__head { align-items: end; row-gap: var(--u); padding-bottom: calc(var(--u) * 3); }
-.arcade__h1 { grid-column: 1 / span 8; }
-.arcade__lead { grid-column: 1 / span 7; color: var(--c-muted); max-width: 34ch; }
-@media (max-width: 767px) { .arcade__h1, .arcade__lead { grid-column: 1 / -1; } }
+.arcade { padding-top: var(--header-h); padding-bottom: calc(var(--u) * 8); min-height: 80svh; }
+/* The home language: a pastel band behind the poster heading, ink rule under it, offset ink shadows on the cards. */
+.arcade__band { background: var(--butter); border-bottom: var(--bd) solid var(--ink); margin-bottom: calc(var(--u) * 5); }
+.arcade__head { align-items: end; row-gap: var(--u); padding-block: calc(var(--u) * 4) calc(var(--u) * 4); }
+.arcade__h1 { grid-column: 1 / -1; font-size: clamp(3.25rem, 1rem + 11.5vw, 11rem); font-weight: 900; font-stretch: 108%; letter-spacing: -0.05em; line-height: 0.9; text-transform: uppercase; }
+.arcade__lead { grid-column: 1 / span 7; color: var(--ink); max-width: 34ch; font-weight: 500; }
+@media (max-width: 767px) { .arcade__lead { grid-column: 1 / -1; } }
+html[lang='ar'] .arcade__h1 { line-height: 1.25; letter-spacing: 0; }
 .arcade__picker, .arcade__game { display: block; }
 
 /* Picker */
 .arc-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1099px) { .arc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 559px) { .arc-cards { grid-template-columns: minmax(0, 1fr); } }
-.arc-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border: var(--bd) solid var(--ink); border-radius: var(--r); background: var(--tone, var(--mint)); }
+.arc-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border: var(--bd) solid var(--ink); border-radius: var(--r); background: var(--tone, var(--mint)); box-shadow: 8px 8px 0 var(--ink); }
 .arc-card[data-tone='mint'], .arc-game[data-tone='mint'] { --tone: var(--mint); }
 .arc-card[data-tone='butter'], .arc-game[data-tone='butter'] { --tone: var(--butter); }
 .arc-card[data-tone='aqua'], .arc-game[data-tone='aqua'] { --tone: var(--aqua); }
@@ -22,6 +25,12 @@
 .arc-card__play { margin-top: 6px; align-self: flex-start; }
 /* The whole card is the target: the button's box stretches over it. */
 .arc-card__play::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.arc-card__fb { display: flex; align-items: center; gap: 10px; direction: ltr; margin-bottom: 4px; }
+.arc-card__fbbar { position: relative; flex: 1; height: 14px; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; background: #fff
+  repeating-linear-gradient(90deg, transparent 0 calc(100% / 16.7 - 1px), rgb(20 19 26 / 0.55) calc(100% / 16.7 - 1px) calc(100% / 16.7)); }
+.arc-card__fbbar::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--fb, 0.4) * 100%); background: var(--accent); border-inline-end: 2px solid var(--ink); transform-origin: left; transition: transform 0.45s var(--ease-span); }
+.arc-card__fb b { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+@media (hover: hover) { html.motion .arc-card:hover .arc-card__fbbar::before { transform: scaleX(0.55); } }
 .arc-card__nojs { display: none; font-weight: 700; }
 html:not(.js) .arc-card__nojs { display: block; }
 html:not(.js) .arc-card__play { display: none; }
@@ -44,6 +53,8 @@ html:not(.js) .arc-card__best { display: none; }
   .arc-btn--primary:not(:disabled):hover { background: var(--peach); }
   html.motion .arc-btn { transition: background-color 0.2s, transform 0.2s var(--ease-soft); }
   html.motion .arc-btn:not(:disabled):hover { transform: translateY(-2px) rotate(-1deg); }
+  html.motion .arc-card { transition: transform 0.3s var(--ease-span), box-shadow 0.3s; }
+  html.motion .arc-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--ink); }
   .arc-card:hover .arc-card__play { background: var(--hi); color: var(--ink); }
 }
 
