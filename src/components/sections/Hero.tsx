@@ -60,7 +60,7 @@ export function Hero() {
                 ))}
               </ul>
               <div className="cta">
-                <a className="btn" href={HERO.ctaPrimary.href}>
+                <a className="btn" href={HERO.ctaPrimary.href} data-ab="cta_start_project">
                   {h.ctaPrimary} <i aria-hidden="true">{ARROW}</i>
                 </a>
                 <a className="btn ghost" href={HERO.ctaSecondary.href}>{h.ctaSecondary}</a>

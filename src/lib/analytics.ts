@@ -67,18 +67,33 @@ function loadAnalytics() {
     void import('@microsoft/clarity').then(({ default: Clarity }) => {
       Clarity.init(CLARITY_ID);
       Clarity.consentV2({ ad_Storage: 'denied', analytics_Storage: 'granted' });
+      void import('./ab').then((m) => m.tagClarity(Clarity));
     });
   }
+}
+
+/**
+ * A/B events (src/lib/ab.ts, lazy chunk) go to the dataLayer only while consent is "granted" and GTM is configured
+ * (the e2e build counts as configured so tests can read the dataLayer; it never loads GTM itself).
+ */
+const abAllowed = (): boolean =>
+  typeof window !== 'undefined' && readConsent() === 'granted' && ((analyticsEnabled() && Boolean(GTM_ID)) || import.meta.env.VITE_TEST_HOOKS === 'true');
+
+/** Starts the A/B listeners once, after consent. Safe to call any time; does nothing without consent. */
+export function startAbTracking() {
+  if (abAllowed()) void import('./ab').then((m) => m.startAb(abAllowed));
 }
 
 /** Call once on mount: restores an earlier "accept". */
 export function initAnalytics() {
   if (analyticsEnabled() && readConsent() === 'granted') loadAnalytics();
+  startAbTracking();
 }
 
 export function grantConsent() {
   writeConsent('granted');
   loadAnalytics();
+  startAbTracking();
 }
 
 export function denyConsent() {

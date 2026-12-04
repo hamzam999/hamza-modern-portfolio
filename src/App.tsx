@@ -19,6 +19,8 @@ function ConsentLoader() {
   const [on, setOn] = useState(false);
   useEffect(() => {
     if (import.meta.env.MODE === 'production') setOn(true);
+    // The e2e build has no banner or GTM, but tests read the A/B events from the dataLayer once consent is stored.
+    else if (import.meta.env.VITE_TEST_HOOKS === 'true') void import('@/lib/analytics').then((m) => m.startAbTracking());
   }, []);
   return on ? (
     <Suspense fallback={null}>
