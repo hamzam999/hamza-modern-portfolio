@@ -45,6 +45,7 @@ export const de: Catalogue = {
       languages: 'Sprachen',
       copyright: '© Mohammad Hamza {year}',
     },
+    abSwitch: 'Zur klassischen Version wechseln',
     switcher: {
       label: 'Sprache',
       menuLabel: 'Sprache wählen',

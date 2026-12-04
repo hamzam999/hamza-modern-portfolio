@@ -1,3 +1,5 @@
+import { AB_SWITCH } from '@/lib/abSwitch';
+import { AbSwitch } from './AbSwitch';
 import { MotionToggle } from '@/components/ui/MotionToggle';
 import { FOOTER_LINKS } from '@/content/site';
 import { LOCALES, NATIVE_NAME, SHORT, fmt, localePath, splitPath } from '@/i18n/locales';
@@ -45,6 +47,11 @@ export function Footer() {
                 )}
               </li>
             ))}
+            {AB_SWITCH && (
+              <li>
+                <AbSwitch className="util-link ab-switch" />
+              </li>
+            )}
             {profile.resumePdf && (
               <li>
                 <a className="util-link" href={profile.resumePdf}>Resume (PDF)</a>

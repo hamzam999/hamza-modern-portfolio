@@ -46,6 +46,7 @@ export const es: Catalogue = {
       languages: 'Idiomas',
       copyright: '© Mohammad Hamza {year}',
     },
+    abSwitch: 'Cambiar a la versión clásica',
     switcher: {
       label: 'Idioma',
       menuLabel: 'Elige un idioma',

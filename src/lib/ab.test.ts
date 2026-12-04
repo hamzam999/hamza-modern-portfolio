@@ -106,3 +106,14 @@ describe('Clarity', () => {
     expect(calls).toEqual([['ab_variant', 'b']]);
   });
 });
+
+describe('ab_switch', () => {
+  it('is an explicit event with from and to, and only after consent', () => {
+    const { ab, pushed, state } = harness({ pathname: '/de/projects' });
+    ab.click({ ab: 'ab_switch', href: '/de/projects?variant=a' });
+    expect(pushed).toEqual([{ event: 'ab_switch', ab_variant: 'b', page_locale: 'de', ab_from: 'b', ab_to: 'a' }]);
+    state.allowed = false;
+    ab.click({ ab: 'ab_switch', href: '/?variant=a' });
+    expect(pushed).toHaveLength(1);
+  });
+});

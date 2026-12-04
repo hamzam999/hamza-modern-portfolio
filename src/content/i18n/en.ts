@@ -32,6 +32,7 @@ export const en = {
       languages: 'Languages',
       copyright: '© Mohammad Hamza {year}',
     },
+    abSwitch: 'Switch to the classic version',
     switcher: {
       label: 'Language',
       menuLabel: 'Choose a language',

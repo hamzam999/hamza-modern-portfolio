@@ -3,6 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { HIRE, NAV, navCurrent } from '@/content/site';
 import { LocaleLink as Link, useT } from '@/i18n/react';
 import { splitPath } from '@/i18n/locales';
+import { AB_SWITCH } from '@/lib/abSwitch';
+import { AbSwitch } from './AbSwitch';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Menu } from './Menu';
 
@@ -56,6 +58,7 @@ export function Header() {
             {t.ui.menu.open}
           </button>
           <LanguageSwitcher variant="header" />
+          {AB_SWITCH && <AbSwitch className="pill ab-switch ab-switch--header" />}
           <Link to={HIRE.href} className="hire">
             {t.ui.hire}
             <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

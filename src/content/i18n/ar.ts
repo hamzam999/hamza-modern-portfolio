@@ -48,6 +48,7 @@ export const ar: Catalogue = {
       languages: 'اللغات',
       copyright: '© محمد حمزة {year}',
     },
+    abSwitch: 'التبديل إلى النسخة الكلاسيكية',
     switcher: {
       label: 'اللغة',
       menuLabel: 'اختر لغة',

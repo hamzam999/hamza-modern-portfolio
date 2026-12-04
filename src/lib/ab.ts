@@ -17,6 +17,7 @@ export type AbEventName =
   | 'email_click'
   | 'linkedin_click'
   | 'project_open'
+  | 'ab_switch'
   | 'scroll_75'
   | 'time_60s';
 
@@ -28,6 +29,9 @@ export interface AbEvent {
   page_locale: string;
   project_slug?: string;
   ab_source?: AbSource;
+  /** `ab_switch` only: the variant the visitor leaves and the one they asked for. */
+  ab_from?: typeof AB_VARIANT;
+  ab_to?: 'a';
 }
 
 /** What the classifier needs to know about a clicked element (plain data, so it is testable without a DOM). */
@@ -39,7 +43,7 @@ export interface ClickTarget {
   isHire?: boolean;
 }
 
-const NAMES: readonly AbEventName[] = ['cta_start_project', 'cta_hire_me', 'email_copy', 'email_click', 'linkedin_click', 'project_open'];
+const NAMES: readonly AbEventName[] = ['cta_start_project', 'cta_hire_me', 'email_copy', 'email_click', 'linkedin_click', 'project_open', 'ab_switch'];
 const PROJECT = /^\/projects\/([a-z0-9][a-z0-9-]*)\/?$/i;
 
 /** Maps a clicked element to a conversion event name (and project slug), or null. */
@@ -107,7 +111,7 @@ export function createAb(deps: AbDeps) {
     },
     click(t: ClickTarget, origin?: string) {
       const c = classifyClick(t, origin);
-      if (c) emit({ ...base(c.event), ...(c.project_slug ? { project_slug: c.project_slug } : {}) });
+      if (c) emit({ ...base(c.event), ...(c.project_slug ? { project_slug: c.project_slug } : {}), ...(c.event === 'ab_switch' ? { ab_from: AB_VARIANT, ab_to: 'a' as const } : {}) });
     },
     scroll75() {
       once('scroll_75', () => base('scroll_75'));

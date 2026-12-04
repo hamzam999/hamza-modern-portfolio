@@ -6,4 +6,6 @@ interface ImportMetaEnv {
   readonly VITE_GTM_ID?: string;
   /** Microsoft Clarity project ID. Optional. */
   readonly VITE_CLARITY_ID?: string;
+  /** '1' renders the "Switch to the classic version" link (only when both variants are served behind ab-router). Off by default. */
+  readonly VITE_AB_SWITCH?: string;
 }
