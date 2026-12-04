@@ -47,7 +47,9 @@ const arcade = chunkOf('routes/Arcade');
 if (arcade) check('arcade chunk', gz(arcade.file), BUDGET.arcade);
 // Brick Breaker, Snake and Dodge: the shared frame (with its shared helper chunk) and each game load only when picked.
 const arcadeFrame = chunkOf('components/arcade/ArcadeGame');
-if (arcadeFrame) check('arcade game frame (lazy)', [arcadeFrame.file, ...(arcadeFrame.imports ?? []).map((k) => manifest[k]).filter((c) => c && !c.isEntry).map((c) => c.file)].reduce((n, f) => n + gz(f), 0), BUDGET.arcadeGame);
+if (arcadeFrame) check('arcade game frame (lazy)', [arcadeFrame.file, ...(arcadeFrame.imports ?? []).map((k) => manifest[k])
+  .filter((c) => c && !c.isEntry && !(arcade?.imports ?? []).some((k) => manifest[k] === c)) // chunks the Arcade route already loaded (language strings) are not extra
+  .map((c) => c.file)].reduce((n, f) => n + gz(f), 0), BUDGET.arcadeGame);
 else fail.push('arcade game frame chunk missing from the manifest');
 for (const g of ['bricks', 'snake', 'dodge']) {
   const c = chunkOf(`components/arcade/games/${g}`);

@@ -1,6 +1,10 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { App } from './App';
+import { useEagerRoutes } from './routes/lazyRoutes';
+import ArcadeRoute from './routes/Arcade';
+import InterviewRoute from './routes/InterviewFramework';
+import ProjectRoute from './routes/ProjectPage';
 import { registerPack } from './i18n/packs';
 import { pack as ar } from './content/i18n/pack.ar';
 import { pack as de } from './content/i18n/pack.de';
@@ -13,6 +17,8 @@ import { llms as llmsAr } from './content/i18n/llms.ar';
 import { llms as llmsDe } from './content/i18n/llms.de';
 import { llms as llmsEs } from './content/i18n/llms.es';
 import { llms as llmsFr } from './content/i18n/llms.fr';
+
+useEagerRoutes({ Arcade: ArcadeRoute, InterviewFramework: InterviewRoute, ProjectPage: ProjectRoute });
 
 // The server renders every language, so all packs are registered up front.
 registerPack('ar', ar);

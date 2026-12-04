@@ -14,7 +14,7 @@ import { Head } from '@/seo/Head';
 import Home from '@/routes/Home';
 import NotFound from '@/routes/NotFound';
 import ProjectsIndex from '@/routes/ProjectsIndex';
-import { Arcade, InterviewFramework, ProjectPage } from '@/routes/lazyRoutes';
+import { routes } from '@/routes/lazyRoutes';
 
 /** A reload keeps history.state, but the sheet must not come back over a page that was just loaded: reload shows the standalone page (plan 6.12.8). */
 if (typeof window !== 'undefined') {
@@ -93,9 +93,9 @@ function Shell() {
         <Routes location={pageLocation}>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<ProjectsIndex />} />
-          <Route path="/projects/:slug" element={<ProjectPage />} />
-          <Route path="/arcade" element={<Arcade />} />
-          <Route path="/interview-framework" element={<InterviewFramework />} />
+          <Route path="/projects/:slug" element={<routes.ProjectPage />} />
+          <Route path="/arcade" element={<routes.Arcade />} />
+          <Route path="/interview-framework" element={<routes.InterviewFramework />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

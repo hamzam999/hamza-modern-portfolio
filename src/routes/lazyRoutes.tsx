@@ -1,12 +1,18 @@
-import { lazy } from 'react';
-import ArcadeEager from './Arcade';
-import InterviewEager from './InterviewFramework';
-import ProjectPageEager from './ProjectPage';
+import { lazy, type ComponentType } from 'react';
 
 /**
- * Lazy on the client (separate chunks), eager during prerender so the page text is in the static HTML (plan 9.6).
- * `import.meta.env.SSR` is a build-time constant, so the eager imports drop out of the client main chunk.
+ * Lazy on the client (separate chunks). During prerender the server entry swaps in the real components with
+ * `useEagerRoutes()` so the page text is in the static HTML (plan 9.6). The client never imports them statically, so the
+ * routes and the language strings they register stay out of the main chunk.
  */
-export const Arcade = import.meta.env.SSR ? ArcadeEager : lazy(() => import('./Arcade'));
-export const ProjectPage = import.meta.env.SSR ? ProjectPageEager : lazy(() => import('./ProjectPage'));
-export const InterviewFramework = import.meta.env.SSR ? InterviewEager : lazy(() => import('./InterviewFramework'));
+interface RouteSet { Arcade: ComponentType; InterviewFramework: ComponentType; ProjectPage: ComponentType }
+
+export const routes: RouteSet = {
+  Arcade: lazy(() => import('./Arcade')),
+  InterviewFramework: lazy(() => import('./InterviewFramework')),
+  ProjectPage: lazy(() => import('./ProjectPage')),
+};
+
+export function useEagerRoutes(eager: RouteSet): void {
+  Object.assign(routes, eager);
+}
