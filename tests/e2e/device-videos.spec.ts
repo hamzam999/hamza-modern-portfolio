@@ -2,8 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { waitReady } from './helpers';
 
-// Screen recordings in the device frames (P3c): they mount only in view, pause off screen, one at a time on home,
-// poster only under reduced motion and Save-Data, labels in every language, CLS 0, axe clean.
+// Screen recordings in the device frames: started by the visitor (hover on desktop frames, a Play button otherwise), one at a time, paused off screen,
+// nothing downloads before a request, labels in every language, CLS 0, axe clean.
 // The e2e build only runs the enhancer when a spec sets window.__enableLive. The recordings are local files, so no network is mocked.
 
 const enable = async (page: Page) => { await page.addInitScript(() => { (window as unknown as { __enableLive: boolean }).__enableLive = true; }); };
@@ -12,29 +12,27 @@ const scrollToCard = (page: Page, slug: string) => page.evaluate((s) => { const 
 const playing = (page: Page, scope: string) => page.locator(`${scope} video`).evaluateAll((l) => l.filter((v) => !(v as HTMLVideoElement).paused).length);
 
 test.describe('@videos home', () => {
-  test('no video before the card is in view; then one at a time, with the right attributes', async ({ page }, info) => {
+  test('nothing plays on its own; the pointer on a desktop frame plays it, one at a time, with the right attributes', async ({ page }, info) => {
     test.skip(!wide(info), 'desktop layout');
     await enable(page);
     await page.goto('/');
     await waitReady(page);
-    await page.waitForTimeout(600);
-    await expect(page.locator('video')).toHaveCount(0);
     await scrollToCard(page, 'navig');
+    await page.waitForTimeout(900);
+    await expect(page.locator('video')).toHaveCount(0);
+    await page.locator('#work .dev--desktop .dev__screen:visible').first().hover();
     const v = page.locator('#work video');
     await expect(v).toHaveCount(1, { timeout: 10_000 });
     await expect(v).toHaveAttribute('aria-label', /NAVIG, screen recording, Desktop view/);
-    await expect(v).toHaveAttribute('title', /screen recording/);
-    expect(await v.evaluate((e: HTMLVideoElement) => [e.muted, e.loop, e.playsInline, e.preload, !!e.poster, e.querySelectorAll('source').length])).toEqual([true, true, true, 'none', true, 2]);
+    expect(await v.evaluate((e: HTMLVideoElement) => [e.muted, e.loop, e.playsInline, e.preload, !!e.poster, e.querySelectorAll('source').length])).toEqual([true, false, true, 'none', true, 2]);
     await expect.poll(() => playing(page, '#work')).toBe(1);
-    // Never more than one video in the DOM while scrolling through every card.
-    for (const slug of ['codeslytic-budget', 'lammles', 'gesim']) {
-      await scrollToCard(page, slug);
-      await page.waitForTimeout(700);
-      expect(await page.locator('#work video').count()).toBeLessThanOrEqual(1);
-    }
-    // Pauses (here: is removed) when the work section is off screen.
-    await page.evaluate(() => scrollTo(0, 0));
-    await expect.poll(async () => (await page.locator('#work video').count()) === 0 || (await playing(page, '#work')) === 0).toBe(true);
+    // Pointer leaves: it pauses.
+    await page.mouse.move(2, 2);
+    await expect.poll(() => playing(page, '#work')).toBe(0);
+    // Another frame: only that one plays.
+    await scrollToCard(page, 'codeslytic-budget');
+    await page.locator('#work .dev--desktop .dev__screen:visible').nth(1).hover();
+    await expect.poll(() => playing(page, '#work')).toBe(1);
   });
 
   test('home: no horizontal overflow and CLS 0 while a video plays, axe finds nothing serious', async ({ page }, info) => {
@@ -47,6 +45,7 @@ test.describe('@videos home', () => {
     await page.goto('/');
     await waitReady(page);
     await scrollToCard(page, 'navig');
+    await page.locator('#work .dev--desktop .dev__screen:visible').first().hover();
     await expect(page.locator('#work video')).toHaveCount(1, { timeout: 10_000 });
     await page.waitForTimeout(1200);
     expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBe(0);
@@ -54,20 +53,24 @@ test.describe('@videos home', () => {
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
   });
 
-  test('phones play the phone recording in the phone mockup', async ({ page }, info) => {
+  test('phones show a Play button on the phone mockup and play the phone recording when it is pressed', async ({ page }, info) => {
     test.skip(!wide(info), 'sets its own viewport');
     await page.setViewportSize({ width: 390, height: 844 });
     await enable(page);
     await page.goto('/');
     await waitReady(page);
     await scrollToCard(page, 'lammles');
+    await page.waitForTimeout(600);
+    await expect(page.locator('#work video')).toHaveCount(0);
+    await page.locator('#work .dev--phone .dev__play:visible').first().click();
     const v = page.locator('#work .dev--phone video');
     await expect(v).toHaveCount(1, { timeout: 10_000 });
     await expect(v).toHaveAttribute('aria-label', /Lammle.*Phone view/);
+    await expect.poll(() => playing(page, '#work')).toBe(1);
     expect(await page.locator('#work .dev--desktop video').count()).toBe(0);
   });
 
-  test('Save-Data: poster only', async ({ page }, info) => {
+  test('Save-Data: nothing downloads until asked', async ({ page }, info) => {
     test.skip(!wide(info), 'desktop layout');
     await enable(page);
     await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
@@ -81,14 +84,23 @@ test.describe('@videos home', () => {
 });
 
 test.describe('@videos project page', () => {
-  test('three recordings play in view and pause off screen', async ({ page }, info) => {
+  test('nothing plays on its own; desktop plays on hover, tablet and phone with their Play buttons, one at a time', async ({ page }, info) => {
     test.skip(!wide(info), 'desktop layout');
     await enable(page);
     await page.goto('/projects/navig');
     await waitReady(page);
     await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
-    await expect(page.locator('.live__row video')).toHaveCount(3, { timeout: 10_000 });
-    await expect.poll(() => playing(page, '.live__row')).toBe(3);
+    await page.waitForTimeout(900);
+    await expect(page.locator('.live__row video')).toHaveCount(0);
+    const tab = page.locator('.live__row .dev--tablet');
+    await tab.getByRole('button', { name: 'Play recording' }).click();
+    await expect.poll(() => playing(page, '.live__row')).toBe(1);
+    await page.locator('.live__row .dev--phone').getByRole('button', { name: 'Play recording' }).click();
+    await expect.poll(() => playing(page, '.live__row')).toBe(1);
+    await expect(page.locator('.live__row .dev--phone video')).toHaveCount(1);
+    await page.locator('.live__row .dev--desktop .dev__screen').hover();
+    await expect.poll(() => playing(page, '.live__row')).toBe(1);
+    await expect(page.locator('.live__row .dev--desktop video')).toHaveCount(1);
     await page.evaluate(() => scrollTo(0, 0));
     await expect.poll(() => playing(page, '.live__row')).toBe(0);
   });
@@ -101,13 +113,12 @@ test.describe('@videos project page', () => {
     await waitReady(page);
     await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
     const desk = page.locator('.live__row .dev--desktop');
-    await expect(desk.locator('video')).toHaveCount(1, { timeout: 10_000 });
     await desk.getByRole('button', { name: 'Try it live' }).click();
     await expect(desk.locator('iframe')).toHaveCount(1);
     await expect(desk.locator('video')).toHaveCount(0);
     await desk.getByRole('button', { name: 'Show recording' }).click();
     await expect(desk.locator('iframe')).toHaveCount(0);
-    await expect(desk.locator('video')).toHaveCount(1, { timeout: 10_000 });
+    await expect(desk.getByRole('button', { name: 'Play recording' })).toBeAttached();
   });
 
   test('a site that blocks embedding plays its recording and links to the live site, no Try it live', async ({ page }, info) => {
@@ -116,7 +127,7 @@ test.describe('@videos project page', () => {
     await page.goto('/projects/lammles');
     await waitReady(page);
     await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
-    await expect(page.locator('.live__row video')).toHaveCount(3, { timeout: 10_000 });
+    await expect(page.locator('.live__row .dev__play')).toHaveCount(3, { timeout: 10_000 });
     await expect(page.getByRole('button', { name: 'Try it live' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: /Open live site/ }).first()).toHaveAttribute('href', 'https://www.lammles.com/');
   });
@@ -141,7 +152,8 @@ test.describe('@videos project page', () => {
     await page.goto('/projects/navig');
     await waitReady(page);
     await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
-    await expect(page.locator('.live__row video')).toHaveCount(3, { timeout: 10_000 });
+    await page.locator('.live__row .dev--tablet .dev__play').click();
+    await expect(page.locator('.live__row video')).toHaveCount(1, { timeout: 10_000 });
     await page.waitForTimeout(1000);
     expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBe(0);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
@@ -158,7 +170,7 @@ test.describe('@videos project page', () => {
     await expect(page.locator('video')).toHaveCount(0);
   });
 
-  test('reduced motion: poster only, no video', async ({ page }, info) => {
+  test('reduced motion: poster only until Play is pressed', async ({ page }, info) => {
     test.skip(info.project.name !== 'reduced-1440', 'reduced-motion project');
     await enable(page);
     await page.goto('/projects/navig');
@@ -167,6 +179,11 @@ test.describe('@videos project page', () => {
     await page.waitForTimeout(1000);
     await expect(page.locator('video')).toHaveCount(0);
     await expect(page.locator('.live__row .dev__poster').first()).toBeVisible();
+    await page.locator('.live__row .dev--desktop .dev__screen').hover();
+    await page.waitForTimeout(600);
+    await expect(page.locator('video')).toHaveCount(0);
+    await page.locator('.live__row .dev--desktop .dev__play').click({ force: true });
+    await expect(page.locator('video')).toHaveCount(1);
   });
 });
 
@@ -178,6 +195,7 @@ for (const [lang, tryLive, label] of [['ar', 'جرّبه مباشرة', 'تسج�
     await waitReady(page);
     await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
     await expect(page.getByRole('button', { name: tryLive }).first()).toBeVisible({ timeout: 10_000 });
+    await page.locator('.live__row .dev--tablet .dev__play').click();
     await expect(page.locator('.live__row video').first()).toHaveAttribute('aria-label', new RegExp(label), { timeout: 10_000 });
     expect(await page.locator('.live__row .dev__body').first().evaluate((e) => getComputedStyle(e).direction)).toBe('ltr');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

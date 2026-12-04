@@ -1,7 +1,11 @@
 /* CASE PAGES (DESIGN 8.10). The .case-hero rect is a contract with the shared-element transition (11.3). */
 .case-hero { margin-top: var(--header-h); width: 100%; height: min(62svh, 62.5vw); overflow: hidden; }
-@media (max-width: 767px) { .case-hero { height: 56.25vw; } }
+@media (max-width: 767px) { .case-hero { height: 62.5vw; } }
 .case-hero picture, .case-hero .type-cover { width: 100%; height: 100%; }
+/* The whole capture, never cropped: it keeps its 16:10 shape inside the fixed rect (pillarbox on wide screens). */
+.case-hero { background: var(--c-bg, #f7f3ea); display: grid; place-items: center; }
+.case-hero picture { display: flex; justify-content: center; }
+.case-hero img { width: auto; max-width: 100%; height: 100%; object-fit: contain !important; aspect-ratio: 16 / 10; }
 .case-hero .type-cover { aspect-ratio: auto !important; padding: var(--gutter); }
 .case-hero .type-cover__fact { font-size: clamp(2rem, 8cqi, 8rem); max-width: 16ch; }
 

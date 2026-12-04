@@ -3,7 +3,7 @@ import { expect, test, type Page, type BrowserContext } from '@playwright/test';
 import { waitReady } from './helpers';
 
 // Device frames and live previews (P3). The iframe targets are mocked: no spec here depends on the internet.
-// The e2e build only mounts live iframes and videos when a spec sets window.__enableLive. Iframes mount on "Try it live" (the recording plays by default).
+// The e2e build only mounts live iframes and videos when a spec sets window.__enableLive. Iframes mount on "Try it live" (a recording plays on hover or its Play button).
 
 const tryAll = async (page: Page) => { const n = await page.locator('.live__row .dev__try').count(); for (let i = 0; i < n; i++) await page.locator('.live__row .dev__try').nth(i).click(); };
 

@@ -212,6 +212,8 @@ export const en = {
     videoLabel: '{title}, screen recording, {device} view',
     tryLive: 'Try it live',
     backToVideo: 'Show recording',
+    play: 'Play recording',
+    pause: 'Pause recording',
     liveTitle: '{title}, live site preview',
     livePhoneTitle: '{title}, live site preview, phone layout',
     posterAlt: '{title} website, first screen',

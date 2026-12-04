@@ -267,6 +267,8 @@ export const fr: Catalogue = {
     videoLabel: '{title}, enregistrement d’écran, vue {device}',
     tryLive: 'Essayer en direct',
     backToVideo: 'Voir l’enregistrement',
+    play: 'Lire l’enregistrement',
+    pause: 'Mettre en pause',
     liveTitle: '{title}, aperçu en direct du site',
     livePhoneTitle: '{title}, aperçu en direct du site, mise en page téléphone',
     posterAlt: 'Site web de {title}, premier écran',

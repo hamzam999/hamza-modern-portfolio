@@ -1,6 +1,5 @@
 // Client enhancement for DeviceFrame, loaded as its own chunk after load and idle (never on the critical path).
-// Plays the screen recording over the poster while a frame is in view (paused off screen; poster only under reduced motion and Save-Data;
-// on the home page one video at a time), swaps it for the live iframe on "Try it live", and runs the hover/focus/expand states.
+// Plays the screen recording over the poster when asked (pointer on a desktop frame, Play button on the others; one at a time, paused off screen), swaps it for the live iframe on "Try it live", and runs the hover/focus/expand states.
 // No GSAP here: scaling lives on plain wrappers, so nothing fights the page's scroll animations.
 import { fmt, } from '@/i18n/locales';
 import { activeLocale, packOr } from '@/i18n/packs';
@@ -24,6 +23,7 @@ interface Item {
   /** "Try it live" / "Show recording". */
   toggle: HTMLButtonElement | null;
   video: HTMLVideoElement | null;
+  play: HTMLButtonElement | null;
 }
 
 const shown = (el: HTMLElement) => el.getClientRects().length > 0;
@@ -49,7 +49,7 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
 
   const dv = packOr(activeLocale(location.pathname)).t.device;
   const kindName = (k?: string) => (k && k in dv ? (dv as unknown as Record<string, string>)[k]!.toLowerCase() : (k ?? ''));
-  const items: Item[] = [...root.querySelectorAll<HTMLElement>('.dev')].map((el) => ({ el, url: el.dataset.live ?? null, ro: null, stage: null, skip: null, expand: null, toggle: null, video: null }));
+  const items: Item[] = [...root.querySelectorAll<HTMLElement>('.dev')].map((el) => ({ el, url: el.dataset.live ?? null, ro: null, stage: null, skip: null, expand: null, toggle: null, video: null, play: null }));
   const cleanups: (() => void)[] = [];
   // The Skip button exists from the start (invisible until the iframe mounts, so nothing shifts).
   for (const it of items) {
@@ -167,21 +167,22 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
       mount(it);
     } else {
       unmount(it);
-      soon();
     }
   }
 
-  // Recordings: only frames in view, never under reduced motion or Save-Data, one at a time on the home page.
+  // Recordings start only when the visitor asks: a desktop frame plays while the pointer is on it (mouse devices), every other frame
+  // (and a desktop frame on touch or with reduced motion) has a Play button. One recording plays at a time. A recording that ends
+  // goes back to its poster. Nothing downloads before the first request (preload none).
   const withVideo = items.filter((i) => i.el.dataset.vmp4);
-  const visible = new Set<Item>();
-  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean((navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData);
+  const hoverOk = () => matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current: Item | null = null;
 
-  function startVideo(it: Item) {
-    if (it.video) { void it.video.play().catch(() => {}); return; }
+  function ensureVideo(it: Item) {
+    if (it.video) return it.video;
     const screen = it.el.querySelector<HTMLElement>('.dev__screen')!;
     const v = document.createElement('video');
     v.muted = true;
-    v.loop = true;
+    v.loop = false;
     v.playsInline = true;
     v.preload = 'none';
     v.className = 'dev__video';
@@ -197,46 +198,58 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
       so.type = type;
       v.append(so);
     }
-    v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+    v.addEventListener('playing', () => { v.classList.add('is-playing'); it.el.classList.add('is-playing'); syncPlay(it, true); });
+    v.addEventListener('pause', () => { if (!v.ended) { it.el.classList.remove('is-playing'); syncPlay(it, false); } });
+    v.addEventListener('ended', () => { v.classList.remove('is-playing'); it.el.classList.remove('is-playing'); v.currentTime = 0; syncPlay(it, false); });
     poster?.closest('picture')?.after(v) ?? screen.prepend(v);
     it.video = v;
-    void v.play().catch(() => {});
+    return v;
   }
+  function syncPlay(it: Item, playing: boolean) {
+    const b = it.play;
+    if (!b) return;
+    b.setAttribute('aria-label', playing ? dv.pause : dv.play);
+    b.setAttribute('aria-pressed', String(playing));
+  }
+  function play(it: Item) {
+    if (it.stage) return;
+    if (current && current !== it) pauseVideo(current);
+    current = it;
+    void ensureVideo(it).play().catch(() => {});
+  }
+  function pauseVideo(it: Item) { it.video?.pause(); }
   function dropVideo(it: Item) {
     it.video?.pause();
     it.video?.remove();
     it.video = null;
+    it.el.classList.remove('is-playing');
+    if (current === it) current = null;
   }
 
-  let timer = 0;
-  const pick = () => {
-    const cands = withVideo.filter((i) => visible.has(i) && !i.stage && shown(i.el));
-    if (document.hidden || still()) { withVideo.forEach(dropVideo); return; }
-    let play: Item[] = cands;
-    if (opts.exclusive) {
-      const mid = innerHeight / 2;
-      const rects = cands.map((i) => ({ i, r: i.el.getBoundingClientRect() }));
-      const hit = rects.filter(({ r }) => r.top <= mid && r.bottom >= mid).pop() ?? rects.sort((a, b) => Math.abs(a.r.top + a.r.height / 2 - mid) - Math.abs(b.r.top + b.r.height / 2 - mid))[0];
-      play = hit ? [hit.i] : [];
-      for (const i of withVideo) if (!play.includes(i)) dropVideo(i);
-    }
-    for (const i of withVideo) if (!play.includes(i)) i.video?.pause();
-    play.forEach(startVideo);
-  };
-  const soon = () => { clearTimeout(timer); timer = window.setTimeout(pick, 180); };
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const it = withVideo.find((i) => i.el === e.target)!;
-      if (e.isIntersecting && e.intersectionRatio >= 0.3) visible.add(it); else visible.delete(it);
-    }
-    soon();
-  }, { threshold: [0, 0.3] });
+  for (const it of withVideo) {
+    const screen = it.el.querySelector<HTMLElement>('.dev__screen');
+    if (!screen) continue;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dev__play';
+    b.setAttribute('aria-label', dv.play);
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (it.video && !it.video.paused) pauseVideo(it); else play(it); });
+    screen.append(b);
+    it.play = b;
+    const enter = () => { if (it.el.dataset.dev === 'desktop' && hoverOk() && !it.stage) play(it); };
+    const leave = () => { if (it.el.dataset.dev === 'desktop' && hoverOk()) pauseVideo(it); };
+    screen.addEventListener('pointerenter', enter);
+    screen.addEventListener('pointerleave', leave);
+    cleanups.push(() => { screen.removeEventListener('pointerenter', enter); screen.removeEventListener('pointerleave', leave); b.remove(); });
+  }
+  const onHide = () => { if (document.hidden && current) pauseVideo(current); };
+  document.addEventListener('visibilitychange', onHide);
+  // A frame scrolled out of view stops.
+  const io = new IntersectionObserver((entries) => { for (const e of entries) if (!e.isIntersecting) { const it = withVideo.find((i) => i.el === e.target); if (it) pauseVideo(it); } }, { threshold: 0 });
   withVideo.forEach((i) => io.observe(i.el));
-  if (opts.exclusive) addEventListener('scroll', soon, { passive: true });
-  document.addEventListener('visibilitychange', soon);
-  const mq = matchMedia('(prefers-reduced-motion: reduce)');
-  mq.addEventListener('change', soon);
-  cleanups.push(() => { io.disconnect(); clearTimeout(timer); removeEventListener('scroll', soon); document.removeEventListener('visibilitychange', soon); mq.removeEventListener('change', soon); withVideo.forEach(dropVideo); items.forEach(unmount); });
+  cleanups.push(() => { io.disconnect(); document.removeEventListener('visibilitychange', onHide); withVideo.forEach(dropVideo); items.forEach(unmount); });
 
   return () => { cleanups.forEach((c) => c()); items.forEach((i) => i.el.classList.remove('is-focused')); };
 }

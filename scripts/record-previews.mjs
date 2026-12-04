@@ -2,7 +2,7 @@
 // For every project whose link.kind is 'live' or that has a public preview.url, records two takes with Playwright (recordVideo):
 //   desktop 1440x900, mobile 440x956 (isMobile, touch)
 // load, wait ~2 s, dismiss cookie banners and pop-ups, scroll through the page with eased wheel steps (so scroll-driven animations fire,
-// 12 to 16 s, short pauses at sections), scroll back to the top. Never logs in, never submits a form.
+// about 26 s, slow sine-eased glides, pauses at sections), scroll back to the top. Never logs in, never submits a form.
 // Then ffmpeg encodes (muted, 24 fps): WebM VP9 + MP4 H.264 at 1280x800 (desktop, <= 2.5 MB) and 390x844 (mobile, <= 2 MB), CRF tuned per file,
 // plus AVIF/WebP posters. Output: public/projects/<slug>/preview-{desktop,mobile}.{webm,mp4} + -poster.{avif,webp}, and the `preview` key of
 // src/content/media-manifest.json. Raw recordings stay in a temp folder and are never shipped.
@@ -47,7 +47,7 @@ export const TAKES = {
   },
 };
 const FPS = 24;
-const TARGET_S = 14; // scroll part, 12 to 16 s
+const TARGET_S = 26; // scroll part: slow, like a person reading (about 24 to 28 s)
 
 /** Per-slug tweaks (same idea as scripts/capture-project-shots.mjs): extra wait for WebGL, CSS to hide things. */
 const TWEAKS = {
@@ -100,7 +100,7 @@ async function dismiss(page) {
   await page.addStyleTag({ content: HIDE_CSS + PRIVACY_CSS }).catch(() => {});
 }
 
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2; // sine in-out: gentle start and stop, no sudden speed
 
 /** Wheel steps from the current scroll position to `to` over `ms`, eased. Falls back to scrollTo when a page ignores the wheel. */
 async function glide(page, to, ms) {
@@ -118,7 +118,7 @@ async function glide(page, to, ms) {
       sent += d;
     }
     if (t >= 1) break;
-    await sleep(16);
+    await sleep(8);
   }
   const y = await page.evaluate(() => window.scrollY);
   if (Math.abs(y - to) > Math.max(40, Math.abs(dist) * 0.25) && to <= (await page.evaluate(() => document.documentElement.scrollHeight - innerHeight))) {
@@ -132,19 +132,19 @@ async function scrollTake(page, tweak, vh) {
   const total = () => page.evaluate(() => document.documentElement.scrollHeight);
   let H = await total();
   const stops = Math.max(3, Math.min(7, Math.ceil((H - vh) / (vh * 0.9))));
-  const pause = 700;
+  const pause = 1100;
   const downMs = Math.round((TARGET_S * 1000 - 1500 - pause * stops) / stops);
   await page.mouse.move(40, vh / 2);
   for (let i = 1; i <= stops; i++) {
     H = await total();
     const max = Math.max(0, H - vh);
     const to = Math.min(max, Math.round((max * i) / stops));
-    await glide(page, to, Math.max(900, downMs));
+    await glide(page, to, Math.max(2200, downMs));
     await sleep(pause);
     if (to >= max && i < stops) break; // page ended early (shorter than measured)
   }
   await sleep(500);
-  await glide(page, 0, 1200);
+  await glide(page, 0, 2400);
   await sleep(500);
   return (Date.now() - startAt) / 1000;
 }

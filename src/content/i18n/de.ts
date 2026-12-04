@@ -267,6 +267,8 @@ export const de: Catalogue = {
     videoLabel: '{title}, Bildschirmaufnahme, Ansicht: {device}',
     tryLive: 'Live ausprobieren',
     backToVideo: 'Aufnahme zeigen',
+    play: 'Aufnahme abspielen',
+    pause: 'Aufnahme pausieren',
     liveTitle: '{title}, Live-Vorschau der Seite',
     livePhoneTitle: '{title}, Live-Vorschau der Seite, Smartphone-Layout',
     posterAlt: '{title}-Website, erster Bildschirm',

@@ -49,7 +49,7 @@ function heroRect() {
     left: 0,
     top: header,
     width: document.documentElement.clientWidth,
-    height: phone ? 0.5625 * vw : Math.min(0.62 * innerHeight, 0.625 * vw),
+    height: phone ? 0.625 * vw : Math.min(0.62 * innerHeight, 0.625 * vw),
   };
 }
 

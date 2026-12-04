@@ -268,6 +268,8 @@ export const es: Catalogue = {
     videoLabel: '{title}, grabación de pantalla, vista {device}',
     tryLive: 'Probar en vivo',
     backToVideo: 'Ver la grabación',
+    play: 'Reproducir grabación',
+    pause: 'Pausar grabación',
     liveTitle: '{title}, vista previa en vivo del sitio',
     livePhoneTitle: '{title}, vista previa en vivo del sitio, diseño móvil',
     posterAlt: 'Sitio web de {title}, primera pantalla',
