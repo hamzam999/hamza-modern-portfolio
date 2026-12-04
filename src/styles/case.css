@@ -5,6 +5,14 @@
 .case-hero .type-cover { aspect-ratio: auto !important; padding: var(--gutter); }
 .case-hero .type-cover__fact { font-size: clamp(2rem, 8cqi, 8rem); max-width: 16ch; }
 
+.frame-strip { background: var(--cream); border-bottom: 1px solid var(--c-line-strong); }
+.frame-strip__in { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; padding-block: 0.6rem; direction: ltr; }
+.frame-strip__k { font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.frame-strip__ruler { position: relative; height: 12px; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden; background: #fff
+  repeating-linear-gradient(90deg, transparent 0 calc(100% / 16.7 - 1px), rgb(20 19 26 / 0.45) calc(100% / 16.7 - 1px) calc(100% / 16.7)); }
+.frame-strip__ruler i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-inline-end: 1.5px solid var(--ink); transform-origin: left; }
+html.motion .frame-strip__ruler i { animation: stripfill 0.9s var(--ease-span) 0.35s both; }
+@keyframes stripfill { from { transform: scaleX(0); } }
 .callstack { padding-block: calc(var(--u) * 3) 0; }
 .callstack__list { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 /* The call stack reads as one flat row of pills (no staircase): Career, lane and year, then the current project filled in ink. */
@@ -13,7 +21,8 @@
   font-weight: 700; transition: background-color 0.25s, color 0.25s, transform 0.25s;
 }
 a.callstack__bar:focus-visible { background: var(--hi); }
-@media (hover: hover) { a.callstack__bar:hover { background: var(--hi); } html.motion a.callstack__bar:hover { transform: rotate(-1.5deg) scale(1.04); } }
+@media (hover: hover) { a.callstack__bar:hover { background: var(--hi); } html.motion a.callstack__bar:hover { transform: translateY(-3px) rotate(-1.5deg); box-shadow: 0 3px 0 var(--ink); } }
+html.motion a.callstack__bar:active { transform: translateY(1px); box-shadow: none; }
 .callstack__bar[aria-current='page'] { background: var(--ink); color: var(--cream); font-weight: 800; }
 html:not(.motion) .callstack__bar { transition: none; }
 
@@ -78,10 +87,7 @@ html:not(.motion) .next-bar__label { text-decoration: underline; }
 
 .case-meta .link {
   display: inline-flex; align-items: center; min-height: 32px; padding: 2px 0.9rem; border: var(--bd) solid var(--ink); border-radius: 99px; background: #fff; font-weight: 700;
-  transition: background-color 0.25s, transform 0.25s;
 }
-.case-meta .link:focus-visible { background: var(--hi); }
-@media (hover: hover) { .case-meta .link:hover { background: var(--hi); } html.motion .case-meta .link:hover { transform: rotate(-1.5deg) scale(1.04); } }
 
 /* Problem / Idea / Decisions / Result: four blocks in a two-column grid, all text from sourced fields. */
 .case-blocks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 5) var(--gutter); }

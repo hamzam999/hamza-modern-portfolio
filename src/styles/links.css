@@ -1,0 +1,37 @@
+/* TEXT LINKS: one voice everywhere (inline, card, footer, 404, case meta). A yellow fill sweeps up from the baseline, the link lifts and a press pushes it back.
+   Pointer only for the sweep and lift; keyboard focus gets the fill at once. Links that are pills or cards keep their own states. */
+:is(.link, .util-link, .ab__facts a, .rm__d a, .rm__award a, .two a, .case-cta) {
+  background: linear-gradient(var(--hi), var(--hi)) 0 100% / 100% 0 no-repeat;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  transition: background-size 0.3s var(--ease-span), transform 0.25s var(--ease-span), box-shadow 0.25s, color 0.2s;
+}
+:is(.rm__d a, .rm__award a) { display: inline-block; }
+/* Filled sweeps keep the ink text on the highlighter, also in the dark footer. */
+@media (hover: hover) {
+  :is(.link, .util-link, .ab__facts a, .rm__d a, .rm__award a, .two a, .case-cta):hover { background-size: 100% 100%; color: var(--ink); }
+  html.motion :is(.link, .util-link, .ab__facts a, .rm__d a, .rm__award a, .two a, .case-cta):hover { transform: translateY(-2px); box-shadow: 0 2px 0 var(--ink); }
+}
+:is(.link, .util-link, .ab__facts a, .rm__d a, .rm__award a, .two a, .case-cta):focus-visible { background-size: 100% 100%; color: var(--ink); }
+html.motion :is(.link, .util-link, .ab__facts a, .rm__d a, .rm__award a, .two a, .case-cta):active { transform: translateY(1px); box-shadow: none; }
+html:not(.motion) :is(.link, .util-link) { transition: none; }
+
+/* Unclassed inline links in the home sections: the same voice. */
+.home :is(p, li) a:not([class]) {
+  display: inline-block; background: linear-gradient(var(--hi), var(--hi)) 0 100% / 100% 0 no-repeat; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  transition: background-size 0.3s var(--ease-span), transform 0.25s var(--ease-span), box-shadow 0.25s, color 0.2s;
+}
+@media (hover: hover) {
+  .home :is(p, li) a:not([class]):hover { background-size: 100% 100%; color: var(--ink); }
+  html.motion .home :is(p, li) a:not([class]):hover { transform: translateY(-2px); box-shadow: 0 2px 0 var(--ink); }
+}
+.home :is(p, li) a:not([class]):focus-visible { background-size: 100% 100%; color: var(--ink); }
+html.motion .home :is(p, li) a:not([class]):active { transform: translateY(1px); box-shadow: none; }
+
+/* Pill-shaped links keep the pill: the fill is the highlighter, the underline goes. */
+.case-meta .link { background: #fff linear-gradient(var(--hi), var(--hi)) 0 100% / 100% 0 no-repeat; text-decoration: none; }
+@media (hover: hover) { .case-meta .link:hover { background-size: 100% 100%; } }
+.case-meta .link:focus-visible { background-size: 100% 100%; }
+.site-footer .site-footer__list .util-link, .site-footer .site-footer__top { background: none; text-decoration: none; box-shadow: none; }
+@media (hover: hover) { .site-footer .site-footer__list .util-link:hover, .site-footer .site-footer__top:hover { background: var(--hi); box-shadow: none; } }
+.util-link, button.util-link { text-decoration-line: underline; }
+button.motion-toggle:disabled { background: none; box-shadow: none; transform: none; }

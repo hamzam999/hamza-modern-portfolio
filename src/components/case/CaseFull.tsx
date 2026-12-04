@@ -22,6 +22,20 @@ function FrameAxis() {
   );
 }
 
+/** Under the hero, only where a frame rate is sourced (NAVIG, 144 FPS): a ruler of 16.7 one-millisecond ticks with the first 6.94 ms filled. Decorative (`aria-hidden`); the sentence in the story carries the fact. */
+function FrameStrip({ card }: { card: Card }) {
+  if (card.metric?.value !== '144') return null;
+  return (
+    <div className="frame-strip" aria-hidden="true">
+      <div className="frame-strip__in grid grid--cap">
+        <span className="frame-strip__k num"><bdi>{card.metric.value}</bdi> {card.metric.unit}</span>
+        <span className="frame-strip__ruler"><i style={{ width: `${(6.94 / 16.7) * 100}%` }} /></span>
+        <span className="frame-strip__k num"><bdi>6.94 / 16.7 ms</bdi></span>
+      </div>
+    </div>
+  );
+}
+
 export function CaseFull({ project, card, next }: { project: Project; card: Card; next: Card }) {
   const t = useT();
   const k = t.case;
@@ -37,6 +51,7 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
   return (
     <main id="main" tabIndex={-1} className="case case--full">
       <CaseHero card={card} />
+      <FrameStrip card={card} />
       <CallStack lane={project.lane} year={year} title={project.title} />
       <header className="case__head grid grid--cap">
         <div className="case__title">
