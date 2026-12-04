@@ -46,7 +46,7 @@ function packPreloads(locale) {
 
 /**
  * First-view loading: the stylesheet is inlined (no extra round trip before the first paint) and the app bundle is injected
- * after the first paint (two frames after DOMContentLoaded, or the load event if that comes first), so the huge hero name paints from HTML + CSS + fonts alone and the bundle never delays
+ * once the load event has fired, so the huge hero name paints from HTML + CSS + fonts alone and the bundle never delays
  * first paint or the load event. The page is complete without script; the bundle only adds motion and navigation.
  */
 function optimizeTemplate(t) {
@@ -63,7 +63,7 @@ function optimizeTemplate(t) {
   if (engineKey) addChunk(engineKey);
   const preList = [...new Set([...pre.map((m) => m[1]), ...[...engineFiles].map((f) => '/' + f)])];
   t = t.replace(entry[0], '');
-  const loader = `<script>(function(){var P=${JSON.stringify(preList)};function go(){P.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)});var s=document.createElement('script');s.type='module';s.src=${JSON.stringify(entry[1])};document.body.appendChild(s)}var on=false;function once(){if(on)return;on=true;setTimeout(go,0)}if(document.readyState==='complete')once();else{addEventListener('load',once);addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(once,0)})})})}})()</script>`;
+  const loader = `<script>(function(){var P=${JSON.stringify(preList)};function go(){P.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)});var s=document.createElement('script');s.type='module';s.src=${JSON.stringify(entry[1])};document.body.appendChild(s)}if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',function(){setTimeout(go,0)})})()</script>`;
   return t.replace('</body>', () => `${loader}\n  </body>`);
 }
 template = optimizeTemplate(template);
