@@ -88,7 +88,6 @@ html.motion .dev__btn { transition: transform 0.2s var(--ease-span), background-
 .dev__btn:active { transform: translateY(1px) scale(0.97); }
 .dev__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 @media (hover: hover) { .dev__btn:hover { background: var(--hi); box-shadow: 0 3px 0 var(--ink); } html.motion .dev__btn:hover { transform: translateY(-3px) rotate(-1.5deg); } }
-.dev[data-expand] .dev__body { cursor: zoom-in; } .dev.is-focused .dev__body { cursor: zoom-out; }
 
 .dev__cap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 12px; padding: 2px 4px 0; color: var(--c-muted); }
 .dev__name { font-weight: 800; color: var(--ink); }
@@ -118,13 +117,7 @@ html.motion .dev__video { transition: opacity 0.35s; }
   .live__row .dev { transition: none; }
   html.motion .live__row .dev { transition: scale 0.35s var(--ease-span), translate 0.35s var(--ease-span), opacity 0.3s, box-shadow 0.35s; }
 }
-@media (hover: hover) and (min-width: 901px) {
-  .live__row .dev:hover { scale: 1.25; z-index: 5; }
-  .live__row:has(.dev:hover) .dev:not(:hover) { opacity: 0.55; }
-}
 @media (min-width: 901px) {
-  .live__row .dev:focus-within { scale: 1.25; z-index: 5; }
-  .live__row:has(.dev:focus-within) .dev:not(:focus-within) { opacity: 0.55; }
   .live__row .dev.is-focused, .live__row .dev.is-focused:hover, .live__row .dev.is-focused:focus-within { scale: var(--fs, 1.6); translate: var(--fx, 0) var(--fy, 0); z-index: 9; opacity: 1; }
   .live__row.has-focus .dev:not(.is-focused) { opacity: 0.25; pointer-events: none; }
   .live__row.has-focus { z-index: 3; }
@@ -153,7 +146,7 @@ html:not(.js) .dev__tools { display: none; }
 html.motion .dev__play { transition: opacity 0.3s, scale 0.2s var(--ease-span); }
 .dev__play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; background: var(--hi); }
 @media (hover: hover) { .dev__play:hover { background: var(--hi); } }
-/* A desktop frame under a mouse plays on hover, so its button stays out of sight (still reachable with the keyboard). */
-@media (hover: hover) and (pointer: fine) { html.motion .dev--desktop:not(.is-live) .dev__play:not(:focus-visible) { opacity: 0; pointer-events: none; } }
+/* Any frame under a mouse plays on hover, so its button stays out of sight (still reachable with the keyboard). */
+@media (hover: hover) and (pointer: fine) { html.motion .dev:not(.is-live) .dev__play:not(:focus-visible) { opacity: 0; pointer-events: none; } }
 .dev.is-live .dev__play { display: none; }
 html:not(.js) .dev__play { display: none; }

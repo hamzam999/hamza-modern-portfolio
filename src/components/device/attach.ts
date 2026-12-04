@@ -141,11 +141,7 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     b.addEventListener('click', () => setFocused(focused === it ? null : it));
     it.el.querySelector('.dev__tools')?.append(b);
     it.expand = b;
-    // Clicking the device (frame or browser bar, not the screen) toggles too.
-    const body = it.el.querySelector('.dev__body');
-    const onBody = (e: Event) => { if (!(e.target as HTMLElement).closest('button, a, .dev__screen')) b.click(); };
-    body?.addEventListener('click', onBody);
-    cleanups.push(() => body?.removeEventListener('click', onBody), () => b.remove());
+    cleanups.push(() => b.remove());
   }
 
   const onKey = (e: KeyboardEvent) => {
@@ -201,7 +197,8 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     v.addEventListener('playing', () => { v.classList.add('is-playing'); it.el.classList.add('is-playing'); syncPlay(it, true); });
     v.addEventListener('pause', () => { if (!v.ended) { it.el.classList.remove('is-playing'); syncPlay(it, false); } });
     v.addEventListener('ended', () => { v.classList.remove('is-playing'); it.el.classList.remove('is-playing'); v.currentTime = 0; syncPlay(it, false); });
-    poster?.closest('picture')?.after(v) ?? screen.prepend(v);
+    const pic = poster?.closest('picture');
+    if (pic) pic.after(v); else screen.prepend(v);
     it.video = v;
     return v;
   }
@@ -238,8 +235,8 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     b.addEventListener('click', (e) => { e.stopPropagation(); if (it.video && !it.video.paused) pauseVideo(it); else play(it); });
     screen.append(b);
     it.play = b;
-    const enter = () => { if (it.el.dataset.dev === 'desktop' && hoverOk() && !it.stage) play(it); };
-    const leave = () => { if (it.el.dataset.dev === 'desktop' && hoverOk()) pauseVideo(it); };
+    const enter = () => { if (hoverOk() && !it.stage) play(it); };
+    const leave = () => { if (hoverOk()) pauseVideo(it); };
     screen.addEventListener('pointerenter', enter);
     screen.addEventListener('pointerleave', leave);
     cleanups.push(() => { screen.removeEventListener('pointerenter', enter); screen.removeEventListener('pointerleave', leave); b.remove(); });

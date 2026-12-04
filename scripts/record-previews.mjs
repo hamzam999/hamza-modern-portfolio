@@ -30,8 +30,8 @@ export const TAKES = {
   desktop: {
     context: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
     out: { w: 1280, h: 800 },
-    cap: 2.5 * 1024 * KB,
-    crf: { webm: 36, mp4: 28 },
+    cap: 5 * 1024 * KB,
+    crf: { webm: 38, mp4: 30 },
   },
   mobile: {
     context: {
@@ -42,8 +42,8 @@ export const TAKES = {
       userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
     },
     out: { w: 390, h: 844 },
-    cap: 2 * 1024 * KB,
-    crf: { webm: 34, mp4: 26 },
+    cap: 4 * 1024 * KB,
+    crf: { webm: 36, mp4: 28 },
   },
 };
 const FPS = 24;
@@ -196,7 +196,7 @@ function encode(raw, cut, secs, take, codec, file) {
   let crf = take.crf[codec];
   for (;;) {
     const common = ['-ss', cut.toFixed(2), '-i', raw, '-t', secs.toFixed(2), '-vf', vf, '-an'];
-    if (codec === 'webm') ff([...common, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', String(crf), '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', file]);
+    if (codec === 'webm') ff([...common, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', String(crf), '-row-mt', '1', '-deadline', 'good', '-cpu-used', '4', file]);
     else ff([...common, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-profile:v', 'high', '-movflags', '+faststart', file]);
     const size = statSync(file).size;
     if (size <= take.cap || crf >= 56) return { size, crf };

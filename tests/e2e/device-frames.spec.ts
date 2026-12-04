@@ -51,15 +51,15 @@ test.describe('@devframes project page', () => {
     expect(errors).toEqual([]);
   });
 
-  test('hover scales a device to 1.25 and dims the others', async ({ page, context }, info) => {
+  test('hovering a device does not zoom or dim anything (the pointer plays the recording instead)', async ({ page, context }, info) => {
     test.skip(!wide(info), 'hover needs a pointer');
     await mockWeb(context);
     await openCase(page);
     const tablet = page.locator('.live__row .dev--tablet');
     await tablet.locator('.dev__body').hover();
-    await expect.poll(() => tablet.evaluate((e) => getComputedStyle(e).scale)).toBe('1.25');
-    expect(await page.locator('.live__row .dev--desktop').evaluate((e) => Number(getComputedStyle(e).opacity))).toBeLessThan(1);
-    expect(await tablet.evaluate((e) => Number(getComputedStyle(e).zIndex))).toBeGreaterThan(1);
+    await page.waitForTimeout(500);
+    expect(await tablet.evaluate((e) => getComputedStyle(e).scale)).toBe('none');
+    expect(await page.locator('.live__row .dev--desktop').evaluate((e) => Number(getComputedStyle(e).opacity))).toBe(1);
   });
 
   test('Expand focuses a device (about 1.6), Close and Escape put it back', async ({ page, context }, info) => {
@@ -94,7 +94,7 @@ test.describe('@devframes project page', () => {
     await desk.getByRole('button', { name: 'Try it live' }).click();
     await expect(desk.locator('iframe')).toHaveCount(1, { timeout: 10_000 });
     await desk.getByRole('button', { name: 'Skip live preview' }).focus();
-    await expect.poll(() => desk.evaluate((e) => getComputedStyle(e).scale)).toBe('1.25'); // focus scales like hover
+    expect(await desk.evaluate((e) => getComputedStyle(e).scale)).toBe('none'); // focus never zooms; only Expand does
     await page.keyboard.press('Tab');
     await expect(desk.getByRole('button', { name: /expand desktop preview/i })).toBeFocused();
     await page.keyboard.press('Enter');

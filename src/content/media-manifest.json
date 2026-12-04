@@ -439,37 +439,37 @@
       "desktop": {
         "width": 1280,
         "height": 800,
-        "duration": 16.6,
+        "duration": 31.3,
         "webm": {
           "file": "preview-desktop.webm",
-          "bytes": 2563160
+          "bytes": 5167968
         },
         "mp4": {
           "file": "preview-desktop.mp4",
-          "bytes": 2365579
+          "bytes": 4292791
         },
         "poster": {
           "avif": "preview-desktop-poster.avif",
           "webp": "preview-desktop-poster.webp",
-          "bytes": 38502
+          "bytes": 54807
         }
       },
       "mobile": {
         "width": 390,
         "height": 844,
-        "duration": 15.5,
+        "duration": 28.8,
         "webm": {
           "file": "preview-mobile.webm",
-          "bytes": 1858226
+          "bytes": 3918330
         },
         "mp4": {
           "file": "preview-mobile.mp4",
-          "bytes": 1645035
+          "bytes": 3277458
         },
         "poster": {
           "avif": "preview-mobile-poster.avif",
           "webp": "preview-mobile-poster.webp",
-          "bytes": 10946
+          "bytes": 22662
         }
       }
     },

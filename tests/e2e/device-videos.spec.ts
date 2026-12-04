@@ -53,7 +53,7 @@ test.describe('@videos home', () => {
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
   });
 
-  test('phones show a Play button on the phone mockup and play the phone recording when it is pressed', async ({ page }, info) => {
+  test('the phone mockup plays the phone recording on hover', async ({ page }, info) => {
     test.skip(!wide(info), 'sets its own viewport');
     await page.setViewportSize({ width: 390, height: 844 });
     await enable(page);
@@ -62,7 +62,7 @@ test.describe('@videos home', () => {
     await scrollToCard(page, 'lammles');
     await page.waitForTimeout(600);
     await expect(page.locator('#work video')).toHaveCount(0);
-    await page.locator('#work .dev--phone .dev__play:visible').first().click();
+    await page.locator('#work .card:has(#work-lammles) .dev--phone .dev__screen').hover();
     const v = page.locator('#work .dev--phone video');
     await expect(v).toHaveCount(1, { timeout: 10_000 });
     await expect(v).toHaveAttribute('aria-label', /Lammle.*Phone view/);
@@ -84,7 +84,7 @@ test.describe('@videos home', () => {
 });
 
 test.describe('@videos project page', () => {
-  test('nothing plays on its own; desktop plays on hover, tablet and phone with their Play buttons, one at a time', async ({ page }, info) => {
+  test('nothing plays on its own; each of the three frames plays on hover, one at a time', async ({ page }, info) => {
     test.skip(!wide(info), 'desktop layout');
     await enable(page);
     await page.goto('/projects/navig');
@@ -92,10 +92,9 @@ test.describe('@videos project page', () => {
     await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
     await page.waitForTimeout(900);
     await expect(page.locator('.live__row video')).toHaveCount(0);
-    const tab = page.locator('.live__row .dev--tablet');
-    await tab.getByRole('button', { name: 'Play recording' }).click();
+    await page.locator('.live__row .dev--tablet .dev__screen').hover();
     await expect.poll(() => playing(page, '.live__row')).toBe(1);
-    await page.locator('.live__row .dev--phone').getByRole('button', { name: 'Play recording' }).click();
+    await page.locator('.live__row .dev--phone .dev__screen').hover();
     await expect.poll(() => playing(page, '.live__row')).toBe(1);
     await expect(page.locator('.live__row .dev--phone video')).toHaveCount(1);
     await page.locator('.live__row .dev--desktop .dev__screen').hover();
@@ -152,7 +151,7 @@ test.describe('@videos project page', () => {
     await page.goto('/projects/navig');
     await waitReady(page);
     await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
-    await page.locator('.live__row .dev--tablet .dev__play').click();
+    await page.locator('.live__row .dev--tablet .dev__screen').hover();
     await expect(page.locator('.live__row video')).toHaveCount(1, { timeout: 10_000 });
     await page.waitForTimeout(1000);
     expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBe(0);
@@ -195,7 +194,7 @@ for (const [lang, tryLive, label] of [['ar', 'جرّبه مباشرة', 'تسج�
     await waitReady(page);
     await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
     await expect(page.getByRole('button', { name: tryLive }).first()).toBeVisible({ timeout: 10_000 });
-    await page.locator('.live__row .dev--tablet .dev__play').click();
+    await page.locator('.live__row .dev--tablet .dev__screen').hover();
     await expect(page.locator('.live__row video').first()).toHaveAttribute('aria-label', new RegExp(label), { timeout: 10_000 });
     expect(await page.locator('.live__row .dev__body').first().evaluate((e) => getComputedStyle(e).direction)).toBe('ltr');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
