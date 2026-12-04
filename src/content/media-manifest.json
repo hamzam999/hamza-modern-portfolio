@@ -333,37 +333,37 @@
       "desktop": {
         "width": 1280,
         "height": 800,
-        "duration": 14.8,
+        "duration": 28.1,
         "webm": {
           "file": "preview-desktop.webm",
-          "bytes": 1707923
+          "bytes": 2304849
         },
         "mp4": {
           "file": "preview-desktop.mp4",
-          "bytes": 1430229
+          "bytes": 1496162
         },
         "poster": {
           "avif": "preview-desktop-poster.avif",
           "webp": "preview-desktop-poster.webp",
-          "bytes": 18634
+          "bytes": 18149
         }
       },
       "mobile": {
         "width": 390,
         "height": 844,
-        "duration": 15.1,
+        "duration": 28.1,
         "webm": {
           "file": "preview-mobile.webm",
-          "bytes": 1365319
+          "bytes": 2118404
         },
         "mp4": {
           "file": "preview-mobile.mp4",
-          "bytes": 1195681
+          "bytes": 1385069
         },
         "poster": {
           "avif": "preview-mobile-poster.avif",
           "webp": "preview-mobile-poster.webp",
-          "bytes": 13231
+          "bytes": 13520
         }
       }
     },
@@ -386,37 +386,37 @@
       "desktop": {
         "width": 1280,
         "height": 800,
-        "duration": 14.9,
+        "duration": 28.1,
         "webm": {
           "file": "preview-desktop.webm",
-          "bytes": 1479349
+          "bytes": 2372825
         },
         "mp4": {
           "file": "preview-desktop.mp4",
-          "bytes": 1477540
+          "bytes": 1845021
         },
         "poster": {
           "avif": "preview-desktop-poster.avif",
           "webp": "preview-desktop-poster.webp",
-          "bytes": 25574
+          "bytes": 27172
         }
       },
       "mobile": {
         "width": 390,
         "height": 844,
-        "duration": 14.8,
+        "duration": 28,
         "webm": {
           "file": "preview-mobile.webm",
-          "bytes": 1419726
+          "bytes": 1716439
         },
         "mp4": {
           "file": "preview-mobile.mp4",
-          "bytes": 1287068
+          "bytes": 1364657
         },
         "poster": {
           "avif": "preview-mobile-poster.avif",
           "webp": "preview-mobile-poster.webp",
-          "bytes": 16428
+          "bytes": 15668
         }
       }
     },
@@ -545,37 +545,37 @@
       "desktop": {
         "width": 1280,
         "height": 800,
-        "duration": 14.8,
+        "duration": 28,
         "webm": {
           "file": "preview-desktop.webm",
-          "bytes": 1680653
+          "bytes": 2134407
         },
         "mp4": {
           "file": "preview-desktop.mp4",
-          "bytes": 1522270
+          "bytes": 1366815
         },
         "poster": {
           "avif": "preview-desktop-poster.avif",
           "webp": "preview-desktop-poster.webp",
-          "bytes": 60746
+          "bytes": 59621
         }
       },
       "mobile": {
         "width": 390,
         "height": 844,
-        "duration": 14.8,
+        "duration": 28,
         "webm": {
           "file": "preview-mobile.webm",
-          "bytes": 1469206
+          "bytes": 1699012
         },
         "mp4": {
           "file": "preview-mobile.mp4",
-          "bytes": 1363304
+          "bytes": 1230252
         },
         "poster": {
           "avif": "preview-mobile-poster.avif",
           "webp": "preview-mobile-poster.webp",
-          "bytes": 17908
+          "bytes": 18314
         }
       }
     },
