@@ -24,7 +24,7 @@ const t0 = Date.now();
 /** Preload the two first-view fonts: Archivo variable (everything) and Newsreader italic (the hero accent line). */
 const fontFiles = Object.values(manifest)
   .map((e) => e.file)
-  .filter((f) => /(archivo-var|newsreader-600i)-.*\.woff2$/.test(f));
+  .filter((f) => /(archivo-var|newsreader-600i)-(?!latin1).*\.woff2$/.test(f));
 // Only the home page sets type in Newsreader, so only it preloads that file. The Arabic font is preloaded on /ar pages only.
 const arabicFonts = Object.values(manifest).map((e) => e.file).filter((f) => /noto-arabic-page-.*\.woff2$/.test(f));
 const preloadsFor = (path, locale) =>
@@ -46,7 +46,7 @@ function packPreloads(locale) {
 
 /**
  * First-view loading: the stylesheet is inlined (no extra round trip before the first paint) and the app bundle is injected
- * once the load event has fired, so the huge hero name paints from HTML + CSS + fonts alone and the bundle never delays
+ * after the first paint (two frames after DOMContentLoaded, or the load event if that comes first), so the huge hero name paints from HTML + CSS + fonts alone and the bundle never delays
  * first paint or the load event. The page is complete without script; the bundle only adds motion and navigation.
  */
 function optimizeTemplate(t) {
@@ -56,8 +56,14 @@ function optimizeTemplate(t) {
   if (!entry) return t;
   const pre = [...t.matchAll(/<link rel="modulepreload"[^>]*href="(\/assets\/[^"]+\.js)"[^>]*>/g)];
   for (const m of pre) t = t.replace(m[0], '');
+  // The engine chunk (GSAP, Lenis, the hero intro) is a dynamic import the entry only discovers after it has run; hint it now so it downloads beside the entry instead of after it.
+  const engineKey = Object.keys(manifest).find((k) => /src\/engine\/react\.tsx$/.test(k));
+  const engineFiles = new Set();
+  const addChunk = (k) => { const e = manifest[k]; if (!e || engineFiles.has(e.file)) return; engineFiles.add(e.file); (e.imports ?? []).forEach(addChunk); };
+  if (engineKey) addChunk(engineKey);
+  const preList = [...new Set([...pre.map((m) => m[1]), ...[...engineFiles].map((f) => '/' + f)])];
   t = t.replace(entry[0], '');
-  const loader = `<script>(function(){var P=${JSON.stringify(pre.map((m) => m[1]))};function go(){P.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)});var s=document.createElement('script');s.type='module';s.src=${JSON.stringify(entry[1])};document.body.appendChild(s)}if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',function(){setTimeout(go,0)})})()</script>`;
+  const loader = `<script>(function(){var P=${JSON.stringify(preList)};function go(){P.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)});var s=document.createElement('script');s.type='module';s.src=${JSON.stringify(entry[1])};document.body.appendChild(s)}var on=false;function once(){if(on)return;on=true;setTimeout(go,0)}if(document.readyState==='complete')once();else{addEventListener('load',once);addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(once,0)})})})}})()</script>`;
   return t.replace('</body>', () => `${loader}\n  </body>`);
 }
 template = optimizeTemplate(template);

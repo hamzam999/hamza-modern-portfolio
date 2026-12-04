@@ -33,7 +33,7 @@ export function fitDescription(text: string, max = 160): string {
   if (text.length <= max) return text;
   let out = text;
   while (out.length > max) {
-    const sentences = out.match(/[^.!?。]+[.!?。]\s*/g);
+    const sentences = out.match(/[^.!?]+[.!?]\s*/g);
     if (sentences && sentences.length > 1) {
       out = sentences.slice(0, -1).join('').trim();
       continue;

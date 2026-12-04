@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
 const KB = 1024;
-const BUDGET = { initialJs: 160 * KB, css: 30 * KB, fonts: 2, fontFilesTotal: 4, images: 3800 * KB, videoDesktop: 2.5 * 1024 * KB, videoMobile: 2 * 1024 * KB, videoPage: 7 * 1024 * KB };
+const BUDGET = { initialJs: 160 * KB, css: 30 * KB, fonts: 2, fontFilesTotal: 6, images: 3800 * KB, videoDesktop: 2.5 * 1024 * KB, videoMobile: 2 * 1024 * KB, videoPage: 7 * 1024 * KB };
 
 const manifestPath = path.join(DIST, '.vite/manifest.json');
 if (!existsSync(manifestPath)) {

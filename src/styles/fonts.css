@@ -3,9 +3,9 @@
   font-weight: 400 900; font-stretch: 75% 125%; font-display: swap; }
 /* Latin-1 supplement (accented capitals and letters, ¿ ¡ « » ß, Œ œ Ÿ): fetched only when a German, Spanish or French page uses them. */
 @font-face { font-family: 'Archivo'; src: url('../assets/fonts/archivo-latin1.woff2') format('woff2-variations');
-  font-weight: 400 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+00A1-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00FF, U+0152-0153, U+0178, U+201A, U+201E; }
+  font-weight: 400 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+00A1-00A8, U+00AA-00AD, U+00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00E6, U+00E8, U+00EA-00F0, U+00F2-00FF, U+0152-0153, U+0178, U+201A, U+201E; }
 @font-face { font-family: 'Newsreader'; src: url('../assets/fonts/newsreader-600i-latin1.woff2') format('woff2');
-  font-weight: 600; font-style: italic; font-display: swap; unicode-range: U+00A1-00B6, U+00B8-00D6, U+00D8-00E8, U+00EA-00FF, U+0152-0153, U+0178, U+201A, U+201E; }
+  font-weight: 600; font-style: italic; font-display: swap; unicode-range: U+00A1-00A8, U+00AA-00AD, U+00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00E6, U+00E8, U+00EA-00F0, U+00F2-00FF, U+0152-0153, U+0178, U+201A, U+201E; }
 @font-face { font-family: 'Newsreader'; src: url('../assets/fonts/newsreader-600i.woff2') format('woff2');
   font-weight: 600; font-style: italic; font-display: swap; }
 /* Martian Mono only sets the figures on the work index and case pages; it is never preloaded. */

@@ -12,9 +12,9 @@ mkdirSync(out, { recursive: true });
 
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)).join('');
 
-const archivoText = range(0x20, 0x7e) + '’‘“”…×é·•' + ' ';
+const archivoText = range(0x20, 0x7e) + '’‘“”…×é·•©®°ñç' + ' ';
 // Supplement for German, Spanish and French (accented capitals, ¿ ¡ « » ß, Œ œ Ÿ, low quotes): a separate file with a unicode-range, so English pages never download it.
-const supplementText = range(0xa1, 0xb6) + range(0xb8, 0xd6) + range(0xd8, 0xe8) + range(0xea, 0xff) + 'ŒœŸ‚„';
+const supplementText = range(0xa1, 0xa8) + range(0xaa, 0xad) + 'ª¯' + range(0xb1, 0xb6) + range(0xb8, 0xd6) + range(0xd8, 0xe6) + 'è' + range(0xea, 0xf0) + range(0xf2, 0xff) + 'ŒœŸ‚„';
 const monoText = '0123456789.,:+%×/ -msFPSKB' + ' ';
 
 const archivoSrc = readFileSync(resolve(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'));
