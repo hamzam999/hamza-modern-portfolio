@@ -126,6 +126,7 @@ test.describe('@home-hero', () => {
 
   test('@home-hero the ScrollTrigger count is unchanged over five home and projects round trips', async ({ page }, info) => {
     test.skip(!info.project.name.includes('1440') || info.project.name.startsWith('reduced') || info.project.name.startsWith('nojs'), 'one wide motion project');
+    test.setTimeout(60_000); // ten page wipes, each now holds the "ready in N ms" label for a beat
     await page.goto('/');
     await waitReady(page);
     await page.waitForTimeout(600);

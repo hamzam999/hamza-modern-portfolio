@@ -178,8 +178,10 @@ html:not(.js) .alt { position: static; transform: none; margin-top: 18px; border
 .all-row { margin-top: 26px; }
 .all-row .chipbar__all { display: inline-flex; align-items: center; min-height: 52px; background: var(--ink); color: var(--cream); border: var(--bd) solid var(--ink); padding: 6px 24px; border-radius: 99px; font-weight: 800; font-size: 1.1rem; }
 .ew { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
-.ew > li:last-child:nth-child(3n + 2) { grid-column: span 2; }
-.ew > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+@media (min-width: 901px) {
+  .ew > li:last-child:nth-child(3n + 2) { grid-column: span 2; }
+  .ew > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+}
 .ew > li { background: var(--cream); border: var(--bd) solid var(--ink); border-radius: 22px; padding: 22px; }
 .ew__t { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
 .ew__t b { font-size: clamp(22px, 1.8vw, 30px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.05; }

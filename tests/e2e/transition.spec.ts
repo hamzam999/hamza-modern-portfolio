@@ -18,6 +18,16 @@ test.describe('@transition', () => {
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById('curtain')!).visibility), { timeout: 5000 }).toBe('hidden');
   });
 
+  test('@transition the wipe label shows the page name and the measured "ready in N ms"', async ({ page }, info) => {
+    test.skip(!desktop(info), 'desktop motion projects');
+    await page.goto('/');
+    await waitReady(page);
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => document.querySelector('.curtain__ms')?.textContent ?? ''), { timeout: 5000 }).toMatch(/^ready in \d+ ms$/);
+    await expect(page.locator('#curtain')).toHaveAttribute('aria-hidden', 'true');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById('curtain')!).visibility), { timeout: 5000 }).toBe('hidden');
+  });
+
   test('@transition 5 round trips home and case keep the ScrollTrigger count stable', async ({ page }, info) => {
     test.skip(!desktop(info), 'desktop motion projects');
     test.setTimeout(120_000);

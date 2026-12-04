@@ -97,7 +97,7 @@ export const fr: Catalogue = {
       { big: '190+', unit: 'pays de données eSIM', title: 'GeSIM', text: 'Le premier MVP web d’une application eSIM Web3 : connexion du wallet, achats et statut des transactions.', alt: 'GeSIM, page entière' },
     ],
     moreLabel: 'Tous les projets, par type de mission',
-    frameNote: 'Une image dure 16,7 ms à 60 FPS et 6,94 ms à 144 FPS. La scène de NAVIG tourne à 144.',
+    frameNote: 'Une image dure 16,7 ms à 60 FPS et 6,94 ms à 144 FPS. Le premier projet ci-dessus tourne à 144.',
     earlierLabel: 'Réalisations précédentes',
     projectOne: '{n} projet',
     projectMany: '{n} projets',

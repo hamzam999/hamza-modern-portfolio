@@ -84,7 +84,7 @@ export const en = {
       { big: '190+', unit: 'countries of eSIM data', title: 'GeSIM', text: 'The first web MVP of a Web3 eSIM app: wallet connection, purchases and transaction status.', alt: 'GeSIM, full page' },
     ],
     moreLabel: 'Every project, by kind of work',
-    frameNote: 'A frame lasts 16.7 ms at 60 FPS and 6.94 ms at 144 FPS. The NAVIG scene runs at 144.',
+    frameNote: 'A frame lasts 16.7 ms at 60 FPS and 6.94 ms at 144 FPS. The first project above runs at 144.',
     earlierLabel: 'Earlier work',
     projectOne: '{n} project',
     projectMany: '{n} projects',

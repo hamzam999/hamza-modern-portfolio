@@ -97,7 +97,7 @@ export const de: Catalogue = {
       { big: '190+', unit: 'Länder mit eSIM-Daten', title: 'GeSIM', text: 'Das erste Web-MVP einer Web3-eSIM-App: Wallet-Verbindung, Käufe und Transaktionsstatus.', alt: 'GeSIM, ganze Seite' },
     ],
     moreLabel: 'Alle Projekte, nach Art der Arbeit',
-    frameNote: 'Ein Bild dauert bei 60 FPS 16,7 ms und bei 144 FPS 6,94 ms. Die NAVIG-Szene läuft mit 144.',
+    frameNote: 'Ein Bild dauert bei 60 FPS 16,7 ms und bei 144 FPS 6,94 ms. Das erste Projekt oben läuft mit 144.',
     earlierLabel: 'Frühere Arbeiten',
     projectOne: '{n} Projekt',
     projectMany: '{n} Projekte',
