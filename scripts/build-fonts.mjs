@@ -12,7 +12,9 @@ mkdirSync(out, { recursive: true });
 
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)).join('');
 
-const archivoText = range(0x20, 0x7e) + '’‘“”…×é·•' + ' ';
+const archivoText = range(0x20, 0x7e) + '’‘“”…×é·•' + ' ';
+// Supplement for German, Spanish and French (accented capitals, ¿ ¡ « » ß, Œ œ Ÿ, low quotes): a separate file with a unicode-range, so English pages never download it.
+const supplementText = range(0xa1, 0xb6) + range(0xb8, 0xd6) + range(0xd8, 0xe8) + range(0xea, 0xff) + 'ŒœŸ‚„';
 const monoText = '0123456789.,:+%×/ -msFPSKB' + ' ';
 
 const archivoSrc = readFileSync(resolve(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'));
@@ -31,6 +33,7 @@ try {
 }
 const newsSrc = readFileSync(resolve(root, 'node_modules/@fontsource/newsreader/files/newsreader-latin-600-italic.woff2'));
 const news = await subsetFont(newsSrc, archivoText, { targetFormat: 'woff2' });
+const newsPlus = await subsetFont(newsSrc, supplementText, { targetFormat: 'woff2' });
 const mono = await subsetFont(monoSrc, monoText, { targetFormat: 'woff2' });
 
 // Arabic pages: Noto Sans Arabic 400 (text) and 800 (display), Arabic block, supplement and presentation forms. Loaded on /ar only.
@@ -41,6 +44,13 @@ for (const w of [400, 800]) {
   writeFileSync(resolve(out, `noto-arabic-page-${w}.woff2`), f);
   console.log(`fonts: noto-arabic-page-${w}.woff2 ${f.length} bytes`);
 }
+const archivoPlus = await subsetFont(archivoSrc, supplementText, {
+  targetFormat: 'woff2',
+  variationAxes: { wdth: { min: 75, max: 125 }, wght: { min: 400, max: 900 } },
+});
+writeFileSync(resolve(out, 'archivo-latin1.woff2'), archivoPlus);
+writeFileSync(resolve(out, 'newsreader-600i-latin1.woff2'), newsPlus);
+console.log(`fonts: archivo-latin1.woff2 ${archivoPlus.length} bytes, newsreader-600i-latin1.woff2 ${newsPlus.length} bytes`);
 writeFileSync(resolve(out, 'archivo-var.woff2'), archivo);
 writeFileSync(resolve(out, 'martian-mono-400.woff2'), mono);
 writeFileSync(resolve(out, 'newsreader-600i.woff2'), news);
