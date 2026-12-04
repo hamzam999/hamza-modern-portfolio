@@ -5,7 +5,7 @@ import { ModalDialog } from '@/components/hud/ModalDialog';
 import { IconClose } from '@/components/icons/Icons';
 import type { FullPageImage, Project } from '@/types/content';
 import { fmt } from '@/i18n/locales';
-import { useT } from '@/i18n/react';
+import { useLocale, useT } from '@/i18n/react';
 
 type Device = 'desktop' | 'mobile';
 const DEVICES: readonly Device[] = ['desktop', 'mobile'];
@@ -43,6 +43,7 @@ interface Props {
  */
 export function FullPageLayout({ project: p, headingLevel, stackBelow = 1024 }: Props) {
   const t = useT();
+  const locale = useLocale();
   const k = t.fullpage;
   const LABEL: Record<Device, string> = { desktop: k.desktop, mobile: k.mobile };
   const full = mediaOf(p.slug)?.full;
@@ -89,7 +90,7 @@ export function FullPageLayout({ project: p, headingLevel, stackBelow = 1024 }: 
   };
 
   const src = (img: FullPageImage) => `/projects/${p.slug}/${img.file}`;
-  const alt = (d: Device) => fmt(k.altFull, { device: LABEL[d], title: p.title });
+  const alt = (d: Device) => fmt(k.altFull, { device: LABEL[d].toLocaleLowerCase(locale), title: p.title });
   const openFull = (d: Device) => {
     setLbShown(d);
     setLb(d);
@@ -139,7 +140,7 @@ export function FullPageLayout({ project: p, headingLevel, stackBelow = 1024 }: 
                   <span className="fpl__dots" aria-hidden="true"><i /><i /><i /></span>
                   <span className="fpl__host">{hostname}</span>
                   <button type="button" className="fpl__open" onClick={() => openFull(d)} aria-haspopup="dialog">
-                    <span className="fpl__open-pre">{k.open}</span>{k.fullSize}<span className="sr-only"> ({LABEL[d]})</span>
+                    <span className="fpl__open-pre">{k.open}</span>{k.fullSize}<span className="sr-only"> ({LABEL[d].toLocaleLowerCase(locale)})</span>
                   </button>
                 </div>
                 <div className="fpl__scroll" tabIndex={0} role="region" aria-label={fmt(k.scrollable, { device: LABEL[d] })}>

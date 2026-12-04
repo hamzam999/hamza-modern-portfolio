@@ -88,9 +88,12 @@ test('@seo sitemap lists exactly the indexable routes, with hero images only for
   expect(xml.startsWith('<?xml')).toBe(true);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
   const pages = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
-  expect(pages.sort()).toEqual([...INDEXABLE].sort());
+  const english = pages.filter((x) => !/^\/(ar|de|es|fr)(\/|$)/.test(x));
+  expect(english.sort()).toEqual([...INDEXABLE].sort());
+  for (const l of ['ar', 'de', 'es', 'fr']) expect(pages.filter((x) => x === `/${l}` || x.startsWith(`/${l}/`)).length, l).toBe(INDEXABLE.length);
+  expect(xml).toContain('hreflang="x-default"');
   expect(locs.some((l) => l.includes('/404'))).toBe(false);
-  expect([...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].length).toBe(INDEXABLE.length);
+  expect([...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].length).toBe(INDEXABLE.length * 5);
   for (const m of xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
     const res = await request.get(new URL(m[1]!).pathname);
     expect(res.status(), m[1]).toBe(200);
