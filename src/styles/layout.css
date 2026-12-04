@@ -10,14 +10,15 @@
 .site-header__logo, .site-header__end { pointer-events: auto; }
 .site-header__start { display: flex; align-items: center; gap: 10px; min-width: 0; }
 /* Frame-time meter: a small outlined pill beside the logo (decorative, aria-hidden). Fixed width, so the live number never shifts anything; the red underline
-   is the page progress, the same red as the 16.7 ms ruler at the top of the home page; over budget the number and the outline turn red. Off without motion and below 1100 px. */
+   is the page progress, the same red as the 16.7 ms ruler at the top of the home page; over budget the number and the outline turn red. Off without motion and below 1000 px. */
 .fps { display: none; position: relative; overflow: hidden; direction: ltr; unicode-bidi: isolate; min-width: 8.6em; justify-content: center; align-items: center; height: 30px; padding: 0 12px; border: var(--bd) solid var(--ink); border-radius: 99px; background: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--c-muted); pointer-events: none; }
+.fps__of { margin-inline-start: 0.3em; }
 .fps__ms { color: var(--ink); font-weight: 800; display: inline-block; min-width: 3ch; text-align: end; }
 .fps__bar { position: absolute; inset: auto 0 0 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
 .fps.is-over { border-color: var(--c-budget-text); }
 .fps.is-over .fps__ms { color: var(--c-budget-text); }
 html.motion .fps { display: inline-flex; }
-@media (max-width: 1099px) { html.motion .fps { display: none; } }
+@media (max-width: 999px) { html.motion .fps { display: none; } }
 /* Logo: public/favicon.svg as an img in a 44 px tile. Hover fills the tile peach behind the green ticket and tilts it, like the pills. */
 .site-header__logo {
   display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: transparent;

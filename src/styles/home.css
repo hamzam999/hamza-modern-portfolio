@@ -50,12 +50,12 @@ html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__name .ch {
 }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__name .l2 { animation: herowipe 0.45s var(--ease-span, cubic-bezier(0.22, 1, 0.36, 1)) 0.55s both; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .lead mark { animation: heromark 0.5s var(--ease-span, cubic-bezier(0.22, 1, 0.36, 1)) 0.8s both; }
-html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] :is(.s1__rest > *:not(.lead), .float) { animation: herosee 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.7s + var(--i, 0) * 0.05s) both; }
+html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] :is(.s1__rest > *:not(.lead), .float) { animation: herosee 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.6s + var(--i, 0) * 0.05s) both; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__rest > :nth-child(3) { --i: 1; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__rest > :nth-child(4) { --i: 2; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .s1__rest > :nth-child(5) { --i: 3; }
 html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .float.f1 { --i: 2; }
-html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .float.f2 { --i: 4; }
+html.motion:not(.anim-off):not(.intro-off) .s1[data-intro] .float.f2 { --i: 3; }
 @keyframes heroland { from { transform: translate(calc(var(--x) * 35vw), calc(var(--y) * 30vh)) rotate(calc(var(--r) * 1deg)) scale(var(--s)); filter: blur(calc(var(--b) * 1px)); } to { transform: none; filter: none; } }
 @keyframes herowipe { from { --lw: 0; } to { --lw: 1; } }
 @keyframes heromark { from { --hw: 0; } to { --hw: 1; } }
@@ -575,7 +575,7 @@ html.motion:not(.anim-off) .fb__used { transform: scaleX(0); }
   .pf li:nth-child(3) { rotate: -0.7deg; translate: 0 -10px; }
   .pf li:nth-child(4) { rotate: 0.9deg; translate: 0 6px; }
   .pf li:nth-child(5) { rotate: -1.1deg; translate: 0 36px; box-shadow: 8px 8px 0 var(--ink); }
-  .pf b { font-size: clamp(84px, 10.6vw, 176px); }
+  .pf b { font-size: clamp(84px, 9.4vw, 160px); }
 }
 .mail {
   min-height: 0; padding: 0.04em 0.08em; margin-top: 28px; border-radius: 0.1em; background: linear-gradient(var(--hi), var(--hi)) 0 90% / 100% 0.3em no-repeat;
