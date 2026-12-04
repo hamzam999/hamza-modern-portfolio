@@ -1,0 +1,62 @@
+# Mohammad Hamza
+
+> Mohammad Hamza es Ingeniero frontend sénior y vive en India; tiene más de 6 años de experiencia construyendo plataformas de e-commerce, aplicaciones Web3, interfaces ERP y experiencias web interactivas. Trabaja con React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, apps a medida), ERPNext/Frappe, wallets de Solana y EVM, y Three.js con GLSL. Trabaja en remoto como Desarrollador frontend y ERP freelance.
+
+Este sitio es su portafolio. Cada proyecto de abajo tiene su propia página con un resumen en lenguaje sencillo, su rol, el stack tecnológico y enlaces. Los resultados citados en las páginas de proyecto son los que indica el propietario. El trabajo privado para clientes se describe sin nombrar al cliente ni enlazarlo.
+
+## Sobre mí
+
+- [Perfil y datos rápidos](https://erhamza.tech/es#level-origin): rol, experiencia desde 2020, formación (Grado en Ciencias de la Computación (Bachelor of Computer Science), CSJM University, Kanpur, 2020), reconocimiento («Promising Newcomer» en ITH Technologies)
+- [Trayectoria](https://erhamza.tech/es#level-career): Desarrollador frontend y ERP (freelance) (ene. 2026–actualidad); Ingeniero frontend y Web3 en ITH Technologies (feb. 2023–dic. 2025); Desarrollador de Shopify / desarrollador frontend en House of THL (mar. 2022–ene. 2023); Desarrollador de Shopify y WordPress (fundador) (ene. 2020–ene. 2022)
+- [Habilidades](https://erhamza.tech/es#level-skills): Frontend, Arquitectura, 3D y animación, Shopify, Web3 y blockchain, E-commerce y SaaS, ERP, DevOps y herramientas, IA y automatización; aprende actualmente backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
+- [Contacto](https://erhamza.tech/es#level-contact): correo erhamza.dev@gmail.com, LinkedIn, GitHub
+
+## Proyectos: Web interactiva
+
+- [NAVIG](https://erhamza.tech/es/projects/navig): Sitio con scroll en Three.js y GLSL con más de 25.000 partículas impulsadas por la GPU a 144 FPS
+- [Studio Solyn](https://erhamza.tech/es/projects/studio-solyn): Pantallas móviles diseñadas y construidas en Framer para el sitio de un estudio de diseño de producto
+- [MotionGrid](https://erhamza.tech/es/projects/motiongrid): Página React con un escaparate de 12 proyectos para una agencia de diseño, con animación marquee en CSS
+
+## Proyectos: Comercio electrónico y Shopify
+
+- [Lammle’s Checkout](https://erhamza.tech/es/projects/lammles): Shopify Checkout Extension con validación de formulario y Shopify Functions para opciones de envío y de pago
+- [Nighat Ahmad Official](https://erhamza.tech/es/projects/nighat-ahmad-official): Tienda rápida y mobile first en Shopify Online Store 2.0 sobre Dawn para una marca de moda
+- [Berbanto Atelier](https://erhamza.tech/es/projects/berbanto-atelier): Once funciones a medida para una tienda Shopify con el tema Atelier, editables en el editor de temas
+- [HE Fashion](https://erhamza.tech/es/projects/hefashion): Construcción completa de una tienda Shopify para una tienda de moda multimarca: reseñas y avisos de popularidad
+- [Downtowns Fashion](https://erhamza.tech/es/projects/downtowns-fashion): Construcción completa de una tienda Shopify para una tienda de moda multimarca
+
+## Proyectos: Web3
+
+- [GeSIM](https://erhamza.tech/es/projects/gesim): MVP eSIM Web3: conexión de wallet, compras y estado de transacciones en React y React Native
+- [Trading Desk and Multi-sig](https://erhamza.tech/es/projects/dex-cex-multisig-wallet): Trabajo privado: paneles de trading DEX y CEX en tiempo real y frontend de una wallet multifirma
+- [NFT Marketplace](https://erhamza.tech/es/projects/nft-marketplace): Marketplace de NFT cerrado: ERC-721 y ERC-1155 en Base, más Sui y Solana; lazy minting y subastas
+
+## Proyectos: Full-stack y producto
+
+- [CodesLytic Budget](https://erhamza.tech/es/projects/codeslytic-budget): App de presupuestos offline first con Next.js, seguimiento multimoneda, reparto de gastos por UPI y más de 160 pruebas E2E
+- [Unified Trading CRM](https://erhamza.tech/es/projects/unified-trading-crm): Trabajo privado: herramientas de trading en Angular unidas en un solo CRM con Next.js, tiempos de carga un 35 % menores
+- [ERPNext for Manufacturing](https://erhamza.tech/es/projects/erpnext-manufacturing): Trabajo privado: app ERPNext a medida que sustituye el seguimiento manual de la producción en una fábrica
+- [Muftimaaz.com](https://erhamza.tech/es/projects/muftimaaz): Sitio Next.js para un erudito islámico con caché de la API de YouTube y streaming de audio desde Cloudflare R2
+
+## Proyectos: IA y automatización
+
+- [Agent Workflows](https://erhamza.tech/es/projects/agent-workflows): Trabajo privado: agentes de IA para captación de clientes potenciales y contenido social con aprobación humana, construidos con n8n y ERPNext
+
+## Proyectos: WordPress y clientes
+
+- [Promenade Medulin](https://erhamza.tech/es/projects/promenade-medulin): Sitio WordPress en cinco idiomas para un alojamiento vacacional en Medulin, Croacia, sobre Kadence con un tema hijo a medida
+- [BookEase](https://erhamza.tech/es/projects/bookease): Plugin de reservas para WordPress en PHP 8 con selección de huecos libres, correos de confirmación y exportación a CSV
+
+## Opcional
+
+- [Archivo completo de proyectos](https://erhamza.tech/es/projects): con una lista de «Trabajos anteriores» de sitios y herramientas antiguos de clientes (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) que ya no están en línea
+- [Guía de entrevistas](https://erhamza.tech/es/interview-framework): Un conjunto con buscador de preguntas de entrevista frontend y respuestas breves sobre JavaScript, TypeScript, React, Next.js, Angular y Shopify. Las respuestas están en inglés.
+- [Arcade](https://erhamza.tech/es/arcade): cuatro juegos pequeños en el navegador (Pong, Brick Breaker, Snake y Dodge) con controles de teclado, ratón y táctil; las puntuaciones se quedan en el navegador
+- [Texto completo para modelos de lenguaje](https://erhamza.tech/es/llms-full.txt)
+- [GitHub](https://github.com/hamzam999)
+- [LinkedIn](https://www.linkedin.com/in/er-mohammad-hamza/)
+- [English](https://erhamza.tech/) (en)
+- [العربية](https://erhamza.tech/ar) (ar)
+- [Deutsch](https://erhamza.tech/de) (de)
+- [Español](https://erhamza.tech/es) (es)
+- [Français](https://erhamza.tech/fr) (fr)

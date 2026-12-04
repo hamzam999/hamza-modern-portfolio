@@ -84,9 +84,7 @@ export interface Level {
   id: LevelId;
   index: 1 | 2 | 3 | 4 | 5 | 6;
   anchor: `level-${LevelId}`;
-  name: string;          // "Archive"
-  eyebrow: string;       // "LEVEL 04 / 06 · ARCHIVE"
-  heading: string;       // descriptive H2 (H1 for level 1)
+  // name, eyebrow, heading and ruler descriptor are catalogue strings (`levels[index - 1]` in content/i18n)
   urdu: string;          // decorative halftone word (Nastaliq), e.g. "کام"
   xp: { enter: 40; clear: 60 };
 }

@@ -154,7 +154,7 @@ The first MVP of GeSIM, a Web3 app for global eSIM mobile data. I built the web 
 
 - Web MVP live at gesim.xyz; the React Native mobile app is not published
 
-### Product scope (facts about the product, not the owner's work)
+### Product scope (facts about the product, not the owner’s work)
 
 - Global eSIM mobile data across 190+ countries without traditional carrier ID requirements
 - Built-in VPN, virtual numbers, global spending cards, and access to global and tokenized markets
@@ -172,7 +172,7 @@ The first MVP of GeSIM, a Web3 app for global eSIM mobile data. I built the web 
 
 The website of Studio Solyn, a contemporary product design studio for furniture, lighting and functional objects, was first built for desktop only. I designed and built all the mobile screens for the whole website in Framer.
 
-### Product scope (facts about the product, not the owner's work)
+### Product scope (facts about the product, not the owner’s work)
 
 - The studio’s work blends material experimentation, geometric forms and craftsmanship
 
@@ -373,7 +373,7 @@ A one-page showcase of 12 projects that a design agency attaches to its client p
 
 A website for an Islamic scholar with YouTube channel integration and YouTube API caching to reduce API calls, plus audio streaming through Cloudflare R2.
 
-## Earlier work (out of print)
+## Earlier work (no longer online)
 
 ### Louis Cardin
 
@@ -411,4 +411,4 @@ Stack: React, VS Code API, DeepSeek, OpenAI. No longer online.
 - LinkedIn: https://www.linkedin.com/in/er-mohammad-hamza/
 - GitHub: https://github.com/hamzam999
 
-Generated from the site's content files on 2026-11-25.
+Generated from the site’s content files on 2026-11-25.

@@ -11,7 +11,7 @@
 
 The website of Studio Solyn, a contemporary product design studio for furniture, lighting and functional objects, was first built for desktop only. I designed and built all the mobile screens for the whole website in Framer.
 
-## Product scope (facts about the product, not the owner's work)
+## Product scope (facts about the product, not the owner’s work)
 
 - The studio’s work blends material experimentation, geometric forms and craftsmanship
 

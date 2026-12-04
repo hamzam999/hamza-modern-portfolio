@@ -1,0 +1,62 @@
+# محمد حمزة
+
+> محمد حمزة هو مهندس واجهات أمامية أول ومقيم في الهند، بخبرة تتجاوز 6 سنوات في بناء منصات التجارة الإلكترونية وتطبيقات Web3 وواجهات ERP وتجارب الويب التفاعلية. يعمل مع React وNext.js وTypeScript وShopify (Online Store 2.0 وFunctions وCheckout Extensions والتطبيقات المخصصة) وERPNext/Frappe ومحافظ Solana وEVM وThree.js مع GLSL. يعمل عن بُعد بصفة مطوّر واجهات أمامية وERP (عمل حر) حر.
+
+هذا الموقع هو معرض أعماله. لكل مشروع أدناه صفحة خاصة تتضمن ملخصًا بلغة بسيطة ودوره والتقنيات المستخدمة والروابط. النتائج المذكورة في صفحات المشاريع هي كما صرّح بها صاحب الموقع. يُوصف العمل الخاص بالعملاء دون ذكر اسم العميل أو وضع رابط إليه.
+
+## نبذة
+
+- [الملف الشخصي ومعلومات سريعة](https://erhamza.tech/ar#level-origin): الدور، الخبرة منذ 2020، التعليم (بكالوريوس علوم الحاسوب, CSJM University, Kanpur, 2020)، التقدير (جائزة «الوافد الواعد» من ITH Technologies)
+- [المسيرة المهنية](https://erhamza.tech/ar#level-career): مطوّر واجهات أمامية وERP (عمل حر) (يناير 2026–الآن); مهندس واجهات أمامية وWeb3 في ITH Technologies (فبراير 2023–ديسمبر 2025); مطوّر Shopify / مطوّر واجهات أمامية في House of THL (مارس 2022–يناير 2023); مطوّر Shopify وWordPress (مؤسس) (يناير 2020–يناير 2022)
+- [المهارات](https://erhamza.tech/ar#level-skills): الواجهة الأمامية, البنية, الثلاثي الأبعاد والحركة, Shopify, Web3 والبلوكتشين, التجارة الإلكترونية وSaaS, ERP, DevOps والأدوات, الذكاء الاصطناعي والأتمتة; يتعلم حاليًا تطوير الواجهة الخلفية (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
+- [تواصل](https://erhamza.tech/ar#level-contact): البريد الإلكتروني erhamza.dev@gmail.com، LinkedIn، GitHub
+
+## المشاريع: ويب تفاعلي
+
+- [NAVIG](https://erhamza.tech/ar/projects/navig): موقع Three.js وGLSL يحركه التمرير بأكثر من 25,000 جسيم على وحدة الرسوميات بسرعة 144 إطارًا في الثانية
+- [Studio Solyn](https://erhamza.tech/ar/projects/studio-solyn): شاشات جوال صُممت وبُنيت في Framer لموقع استوديو تصميم منتجات
+- [MotionGrid](https://erhamza.tech/ar/projects/motiongrid): صفحة React واحدة تعرض 12 مشروعًا لوكالة تصميم، مع حركة شريط متحرك بـ CSS
+
+## المشاريع: التجارة الإلكترونية وShopify
+
+- [Lammle’s Checkout](https://erhamza.tech/ar/projects/lammles): إضافة Checkout Extension على Shopify مع تحقق من النموذج وShopify Functions لخيارات التوصيل والدفع
+- [Nighat Ahmad Official](https://erhamza.tech/ar/projects/nighat-ahmad-official): واجهة متجر سريعة تتبنى الجوال أولًا على Shopify Online Store 2.0 وقالب Dawn لعلامة أزياء
+- [Berbanto Atelier](https://erhamza.tech/ar/projects/berbanto-atelier): إحدى عشرة ميزة مخصصة لمتجر Shopify على قالب Atelier، قابلة للتعديل في محرر القوالب
+- [HE Fashion](https://erhamza.tech/ar/projects/hefashion): بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات: تقييمات وإشعارات رواج
+- [Downtowns Fashion](https://erhamza.tech/ar/projects/downtowns-fashion): بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات
+
+## المشاريع: Web3
+
+- [GeSIM](https://erhamza.tech/ar/projects/gesim): نسخة أولية لـ eSIM على Web3: ربط المحفظة والمشتريات وحالة المعاملات بـ React وReact Native
+- [Trading Desk and Multi-sig](https://erhamza.tech/ar/projects/dex-cex-multisig-wallet): عمل خاص: لوحات تداول DEX وCEX فورية وواجهة أمامية لمحفظة متعددة التوقيعات
+- [NFT Marketplace](https://erhamza.tech/ar/projects/nft-marketplace): سوق NFT متوقف: ERC-721 وERC-1155 على Base، مع Sui وSolana؛ سك مؤجل ومزادات
+
+## المشاريع: متكامل ومنتجات
+
+- [CodesLytic Budget](https://erhamza.tech/ar/projects/codeslytic-budget): تطبيق ميزانية على Next.js يعمل دون اتصال أولًا، بتتبع عملات متعددة وتقسيم نفقات عبر UPI وأكثر من 160 اختبار E2E
+- [Unified Trading CRM](https://erhamza.tech/ar/projects/unified-trading-crm): عمل خاص: أدوات تداول على Angular دُمجت في نظام CRM واحد على Next.js، وانخفض زمن التحميل 35%
+- [ERPNext for Manufacturing](https://erhamza.tech/ar/projects/erpnext-manufacturing): عمل خاص: تطبيق ERPNext مخصص حلّ محل تتبع الإنتاج اليدوي في مصنع
+- [Muftimaaz.com](https://erhamza.tech/ar/projects/muftimaaz): موقع Next.js لعالم دين إسلامي مع تخزين مؤقت لـ YouTube API وبث صوتيات من Cloudflare R2
+
+## المشاريع: الذكاء الاصطناعي والأتمتة
+
+- [Agent Workflows](https://erhamza.tech/ar/projects/agent-workflows): عمل خاص: وكلاء ذكاء اصطناعي لتوليد العملاء المحتملين ومحتوى التواصل الاجتماعي باعتماد بشري، مبنيون بـ n8n وERPNext
+
+## المشاريع: WordPress والعملاء
+
+- [Promenade Medulin](https://erhamza.tech/ar/projects/promenade-medulin): موقع WordPress بخمس لغات لعقار سياحي في ميدولين بكرواتيا، على Kadence مع قالب فرعي مخصص
+- [BookEase](https://erhamza.tech/ar/projects/bookease): إضافة حجوزات لـ WordPress بـ PHP 8 مع اختيار موعد متاح ورسائل تأكيد وتصدير CSV
+
+## اختياري
+
+- [أرشيف المشاريع الكامل](https://erhamza.tech/ar/projects): ويتضمن قائمة «أعمال سابقة» لمواقع وأدوات عملاء أقدم (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) لم تعد متاحة على الإنترنت
+- [دليل المقابلات](https://erhamza.tech/ar/interview-framework): مجموعة قابلة للبحث من أسئلة مقابلات الواجهات الأمامية وإجابات قصيرة عن JavaScript وTypeScript وReact وNext.js وAngular وShopify. الإجابات بالإنجليزية.
+- [الأركيد](https://erhamza.tech/ar/arcade): أربع ألعاب صغيرة في المتصفح (Pong وBrick Breaker وSnake وDodge) بتحكم عبر لوحة المفاتيح والفأرة واللمس؛ وتبقى النتائج في المتصفح
+- [النص الكامل لنماذج اللغة](https://erhamza.tech/ar/llms-full.txt)
+- [GitHub](https://github.com/hamzam999)
+- [LinkedIn](https://www.linkedin.com/in/er-mohammad-hamza/)
+- [English](https://erhamza.tech/) (en)
+- [العربية](https://erhamza.tech/ar) (ar)
+- [Deutsch](https://erhamza.tech/de) (de)
+- [Español](https://erhamza.tech/es) (es)
+- [Français](https://erhamza.tech/fr) (fr)

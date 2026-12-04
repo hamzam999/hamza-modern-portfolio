@@ -1,3 +1,4 @@
+import '@/content/i18n/en.register';
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { mediaOf } from '@/components/shelf/media';
 import { ModalDialog } from '@/components/hud/ModalDialog';

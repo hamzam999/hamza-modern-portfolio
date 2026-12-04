@@ -15,9 +15,8 @@ import { scrollToLevel, scrollToTop } from '@/lib/scroll';
 import { Head } from '@/seo/Head';
 import Home from '@/routes/Home';
 import NotFound from '@/routes/NotFound';
-import ProjectPage from '@/routes/ProjectPage';
 import ProjectsIndex from '@/routes/ProjectsIndex';
-import { Arcade, InterviewFramework } from '@/routes/lazyRoutes';
+import { Arcade, InterviewFramework, ProjectPage } from '@/routes/lazyRoutes';
 
 /** A reload keeps history.state, but the sheet must not come back over a page that was just loaded: reload shows the standalone page (plan 6.12.8). */
 if (typeof window !== 'undefined') {

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import '@/content/i18n/en.register';
 import { Link } from '@/i18n/router';
 import type { Project } from '@/types/content';
 import { fmt } from '@/i18n/locales';

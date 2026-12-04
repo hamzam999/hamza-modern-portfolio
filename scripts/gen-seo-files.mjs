@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 const S = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
-const { SITE_URL, PROJECTS, EARLIER_WORK, PROFILE, EXPERIENCES, SKILL_BRANCHES, CATEGORY_LABEL, heroImage, fullPageImages, getRouteMeta } = S;
+const { SITE_URL, PROJECTS, heroImage, fullPageImages, getRouteMeta, getAlternates, englishRoutes, LOCALES, NATIVE_NAME, localePath, packOr } = S;
 
 const pub = join(root, 'public');
 const write = (rel, text) => {
@@ -19,193 +19,206 @@ const write = (rel, text) => {
     writeFileSync(file, text.endsWith('\n') ? text : text + '\n');
   }
 };
-const COUNT_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
-const countWord = (n) => COUNT_WORDS[n] ?? String(n);
 
 // ---------- helpers ----------
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const ym = (v) => (v === null ? 'present' : `${MONTHS[Number(v.slice(5, 7)) - 1]} ${v.slice(0, 4)}`);
-const span = (e) => `${ym(e.start)}–${ym(e.end)}`;
-const url = (slug) => `${SITE_URL}/projects/${slug}`;
-const HEADING = { interactive: 'interactive web', ecommerce: 'e-commerce and Shopify', web3: 'Web3', product: 'full-stack and product', ai: 'AI and automation', wordpress: 'WordPress' };
-const STATUS = {
-  live: 'live',
-  repo: 'public repository',
-  private: 'private (not linked)',
-  offline: 'shut down (no longer online)',
-};
-const statusOf = (p) => STATUS[p.link.kind];
-const yearOf = (p) => (p.year ? (p.yearStatus === 'confirmed' ? p.year : `${p.year} (approximate, inferred from role dates)`) : 'year unknown');
-const externalLink = (p) => (p.link.kind === 'live' || p.link.kind === 'repo' ? p.link.url : null);
+const fmt = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+const xml = (str) => str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const CATEGORY_ORDER = ['interactive', 'ecommerce', 'web3', 'product', 'ai', 'wordpress'];
-
-const summary = `${PROFILE.name} is a ${PROFILE.title} based in ${PROFILE.location}, with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. He works with React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, custom apps), ERPNext/Frappe, Solana and EVM wallets, and Three.js with GLSL. He works remotely as a freelance ${PROFILE.currentRole.replace(/ \(Freelance\)$/, '')}.`;
-
-function projectBody(p, level) {
-  const h = '#'.repeat(level);
-  const lines = [];
-  lines.push(`- Category: ${[CATEGORY_LABEL[p.category], ...(p.secondaryCategories ?? []).map((c) => CATEGORY_LABEL[c])].join('; ')}`);
-  lines.push(`- Status: ${statusOf(p)}`);
-  lines.push(`- Year: ${yearOf(p)}`);
-  lines.push(`- Engagement: ${p.engagement}`);
-  if (p.role) lines.push(`- Role: ${p.role}`);
-  lines.push(`- Stack: ${p.stack.join(', ')}`);
-  if (p.tools?.length) lines.push(`- Tools used: ${p.tools.join(', ')}`);
-  const link = externalLink(p);
-  lines.push(`- Link: ${link ?? 'none'}`);
-  lines.push(`- Page: ${url(p.slug)}`);
-  const out = [lines.join('\n'), '', p.synopsis];
-  if (p.subtitle) out.splice(1, 0, '', `_${p.subtitle}_`);
-  if (p.highlights?.length) out.push('', `${h} Highlights`, '', p.highlights.map((x) => `- ${x}`).join('\n'));
-  if (p.productScope?.length) out.push('', `${h} Product scope (facts about the product, not the owner's work)`, '', p.productScope.map((x) => `- ${x}`).join('\n'));
-  if (p.claims?.length) out.push('', `${h} Results`, '', p.claims.map((c) => `- ${c.text.charAt(0).toUpperCase()}${c.text.slice(1)} (owner-reported)`).join('\n'));
-  return out.join('\n');
-}
+/** Pages of a language: absolute URL of an English-route path. */
+const pageUrl = (locale, path) => (locale === 'en' && path === '/' ? `${SITE_URL}/` : SITE_URL + localePath(locale, path));
+const prefixOf = (locale) => (locale === 'en' ? '' : `/${locale}`);
 
 // ---------- robots.txt ----------
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 // ---------- sitemap.xml ----------
-const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const indexable = (S.getAllRoutes()).filter((r) => getRouteMeta(r).robots !== 'noindex');
+// Every page of every language, each with xhtml:link alternates for all languages plus x-default (English).
+const indexable = englishRoutes().filter((r) => r !== '/404');
 const lastmod = (r) => {
   if (r === '/' || r === '/projects') return S.CONTENT_UPDATED;
   if (r === '/arcade') return S.ARCADE_UPDATED;
   if (r === '/interview-framework') return S.INTERVIEW_UPDATED;
   return PROJECTS.find((p) => `/projects/${p.slug}` === r).updated;
 };
-const urls = indexable.map((r) => {
+const urls = LOCALES.flatMap((locale) => indexable.map((r) => {
   const slug = r.startsWith('/projects/') ? r.slice('/projects/'.length) : null;
   const imgs = slug ? [heroImage(slug), ...fullPageImages(slug)].filter(Boolean) : [];
   return [
     '  <url>',
-    `    <loc>${xml(SITE_URL + (r === '/' ? '/' : r))}</loc>`,
+    `    <loc>${xml(pageUrl(locale, r))}</loc>`,
     `    <lastmod>${lastmod(r)}</lastmod>`,
+    ...getAlternates(r).map((a) => `    <xhtml:link rel="alternate" hreflang="${a.locale}" href="${xml(a.href)}"/>`),
     ...imgs.map((img) => `    <image:image><image:loc>${xml(img.url)}</image:loc></image:image>`),
     '  </url>',
-  ].filter(Boolean).join('\n');
-});
+  ].join('\n');
+}));
 write(
   'sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>`,
 );
+for (const l of LOCALES) if (getRouteMeta(localePath(l, '/')).robots === 'noindex') throw new Error('home must be indexable');
 
-// ---------- llms.txt ----------
-const careerLine = [...EXPERIENCES].reverse().map((e) => `${e.role}${e.company === 'Self-Employed' || e.id === 'freelance' ? '' : ` at ${e.company}`} (${span(e)})`).join('; ');
-const skillTitles = SKILL_BRANCHES.filter((b) => b.id !== 'learning-backend').map((b) => b.title).join(', ');
-const learning = SKILL_BRANCHES.find((b) => b.id === 'learning-backend');
-const learningNames = learning ? learning.nodes.map((n) => n.name).join(', ') : '';
+// ---------- llms.txt, llms-full.txt and /projects/<slug>.md, one set per language ----------
+const generated = []; // every llms/md text, for the content guards
+for (const locale of LOCALES) {
+  const { t, d } = packOr(locale);
+  const L = S.LLMS[locale];
+  const prefix = prefixOf(locale);
+  const PROFILE = S.localizeProfile(d);
+  const EXPERIENCES = S.localizeExperiences(d);
+  const SKILL_BRANCHES = S.localizeBranches(d);
+  const EARLIER = S.localizeEarlier(d);
+  const projects = PROJECTS.map((p) => S.localizeProject(p, d, t));
+  const url = (slug) => pageUrl(locale, `/projects/${slug}`);
+  const home = pageUrl(locale, '/');
+    const MONTHS = t.career.months;
+  const ym = (v) => (v === null ? L.present : `${MONTHS[Number(v.slice(5, 7)) - 1]} ${v.slice(0, 4)}`);
+  const span = (e) => `${ym(e.start)}–${ym(e.end)}`;
+  const yearOf = (p) => (p.year ? (p.yearStatus === 'confirmed' ? p.year : fmt(L.approx, { year: p.year })) : L.yearUnknown);
+  const externalLink = (p) => (p.link.kind === 'live' || p.link.kind === 'repo' ? p.link.url : null);
+  const statusOf = (p) => L.statuses[p.link.kind];
+  const count = L.countWords[PROJECTS.length] ?? String(PROJECTS.length);
+  const role = PROFILE.currentRole.replace(/ \(Freelance\)$/, '').replace(/ \((?:freelance|Freelance)\)$/i, '');
+  const summary = fmt(L.summary, { name: t.name, title: PROFILE.title, location: t.location, role });
 
-const statusSuffix = (p) => {
-  const text = p.seo.llmsSummary.toLowerCase();
-  if (p.link.kind === 'private') return /private/.test(text) ? '' : '; private';
-  if (p.link.kind === 'offline') return /shut down|shut-down|offline/.test(text) ? '' : '; shut down';
-  return '';
-};
+  function projectBody(p, level) {
+    const h = '#'.repeat(level);
+    const lines = [];
+    lines.push(`- ${L.category}: ${[t.categories[p.category], ...(p.secondaryCategories ?? []).map((c) => t.categories[c])].join('; ')}`);
+    lines.push(`- ${L.status}: ${statusOf(p)}`);
+    lines.push(`- ${L.year}: ${yearOf(p)}`);
+    lines.push(`- ${L.engagement}: ${p.engagement}`);
+    if (p.role) lines.push(`- ${L.role}: ${p.role}`);
+    lines.push(`- ${L.stack}: ${p.stack.join(', ')}`);
+    if (p.tools?.length) lines.push(`- ${L.tools}: ${p.tools.join(', ')}`);
+    lines.push(`- ${L.link}: ${externalLink(p) ?? L.none}`);
+    lines.push(`- ${L.page}: ${url(p.slug)}`);
+    const out = [lines.join('\n'), '', p.synopsis];
+    if (p.subtitle) out.splice(1, 0, '', `_${p.subtitle}_`);
+    if (p.highlights?.length) out.push('', `${h} ${L.highlights}`, '', p.highlights.map((x) => `- ${x}`).join('\n'));
+    if (p.productScope?.length) out.push('', `${h} ${L.scope}`, '', p.productScope.map((x) => `- ${x}`).join('\n'));
+    if (p.claims?.length) out.push('', `${h} ${L.results}`, '', p.claims.map((c) => `- ${c.text.charAt(0).toUpperCase()}${c.text.slice(1)} (${L.ownerReported})`).join('\n'));
+    return out.join('\n');
+  }
 
-const sections = CATEGORY_ORDER.map((cat) => {
-  const items = PROJECTS.filter((p) => p.category === cat);
-  if (!items.length) return '';
-  const list = items
-    .map((p) => `- [${p.title}](${url(p.slug)}): ${p.seo.llmsSummary.replace(/\.$/, '')}${statusSuffix(p)}`)
-    .join('\n');
-  return `## Projects: ${HEADING[cat]}\n\n${list}\n`;
-}).filter(Boolean).join('\n');
+  const careerLine = [...EXPERIENCES].reverse().map((e) => `${e.role}${e.id === 'founder' || e.id === 'freelance' ? '' : ` ${L.at} ${e.company}`} (${span(e)})`).join('; ');
+  const skillTitles = SKILL_BRANCHES.filter((b) => b.id !== 'learning-backend').map((b) => b.title).join(', ');
+  const learning = SKILL_BRANCHES.find((b) => b.id === 'learning-backend');
+  const learningNames = learning ? learning.nodes.map((n) => n.name).join(', ') : '';
+  const statusSuffix = (p) => {
+    const text = p.seo.llmsSummary.toLowerCase();
+    if (p.link.kind === 'private') return /private|privat|privé|privado|خاص/.test(text) ? '' : `; ${L.privateSuffix}`;
+    if (p.link.kind === 'offline') return /shut down|shut-down|offline|eingestellt|cerrad|fermé|ferm|متوقف|cese/.test(text) ? '' : `; ${L.shutSuffix}`;
+    return '';
+  };
+  const sections = CATEGORY_ORDER.map((cat) => {
+    const items = projects.filter((p) => p.category === cat);
+    if (!items.length) return '';
+    const list = items.map((p) => `- [${p.title}](${url(p.slug)}): ${p.seo.llmsSummary.replace(/\.$/, '')}${statusSuffix(p)}`).join('\n');
+    return `## ${fmt(L.projectsIn, { category: t.categories[cat] })}\n\n${list}\n`;
+  }).filter(Boolean).join('\n');
 
-const llms = `# ${PROFILE.name}
+  const edu = `${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.city}, ${PROFILE.education.year}`;
+  const llms = `# ${t.name}
 
 > ${summary}
 
-This site is his portfolio. Every project below has its own page with a plain-language summary, his role, the tech stack and links. Results quoted on project pages are as stated by the owner. Private client work is described without naming the client or linking to it.
+${L.intro}
 
-## About
+## ${L.about}
 
-- [Profile and quick facts](${SITE_URL}/#level-origin): role, experience since 2020, education (${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.city}, ${PROFILE.education.year}), recognition ("Promising Newcomer" at ITH Technologies)
-- [Career path](${SITE_URL}/#level-career): ${careerLine}
-- [Skills](${SITE_URL}/#level-skills): ${skillTitles}${learningNames ? `; currently learning backend (${learningNames})` : ''}
-- [Contact](${SITE_URL}/#level-contact): email ${PROFILE.email}, LinkedIn, GitHub
+- [${L.profileLink}](${home}#level-origin): ${fmt(L.profileDesc, { education: edu })}
+- [${L.careerLink}](${home}#level-career): ${careerLine}
+- [${L.skillsLink}](${home}#level-skills): ${skillTitles}${learningNames ? `; ${fmt(L.learning, { names: learningNames })}` : ''}
+- [${L.contactLink}](${home}#level-contact): ${fmt(L.contactDesc, { email: PROFILE.email })}
 
 ${sections}
-## Optional
+## ${L.optional}
 
-- [Full project archive](${SITE_URL}/projects), including an "Earlier work" list of older client sites and tools (${EARLIER_WORK.map((e) => e.name).join(', ')}) that are no longer online
-- [Full text for language models](${SITE_URL}/llms-full.txt)
-- [Frontend interview questions](${SITE_URL}/interview-framework)
-- [Arcade](${SITE_URL}/arcade): four small games built for the site (Reel Pong, Brick Breaker, Snake, Dodge)
+- [${L.archive}](${pageUrl(locale, '/projects')}): ${fmt(L.archiveDesc, { names: EARLIER.map((e) => e.name).join(', ') })}
+- [${t.ui.interview}](${pageUrl(locale, '/interview-framework')}): ${t.meta.interviewDescription}
+- [${L.arcadeLink}](${pageUrl(locale, '/arcade')}): ${L.arcadeDesc}
+- [${L.fullText}](${SITE_URL}${prefix}/llms-full.txt)
 - [GitHub](${PROFILE.links.github})
 - [LinkedIn](${PROFILE.links.linkedin})
+${LOCALES.map((l) => `- [${NATIVE_NAME[l]}](${pageUrl(l, '/')}) (${l})`).join('\n')}
 `;
-write('llms.txt', llms);
+  write(`${prefix}/llms.txt`.replace(/^\//, ''), llms);
 
-// ---------- llms-full.txt ----------
-const career = [...EXPERIENCES].reverse().map((e) =>
-  `### ${e.role}, ${e.company} (${span(e)})${e.location ? `\n\nLocation: ${e.location}` : ''}\n\n${e.details.map((d) => `- ${d}`).join('\n')}`,
-).join('\n\n');
-const skills = SKILL_BRANCHES.map((b) => {
-  const names = b.nodes.map((n) => n.name).join(', ');
-  const seen = b.evidence.map((e) => (e.startsWith('experience:') ? EXPERIENCES.find((x) => x.id === e.slice(11))?.company : PROJECTS.find((p) => p.slug === e)?.title)).filter(Boolean);
-  return `- ${b.title}: ${names}${seen.length ? `. Seen in: ${seen.join(', ')}.` : ''}`;
-}).join('\n');
-const projectSections = PROJECTS.map((p) => `## ${p.title}\n\n${projectBody(p, 3)}`).join('\n\n');
-const earlier = EARLIER_WORK.map((e) => `### ${e.name}\n\n${e.year} · ${e.context}. ${e.description}\n\nStack: ${e.stack.join(', ')}. No longer online.`).join('\n\n');
-const date = S.CONTENT_UPDATED;
-const full = `# ${PROFILE.name}
+  const career = [...EXPERIENCES].reverse().map((e) =>
+    `### ${e.role}, ${e.company} (${span(e)})${e.location ? `\n\n${L.location}: ${e.location}` : ''}\n\n${e.details.map((x) => `- ${x}`).join('\n')}`,
+  ).join('\n\n');
+  const skills = SKILL_BRANCHES.map((b) => {
+    const names = b.nodes.map((n) => n.name).join(', ');
+    const seen = b.evidence.map((e) => (e.startsWith('experience:') ? EXPERIENCES.find((x) => x.id === e.slice(11))?.company : projects.find((p) => p.slug === e)?.title)).filter(Boolean);
+    return `- ${b.title}: ${names}${seen.length ? `. ${L.seenIn}: ${seen.join(', ')}.` : ''}`;
+  }).join('\n');
+  const projectSections = projects.map((p) => `## ${p.title}\n\n${projectBody(p, 3)}`).join('\n\n');
+  const earlier = EARLIER.map((e) => `### ${e.name}\n\n${e.year} · ${e.context}. ${e.description}\n\n${L.stack}: ${e.stack.join(', ')}. ${L.stillOnline}`).join('\n\n');
+  const full = `# ${t.name}
 
 > ${summary}
 
-## Quick facts
+## ${L.quickFacts}
 
-- Role: ${PROFILE.title}; currently ${PROFILE.currentRole}
-- Location: ${PROFILE.location}
-- Experience: 6+ years (since 2020)
-- Education: ${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.city}, ${PROFILE.education.year}
-- Recognition: ${PROFILE.award}
-- Focus: React, Next.js, Three.js / WebGL, Shopify, Web3
-- Website: ${SITE_URL}/
+- ${L.role}: ${PROFILE.title}; ${L.currently} ${PROFILE.currentRole}
+- ${L.location}: ${t.location}
+- ${L.experience}: ${L.experienceValue}
+- ${L.education}: ${edu}
+- ${L.recognition}: ${PROFILE.award}
+- ${L.focus}: ${L.focusValue}
+- ${L.website}: ${home}
 
-## Profile
+## ${L.profile}
 
 ${PROFILE.summary.join('\n\n')}
 
-## Career
+## ${L.career}
 
 ${career}
 
-## Skills
+## ${L.skills}
 
 ${skills}
 
-# Projects
+# ${L.projects}
 
-${countWord(PROJECTS.length)} projects. Results marked "owner-reported" are as stated by the owner. Private client work is described without naming the client.
+${fmt(L.projectsNote, { count })}
 
 ${projectSections}
 
-## Earlier work (out of print)
+## ${L.earlier}
 
 ${earlier}
 
-## Contact
+## ${L.contact}
 
 - Email: ${PROFILE.email}
 - LinkedIn: ${PROFILE.links.linkedin}
 - GitHub: ${PROFILE.links.github}
 
-Generated from the site's content files on ${date}.
+${fmt(L.generated, { date: S.CONTENT_UPDATED })}
 `;
-write('llms-full.txt', full);
-
-// ---------- /projects/<slug>.md ----------
-// Drop project .md files of projects that no longer exist (public/ is committed).
-for (const f of readdirSync(join(pub, 'projects'))) {
-  if (f.endsWith('.md') && !PROJECTS.some((p) => `${p.slug}.md` === f)) rmSync(join(pub, 'projects', f));
+  write(`${prefix}/llms-full.txt`.replace(/^\//, ''), full);
+  for (const p of projects) {
+    const md = `# ${p.title}\n\n${projectBody(p, 2)}\n\n${fmt(L.by, { name: t.name })}: ${home}\n`;
+    write(`${prefix}/projects/${p.slug}.md`.replace(/^\//, ''), md);
+    generated.push(md);
+  }
+  generated.push(llms, full);
 }
-for (const p of PROJECTS) {
-  write(`projects/${p.slug}.md`, `# ${p.title}\n\n${projectBody(p, 2)}\n\nBy ${PROFILE.name}: ${SITE_URL}/\n`);
+
+// Drop project .md files of projects that no longer exist (public/ is committed).
+for (const base of ['', ...LOCALES.filter((l) => l !== 'en')]) {
+  const dir = join(pub, base, 'projects');
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir)) {
+    if (f.endsWith('.md') && !PROJECTS.some((p) => `${p.slug}.md` === f)) rmSync(join(dir, f));
+  }
 }
 
 // ---------- content guards ----------
-const all = [llms, full, ...PROJECTS.map((p) => projectBody(p, 2))].join('\n');
+const all = generated.join('\n');
 const bad = [];
 if (/\+91|\b\d{10}\b|9919/.test(all)) bad.push('phone-number pattern in generated text');
 if (/Valerie|SkyAI/i.test(all)) bad.push('Valerie or SkyAI in generated text');
@@ -214,4 +227,4 @@ if (bad.length) {
   console.error(`gen-seo-files: FAILED: ${bad.join('; ')}`);
   process.exit(1);
 }
-console.log(`seo files: robots.txt, sitemap.xml (${indexable.length} urls), llms.txt, llms-full.txt, ${PROJECTS.length} project .md`);
+console.log(`seo files: robots.txt, sitemap.xml (${urls.length} urls), llms.txt and llms-full.txt and ${PROJECTS.length} project .md in each of ${LOCALES.length} languages`);

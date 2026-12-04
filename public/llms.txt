@@ -11,13 +11,13 @@ This site is his portfolio. Every project below has its own page with a plain-la
 - [Skills](https://erhamza.tech/#level-skills): Frontend, Architecture, 3D & Animation, Shopify, Web3 & Blockchain, E-commerce & SaaS, ERP, DevOps & Tools, AI & Automation; currently learning backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
 - [Contact](https://erhamza.tech/#level-contact): email erhamza.dev@gmail.com, LinkedIn, GitHub
 
-## Projects: interactive web
+## Projects: Interactive web
 
 - [NAVIG](https://erhamza.tech/projects/navig): Scroll-driven Three.js and GLSL website with 25,000+ GPU-driven particles at 144 FPS
 - [Studio Solyn](https://erhamza.tech/projects/studio-solyn): Mobile screens designed and built in Framer for a product design studio’s website
 - [MotionGrid](https://erhamza.tech/projects/motiongrid): One-page React showcase of 12 projects for a design agency, with CSS marquee animation
 
-## Projects: e-commerce and Shopify
+## Projects: E-commerce and Shopify
 
 - [Lammle’s Checkout](https://erhamza.tech/projects/lammles): Shopify Checkout Extension with form validation and Shopify Functions for delivery and payment options
 - [Nighat Ahmad Official](https://erhamza.tech/projects/nighat-ahmad-official): Fast, mobile-first Shopify Online Store 2.0 storefront on Dawn for a fashion brand
@@ -31,27 +31,32 @@ This site is his portfolio. Every project below has its own page with a plain-la
 - [Trading Desk and Multi-sig](https://erhamza.tech/projects/dex-cex-multisig-wallet): Private work: real-time DEX and CEX trading dashboards and a multi-signature wallet frontend
 - [NFT Marketplace](https://erhamza.tech/projects/nft-marketplace): Shut-down NFT marketplace: ERC-721 and ERC-1155 on Base, plus Sui and Solana; lazy minting and auctions
 
-## Projects: full-stack and product
+## Projects: Full-stack and Product
 
 - [CodesLytic Budget](https://erhamza.tech/projects/codeslytic-budget): Offline-first Next.js budgeting app with multi-currency tracking, UPI expense splitting and 160+ E2E tests
 - [Unified Trading CRM](https://erhamza.tech/projects/unified-trading-crm): Private work: Angular trading tools merged into one Next.js CRM, load times down 35%
 - [ERPNext for Manufacturing](https://erhamza.tech/projects/erpnext-manufacturing): Private work: custom ERPNext app replacing manual production tracking in a factory
 - [Muftimaaz.com](https://erhamza.tech/projects/muftimaaz): Next.js website for an Islamic scholar with YouTube API caching and audio streaming from Cloudflare R2
 
-## Projects: AI and automation
+## Projects: AI and Automation
 
 - [Agent Workflows](https://erhamza.tech/projects/agent-workflows): Private work: AI agents for lead generation and social content with human approval, built with n8n and ERPNext
 
-## Projects: WordPress
+## Projects: WordPress and Client
 
 - [Promenade Medulin](https://erhamza.tech/projects/promenade-medulin): Five-language WordPress site for a holiday property in Medulin, Croatia, on Kadence with a custom child theme
 - [BookEase](https://erhamza.tech/projects/bookease): WordPress booking plugin in PHP 8 with free-slot selection, confirmation emails and CSV export
 
 ## Optional
 
-- [Full project archive](https://erhamza.tech/projects), including an "Earlier work" list of older client sites and tools (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) that are no longer online
+- [Full project archive](https://erhamza.tech/projects): including an "Earlier work" list of older client sites and tools (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) that are no longer online
+- [Interview framework](https://erhamza.tech/interview-framework): A searchable set of frontend interview questions and short answers on JavaScript, TypeScript, React, Next.js, Angular and Shopify. Answers are in English.
+- [Arcade](https://erhamza.tech/arcade): four small browser games (Pong, Brick Breaker, Snake and Dodge) with keyboard, mouse and touch controls; scores stay in the browser
 - [Full text for language models](https://erhamza.tech/llms-full.txt)
-- [Frontend interview questions](https://erhamza.tech/interview-framework)
-- [Arcade](https://erhamza.tech/arcade): four small games built for the site (Reel Pong, Brick Breaker, Snake, Dodge)
 - [GitHub](https://github.com/hamzam999)
 - [LinkedIn](https://www.linkedin.com/in/er-mohammad-hamza/)
+- [English](https://erhamza.tech/) (en)
+- [العربية](https://erhamza.tech/ar) (ar)
+- [Deutsch](https://erhamza.tech/de) (de)
+- [Español](https://erhamza.tech/es) (es)
+- [Français](https://erhamza.tech/fr) (fr)

@@ -38,24 +38,16 @@ export const SOCIAL_LINKS = {
 } as const;
 
 export const HERO_CONTENT = {
-  name: PROFILE.name,
-  tagline: 'Engineering Business Impact.',
-  lead: 'Results-driven Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences.',
   focus: ['React', 'Next.js', 'Three.js / WebGL', 'Shopify', 'Web3'],
-  availability: 'Available for Collaborations',
 } as const;
 
-/** Credit-style stats (plan 5.2). Each carries its context so it is never shown bare. */
+/** Credit-style stats (plan 5.2); the label of each one is `origin.statLabels[i]` in the catalogue, so a number is never shown bare. */
 export const ABOUT_STATS = [
-  { value: '6+', label: 'years of experience', source: 'resume' },
-  { value: String(PROJECTS.length), label: 'projects in the archive', source: 'site' },
-  {
-    value: '35%',
-    label: 'shorter load times after merging trading tools into one Next.js CRM',
-    source: 'resume',
-  },
-  { value: '30–50%', label: 'performance gains from SSR/SSG and code splitting', source: 'resume' },
-  { value: '30%', label: 'more organic traffic from technical SEO at House of THL', source: 'resume' },
+  { value: '6+', source: 'resume' },
+  { value: String(PROJECTS.length), source: 'site' },
+  { value: '35%', source: 'resume' },
+  { value: '30–50%', source: 'resume' },
+  { value: '30%', source: 'resume' },
 ] as const;
 
 /** ISO date for sitemap lastmod and JSON-LD dateModified; bump by hand when this file's content changes (plan 9.7). */

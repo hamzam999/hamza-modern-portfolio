@@ -55,6 +55,24 @@ for (const g of ['bricks', 'snake', 'dodge']) {
   else fail.push(`arcade game ${g} missing from the manifest`);
 }
 
+// Language packs (src/content/i18n/pack.<lang>.ts): a page loads only its own language's pack (one chunk, preloaded in that
+// language's HTML), so each pack has its own cap and the initial JS of every non-English home page (entry closure plus its pack
+// closure) may exceed the English budget by 25 KB at most. English stays at BUDGET.initialJs.
+{
+  const packKeys = Object.keys(manifest).filter((k) => /(^|\/)src\/content\/i18n\/pack\.(ar|de|es|fr)\.ts$/.test(manifest[k].src ?? ''));
+  if (packKeys.length !== 4) fail.push(`expected 4 language packs, found ${packKeys.length}`);
+  for (const k of packKeys) {
+    const lang = /pack\.(\w+)\.ts$/.exec(manifest[k].src)[1];
+    const closure = new Set();
+    const walkPack = (key) => { if (closure.has(key) || !manifest[key]) return; closure.add(key); (manifest[key].imports ?? []).forEach(walkPack); };
+    walkPack(k);
+    const own = [...closure].filter((key) => !seen.has(key));
+    check(`language pack ${lang} (own chunks)`, own.reduce((n, key) => n + gz(manifest[key].file), 0), 25 * KB);
+    const initial = new Set([...seen, ...closure]);
+    check(`initial JS for /${lang}`, [...initial].reduce((n, key) => n + gz(manifest[key].file), 0), BUDGET.initialJs + 25 * KB);
+  }
+}
+
 // CSS total.
 const assets = path.join(DIST, 'assets');
 const css = readdirSync(assets).filter((f) => f.endsWith('.css'));
@@ -75,6 +93,21 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
   const jsGz = [...seen].reduce((n, k) => n + gz(manifest[k].file), 0);
   const cssGz = css.reduce((n, f) => n + gz(`assets/${f}`), 0);
   check('first-view transfer for /', htmlGz + jsGz + cssGz + fontBytes, 450 * KB);
+}
+
+// Arabic font: preloaded on /ar pages only (two files, 140 KB at most), never on another language.
+{
+  const pre = (f) => [...readFileSync(path.join(DIST, f), 'utf8').matchAll(/<link[^>]+rel="preload"[^>]+as="font"[^>]*>/g)].map((m) => /href="([^"]+)"/.exec(m[0])?.[1]).filter((h) => /noto-arabic-page/.test(h ?? ''));
+  const ar = pre('ar/index.html');
+  check('Arabic font bytes preloaded on /ar', ar.reduce((n, h) => n + readFileSync(path.join(DIST, h.replace(/^\//, ''))).length, 0), 140 * KB);
+  for (const f of ['index.html', 'de/index.html', 'es/index.html', 'fr/index.html']) if (pre(f).length) fail.push(`Arabic font preloaded on ${f}`);
+  if (ar.length !== 2) fail.push('expected 2 Arabic font preloads on /ar');
+  // Every language's home page declares its language and direction, and lists all five hreflang alternates plus x-default.
+  for (const [f, lang, dir] of [['index.html', 'en', 'ltr'], ['ar/index.html', 'ar', 'rtl'], ['de/index.html', 'de', 'ltr'], ['es/index.html', 'es', 'ltr'], ['fr/index.html', 'fr', 'ltr']]) {
+    const html = readFileSync(path.join(DIST, f), 'utf8');
+    if (!html.includes(`<html lang="${lang}" dir="${dir}">`)) fail.push(`dist/${f}: expected <html lang="${lang}" dir="${dir}">`);
+    if ((html.match(/rel="alternate" hreflang=/g) ?? []).length !== 6) fail.push(`dist/${f}: expected 6 hreflang links`);
+  }
 }
 
 // Urdu font (round 2): content-hashed subset referenced by fonts.css must exist in dist and stay small.
@@ -125,20 +158,23 @@ for (const f of files.filter((x) => TEXT.test(x))) {
   if (/Final Boss|boss defeated|door opened/i.test(text)) fail.push(`old wording in dist/${rel}`);
   if (/cobalt/i.test(text) && !/\.(js|css)$/.test(rel)) fail.push(`old accent name in dist/${rel}`);
 }
-for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og/default.png', 'og/projects.png', 'og/arcade.png', 'og/interview.png', '404.html', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png']) {
+for (const f of ['ar', 'de', 'es', 'fr'].flatMap((l) => [`${l}/index.html`, `${l}/404.html`, `${l}/llms.txt`, `${l}/llms-full.txt`, `${l}/projects/navig/index.html`, `${l}/arcade/index.html`, `${l}/interview-framework/index.html`]).concat(['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og/default.png', 'og/projects.png', 'og/arcade.png', 'og/interview.png', '404.html', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png'])) {
   if (!existsSync(path.join(DIST, f))) fail.push(`dist/${f} missing`);
 }
 // Round 4: the committed public/ copies of the generated text files must equal the freshly generated dist/ ones
 // (a stale copy means content changed without `npm run seo`/`npm run build`), and a plain `vite build` must still deploy them.
 {
   const PUB = path.join(ROOT, 'public');
-  const generated = ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', ...(existsSync(path.join(DIST, 'projects')) ? readdirSync(path.join(DIST, 'projects')).filter((f) => f.endsWith('.md')).map((f) => `projects/${f}`) : [])];
+  const mdIn = (base) => (existsSync(path.join(DIST, base, 'projects')) ? readdirSync(path.join(DIST, base, 'projects')).filter((f) => f.endsWith('.md')).map((f) => path.join(base, 'projects', f)) : []);
+  const generated = ['robots.txt', 'sitemap.xml', ...['', 'ar', 'de', 'es', 'fr'].flatMap((l) => [path.join(l, 'llms.txt'), path.join(l, 'llms-full.txt'), ...mdIn(l)])];
   for (const f of generated) {
     if (!existsSync(path.join(PUB, f))) fail.push(`public/${f} missing (run npm run seo and commit it)`);
     else if (!readFileSync(path.join(PUB, f)).equals(readFileSync(path.join(DIST, f)))) fail.push(`public/${f} is out of date versus the content (run npm run seo and commit it)`);
   }
-  for (const f of existsSync(path.join(PUB, 'projects')) ? readdirSync(path.join(PUB, 'projects')).filter((x) => x.endsWith('.md')) : []) {
-    if (!existsSync(path.join(DIST, 'projects', f))) fail.push(`public/projects/${f} has no matching project`);
+  for (const l of ['', 'ar', 'de', 'es', 'fr']) {
+    for (const f of existsSync(path.join(PUB, l, 'projects')) ? readdirSync(path.join(PUB, l, 'projects')).filter((x) => x.endsWith('.md')) : []) {
+      if (!existsSync(path.join(DIST, l, 'projects', f))) fail.push(`public/${l}/projects/${f} has no matching project`);
+    }
   }
 }
 for (const f of files.filter((x) => x.includes(`${path.sep}og${path.sep}`) && x.endsWith('.png'))) {

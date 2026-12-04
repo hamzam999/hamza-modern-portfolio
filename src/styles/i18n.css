@@ -1,0 +1,98 @@
+/* Languages: switcher, language hint, per-language text rules and right-to-left mirroring. Loaded last. */
+
+/* ---------- switcher ---------- */
+.lang-sw--header { position: relative; display: none; }
+@media (min-width: 640px) { .lang-sw--header { display: block; } }
+.lang-sw--header > summary { list-style: none; }
+.lang-sw--header > summary::-webkit-details-marker { display: none; }
+.lang-sw__btn { gap: 0.35em; padding: 0 10px; font: 600 var(--fs-small) / 1 var(--font-ui); letter-spacing: 0.04em; color: var(--ink); cursor: pointer; }
+.lang-sw__btn svg { width: 10px; height: 10px; }
+.lang-sw__list { position: absolute; inset-block-start: calc(100% + 8px); inset-inline-end: 0; z-index: 5; display: grid; min-width: 11rem; padding: 6px; gap: 2px;
+  background: var(--sheet); border: 1px solid var(--line-strong); border-radius: var(--r-2); box-shadow: 0 12px 28px rgb(20 20 20 / 0.16); }
+.lang-sw__opt { display: flex; align-items: center; gap: 0.7em; min-height: 44px; padding: 0 12px; border-radius: var(--r-1); font-size: var(--fs-ui); font-weight: 500; color: var(--ink); text-decoration: none; }
+.lang-sw__opt:hover, .lang-sw__opt:focus-visible { background: var(--selection); }
+.lang-sw__opt:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lang-sw__opt[aria-current='true'] { background: var(--ink); color: var(--paper); }
+.lang-sw__code { min-width: 2.2em; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.06em; }
+.lang-sw--list ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.lang-sw--list .lang-sw__opt { border: 1px solid var(--line-strong); }
+.lang-sw--list .lang-sw__opt[aria-current='true'] { border-color: var(--ink); }
+.footer__lang { margin-top: var(--space-6); }
+.footer__lang .footer__title { margin-bottom: var(--space-3); }
+.menu .lang-sw--list { margin-top: var(--space-2); }
+
+.lang-hint { position: fixed; inset-block-start: calc(var(--topbar-h) + env(safe-area-inset-top) + 8px); inset-inline-start: 50%; translate: -50% 0; z-index: var(--z-toast, 60);
+  display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 2 * var(--gutter)); padding: 4px; background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: 0 8px 20px rgb(20 20 20 / 0.14); font-size: var(--fs-small); font-weight: 500; }
+[dir='rtl'] .lang-hint { translate: 50% 0; }
+.lang-hint__link { display: inline-flex; flex-wrap: wrap; gap: 0.3em; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; border-radius: 999px; }
+.lang-hint__link:hover { background: var(--selection); }
+.lang-hint__x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.lang-hint__x:hover { background: var(--selection); }
+
+/* ---------- longer German, French and Spanish labels wrap instead of clipping ---------- */
+html[lang='de'] body, html[lang='fr'] body, html[lang='es'] body { hyphens: auto; overflow-wrap: break-word; }
+html:not([lang='en']) :is(.btn, .badge, .l3__chip, .l3__more, .iv-cat, .pong__opt span, .consent .btn, .levelnav__link, .footer__linkbtn) { white-space: normal; text-align: center; max-width: 100%; }
+html:not([lang='en']) :is(.levelnav__link, .levelnav__name) { white-space: nowrap; }
+html:not([lang='en']) :is(h1, h2, h3, a, bdi, .tabular) { hyphens: manual; }
+html[lang='de'] :is(.level__heading, .l1__role), html[lang='fr'] :is(.level__heading, .l1__role), html[lang='es'] :is(.level__heading, .l1__role) { overflow-wrap: anywhere; }
+@media (max-width: 480px) { html:not([lang='en']) .l1 .level__heading { font-size: clamp(2.25rem, 11.5vw, var(--fs-display)); } }
+
+/* ---------- Arabic: own font, no letter-spacing (it breaks the joins), taller lines, no uppercase ---------- */
+html[lang='ar'] {
+  --font-ui: "Noto Sans Arabic Page", "Inter Tight", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  --font-read: "Noto Sans Arabic Page", "Newsreader", "Geeza Pro", "Segoe UI", Tahoma, serif;
+}
+html[lang='ar'] body { line-height: 1.75; }
+html[lang='ar'] * { letter-spacing: normal !important; text-transform: none !important; }
+html[lang='ar'] :is(h1, h2, h3, h4) { line-height: 1.35; font-weight: 800; }
+html[lang='ar'] .level__heading { line-height: 1.3; max-width: none; }
+html[lang='ar'] .l1 .level__heading { line-height: 1.2; font-weight: 800; }
+html[lang='ar'] :is(.l1__lead, .l1__tagline, .l5__now, .l6__lead) { line-height: 1.7; font-style: normal; }
+html[lang='ar'] :is(p, li, dd, dt) { line-height: 1.75; }
+html[lang='ar'] em, html[lang='ar'] i { font-style: normal; }
+html[lang='ar'] .tabular, html[lang='ar'] bdi { unicode-bidi: isolate; }
+/* Latin names inside Arabic text read left to right as one unit. */
+html[lang='ar'] :is(.l1__focus li, .l3__chip, .ticker__list li, .archive__stack, .pd__chips li, .earlier__stack) { unicode-bidi: plaintext; }
+
+/* ---------- right to left: what logical properties cannot mirror on their own ---------- */
+[dir='rtl'] .menu__new { margin-left: 0; margin-inline-start: var(--space-2); }
+/* Positioned decorations and corner furniture move to the other side. */
+[dir='rtl'] .level--urdu-right .halftone { right: auto; left: calc(var(--gutter) * 0.4); }
+[dir='rtl'] .level--urdu-left .halftone { left: auto; right: calc(var(--gutter) * 0.4); }
+[dir='rtl'] .l1.level--urdu-right .halftone, [dir='rtl'] .level--page.level--urdu-right .halftone { right: auto; left: max(var(--gutter), calc((100% - var(--content-max)) / 2)); }
+@media (min-width: 1024px) { [dir='rtl'] .l1 .halftone { right: auto; left: var(--gutter); } }
+[dir='rtl'] .collage { right: auto; left: 0; }
+[dir='rtl'] .l3__visa { right: auto; left: 14px; }
+[dir='rtl'] .toast { left: auto; right: max(var(--gutter), env(safe-area-inset-right)); }
+@media (max-width: 599px) { [dir='rtl'] .toast { right: var(--gutter); left: auto; } }
+[dir='rtl'] .skip-link { left: auto; right: max(8px, env(safe-area-inset-right)); }
+[dir='rtl'] .sheet__close { left: auto; right: max(16px, env(safe-area-inset-right)); }
+[dir='rtl'] .l6__stamp { right: auto; left: var(--space-4); }
+[dir='rtl'] .pong__stamp { right: auto; left: var(--space-4); }
+[dir='rtl'] .l4 .level__inner::before { right: auto; left: -10px; }
+[dir='rtl'] .portrait__stamp { right: auto; left: -14px; }
+[dir='rtl'] .xp__dot { right: auto; left: 0; }
+/* Career rail: the line and the nodes sit on the right. */
+[dir='rtl'] .l5__cp::before { left: auto; right: 11px; }
+[dir='rtl'] .l5__node { left: auto; right: 0; }
+@media (min-width: 768px) {
+  [dir='rtl'] .l5__cp::before { left: auto; right: calc(96px + var(--space-5) + 15px); }
+  [dir='rtl'] .l5__node { left: auto; right: calc(96px + var(--space-5)); }
+}
+@media (min-width: 1024px) {
+  [dir='rtl'] .l5__cp::before { left: auto; right: calc(140px + var(--space-5) + 15px); }
+  [dir='rtl'] .l5__node { left: auto; right: calc(140px + var(--space-5)); }
+}
+[dir='rtl'] .l5__bul { padding: 0 1.1em 0 0; }
+[dir='rtl'] .l4__more, [dir='rtl'] .l1__actions { justify-content: flex-start; }
+[dir='rtl'] .pong__legend, [dir='rtl'] .pong__seg legend { float: right; padding: 0 0 0 var(--space-3); }
+/* Things that are objects, not text, stay physical: the ruler scrubber, the shelf and its tapes, the door scene, game boards and pads. */
+[dir='rtl'] :is(.ruler, .shelf-wrap .shelf, .shelf-wrap .reel, .l6__scene, .l6__door, .arc__stage, .arc__pad, .pong__stage, .collage, .film-reel, .ticker__viewport) { direction: ltr; }
+[dir='rtl'] .shelf-wrap .cap-row { direction: ltr; }
+[dir='rtl'] .shelf-wrap .cap { direction: rtl; }
+[dir='rtl'] .ruler__label, [dir='rtl'] .reel__no { direction: rtl; }
+[dir='rtl'] .iv-grid, [dir='rtl'] .iv-card { direction: rtl; }
+/* The levelnav underline and focus chips are symmetric. Numbers and Latin names are isolated so they never reorder around Arabic words. */
+[dir='rtl'] :is(.levelnav__num, .tabular, .archive__count) { unicode-bidi: isolate; }
+[dir='rtl'] .l2__facts dd a { unicode-bidi: isolate; }
+[dir='rtl'] code, [dir='rtl'] pre { direction: ltr; text-align: left; }

@@ -13,3 +13,20 @@
   font-display: block;
   src: url("/fonts/noto-nastaliq-urdu-700-subset.5c0ef437.woff2") format("woff2");
 }
+
+/* Arabic pages only (html[lang='ar'] names this family; the two files are preloaded in /ar HTML and fetched nowhere else).
+   Subset of Noto Sans Arabic (OFL), regular and heavy; Latin names and numerals keep Inter Tight. */
+@font-face {
+  font-family: "Noto Sans Arabic Page";
+  src: url("../assets/fonts/noto-arabic-page-400.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Noto Sans Arabic Page";
+  src: url("../assets/fonts/noto-arabic-page-800.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
