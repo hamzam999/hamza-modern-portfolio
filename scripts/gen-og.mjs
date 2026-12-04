@@ -42,7 +42,7 @@ const sizes = [];
 const site = [
   ['default.png', { title: 'Mohammad Hamza', line: 'Senior Frontend Engineer', focus: 'React · Next.js · Three.js · Shopify · Web3', urdu: urdu('آغاز'), logo }],
   ['projects.png', { title: 'Project archive', line: 'Selected work by Mohammad Hamza', focus: 'Shopify · Web3 · 3D · Full-stack', urdu: urdu('کام'), logo }],
-  ['arcade.png', { title: 'Arcade: Reel Pong', line: 'A small Pong game on this portfolio', focus: 'First to five wins', urdu: urdu('کھیل'), logo }],
+  ['arcade.png', { title: 'Arcade', line: 'Four small games on this portfolio', focus: 'Pong · Brick Breaker · Snake · Dodge', urdu: urdu('کھیل'), logo }],
   ['interview.png', { title: 'Frontend interview questions', line: 'JavaScript, React and Next.js', focus: 'Short answers, searchable', urdu: urdu('ہنر'), logo }],
 ];
 for (const [file, props] of site) {

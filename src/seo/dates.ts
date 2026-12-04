@@ -4,7 +4,7 @@ import { PROJECTS } from '@/content/projects';
 import { SKILLS_UPDATED } from '@/content/skills';
 
 /** Own constants for pages that are not content files (plan 9.7). Bump by hand when the page changes. */
-export const ARCADE_UPDATED = '2026-11-25';
+export const ARCADE_UPDATED = '2026-12-04';
 export const INTERVIEW_UPDATED = '2026-11-25';
 
 const max = (dates: readonly string[]) => dates.reduce((a, b) => (a > b ? a : b));

@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
 const KB = 1024;
-const BUDGET = { initialJs: 110 * KB, shelf: 18 * KB, sheet: 14 * KB, arcade: 14 * KB, css: 34 * KB, fonts: 5, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB, heroPrint: 64 * KB, urduFont: 80 * KB };
+const BUDGET = { initialJs: 110 * KB, shelf: 18 * KB, sheet: 14 * KB, arcade: 14 * KB, arcadeGame: 6 * KB, css: 34 * KB, fonts: 5, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB, heroPrint: 64 * KB, urduFont: 80 * KB };
 
 const manifestPath = path.join(DIST, '.vite/manifest.json');
 if (!existsSync(manifestPath)) {
@@ -45,6 +45,15 @@ const sheet = chunkOf('components/shelf/DetailSheet.tsx');
 if (sheet) check('detail sheet chunk', gz(sheet.file), BUDGET.sheet);
 const arcade = chunkOf('routes/Arcade');
 if (arcade) check('arcade chunk', gz(arcade.file), BUDGET.arcade);
+// Brick Breaker, Snake and Dodge: the shared frame (with its shared helper chunk) and each game load only when picked.
+const arcadeFrame = chunkOf('components/arcade/ArcadeGame');
+if (arcadeFrame) check('arcade game frame (lazy)', [arcadeFrame.file, ...(arcadeFrame.imports ?? []).map((k) => manifest[k]).filter((c) => c && !c.isEntry).map((c) => c.file)].reduce((n, f) => n + gz(f), 0), BUDGET.arcadeGame);
+else fail.push('arcade game frame chunk missing from the manifest');
+for (const g of ['bricks', 'snake', 'dodge']) {
+  const c = chunkOf(`components/arcade/games/${g}`);
+  if (c) check(`arcade game: ${g} (lazy)`, gz(c.file), BUDGET.arcadeGame);
+  else fail.push(`arcade game ${g} missing from the manifest`);
+}
 
 // CSS total.
 const assets = path.join(DIST, 'assets');

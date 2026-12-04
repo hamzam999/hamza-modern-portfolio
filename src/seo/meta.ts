@@ -19,7 +19,7 @@ const ogFile = (slug: string) => ((media[slug]?.hero?.widths.length ?? 0) > 0 ? 
 const OG_ALT = {
   default: 'The hero of the portfolio of Mohammad Hamza, Senior Frontend Engineer: his name and title beside a collage of project prints',
   projects: 'Project archive of Mohammad Hamza: Shopify, Web3, 3D and full-stack work',
-  arcade: 'Reel Pong, a small Pong game on the portfolio of Mohammad Hamza',
+  arcade: 'The arcade on the portfolio of Mohammad Hamza: Reel Pong, Brick Breaker, Snake and Dodge',
   interview: 'Frontend interview questions on JavaScript, React and Next.js',
 } as const;
 
@@ -44,9 +44,9 @@ const STATIC: Record<string, Omit<RouteMeta, 'canonical' | 'og'> & { path: strin
   '/arcade': {
     path: '/arcade',
     og: { type: 'website', file: 'arcade', alt: OG_ALT.arcade },
-    title: 'Arcade: Reel Pong | Mohammad Hamza',
+    title: 'Arcade: Pong, Brick Breaker, Snake, Dodge | Mohammad Hamza',
     description:
-      'Play Reel Pong, a small paper-and-green Pong game built for this portfolio. First to five wins; touch, mouse and keyboard supported.',
+      'Play four small games built for this portfolio: Reel Pong, Brick Breaker, Snake and Dodge. Touch, mouse and keyboard supported.',
     robots: 'index, follow',
   },
   '/interview-framework': {

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 type Hooks = { __aq: { reset: () => void; state: () => { xp: number; events: Record<string, string> } }; __pong: { s: Record<string, number | string>; setPlayerAlong: (v: number) => void } };
@@ -12,14 +13,15 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('@arcade', () => {
-  test('@arcade page content, one H1, controls and placeholders', async ({ page }) => {
+  test('@arcade page content, one H1, controls and the game picker', async ({ page }) => {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Arcade');
     await expect(page.getByTestId('pong-score')).toContainText('You 0');
     await expect(page.getByTestId('pong-score')).toContainText('CPU 0');
     await expect(page.getByRole('button', { name: 'Start game' })).toBeVisible();
     await expect(page.getByRole('radio', { name: 'Normal' })).toBeChecked();
-    await expect(page.getByText('Coming later')).toHaveCount(2);
+    await expect(page.getByRole('navigation', { name: 'Pick a game' }).getByRole('button')).toHaveCount(4);
+    await expect(page.getByText('Coming later')).toHaveCount(0);
     await expect(page.getByTestId('arcade-early')).toContainText('You found the arcade early');
     expect(await page.content()).not.toMatch(/\+91|9919/);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -167,5 +169,127 @@ test.describe('@arcade', () => {
       const b = await loc.boundingBox();
       expect(b?.height ?? 0).toBeGreaterThanOrEqual(43.5);
     }
+  });
+});
+
+const NEW_GAMES = [
+  { title: 'Brick Breaker', file: 'bricks' },
+  { title: 'Snake', file: 'snake' },
+  { title: 'Dodge', file: 'dodge' },
+] as const;
+const field = (page: Page, title: string) => page.getByRole('img', { name: new RegExp(`${title} game field`) });
+const picker = (page: Page) => page.getByRole('navigation', { name: 'Pick a game' });
+
+test.describe('@arcade picker and the three extra games', () => {
+  test('@arcade picker lists four games, Reel Pong is picked, the others load only when picked', async ({ page }) => {
+    const requested: string[] = [];
+    page.on('request', (r) => { if (/\/assets\/(bricks|snake|dodge|ArcadeGame)/.test(r.url())) requested.push(r.url()); });
+    await page.goto('/arcade');
+    await page.waitForLoadState('networkidle');
+    const names = await picker(page).getByRole('button').evaluateAll((els) => els.map((e) => e.querySelector('span')?.textContent));
+    expect(names).toEqual(['Reel Pong', 'Brick Breaker', 'Snake', 'Dodge']);
+    await expect(picker(page).getByRole('button', { name: /^Reel Pong/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(requested, 'no game chunk before a pick').toEqual([]);
+    await picker(page).getByRole('button', { name: /^Snake/ }).click();
+    await expect(field(page, 'Snake')).toBeVisible();
+    expect(requested.some((u) => /snake/.test(u))).toBe(true);
+    expect(requested.some((u) => /bricks|dodge/.test(u))).toBe(false);
+  });
+
+  for (const g of NEW_GAMES) {
+    test(`@arcade ${g.title}: starts, pauses, restarts, Escape returns, no console errors, no overflow, axe`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto('/arcade');
+      await page.waitForFunction(() => '__aq' in window);
+      await picker(page).getByRole('button', { name: new RegExp(`^${g.title}`) }).click();
+      const c = field(page, g.title);
+      await expect(c).toBeVisible();
+      await expect(c).toHaveAttribute('data-phase', 'ready');
+      await expect(page.getByTestId('arc-score')).toContainText('Score 0');
+      await expect(page.getByTestId('arc-score')).toContainText('Best');
+      await page.getByRole('button', { name: 'Start game' }).click();
+      await expect(c).toHaveAttribute('data-phase', 'running');
+      await expect(page.getByTestId('arc-live')).toContainText('started');
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await expect(c).toHaveAttribute('data-phase', 'paused');
+      await page.getByRole('button', { name: 'Resume' }).click();
+      await expect(c).toHaveAttribute('data-phase', 'running');
+      await page.keyboard.press('p');
+      await expect(c).toHaveAttribute('data-phase', 'paused');
+      await page.keyboard.press('Space');
+      await expect(c).toHaveAttribute('data-phase', 'running');
+      await page.waitForTimeout(300);
+      await page.getByRole('button', { name: 'Restart' }).click();
+      await expect(c).toHaveAttribute('data-phase', 'running');
+      await expect(page.getByTestId('arc-live')).toContainText('restarted');
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(over).toBeLessThanOrEqual(0);
+      await page.keyboard.press('p');
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('img', { name: /Reel Pong game field/ })).toBeVisible();
+      await expect(field(page, g.title)).toHaveCount(0);
+      await expect(picker(page).getByRole('button', { name: /^Reel Pong/ })).toBeFocused();
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('@arcade keyboard steers Brick Breaker and Dodge, arrows do not scroll', async ({ page }) => {
+    await page.goto('/arcade');
+    for (const title of ['Brick Breaker', 'Dodge'] as const) {
+      await picker(page).getByRole('button', { name: new RegExp(`^${title}`) }).click();
+      const c = field(page, title);
+      await page.getByRole('button', { name: 'Start game' }).click();
+      await expect(c).toHaveAttribute('data-phase', 'running');
+      const y0 = await page.evaluate(() => window.scrollY);
+      const before = await c.screenshot();
+      await page.keyboard.down('ArrowLeft');
+      await page.waitForTimeout(350);
+      await page.keyboard.up('ArrowLeft');
+      const after = await c.screenshot();
+      expect(Buffer.compare(before, after)).not.toBe(0);
+      expect(await page.evaluate(() => window.scrollY)).toBe(y0);
+    }
+  });
+
+  test('@arcade touch pad: Snake pad is at least 44 px and steers, no overflow at 390', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/arcade');
+    await picker(page).getByRole('button', { name: /^Snake/ }).click();
+    const pad = page.getByRole('group', { name: 'Touch controls' });
+    await expect(pad).toBeVisible();
+    for (const n of ['Up', 'Left', 'Down', 'Right']) {
+      const b = await pad.getByRole('button', { name: n, exact: true }).boundingBox();
+      expect(b?.height ?? 0).toBeGreaterThanOrEqual(44);
+      expect(b?.width ?? 0).toBeGreaterThanOrEqual(44);
+    }
+    for (const n of ['Start game', 'Restart']) {
+      const b = await page.getByRole('button', { name: n }).boundingBox();
+      expect(b?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+    }
+    await page.getByRole('button', { name: 'Start game' }).click();
+    await expect(field(page, 'Snake')).toHaveAttribute('data-phase', 'running');
+    await pad.getByRole('button', { name: 'Up', exact: true }).click();
+    await pad.getByRole('button', { name: 'Left', exact: true }).click();
+    await expect(field(page, 'Snake')).toHaveAttribute('data-phase', /running|over/);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over).toBeLessThanOrEqual(0);
+  });
+
+  test('@arcade best score is kept in localStorage and blocked storage does not break the game', async ({ page }) => {
+    await page.goto('/arcade');
+    await page.evaluate(() => localStorage.setItem('arcade:best:dodge', '42'));
+    await picker(page).getByRole('button', { name: /^Dodge/ }).click();
+    await expect(page.getByTestId('arc-score')).toContainText('Best 42');
+    await page.context().addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
+    });
+    await page.reload();
+    await picker(page).getByRole('button', { name: /^Dodge/ }).click();
+    await page.getByRole('button', { name: 'Start game' }).click();
+    await expect(field(page, 'Dodge')).toHaveAttribute('data-phase', 'running');
   });
 });

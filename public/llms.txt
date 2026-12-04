@@ -52,6 +52,6 @@ This site is his portfolio. Every project below has its own page with a plain-la
 - [Full project archive](https://erhamza.tech/projects), including an "Earlier work" list of older client sites and tools (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) that are no longer online
 - [Full text for language models](https://erhamza.tech/llms-full.txt)
 - [Frontend interview questions](https://erhamza.tech/interview-framework)
-- [Arcade](https://erhamza.tech/arcade)
+- [Arcade](https://erhamza.tech/arcade): four small games built for the site (Reel Pong, Brick Breaker, Snake, Dodge)
 - [GitHub](https://github.com/hamzam999)
 - [LinkedIn](https://www.linkedin.com/in/er-mohammad-hamza/)

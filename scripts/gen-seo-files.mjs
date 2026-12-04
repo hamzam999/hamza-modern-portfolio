@@ -131,7 +131,7 @@ ${sections}
 - [Full project archive](${SITE_URL}/projects), including an "Earlier work" list of older client sites and tools (${EARLIER_WORK.map((e) => e.name).join(', ')}) that are no longer online
 - [Full text for language models](${SITE_URL}/llms-full.txt)
 - [Frontend interview questions](${SITE_URL}/interview-framework)
-- [Arcade](${SITE_URL}/arcade)
+- [Arcade](${SITE_URL}/arcade): four small games built for the site (Reel Pong, Brick Breaker, Snake, Dodge)
 - [GitHub](${PROFILE.links.github})
 - [LinkedIn](${PROFILE.links.linkedin})
 `;

@@ -7,7 +7,7 @@ import { GAMES, type ArcadeGame } from '@/components/arcade/games';
 import { selectUnlockedArcade, useGame } from '@/game/store';
 
 /** The shared frame of the three extra games: a separate chunk that loads when one of them is picked. */
-const ArcadeGameFrame = lazy(() => import('@/components/arcade/ArcadeGame'));
+const ArcadeGameFrame = /* @__PURE__ */ lazy(() => import('@/components/arcade/ArcadeGame'));
 
 type GameId = ArcadeGame['id'];
 
