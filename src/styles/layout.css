@@ -13,7 +13,7 @@
    is the page progress, the same red as the 16.7 ms ruler at the top of the home page; over budget the number and the outline turn red. Off without motion and below 1000 px. */
 .fps { display: none; position: relative; overflow: hidden; direction: ltr; unicode-bidi: isolate; min-width: 8.6em; justify-content: center; align-items: center; height: 30px; padding: 0 12px; border: var(--bd) solid var(--ink); border-radius: 99px; background: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--c-muted); pointer-events: none; }
 .fps__of { margin-inline-start: 0.3em; }
-.fps__ms { color: var(--ink); font-weight: 800; display: inline-block; min-width: 3ch; text-align: end; }
+.fps__ms { color: var(--ink); font-weight: 800; display: inline-block; min-width: 4ch; text-align: end; }
 .fps__bar { position: absolute; inset: auto 0 0 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
 .fps.is-over { border-color: var(--c-budget-text); }
 .fps.is-over .fps__ms { color: var(--c-budget-text); }

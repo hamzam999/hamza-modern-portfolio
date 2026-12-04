@@ -26,6 +26,11 @@ export function initHome(intro: Intro): Undo | void {
     const mm = motion ? gsap.matchMedia() : null;
     if (mm) undo.push(() => mm.revert());
     undo.push(rail(motion));
+    // The hero intro is CSS only; once its animations are over the [data-intro] pose is dropped so the letters are plain text again.
+    const hero = main.querySelector<HTMLElement>('#hero[data-intro]');
+    if (hero) {
+      Promise.all(hero.getAnimations({ subtree: true }).map((a) => a.finished)).catch(() => {}).then(() => hero.removeAttribute('data-intro'));
+    }
     if (mm) relayout(main, undo);
     if (mm) {
       headings(main, intro);

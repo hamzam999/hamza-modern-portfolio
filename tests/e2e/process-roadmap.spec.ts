@@ -32,9 +32,16 @@ test.describe('@process-roadmap', () => {
     const vw = page.viewportSize()!.width;
     const sizes = await page.locator('#how .m p').evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)));
     for (const s of sizes) expect(s).toBeGreaterThanOrEqual(vw > 900 ? 20 : 18);
-    const tops = await page.locator('#how .m').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));
-    const cols = new Set(tops.slice(0, 3)).size;
-    if (vw >= 1000) { expect(new Set(tops).size).toBe(2); expect(cols).toBe(1); } else expect(new Set(tops).size).toBe(6);
+    // Wide: a descending staircase, so the tops step down one stair per column and the bottoms of a row stay aligned.
+    const edge = await page.locator('#how .m').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY) }; }));
+    const tops = edge.map((x) => x.top);
+    const bottoms = edge.map((x) => x.bottom);
+    if (vw >= 1000) {
+      expect(new Set(bottoms).size).toBe(2);
+      expect(new Set(bottoms.slice(0, 3)).size).toBe(1);
+      expect(tops[0]!).toBeLessThan(tops[1]!);
+      expect(tops[1]!).toBeLessThan(tops[2]!);
+    } else expect(new Set(tops).size).toBe(6);
   });
 
   test('@roadmap ordered list: four roles plus education, every bullet, I am here first, path has length', async ({ page }) => {
