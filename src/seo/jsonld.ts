@@ -1,28 +1,29 @@
-import { EXPERIENCES } from '@/content/experience';
 import manifest from '@/content/media-manifest.json';
-import { PROFILE } from '@/content/profile';
 import { PROJECTS } from '@/content/projects';
-import { SKILL_BRANCHES } from '@/content/skills';
+import { splitPath, type Locale } from '@/i18n/locales';
+import { localizeBranches, localizeExperiences, localizeProfile, localizeProject } from '@/i18n/localize';
+import { packOr } from '@/i18n/packs';
 import type { MediaManifest } from '@/types/content';
 import { ARCADE_UPDATED, CONTENT_UPDATED, INTERVIEW_UPDATED, PROJECTS_UPDATED } from './dates';
-import { getRouteMeta } from './meta';
+import { absoluteUrl, getRouteMeta } from './meta';
 import { SITE_NAME, SITE_URL } from './site';
 
 type Json = Record<string, unknown>;
 type Project = (typeof PROJECTS)[number];
 
 const media = manifest as MediaManifest;
-const ID = { person: `${SITE_URL}/#person`, website: `${SITE_URL}/#website`, logo: `${SITE_URL}/#logo` };
+const ID = { person: `${SITE_URL}/#person`, logo: `${SITE_URL}/#logo` };
+const websiteId = (locale: Locale) => `${absoluteUrl(locale, '/')}#website`;
 
 /** The logo: the Urdu letter hamza on a green ticket (public/icon-512.png, built by `npm run urdu`). */
-const logoNode = (): Json => ({
+const logoNode = (caption: string): Json => ({
   '@type': 'ImageObject',
   '@id': ID.logo,
   url: `${SITE_URL}/icon-512.png`,
   contentUrl: `${SITE_URL}/icon-512.png`,
   width: 512,
   height: 512,
-  caption: 'Mohammad Hamza logo: the Urdu letter hamza on a green ticket',
+  caption,
 });
 
 /** Largest hero width that was actually built, or null when the project has no screenshot yet. */
@@ -46,87 +47,108 @@ export function fullPageImages(slug: string): { url: string; path: string; devic
 }
 
 const graph = (nodes: Json[]): Json => ({ '@context': 'https://schema.org', '@graph': nodes });
-const personStub: Json = { '@type': 'Person', '@id': ID.person, name: SITE_NAME, url: `${SITE_URL}/` };
-const websiteNode = (): Json => ({
+
+/** Everything a page's graph needs in one language: URLs, translated content and the labels. */
+function ctx(locale: Locale) {
+  const { t, d } = packOr(locale);
+  const projects = PROJECTS.map((p) => localizeProject(p, d, t));
+  return {
+    locale, t, d, projects,
+    name: t.name,
+    home: absoluteUrl(locale, '/'),
+    url: (path: string) => absoluteUrl(locale, path),
+    profile: localizeProfile(d),
+    experiences: localizeExperiences(d),
+    branches: localizeBranches(d),
+  };
+}
+type Ctx = ReturnType<typeof ctx>;
+
+const personStub = (c: Ctx): Json => ({ '@type': 'Person', '@id': ID.person, name: c.name, url: c.home });
+const websiteNode = (c: Ctx): Json => ({
   '@type': 'WebSite',
-  '@id': ID.website,
-  url: `${SITE_URL}/`,
-  name: SITE_NAME,
-  inLanguage: 'en',
+  '@id': websiteId(c.locale),
+  url: c.home,
+  name: c.name,
+  inLanguage: c.locale,
   publisher: { '@id': ID.person },
   image: { '@id': ID.logo },
 });
-const crumbs = (items: Array<[string, string]>): Json => ({
+const crumbs = (c: Ctx, items: Array<[string, string]>): Json => ({
   '@type': 'BreadcrumbList',
-  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + path })),
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: c.url(path) })),
 });
+const common = (c: Ctx): Json[] => [websiteNode(c), logoNode(c.t.meta.logoCaption), personStub(c)];
 
-function knowsAbout(): string[] {
-  return [...new Set(SKILL_BRANCHES.flatMap((b) => b.nodes.map((n) => n.name.replace(/ \(.*\)$/, ''))))];
+function knowsAbout(c: Ctx): string[] {
+  return [...new Set(c.branches.flatMap((b) => b.nodes.map((n) => n.name.replace(/ \(.*\)$/, ''))))];
 }
 
-function home(): Json {
-  const current = EXPERIENCES.find((e) => e.end === null);
+function home(c: Ctx): Json {
+  const { profile } = c;
+  const current = c.experiences.find((e) => e.end === null);
   const person: Json = {
     '@type': 'Person',
     '@id': ID.person,
-    name: PROFILE.name,
-    url: `${SITE_URL}/`,
+    name: c.name,
+    url: c.home,
     image: `${SITE_URL}/og/default.png`,
-    jobTitle: PROFILE.title,
-    description: PROFILE.summary[0],
-    email: `mailto:${PROFILE.email}`,
+    jobTitle: profile.title,
+    description: profile.summary[0],
+    email: `mailto:${profile.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Kanpur', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
-      name: PROFILE.education.school,
-      address: { '@type': 'PostalAddress', addressLocality: PROFILE.education.city, addressCountry: 'IN' },
+      name: profile.education.school,
+      address: { '@type': 'PostalAddress', addressLocality: profile.education.city, addressCountry: 'IN' },
     },
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'degree',
-      name: PROFILE.education.degree,
-      dateCreated: String(PROFILE.education.year),
+      name: profile.education.degree,
+      dateCreated: String(profile.education.year),
     },
     award: 'Promising Newcomer, ITH Technologies',
     hasOccupation: {
       '@type': 'Occupation',
-      name: current?.role ?? PROFILE.currentRole,
+      name: current?.role ?? profile.currentRole,
       occupationLocation: { '@type': 'Country', name: 'India' },
       skills: 'React, Next.js, TypeScript, Shopify, ERPNext/Frappe, Web3, Three.js',
     },
-    knowsAbout: knowsAbout(),
-    sameAs: [PROFILE.links.linkedin, PROFILE.links.github],
+    knowsAbout: knowsAbout(c),
+    sameAs: [profile.links.linkedin, profile.links.github],
   };
   return graph([
     person,
-    websiteNode(),
-    logoNode(),
+    websiteNode(c),
+    logoNode(c.t.meta.logoCaption),
     {
       '@type': 'ProfilePage',
-      '@id': `${SITE_URL}/#profile`,
-      url: `${SITE_URL}/`,
-      name: 'Mohammad Hamza · Senior Frontend Developer',
-      isPartOf: { '@id': ID.website },
+      '@id': `${c.home}#profile`,
+      url: c.home,
+      name: c.t.meta.profileName,
+      inLanguage: c.locale,
+      isPartOf: { '@id': websiteId(c.locale) },
       mainEntity: { '@id': ID.person },
       dateModified: CONTENT_UPDATED,
     },
   ]);
 }
 
-const workId = (slug: string) => `${SITE_URL}/projects/${slug}#work`;
+const workId = (c: Ctx, slug: string) => `${c.url(`/projects/${slug}`)}#work`;
 
-function projectNode(p: Project): Json {
+function projectNode(c: Ctx, p: Project): Json {
   const hero = heroImage(p.slug);
   const node: Json = {
     '@type': p.seo.schemaType,
-    '@id': workId(p.slug),
+    '@id': workId(c, p.slug),
     name: p.title,
-    url: `${SITE_URL}/projects/${p.slug}`,
+    url: c.url(`/projects/${p.slug}`),
     description: p.synopsis,
+    inLanguage: c.locale,
     keywords: p.stack.join(', '),
     creator: { '@id': ID.person },
-    isPartOf: { '@id': ID.website },
+    isPartOf: { '@id': websiteId(c.locale) },
     dateModified: p.updated,
   };
   if ('applicationCategory' in p.seo) node.applicationCategory = p.seo.applicationCategory;
@@ -142,65 +164,61 @@ function projectNode(p: Project): Json {
   return node;
 }
 
-function project(slug: string): Json | null {
-  const p = PROJECTS.find((x) => x.slug === slug);
+function project(c: Ctx, slug: string): Json | null {
+  const p = c.projects.find((x) => x.slug === slug) as Project | undefined;
   if (!p) return null;
-  return graph([
-    projectNode(p),
-    crumbs([['Home', '/'], ['Projects', '/projects'], [p.title, `/projects/${p.slug}`]]),
-    websiteNode(),
-    logoNode(),
-    personStub,
-  ]);
+  const m = c.t.meta;
+  return graph([projectNode(c, p), crumbs(c, [[m.crumbHome, '/'], [m.crumbProjects, '/projects'], [p.title, `/projects/${p.slug}`]]), ...common(c)]);
 }
 
-function projectsIndex(): Json {
-  const m = getRouteMeta('/projects');
+function projectsIndex(c: Ctx): Json {
+  const meta = getRouteMeta(c.url('/projects').replace(SITE_URL, '') || '/projects');
+  const m = c.t.meta;
   return graph([
     {
       '@type': 'CollectionPage',
-      '@id': `${SITE_URL}/projects#page`,
-      url: `${SITE_URL}/projects`,
-      name: m.title,
-      description: m.description,
-      isPartOf: { '@id': ID.website },
+      '@id': `${c.url('/projects')}#page`,
+      url: c.url('/projects'),
+      name: meta.title,
+      description: meta.description,
+      inLanguage: c.locale,
+      isPartOf: { '@id': websiteId(c.locale) },
       dateModified: PROJECTS_UPDATED,
-      hasPart: PROJECTS.map((p) => ({ '@id': workId(p.slug) })),
+      hasPart: PROJECTS.map((p) => ({ '@id': workId(c, p.slug) })),
     },
-    ...PROJECTS.map(projectNode),
-    crumbs([['Home', '/'], ['Projects', '/projects']]),
-    websiteNode(),
-    logoNode(),
-    personStub,
+    ...(c.projects as Project[]).map((p) => projectNode(c, p)),
+    crumbs(c, [[m.crumbHome, '/'], [m.crumbProjects, '/projects']]),
+    ...common(c),
   ]);
 }
 
-function plainPage(path: string, updated: string): Json {
-  const m = getRouteMeta(path);
+function plainPage(c: Ctx, path: string, updated: string): Json {
+  const meta = getRouteMeta(c.url(path).replace(SITE_URL, ''));
   return graph([
     {
       '@type': 'WebPage',
-      '@id': `${SITE_URL}${path}#page`,
-      url: `${SITE_URL}${path}`,
-      name: m.title,
-      description: m.description,
-      isPartOf: { '@id': ID.website },
+      '@id': `${c.url(path)}#page`,
+      url: c.url(path),
+      name: meta.title,
+      description: meta.description,
+      inLanguage: c.locale,
+      isPartOf: { '@id': websiteId(c.locale) },
       dateModified: updated,
     },
-    crumbs([['Home', '/'], [m.title.split(' | ')[0] ?? m.title, path]]),
-    websiteNode(),
-    logoNode(),
-    personStub,
+    crumbs(c, [[c.t.meta.crumbHome, '/'], [meta.title.split(' | ')[0] ?? meta.title, path]]),
+    ...common(c),
   ]);
 }
 
-/** JSON-LD document for a route, or null when the route is not indexable (404). */
+/** JSON-LD document for a route (with or without a language prefix), or null when the route is not indexable (404). */
 export function getJsonLd(route: string): Json | null {
-  const path = route.length > 1 ? route.replace(/\/$/, '') : route;
-  if (path === '/') return home();
-  if (path === '/projects') return projectsIndex();
-  if (path === '/arcade') return plainPage(path, ARCADE_UPDATED);
-  if (path === '/interview-framework') return plainPage(path, INTERVIEW_UPDATED);
-  if (path.startsWith('/projects/')) return project(path.slice('/projects/'.length));
+  const { locale, path: raw } = splitPath(route);
+  const path = raw.length > 1 ? raw.replace(/\/$/, '') : raw;
+  const c = ctx(locale);
+  if (path === '/') return home(c);
+  if (path === '/projects') return projectsIndex(c);
+  if (path === '/arcade') return plainPage(c, path, ARCADE_UPDATED);
+  if (path === '/interview-framework') return plainPage(c, path, INTERVIEW_UPDATED);
+  if (path.startsWith('/projects/')) return project(c, path.slice('/projects/'.length));
   return null;
 }

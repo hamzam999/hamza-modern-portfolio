@@ -1,11 +1,13 @@
-import { Link } from 'react-router-dom';
-import { FEATURED } from '@/content/projects';
 import { LEVELS } from '@/content/levels';
-import { PROFILE, SOCIAL_LINKS } from '@/content/profile';
+import { SOCIAL_LINKS } from '@/content/profile';
 import { selectUnlockedArcade, useGame } from '@/game/store';
 import { useLevelNav } from '@/lib/useLevelNav';
-import { useLocation } from 'react-router-dom';
+import { fmt, localePath } from '@/i18n/locales';
+import { useFeatured, useProfile } from '@/i18n/localize';
+import { Link, useHref, useLocation } from '@/i18n/router';
+import { useLocale, useT } from '@/i18n/react';
 import { HamzaMark } from '@/components/brand/HamzaMark';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { ResetProgress, SettingsToggles } from './Settings';
 
 const door = () => {
@@ -16,6 +18,12 @@ const firstSentence = (s: string) => (s.split('. ')[0] ?? s).replace(/\.$/, '') 
 
 export function Footer() {
   const { pathname } = useLocation();
+  const t = useT();
+  const f = t.footer;
+  const locale = useLocale();
+  const href = useHref();
+  const PROFILE = useProfile();
+  const FEATURED = useFeatured();
   const goLevel = useLevelNav();
   const unlocked = useGame(selectUnlockedArcade);
   const arcadeSeen = useGame((s) => s.arcadeSeen);
@@ -27,34 +35,34 @@ export function Footer() {
           <div className="footer__col footer__col--intro">
             <p className="footer__name">
               <HamzaMark className="footer__logo" />
-              {PROFILE.name}
+              {t.name}
             </p>
             <p className="footer__role">{PROFILE.title}</p>
             <p className="footer__bio">{firstSentence(PROFILE.summary[0] ?? '')}</p>
           </div>
-          <nav aria-label="Footer levels" className="footer__col">
-            <h2 className="footer__title">Levels</h2>
+          <nav aria-label={t.ui.footerLevels} className="footer__col">
+            <h2 className="footer__title">{f.levels}</h2>
             <ul className="footer__list">
-              {LEVELS.map((l) => (
+              {LEVELS.map((l, i) => (
                 <li key={l.id}>
                   <a
-                    href={pathname === '/' ? `#${l.anchor}` : `/#${l.anchor}`}
+                    href={pathname === '/' ? `#${l.anchor}` : href(`/#${l.anchor}`)}
                     onClick={(e) => {
                       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                       e.preventDefault();
                       goLevel(l.anchor);
                     }}
                   >
-                    {l.name}
+                    {t.levels[i]?.name}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-          <nav aria-label="Footer archive" className="footer__col">
-            <h2 className="footer__title">Archive</h2>
+          <nav aria-label={t.ui.footerArchive} className="footer__col">
+            <h2 className="footer__title">{f.archive}</h2>
             <ul className="footer__list">
-              <li><Link to="/projects">All projects</Link></li>
+              <li><Link to="/projects">{t.ui.allProjects}</Link></li>
               {FEATURED.slice(0, 5).map((p) => (
                 <li key={p.slug}>
                   <Link to={`/projects/${p.slug}`}>{p.cardTitle}</Link>
@@ -63,37 +71,41 @@ export function Footer() {
             </ul>
           </nav>
           <div className="footer__col">
-            <h2 className="footer__title">Elsewhere</h2>
+            <h2 className="footer__title">{f.elsewhere}</h2>
             <ul className="footer__list">
-              <li><a href={`mailto:${SOCIAL_LINKS.email}`} onClick={door}>Email</a></li>
+              <li><a href={`mailto:${SOCIAL_LINKS.email}`} onClick={door}>{f.email}</a></li>
               <li><a href={SOCIAL_LINKS.linkedin} rel="noopener noreferrer" onClick={door}>LinkedIn</a></li>
               <li><a href={SOCIAL_LINKS.github} rel="noopener noreferrer" onClick={door}>GitHub</a></li>
-              {PROFILE.resumePdf && <li><a href={PROFILE.resumePdf} onClick={door}>Resume (PDF)</a></li>}
+              {PROFILE.resumePdf && <li><a href={PROFILE.resumePdf} onClick={door}>{t.ui.resume}</a></li>}
             </ul>
           </div>
           <div className="footer__col">
-            <h2 className="footer__title">Extras</h2>
+            <h2 className="footer__title">{f.extras}</h2>
             <ul className="footer__list">
               <li>
-                <Link to="/arcade">{unlocked && !arcadeSeen ? 'Arcade · NEW' : 'Arcade'}</Link>
+                <Link to="/arcade">{unlocked && !arcadeSeen ? t.ui.arcadeNew : t.ui.arcade}</Link>
               </li>
               <li>
                 <button type="button" className="footer__linkbtn" aria-haspopup="dialog" onClick={() => setPassportOpen(true)}>
-                  Passport
+                  {t.ui.passport}
                 </button>
               </li>
-              <li><Link to="/interview-framework">Interview framework</Link></li>
-              <li><a href="/llms.txt" type="text/plain">llms.txt</a></li>
+              <li><Link to="/interview-framework">{t.ui.interview}</Link></li>
+              <li><a href={localePath(locale, '/llms.txt')} type="text/plain">llms.txt</a></li>
             </ul>
           </div>
+        </div>
+        <div className="footer__lang">
+          <h2 className="footer__title">{f.languages}</h2>
+          <LanguageSwitcher variant="list" />
         </div>
         <div className="footer__settings">
           <SettingsToggles />
           <ResetProgress />
         </div>
         <p className="footer__colophon">
-          Technology icons: Simple Icons (CC0), Devicon (MIT); logos are trademarks of their owners.<br />
-          Set in Inter Tight and Newsreader. Built with React and Vite. © {__BUILD_YEAR__} {PROFILE.name}.
+          {f.icons}<br />
+          {fmt(f.built, { year: __BUILD_YEAR__, name: t.name })}
         </p>
       </div>
     </footer>

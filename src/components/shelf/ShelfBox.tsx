@@ -1,6 +1,7 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { FEATURED } from '@/content/projects';
+import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
+import { useLocation, useNavigate } from '@/i18n/router';
+import { useFeatured } from '@/i18n/localize';
+import { useT } from '@/i18n/react';
 import { useGame } from '@/game/store';
 import { useReducedMotion } from '@/lib/motion';
 import { TapeGrid } from '@/components/projects/TapeGrid';
@@ -24,7 +25,7 @@ class ShelfBoundary extends Component<{ onError: () => void; children: ReactNode
 }
 
 /** E2E only: `?shelfN=14` runs the windowed path with a longer list (plan 6.4, P3-9). */
-function testItems(): readonly Project[] {
+function testItems(FEATURED: readonly Project[]): readonly Project[] {
   if (import.meta.env.VITE_TEST_HOOKS !== 'true' || typeof window === 'undefined') return FEATURED;
   const n = Number(new URLSearchParams(window.location.search).get('shelfN'));
   if (!Number.isFinite(n) || n < 1) return FEATURED;
@@ -36,6 +37,8 @@ function testItems(): readonly Project[] {
  * the same reserved box (shelf.css). Under reduced motion the grid stays, with a "Show as shelf" button (plan 6.9).
  */
 export function ShelfBox() {
+  const t = useT();
+  const featured = useFeatured();
   const reduced = useReducedMotion();
   const view = useGame((s) => s.settings.shelfView);
   const setSettings = useGame((s) => s.setSettings);
@@ -45,7 +48,7 @@ export function ShelfBox() {
   const [mounted, setMounted] = useState(false);
   const [armed, setArmed] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [items] = useState(testItems);
+  const items = useMemo(() => testItems(featured), [featured]);
 
   useEffect(() => setMounted(true), []);
 
@@ -99,11 +102,11 @@ export function ShelfBox() {
         <p className="shelf-toggle">
           {shelfShown ? (
             <button type="button" className="btn btn--secondary" onClick={() => setSettings({ shelfView: 'grid' })}>
-              Show as grid
+              {t.archive.showGrid}
             </button>
           ) : (
             <button type="button" className="btn btn--secondary" onClick={() => { setFailed(false); setSettings({ shelfView: 'shelf' }); }}>
-              Show as shelf
+              {t.archive.showShelf}
             </button>
           )}
         </p>

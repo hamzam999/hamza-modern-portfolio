@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '@/game/store';
+import { useT } from '@/i18n/react';
 
 const HOLD_MS = 1600;
 
@@ -9,6 +10,7 @@ const HOLD_MS = 1600;
  * appears and disappears.
  */
 export function Toast() {
+  const unit = useT().xp.fr;
   const toast = useGame((s) => s.toast);
   const play = useGame((s) => s.settings.play);
   const clearToast = useGame((s) => s.clearToast);
@@ -35,7 +37,7 @@ export function Toast() {
     <div className="toast" aria-hidden="true">
       <span className="toast__mask">
         <span className="toast__chip" data-phase={phase}>
-          +{amount} FR
+          +{amount} {unit}
           {label && <span className="toast__label"> · {label}</span>}
         </span>
       </span>

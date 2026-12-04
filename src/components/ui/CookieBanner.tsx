@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import '@/content/i18n/en.register.late';
+import { useT } from '@/i18n/react';
 import { analyticsEnabled, denyConsent, grantConsent, initAnalytics, readConsent } from '@/lib/analytics';
 
 /**
@@ -7,6 +9,7 @@ import { analyticsEnabled, denyConsent, grantConsent, initAnalytics, readConsent
  * HTML and the first client render match. It is a plain region, not a modal: the page stays usable behind it.
  */
 export function CookieBanner() {
+  const k = useT().late.consent;
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -25,17 +28,17 @@ export function CookieBanner() {
   return (
     <section className="consent" aria-labelledby="consent-title">
       <h2 id="consent-title" className="consent__title">
-        Cookies and analytics
+        {k.title}
       </h2>
       <p className="consent__text">
-        This site uses cookies for anonymous analytics, which help me understand how it is used and improve it. Nothing is set unless you accept.
+        {k.text}
       </p>
       <div className="consent__actions">
         <Button variant="secondary" onClick={() => choose(false)}>
-          Reject
+          {k.reject}
         </Button>
         <Button variant="secondary" onClick={() => choose(true)}>
-          Accept
+          {k.accept}
         </Button>
       </div>
     </section>

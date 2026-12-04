@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { Project } from '@/types/content';
-import { CATEGORY_LABEL } from '@/types/content';
+import { fmt, localePath } from '@/i18n/locales';
+import { useLocale, useT } from '@/i18n/react';
 import { CoverArt, mediaOf } from './media';
 
 export interface TapeProps {
@@ -20,6 +21,8 @@ export interface TapeProps {
 
 /** One VHS tape: a spine face and a cover face with shade overlays. Styles are written by the frame loop (6.3). */
 export const Tape = memo(function Tape({ project: p, index, total, copy, slot, current, eager, onClick, describedBy }: TapeProps) {
+  const t = useT();
+  const locale = useLocale();
   const real = copy === 0;
   const hasArt = !!mediaOf(p.slug)?.cover;
   const private_ = p.link.kind === 'private';
@@ -27,14 +30,14 @@ export const Tape = memo(function Tape({ project: p, index, total, copy, slot, c
   return (
     <a
       className={`tape tape--${p.spine}`}
-      href={`/projects/${p.slug}`}
+      href={localePath(locale, `/projects/${p.slug}`)}
       data-slot={slot}
       data-slug={p.slug}
       data-index={index}
       data-copy={copy}
       data-current={current ? '' : undefined}
       tabIndex={real && current ? 0 : -1}
-      aria-label={`${p.cardTitle}, ${CATEGORY_LABEL[p.category]}, tape ${index + 1} of ${total}`}
+      aria-label={fmt(t.project.tapeLabel, { title: p.cardTitle, category: t.categories[p.category], i: index + 1, n: total })}
       aria-describedby={real ? describedBy : undefined}
       aria-hidden={real ? undefined : true}
       inert={real ? undefined : true}
@@ -50,10 +53,10 @@ export const Tape = memo(function Tape({ project: p, index, total, copy, slot, c
       </span>
       <span className="tape__cv f" aria-hidden="true">
         <span className="tape__band">
-          <small>A MOHAMMAD HAMZA BUILD</small>
+          <small>{fmt(t.shelf.build, { name: t.name.toLocaleUpperCase(locale) })}</small>
           <span className="tape__name">{p.cardTitle}</span>
-          {private_ && <span className="tape__tag">PRIVATE REEL</span>}
-          {oop && <span className="tape__sticker">OUT OF PRINT</span>}
+          {private_ && <span className="tape__tag">{t.shelf.private}</span>}
+          {oop && <span className="tape__sticker">{t.shelf.oop}</span>}
         </span>
         <span className="tape__art">{hasArt ? <CoverArt project={p} eager={eager} sizes="300px" /> : <span className="tape__art-fb" />}</span>
         <span className="tape__foot">

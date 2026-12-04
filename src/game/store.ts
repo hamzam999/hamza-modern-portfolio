@@ -9,6 +9,8 @@ import {
   type EventLog,
   type LevelNum,
 } from './rules';
+import { fmt } from '@/i18n/locales';
+import { activeLocale, packOr } from '@/i18n/packs';
 import { safeStorage, STORAGE_KEY } from './storage';
 
 export const STORE_VERSION = 1;
@@ -29,7 +31,7 @@ export interface PongRecord {
 }
 
 /** Call-to-action toast text for the contact event (Round 4: replaces the old "Door opened" wording). */
-export const DOOR_TOAST = 'Let’s connect: pick email or LinkedIn';
+const gameText = () => packOr(typeof window === 'undefined' ? 'en' : activeLocale(window.location.pathname)).t.game;
 
 export interface Toast {
   /** Increments per toast so repeated gains re-trigger the animation. */
@@ -143,11 +145,11 @@ export const useGame = create<GameState>()(
         const parsed = parseEvent(id);
         const clear = parsed?.kind === 'clear' ? parsed.level : null;
         const patch: Partial<GameState> = { events, xp };
-        if (gained > 0) patch.toast = { id: (s.toast?.id ?? 0) + 1, amount: gained, ...(id === 'door:contact' ? { label: DOOR_TOAST } : {}) };
+        if (gained > 0) patch.toast = { id: (s.toast?.id ?? 0) + 1, amount: gained, ...(id === 'door:contact' ? { label: gameText().toastDoor } : {}) };
         if (clear !== null) {
           patch.passportDot = true;
-          patch.announcement = `Level ${clear} cleared. Stamp added to your passport.`;
-          if (clear === 3) patch.announcement += ' Arcade unlocked: Reel Pong.';
+          patch.announcement = fmt(gameText().cleared, { n: clear });
+          if (clear === 3) patch.announcement += gameText().unlocked;
         }
         set(patch);
         return gained;

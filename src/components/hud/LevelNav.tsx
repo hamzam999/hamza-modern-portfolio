@@ -1,4 +1,5 @@
-import { useLocation } from 'react-router-dom';
+import { useHref, useLocation } from '@/i18n/router';
+import { useT } from '@/i18n/react';
 import { LEVELS } from '@/content/levels';
 import { useGame } from '@/game/store';
 import { useLevelNav } from '@/lib/useLevelNav';
@@ -10,19 +11,21 @@ import { useLevelNav } from '@/lib/useLevelNav';
  */
 export function LevelNav() {
   const { pathname } = useLocation();
+  const t = useT();
+  const href = useHref();
   const active = useGame((s) => s.activeLevel);
   const goLevel = useLevelNav();
   const current = pathname === '/' ? Math.max(1, active) : 0;
   return (
-    <nav aria-label="Jump to a level" className="levelnav">
+    <nav aria-label={t.ui.jumpLevel} className="levelnav">
       <ol className="levelnav__list">
-        {LEVELS.map((l) => {
+        {LEVELS.map((l, i) => {
           const on = current === l.index;
           return (
             <li key={l.id} className="levelnav__item">
               <a
                 className="levelnav__link"
-                href={pathname === '/' ? `#${l.anchor}` : `/#${l.anchor}`}
+                href={pathname === '/' ? `#${l.anchor}` : href(`/#${l.anchor}`)}
                 aria-current={on && active !== 0 ? 'location' : undefined}
                 data-active={on ? '' : undefined}
                 onClick={(e) => {
@@ -32,7 +35,7 @@ export function LevelNav() {
                 }}
               >
                 <span className="levelnav__num tabular">{String(l.index).padStart(2, '0')}</span>
-                <span className="levelnav__name">{l.name}</span>
+                <span className="levelnav__name">{t.levels[i]?.name}</span>
               </a>
             </li>
           );

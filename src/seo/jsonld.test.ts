@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PROJECTS } from '@/content/projects';
 import { getJsonLd } from './jsonld';
+import { splitPath } from '@/i18n/locales';
 import { getAllRoutes } from './meta';
 
 type Node = Record<string, unknown> & { '@id'?: string; '@type'?: string };
@@ -9,13 +10,13 @@ const nodes = (route: string): Node[] => ((getJsonLd(route) as { '@graph': Node[
 describe('JSON-LD', () => {
   it('every indexable route has a graph; 404 has none', () => {
     for (const r of getAllRoutes()) {
-      if (r === '/404') expect(getJsonLd(r)).toBeNull();
+      if (splitPath(r).path === '/404') expect(getJsonLd(r)).toBeNull();
       else expect(nodes(r).length).toBeGreaterThan(0);
     }
   });
 
   it('every @id reference resolves inside its own graph', () => {
-    for (const r of getAllRoutes().filter((x) => x !== '/404')) {
+    for (const r of getAllRoutes().filter((x) => splitPath(x).path !== '/404')) {
       const g = nodes(r);
       const defined = new Set(g.map((n) => n['@id']).filter(Boolean));
       const refs = [...JSON.stringify(g).matchAll(/\{"@id":"([^"]+)"\}/g)].map((m) => m[1]);

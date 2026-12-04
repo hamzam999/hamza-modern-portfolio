@@ -1,23 +1,18 @@
 import { useEffect, useState } from 'react';
 import { LEVELS } from '@/content/levels';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 import { useGame } from '@/game/store';
 import { scrollToLevel } from '@/lib/scroll';
 
 const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
-const DESCRIPTOR: Record<string, string> = {
-  spawn: 'introduction',
-  origin: 'my story',
-  skills: 'skills and tools',
-  archive: 'selected projects',
-  career: 'career path',
-  contact: 'contact',
-};
 
 /**
  * Bottom ruler (plan 5.8), level mode: the main navigation on `/`. Six markers with 44 px hit areas, decorative
  * year ticks and a gliding accent dot moved with transform only. Career mode arrives with Level 5 (P2-5).
  */
 export function Ruler() {
+  const t = useT();
   const active = useGame((s) => s.activeLevel);
   const current = Math.max(1, active);
   const career = active === 5;
@@ -44,7 +39,7 @@ export function Ruler() {
   const careerP = career && cp ? cp.p : null;
   const pos = careerP !== null ? careerP * 5 : current - 1;
   return (
-    <nav aria-label="Levels" className={`ruler${career ? ' ruler--career' : ''}`}>
+    <nav aria-label={t.ui.levelsNav} className={`ruler${career ? ' ruler--career' : ''}`}>
       <div className="ruler__track">
         <div className="ruler__line" aria-hidden="true" />
         <ol className="ruler__years" aria-hidden="true">
@@ -69,7 +64,7 @@ export function Ruler() {
               <a
                 href={`#${l.anchor}`}
                 className="ruler__mark"
-                aria-label={`Level ${l.index}: ${l.name}, ${DESCRIPTOR[l.id]}`}
+                aria-label={fmt(t.rulerMark, { n: l.index, name: t.levels[i]?.name ?? '', descriptor: t.levels[i]?.descriptor ?? '' })}
                 aria-current={current === l.index && active !== 0 ? 'location' : undefined}
                 onClick={(e) => {
                   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

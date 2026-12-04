@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { MAX_XP } from '@/game/rules';
 import { useGame } from '@/game/store';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 
 function Digit({ from, to }: { from: string; to: string }) {
   const rolling = from !== to;
@@ -19,6 +21,7 @@ function Digit({ from, to }: { from: string; to: string }) {
  * (Round 4). Hidden when Play mode is off; the menu and footer still reach the Passport then.
  */
 export function XPCounter() {
+  const t = useT();
   const xp = useGame((s) => s.xp);
   const play = useGame((s) => s.settings.play);
   const dot = useGame((s) => s.passportDot);
@@ -35,11 +38,11 @@ export function XPCounter() {
       type="button"
       className="xp"
       aria-haspopup="dialog"
-      aria-label={`Open passport, ${xp} frames${dot ? ', new stamp' : ''}`}
-      title={`${xp} of ${MAX_XP} frames. Open your passport.`}
+      aria-label={`${fmt(t.xp.open, { xp })}${dot ? t.xp.newStamp : ''}`}
+      title={fmt(t.xp.title, { xp, max: MAX_XP })}
       onClick={() => setOpen(true)}
     >
-      <span className="xp__fr" aria-hidden="true">FR</span>
+      <span className="xp__fr" aria-hidden="true">{t.xp.fr}</span>
       <span className="xp__digits" aria-hidden="true">
         {[...text].map((d, i) => (
           <Digit key={i} from={from[i] ?? d} to={d} />

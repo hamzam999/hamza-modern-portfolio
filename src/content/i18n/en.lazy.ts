@@ -9,6 +9,9 @@ export const enLazy = {
     jump: 'Jump to a tape',
     goTo: 'Go to tape {i}: {title}',
     announce: '{title}. {category}. Tape {i} of {n}.',
+    build: 'A {name} BUILD',
+    private: 'PRIVATE REEL',
+    oop: 'OUT OF PRINT',
   },
 
   interview: {

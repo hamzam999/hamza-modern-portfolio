@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { CATEGORY_LABEL } from '@/types/content';
-import { PROJECTS } from '@/content/projects';
+import { useParams } from 'react-router-dom';
+import { Link } from '@/i18n/router';
+import { useProjects } from '@/i18n/localize';
+import { useT } from '@/i18n/react';
 import { projectOpenId } from '@/game/rules';
 import { useGame } from '@/game/store';
 import { ProjectDetail } from '@/components/projects/ProjectDetail';
@@ -10,7 +11,8 @@ import NotFound from './NotFound';
 /** Standalone project page (plan 4.4). Visiting it counts as opening the project (7.2). */
 export default function ProjectPage() {
   const { slug } = useParams();
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const t = useT();
+  const project = useProjects().find((p) => p.slug === slug);
   useEffect(() => {
     if (project) useGame.getState().grant(projectOpenId(project.slug));
   }, [project]);
@@ -18,10 +20,10 @@ export default function ProjectPage() {
   return (
     <main id="main" tabIndex={-1} className="level level--page project-page">
       <div className="level__inner">
-        <nav aria-label="Breadcrumb" className="crumbs">
-          <Link to="/projects">All projects</Link>
+        <nav aria-label={t.ui.breadcrumb} className="crumbs">
+          <Link to="/projects">{t.ui.allProjects}</Link>
           <span aria-hidden="true"> / </span>
-          <span>{CATEGORY_LABEL[project.category]}</span>
+          <span>{t.categories[project.category]}</span>
         </nav>
         <ProjectDetail project={project} headingLevel={1} />
       </div>

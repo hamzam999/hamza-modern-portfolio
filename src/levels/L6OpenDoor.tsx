@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LEVELS } from '@/content/levels';
 import { PROFILE } from '@/content/profile';
+import { useT } from '@/i18n/react';
 import { Button } from '@/components/ui/Button';
 import { LevelShell } from '@/components/ui/LevelShell';
 import { prefersReducedMotion } from '@/lib/motion';
@@ -13,6 +14,7 @@ const grantDoor = () => {
 
 /** Level 6, Open Door (plan 5.6). Contact info is always in the HTML; the door is a closed-by-script overlay. */
 export function L6OpenDoor() {
+  const k = useT().contact;
   // Server and no-JS markup is the open state; script arms the door only when motion is allowed.
   const [door, setDoor] = useState<'open' | 'closed'>('open');
   const [stamp, setStamp] = useState(false);
@@ -43,7 +45,7 @@ export function L6OpenDoor() {
     grantDoor();
     try {
       await navigator.clipboard.writeText(PROFILE.email);
-      setCopied('Email address copied');
+      setCopied(k.copied);
     } catch {
       const el = emailRef.current;
       if (el) {
@@ -53,22 +55,22 @@ export function L6OpenDoor() {
         sel?.removeAllRanges();
         sel?.addRange(r);
       }
-      setCopied('Email address selected. Press copy to finish.');
+      setCopied(k.copyFailed);
     }
   };
 
   const closed = door === 'closed';
   return (
     <LevelShell level={level} urduPosition="right" className="l6">
-      <p className="l6__lead">Whether it’s a storefront, a dashboard, a 3D landing page, an ERP or anything else, let’s connect and talk it through.</p>
+      <p className="l6__lead">{k.lead}</p>
       <p className="l6__chip">
         <span className="l6__chipdot" aria-hidden="true" />
-        Available for collaborations, remote
+        {k.chip}
       </p>
       <div className="l6__layout">
       <div className="l6__stage" data-door={door}>
         <div className="l6__card" id="contact-card" onFocusCapture={open}>
-          <p className="l6__cardlabel">Contact</p>
+          <p className="l6__cardlabel">{k.label}</p>
           <p className="l6__email">
             <a ref={emailRef} href={`mailto:${PROFILE.email}`} onClick={grantDoor}>
               {PROFILE.email}
@@ -76,7 +78,7 @@ export function L6OpenDoor() {
           </p>
           <div className="l6__row">
             <Button as="button" variant="primary" size="lg" onClick={copy}>
-              Copy email
+              {k.copy}
             </Button>
             <span role="status" aria-live="polite" className="l6__copied">
               {copied}
@@ -96,25 +98,25 @@ export function L6OpenDoor() {
             {PROFILE.resumePdf && (
               <li>
                 <a href={PROFILE.resumePdf} onClick={grantDoor}>
-                  Download resume (PDF)
+                  {k.resume}
                 </a>
               </li>
             )}
           </ul>
           {stamp && play && (
             <span className="l6__stamp" aria-hidden="true">
-              Let’s connect
+              {k.stamp}
             </span>
           )}
         </div>
         <div className="l6__door" aria-hidden="true">
-          <span className="l6__exit">EXIT</span>
+          <span className="l6__exit">{k.exit}</span>
           <span className="l6__leaf l6__leaf--l"><i /></span>
           <span className="l6__leaf l6__leaf--r"><i /></span>
         </div>
         {closed && (
           <Button as="button" variant="door" size="lg" className="l6__open" aria-expanded={false} aria-controls="contact-card" onClick={open}>
-            Open the red door
+            {k.open}
           </Button>
         )}
       </div>
@@ -127,7 +129,7 @@ export function L6OpenDoor() {
         <i className="l6__mote l6__mote--5" />
       </div>
       </div>
-      <p className="l6__thanks">Thanks for playing.</p>
+      <p className="l6__thanks">{k.thanks}</p>
     </LevelShell>
   );
 }

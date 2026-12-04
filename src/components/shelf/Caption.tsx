@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '@/types/content';
-import { CATEGORY_LABEL } from '@/types/content';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 import { yearLabel } from '@/components/projects/ArchiveIndex';
 import { IconArrowRight } from '@/components/icons/Icons';
 
@@ -24,6 +25,7 @@ const SWAP_MS = 650;
  * so the text block is aria-hidden. The two round buttons are real controls. The title swaps with a mask slide.
  */
 export function Caption({ project, controls, onPrev, onNext }: CaptionProps) {
+  const t = useT();
   const [layers, setLayers] = useState<Layer[]>([{ key: 0, project, state: 'in' }]);
   const counter = useRef(0);
   const shown = layers.find((l) => l.state !== 'out')?.project;
@@ -43,7 +45,7 @@ export function Caption({ project, controls, onPrev, onNext }: CaptionProps) {
 
   return (
     <div className="cap-row">
-      <button type="button" className="cap-btn" aria-controls={controls} aria-label="Previous project" onClick={onPrev}>
+      <button type="button" className="cap-btn" aria-controls={controls} aria-label={t.shelf.prev} onClick={onPrev}>
         <IconArrowRight className="cap-btn__flip" />
       </button>
       <div className="cap" aria-hidden="true">
@@ -58,19 +60,19 @@ export function Caption({ project, controls, onPrev, onNext }: CaptionProps) {
               <p className="cap__meta">
                 <span className="cap__mask">
                   <span className="cap__in">
-                    <span className="cap__cat">{CATEGORY_LABEL[l.project.category]}</span>
+                    <span className="cap__cat">{t.categories[l.project.category]}</span>
                     <span className="cap__sep"> · </span>
                     <span className="cap__genre">{l.project.genre}</span>
                   </span>
                 </span>
               </p>
               <span className="cap__bar" />
-              <p className="cap__year">{yearLabel(l.project)}</p>
+              <p className="cap__year">{yearLabel(l.project, t)}</p>
             </div>
           ))}
         </div>
       </div>
-      <button type="button" className="cap-btn" aria-controls={controls} aria-label="Next project" onClick={onNext}>
+      <button type="button" className="cap-btn" aria-controls={controls} aria-label={t.shelf.next} onClick={onNext}>
         <IconArrowRight />
       </button>
     </div>
@@ -85,12 +87,13 @@ interface ReelProps {
 
 /** Ruler scrubber (plan 6.5): one tick per tape with its frame number. Buttons are out of the tab order on purpose. */
 export function Reel({ items, active, onJump }: ReelProps) {
+  const t = useT();
   const n = items.length;
   return (
-    <div className="reel" role="group" aria-label="Jump to a tape">
+    <div className="reel" role="group" aria-label={t.shelf.jump}>
       <span className="reel__line" aria-hidden="true" />
       {items.map((p, i) => (
-        <button key={p.slug} type="button" tabIndex={-1} className="reel__tick" aria-label={`Go to tape ${i + 1}: ${p.cardTitle}`} aria-current={i === active ? 'true' : undefined} onClick={() => onJump(i)}>
+        <button key={p.slug} type="button" tabIndex={-1} className="reel__tick" aria-label={fmt(t.shelf.goTo, { i: i + 1, title: p.cardTitle })} aria-current={i === active ? 'true' : undefined} onClick={() => onJump(i)}>
           <span className="reel__mark" aria-hidden="true" />
           <span className="reel__no" aria-hidden="true">
             {String(i + 1).padStart(2, '0')}

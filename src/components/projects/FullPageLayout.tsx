@@ -3,10 +3,11 @@ import { mediaOf } from '@/components/shelf/media';
 import { ModalDialog } from '@/components/hud/ModalDialog';
 import { IconClose } from '@/components/icons/Icons';
 import type { FullPageImage, Project } from '@/types/content';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 
 type Device = 'desktop' | 'mobile';
 const DEVICES: readonly Device[] = ['desktop', 'mobile'];
-const LABEL: Record<Device, string> = { desktop: 'Desktop', mobile: 'Mobile' };
 
 const host = (url: string) => {
   try {
@@ -40,6 +41,9 @@ interface Props {
  * eagerly; the other loads on first toggle. The home page never mounts it. Renders nothing without captures.
  */
 export function FullPageLayout({ project: p, headingLevel, stackBelow = 1024 }: Props) {
+  const t = useT();
+  const k = t.fullpage;
+  const LABEL: Record<Device, string> = { desktop: k.desktop, mobile: k.mobile };
   const full = mediaOf(p.slug)?.full;
   const uid = useId();
   const [tab, setTabState] = useState<Device | null>(lastTab);
@@ -84,7 +88,7 @@ export function FullPageLayout({ project: p, headingLevel, stackBelow = 1024 }: 
   };
 
   const src = (img: FullPageImage) => `/projects/${p.slug}/${img.file}`;
-  const alt = (d: Device) => `Full-page ${d} layout of ${p.title} homepage`;
+  const alt = (d: Device) => fmt(k.altFull, { device: LABEL[d], title: p.title });
   const openFull = (d: Device) => {
     setLbShown(d);
     setLb(d);
@@ -93,10 +97,10 @@ export function FullPageLayout({ project: p, headingLevel, stackBelow = 1024 }: 
 
   return (
     <section className={`fpl${js ? ' fpl--js' : ''}`} aria-labelledby={`${uid}-h`}>
-      <Heading id={`${uid}-h`} className="sr-only">Full-page layout</Heading>
-      <p className="sr-only">The whole homepage at desktop and phone width. Scroll inside the frame to read down the page.</p>
+      <Heading id={`${uid}-h`} className="sr-only">{k.heading}</Heading>
+      <p className="sr-only">{k.desc}</p>
       {devices.length > 1 && (
-        <div className="fpl__tabs" role="tablist" aria-label="Layout device">
+        <div className="fpl__tabs" role="tablist" aria-label={k.device}>
           {devices.map((d) => (
             <button
               key={d}
@@ -134,12 +138,12 @@ export function FullPageLayout({ project: p, headingLevel, stackBelow = 1024 }: 
                   <span className="fpl__dots" aria-hidden="true"><i /><i /><i /></span>
                   <span className="fpl__host">{hostname}</span>
                   <button type="button" className="fpl__open" onClick={() => openFull(d)} aria-haspopup="dialog">
-                    <span className="fpl__open-pre">Open </span>full size<span className="sr-only"> ({d})</span>
+                    <span className="fpl__open-pre">{k.open}</span>{k.fullSize}<span className="sr-only"> ({LABEL[d]})</span>
                   </button>
                 </div>
-                <div className="fpl__scroll" tabIndex={0} role="region" aria-label={`${LABEL[d]} layout, scrollable`}>
+                <div className="fpl__scroll" tabIndex={0} role="region" aria-label={fmt(k.scrollable, { device: LABEL[d] })}>
                   <img src={src(img)} width={img.width} height={img.height} alt={alt(d)} loading={js && activeTab === d ? 'eager' : 'lazy'} decoding="async" />
-                  {img.cropped && <p className="fpl__more">Continues on the live site</p>}
+                  {img.cropped && <p className="fpl__more">{k.continues}</p>}
                 </div>
               </div>
             </div>
@@ -150,20 +154,20 @@ export function FullPageLayout({ project: p, headingLevel, stackBelow = 1024 }: 
         <div className="fpl-lb__inner">
           <div className="fpl-lb__head">
             <h2 id={`${uid}-lbt`} className="fpl-lb__title">
-              {p.title} · {lbShown ? LABEL[lbShown] : ''} layout
+              {fmt(k.lbTitle, { title: p.title, device: lbShown ? LABEL[lbShown] : '' })}
             </h2>
             <a className="fpl-lb__link" href={p.link.url} rel="noopener noreferrer" target="_blank">
-              Visit {hostname}<span className="sr-only"> (opens in a new tab)</span>
+              {fmt(k.visitHost, { host: hostname })}<span className="sr-only">{t.project.newTab}</span>
             </a>
-            <button type="button" className="iconbtn" onClick={() => setLb(null)} aria-label="Close full-size layout">
+            <button type="button" className="iconbtn" onClick={() => setLb(null)} aria-label={k.closeLb}>
               <IconClose />
             </button>
           </div>
-          <div className="fpl-lb__scroll" tabIndex={0} role="region" aria-label="Full-size layout, scrollable">
+          <div className="fpl-lb__scroll" tabIndex={0} role="region" aria-label={k.lbScroll}>
             {shown && lbShown && (
               <img className={`fpl-lb__img fpl-lb__img--${lbShown}`} src={src(shown)} width={shown.width} height={shown.height} alt={alt(lbShown)} decoding="async" />
             )}
-            {shown?.cropped && <p className="fpl__more">Continues on the live site</p>}
+            {shown?.cropped && <p className="fpl__more">{k.continues}</p>}
           </div>
         </div>
       </ModalDialog>

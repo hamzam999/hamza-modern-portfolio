@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { useT } from '@/i18n/react';
 import InterviewCard from './InterviewCard';
 import InterviewDetailPane from './InterviewDetailPane';
 import type { InterviewQuestion } from '../../content/interview';
@@ -13,12 +14,13 @@ interface Props {
 }
 
 export default function InterviewList({ questions, activeQuestionId, onSelectQuestion, onClearFilters, onNext, onPrev }: Props) {
+  const k = useT().interview;
   if (questions.length === 0) {
     return (
       <div className="iv-empty">
-        <p>No questions match. Try another keyword or category.</p>
+        <p>{k.none}</p>
         <button type="button" className="btn btn--secondary" onClick={onClearFilters}>
-          Clear filters
+          {k.clear}
         </button>
       </div>
     );

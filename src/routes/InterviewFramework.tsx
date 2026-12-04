@@ -4,8 +4,11 @@ import InterviewSearch from '../components/interview/InterviewSearch';
 import InterviewList from '../components/interview/InterviewList';
 import InterviewDetailPane from '../components/interview/InterviewDetailPane';
 import { INTERVIEW_DATA, CATEGORIES } from '../content/interview';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 
 const InterviewFramework: React.FC = () => {
+    const k = useT().interview;
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [activeQuestionId, setActiveQuestionId] = useState<number | string | null>(null);
@@ -78,7 +81,7 @@ const InterviewFramework: React.FC = () => {
                         setSelectedCategory={setSelectedCategory}
                         categories={CATEGORIES}
                     />
-                    <p className="iv-count" role="status">{filteredQuestions.length} questions</p>
+                    <p className="iv-count" role="status">{fmt(k.count, { n: filteredQuestions.length })}</p>
                     <div className="iv-scroll" onScroll={handleScroll}>
                         <InterviewList
                             questions={displayedQuestions}

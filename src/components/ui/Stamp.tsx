@@ -1,6 +1,8 @@
 import { useId } from 'react';
 import { HAMZA } from '@/components/brand/hamza-path';
 import type { LevelNum } from '@/game/rules';
+import { fmt, type Locale } from '@/i18n/locales';
+import { useLocale, useT } from '@/i18n/react';
 
 export type StampLevel = LevelNum | 'arcade';
 
@@ -12,10 +14,11 @@ interface Props {
   className?: string;
 }
 
-export function formatStampDate(iso: string): string {
+const DATE_LOCALE: Record<Locale, string> = { en: 'en-GB', ar: 'ar-u-nu-latn', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' };
+export function formatStampDate(iso: string, locale: Locale = 'en'): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return d.toLocaleDateString(DATE_LOCALE[locale], { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 /**
@@ -23,15 +26,17 @@ export function formatStampDate(iso: string): string {
  * (ui.css); under reduced motion it simply appears set. Rim text is real SVG text; the svg itself is labelled.
  */
 export function Stamp({ level, state, date, className }: Props) {
+  const t = useT().stamp;
+  const locale = useLocale();
   const uid = useId();
   const pathId = `stamp-rim-${uid.replace(/:/g, '')}`;
-  const rim = level === 'arcade' ? 'REEL PONG CHAMPION' : `LEVEL ${String(level).padStart(2, '0')} CLEARED`;
+  const rim = level === 'arcade' ? t.rimArcade : fmt(t.rim, { nn: String(level).padStart(2, '0') });
   const label =
     state === 'empty'
       ? level === 'arcade'
-        ? 'Reel Pong stamp, not yet earned'
-        : `Level ${level} stamp, not yet earned`
-      : `${level === 'arcade' ? 'Reel Pong champion' : `Level ${level} cleared`}${date ? `, ${formatStampDate(date)}` : ''}`;
+        ? t.emptyArcade
+        : fmt(t.emptyLevel, { n: level })
+      : `${level === 'arcade' ? t.doneArcade : fmt(t.doneLevel, { n: level })}${date ? `, ${formatStampDate(date, locale)}` : ''}`;
 
   const gh = 40;
   const gw = (gh * HAMZA.w) / HAMZA.h;
@@ -62,7 +67,7 @@ export function Stamp({ level, state, date, className }: Props) {
             )}
             {date && (
               <text x="60" y="94" textAnchor="middle" fill="var(--vermilion)" fontFamily="var(--font-ui)" fontWeight="600" fontSize="7" letterSpacing="0.6">
-                {formatStampDate(date).toUpperCase()}
+                {formatStampDate(date, locale).toLocaleUpperCase(locale)}
               </text>
             )}
           </g>

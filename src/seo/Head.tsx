@@ -12,8 +12,9 @@ function setMeta(selector: string, create: () => HTMLElement, attr: string, valu
   el.setAttribute(attr, value);
 }
 
-/** Keeps title, description, canonical and robots in step on client navigation. Crawlers read the prerendered HTML. */
+/** Keeps title, description, canonical, robots and hreflang in step on client navigation. Crawlers read the prerendered HTML. */
 export function Head() {
+  // The real pathname (with the language prefix): getRouteMeta reads the language from it.
   const { pathname } = useLocation();
   useEffect(() => {
     const m = getRouteMeta(pathname);
@@ -22,6 +23,11 @@ export function Head() {
     setMeta('meta[name="description"]', meta('description'), 'content', m.description || null);
     setMeta('meta[name="robots"]', meta('robots'), 'content', m.robots === 'noindex' ? 'noindex' : null);
     setMeta('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', m.canonical);
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    for (const a of m.alternates) {
+      const link = Object.assign(document.createElement('link'), { rel: 'alternate', hreflang: a.locale, href: a.href });
+      document.head.appendChild(link);
+    }
   }, [pathname]);
   return null;
 }

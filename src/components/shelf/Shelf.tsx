@@ -1,7 +1,9 @@
 import { startTransition, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { Project } from '@/types/content';
-import { CATEGORY_LABEL } from '@/types/content';
+import '@/content/i18n/en.register';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 import { Caption, Reel } from './Caption';
 import { makeGeometry, mod, placeTape, slotPosition, stageHeightFor, tapeHeight, faceTransforms, transformOf, visibleRadius, wrapOffset, poolSize, type Geometry } from './geometry';
 import { createShelfEngine, type ShelfEngine, type ShelfFrame } from './spring';
@@ -38,6 +40,9 @@ interface PoolSlot {
  * (transform, z-index, shade opacity, hidden). React state changes only when the rounded active index changes.
  */
 export default function Shelf({ items, onOpen, instant = false }: ShelfProps) {
+  const t = useT();
+  const tRef = useRef(t);
+  tRef.current = t;
   const N = items.length;
   const uid = useId();
   const helpId = `${uid}-help`;
@@ -183,7 +188,7 @@ export default function Shelf({ items, onOpen, instant = false }: ShelfProps) {
         announceTimer.current = window.setTimeout(() => {
           if (pendingAnnounce.current && !focusMoved.current) {
             const p = items[eng.active];
-            if (p) setStatus(`${p.cardTitle}. ${CATEGORY_LABEL[p.category]}. Tape ${eng.active + 1} of ${N}.`);
+            if (p) setStatus(fmt(tRef.current.shelf.announce, { title: p.cardTitle, category: tRef.current.categories[p.category], i: eng.active + 1, n: N }));
           }
           pendingAnnounce.current = false;
           focusMoved.current = false;
@@ -320,9 +325,9 @@ export default function Shelf({ items, onOpen, instant = false }: ShelfProps) {
   if (!current) return null;
 
   return (
-    <section ref={wrapRef} className="shelf-wrap" aria-roledescription="carousel" aria-label="Project shelf" data-shelf-wrap>
+    <section ref={wrapRef} className="shelf-wrap" aria-roledescription="carousel" aria-label={t.shelf.label} data-shelf-wrap>
       <p id={helpId} className="sr-only">
-        Use the left and right arrow keys to browse tapes. Press Enter to open the selected project.
+        {t.shelf.help}
       </p>
       <div ref={shelfRef} id={shelfId} className="shelf" data-shelf>
         <div ref={stageRef} className="sstage">

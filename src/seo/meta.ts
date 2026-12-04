@@ -1,91 +1,76 @@
+import '@/content/i18n/en.register'; // English route strings must exist when the server (or a script) asks for meta
 import manifest from '@/content/media-manifest.json';
 import { PROJECTS } from '@/content/projects';
+import { LOCALES, fmt, localePath, splitPath, type Locale } from '@/i18n/locales';
+import { localizeProject } from '@/i18n/localize';
+import { packOr } from '@/i18n/packs';
 import type { MediaManifest } from '@/types/content';
 import { SITE_NAME, SITE_URL } from './site';
+
+export interface Alternate { locale: Locale | 'x-default'; href: string }
 
 export interface RouteMeta {
   title: string;
   description: string;
   canonical: string | null;
   robots: 'index, follow' | 'noindex';
+  locale: Locale;
+  ogLocale: string;
   /** Open Graph block; null on the 404 page. Image URL is absolute. */
   og: { type: 'profile' | 'website' | 'article'; image: string; imageAlt: string } | null;
+  /** hreflang alternates for every language plus x-default (English); empty on the 404 page. */
+  alternates: Alternate[];
 }
 
 const media = manifest as MediaManifest;
 /** Projects with a captured hero use a 1200x630 crop of it as og:image (`.jpg`); the others get a generated card (`.png`). */
 const ogFile = (slug: string) => ((media[slug]?.hero?.widths.length ?? 0) > 0 ? `${slug}.jpg` : `${slug}.png`);
 
-const OG_ALT = {
-  default: 'The hero of the portfolio of Mohammad Hamza, Senior Frontend Engineer: his name and title beside a collage of project prints',
-  projects: 'Project archive of Mohammad Hamza: Shopify, Web3, 3D and full-stack work',
-  arcade: 'The arcade on the portfolio of Mohammad Hamza: Reel Pong, Brick Breaker, Snake and Dodge',
-  interview: 'Frontend interview questions on JavaScript, React and Next.js',
-} as const;
+/** English-route paths of every page of the site. */
+export const englishRoutes = (): string[] => ['/', '/projects', ...PROJECTS.map((p) => `/projects/${p.slug}`), '/arcade', '/interview-framework', '/404'];
 
-const STATIC: Record<string, Omit<RouteMeta, 'canonical' | 'og'> & { path: string | null; og: { type: 'profile' | 'website'; file: string; alt: string } | null }> = {
-  '/': {
-    path: '/',
-    // og/default.png is a 1200x630 capture of the real hero (npm run og:hero), not a generated card.
-    og: { type: 'website', file: 'default', alt: OG_ALT.default },
-    title: 'Mohammad Hamza · Senior Frontend Developer (React, Next.js)',
-    description:
-      'Senior frontend engineer in India with 6+ years building React and Next.js apps, Shopify storefronts, Web3 dashboards and Three.js sites. Remote.',
-    robots: 'index, follow',
-  },
-  '/projects': {
-    path: '/projects',
-    og: { type: 'website', file: 'projects', alt: OG_ALT.projects },
-    title: 'Project archive: React, Shopify, Web3 and 3D work | Mohammad Hamza',
-    description:
-      `${PROJECTS.length} projects by Mohammad Hamza: Shopify checkouts and storefronts, Web3 dashboards and wallets, Three.js sites, Next.js and ERPNext products, WordPress builds.`,
-    robots: 'index, follow',
-  },
-  '/arcade': {
-    path: '/arcade',
-    og: { type: 'website', file: 'arcade', alt: OG_ALT.arcade },
-    title: 'Arcade: Pong, Brick Breaker, Snake, Dodge | Mohammad Hamza',
-    description:
-      'Play four small games built for this portfolio: Reel Pong, Brick Breaker, Snake and Dodge. Touch, mouse and keyboard supported.',
-    robots: 'index, follow',
-  },
-  '/interview-framework': {
-    path: '/interview-framework',
-    og: { type: 'website', file: 'interview', alt: OG_ALT.interview },
-    title: 'Frontend interview questions: React, Next.js, JS | Mohammad Hamza',
-    description:
-      'A searchable set of frontend interview questions and short answers on JavaScript, TypeScript, React, Next.js, Angular and Shopify.',
-    robots: 'index, follow',
-  },
-  '/404': { path: null, og: null, title: 'Lost reel | Mohammad Hamza', description: '', robots: 'noindex' },
-};
-
-/** Every prerendered route: `/`, `/projects`, one page per project, `/arcade`, `/interview-framework`, `/404`. */
+/** Every prerendered route in every language: the English routes, then the same under `/ar`, `/de`, `/es`, `/fr`. */
 export function getAllRoutes(): string[] {
-  return ['/', '/projects', ...PROJECTS.map((p) => `/projects/${p.slug}`), '/arcade', '/interview-framework', '/404'];
+  return LOCALES.flatMap((l) => englishRoutes().map((r) => (r === '/404' && l === 'en' ? r : localePath(l, r))));
+}
+
+/** Absolute URL of an English-route path in a language: `/projects` in German is `https://erhamza.tech/de/projects`; English home keeps its trailing slash. */
+export const absoluteUrl = (locale: Locale, path: string): string => (locale === 'en' && path === '/' ? `${SITE_URL}/` : SITE_URL + localePath(locale, path));
+
+/** hreflang set for an English-route path: one entry per language and x-default pointing to English. */
+export function getAlternates(path: string): Alternate[] {
+  return [
+    ...LOCALES.map((l): Alternate => ({ locale: l, href: absoluteUrl(l, path) })),
+    { locale: 'x-default', href: absoluteUrl('en', path) },
+  ];
 }
 
 export function getRouteMeta(pathname: string): RouteMeta {
-  const clean = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
-  const hit = STATIC[clean];
-  if (hit) {
+  const { locale, path: raw } = splitPath(pathname);
+  const path = raw.length > 1 ? raw.replace(/\/$/, '') : raw;
+  const { t, d } = packOr(locale);
+  const m = t.meta;
+  const base = { locale, ogLocale: m.ogLocale };
+  const n = PROJECTS.length;
+  const stat = (title: string, description: string, file: string, alt: string): RouteMeta => ({
+    ...base, title, description, robots: 'index, follow', canonical: absoluteUrl(locale, path), alternates: getAlternates(path),
+    og: { type: 'website', image: `${SITE_URL}/og/${file}.png`, imageAlt: alt },
+  });
+  if (path === '/') return stat(m.homeTitle, m.homeDescription, 'default', m.ogAltDefault);
+  if (path === '/projects') return stat(fmt(m.projectsTitle, { n }), fmt(m.projectsDescription, { n }), 'projects', m.ogAltProjects);
+  if (path === '/arcade') return stat(m.arcadeTitle, m.arcadeDescription, 'arcade', m.ogAltArcade);
+  if (path === '/interview-framework') return stat(m.interviewTitle, m.interviewDescription, 'interview', m.ogAltInterview);
+  const slug = path.startsWith('/projects/') ? path.slice('/projects/'.length) : null;
+  const found = slug ? PROJECTS.find((p) => p.slug === slug) : undefined;
+  if (found) {
+    const project = localizeProject(found, d, t);
     return {
-      title: hit.title,
-      description: hit.description,
-      robots: hit.robots,
-      canonical: hit.path === null ? null : SITE_URL + hit.path,
-      og: hit.og && { type: hit.og.type, image: `${SITE_URL}/og/${hit.og.file}.png`, imageAlt: hit.og.alt },
+      ...base, title: project.seo.title, description: project.seo.description, robots: 'index, follow', canonical: absoluteUrl(locale, path),
+      alternates: getAlternates(path),
+      og: { type: 'article', image: `${SITE_URL}/og/projects/${ogFile(found.slug)}`, imageAlt: project.media.alt },
     };
   }
-  const slug = clean.startsWith('/projects/') ? clean.slice('/projects/'.length) : null;
-  const project = slug ? PROJECTS.find((p) => p.slug === slug) : undefined;
-  if (project) {
-    return {
-      title: project.seo.title, description: project.seo.description, robots: 'index, follow', canonical: `${SITE_URL}/projects/${project.slug}`,
-      og: { type: 'article', image: `${SITE_URL}/og/projects/${ogFile(project.slug)}`, imageAlt: project.media.alt },
-    };
-  }
-  return { title: 'Lost reel | Mohammad Hamza', description: '', robots: 'noindex', canonical: null, og: null };
+  return { ...base, title: m.notFoundTitle, description: '', robots: 'noindex', canonical: null, og: null, alternates: [] };
 }
 
 export { SITE_NAME };

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { PROJECTS } from '@/content/projects';
+import { useParams } from 'react-router-dom';
+import { useLocation, useNavigate } from '@/i18n/router';
+import { useProjects } from '@/i18n/localize';
+import { useT } from '@/i18n/react';
 import { projectOpenId } from '@/game/rules';
 import { useGame } from '@/game/store';
 import { prefersReducedMotion } from '@/lib/motion';
@@ -38,7 +40,7 @@ function coverRect(slug: string) {
 function restoreFocus(slug: string) {
   const el =
     document.querySelector<HTMLElement>(`[data-shelf] a.tape[data-slug="${slug}"][data-copy="0"]`) ??
-    document.querySelector<HTMLElement>(`.tape-grid a[href="/projects/${slug}"], .archive a[href="/projects/${slug}"]`);
+    document.querySelector<HTMLElement>(`.tape-grid a[href$="/projects/${slug}"], .archive a[href$="/projects/${slug}"]`);
   el?.focus({ preventScroll: true });
 }
 
@@ -47,8 +49,10 @@ export default function DetailSheet() {
   const { slug = '' } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const t = useT();
+  const projects = useProjects();
   const state = (location.state ?? {}) as SheetState;
-  const project = useMemo(() => PROJECTS.find((p) => p.slug === slug), [slug]);
+  const project = useMemo(() => projects.find((p) => p.slug === slug), [projects, slug]);
   const ref = useRef<HTMLDialogElement>(null);
   const closing = useRef(false);
   const reduced = useRef(false);
@@ -107,7 +111,7 @@ export default function DetailSheet() {
     >
       <button type="button" className="sheet__close" autoFocus onClick={close}>
         <IconClose aria-hidden="true" />
-        Close
+        {t.project.close}
       </button>
       <div className="sheet__body">
         <ProjectDetail project={project} headingLevel={2} showPageLink reveal={!prefersReducedMotion()} poster={<InkMask project={project} animate={!prefersReducedMotion()} />} />

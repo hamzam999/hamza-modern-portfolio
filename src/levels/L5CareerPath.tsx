@@ -1,20 +1,18 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { LEVELS } from '@/content/levels';
-import { EXPERIENCES } from '@/content/experience';
-import { PROFILE } from '@/content/profile';
-import { PROJECTS } from '@/content/projects';
+import { fmt } from '@/i18n/locales';
+import { useExperiences, useProfile, useProjects } from '@/i18n/localize';
+import { Link } from '@/i18n/router';
+import { useT } from '@/i18n/react';
 import { LevelShell } from '@/components/ui/LevelShell';
 import { MaskLine } from '@/components/ui/MaskLine';
 import { useInView } from '@/lib/useInView';
 import type { Experience, YearMonth } from '@/types/content';
 
 const level = LEVELS[4];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-function fmt(ym: YearMonth): string {
+function fmtYM(ym: YearMonth, months: readonly string[]): string {
   const [y, m] = ym.split('-');
-  return `${MONTHS[Number(m) - 1]} ${y}`;
+  return `${months[Number(m) - 1]} ${y}`;
 }
 /** Position on the ruler, 0..1 (plan 5.5): p = (year + (month - 1) / 12 - 2020) / 6, clamped. */
 export function careerP(ym: YearMonth): number {
@@ -55,7 +53,10 @@ function Checkpoint({ children, p, label, year, kind, icon, word }: { children: 
 }
 
 function ExpCard({ e }: { e: Experience<string> }) {
-  const related = (e.relatedProjects ?? []).map((s) => PROJECTS.find((p) => p.slug === s)).filter((p) => !!p);
+  const t = useT();
+  const k = t.career;
+  const projects = useProjects();
+  const related = (e.relatedProjects ?? []).map((s) => projects.find((p) => p.slug === s)).filter((p) => !!p);
   return (
     <>
       <MaskLine as="h3" className="l5__role">
@@ -66,22 +67,22 @@ function ExpCard({ e }: { e: Experience<string> }) {
         {e.location ? ` · ${e.location}` : ''}
       </p>
       <p className="l5__dates tabular">
-        <time dateTime={e.start}>{fmt(e.start)}</time> – {e.end ? <time dateTime={e.end}>{fmt(e.end)}</time> : 'Present'}
+        <time dateTime={e.start}>{fmtYM(e.start, k.months)}</time> – {e.end ? <time dateTime={e.end}>{fmtYM(e.end, k.months)}</time> : k.present}
       </p>
       <ul className="l5__bul">
         {e.details.map((d) => (
           <li key={d}>{d}</li>
         ))}
       </ul>
-      {e.id === 'ith' && <p className="l5__award">“Promising Newcomer” award.</p>}
+      {e.id === 'ith' && <p className="l5__award">{k.award}</p>}
       {e.id === 'thl' && (
         <p className="l5__rel">
-          <Link to="/#earlier-work">Earlier client work</Link>
+          <Link to="/#earlier-work">{t.earlier.relatedLink}</Link>
         </p>
       )}
       {related.length > 0 && (
         <p className="l5__rel">
-          Related projects:{' '}
+          {k.related}{' '}
           {related.map((p, i) => (
             <span key={p.slug} className="l5__rel-i">
               <Link to={`/projects/${p.slug}`}>{p.cardTitle}</Link>
@@ -96,23 +97,27 @@ function ExpCard({ e }: { e: Experience<string> }) {
 
 /** Level 5, Career Path (plan 5.5): chronological checkpoints; the ruler switches to career mode while this level is active. */
 export function L5CareerPath() {
+  const t = useT();
+  const k = t.career;
+  const EXPERIENCES = useExperiences();
+  const PROFILE = useProfile();
   const now = EXPERIENCES[EXPERIENCES.length - 1];
   return (
     <LevelShell level={level} urduPosition="right" className="l5">
       {now && (
         <p className="l5__now">
-          Now: {now.role}, {now.company}, since {fmt(now.start)}, {now.location.toLowerCase()}.
+          {fmt(k.now, { role: now.role, company: now.company, date: fmtYM(now.start, k.months), location: now.location.toLowerCase() })}
         </p>
       )}
       <ol className="l5__path">
-        <Checkpoint kind="edu" icon="c-edu" word="Degree" p={0} label={`2020 · ${PROFILE.education.school}`} year="2020">
-          <h3 className="l5__role l5__role--small">Education</h3>
+        <Checkpoint kind="edu" icon="c-edu" word={k.degree} p={0} label={`2020 · ${PROFILE.education.school}`} year="2020">
+          <h3 className="l5__role l5__role--small">{k.education}</h3>
           <p className="l5__co">
-            {PROFILE.education.degree}, {PROFILE.education.school}, {PROFILE.education.city}, {PROFILE.education.year}.
+            {fmt(k.eduLine, { degree: PROFILE.education.degree, school: PROFILE.education.school, city: PROFILE.education.city, year: PROFILE.education.year })}
           </p>
         </Checkpoint>
         {EXPERIENCES.map((e) => (
-          <Checkpoint key={e.id} kind="exp" icon={ICON[e.id] ?? 'c-laptop'} word="Entry" p={careerP(e.start)} label={`${e.start.slice(0, 4)} · ${e.company}`} year={e.start.slice(0, 4)}>
+          <Checkpoint key={e.id} kind="exp" icon={ICON[e.id] ?? 'c-laptop'} word={k.entry} p={careerP(e.start)} label={`${e.start.slice(0, 4)} · ${e.company}`} year={e.start.slice(0, 4)}>
             <ExpCard e={e} />
           </Checkpoint>
         ))}

@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import '@/content/i18n/en.register';
 import { Stamp } from '@/components/ui/Stamp';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
+import type { Catalogue } from '@/content/i18n/en';
 import { Button } from '@/components/ui/Button';
 import { useGame } from '@/game/store';
 import { prefersReducedMotion } from '@/lib/motion';
@@ -18,7 +22,6 @@ interface View {
 }
 const INITIAL_VIEW: View = { phase: 'idle', you: 0, cpu: 0, winner: null };
 const DIFFICULTIES: readonly Difficulty[] = ['easy', 'normal', 'hard'];
-const LABEL = 'Reel Pong game field. First to 5 points wins. Move your paddle by dragging, or with the arrow keys or W and S. Press Space to start and P to pause.';
 
 interface Theme { paper: string; accent: string; ink: string; font: string }
 const readTheme = (): Theme => {
@@ -27,11 +30,11 @@ const readTheme = (): Theme => {
   return { paper: v('--paper', '#ECE8E0'), accent: v('--accent', '#17603F'), ink: v('--ink', '#141414'), font: v('--font-ui', 'sans-serif') };
 };
 
-const phaseLabel = (v: View): string => {
-  if (v.phase === 'idle') return 'Start game';
-  if (v.phase === 'paused') return 'Resume';
-  if (v.phase === 'over') return 'Play again';
-  return 'Pause';
+const phaseLabel = (v: View, k: Catalogue['arcade']['pong']): string => {
+  if (v.phase === 'idle') return k.start;
+  if (v.phase === 'paused') return k.resume;
+  if (v.phase === 'over') return k.again;
+  return k.pause;
 };
 
 /**
@@ -41,6 +44,9 @@ const phaseLabel = (v: View): string => {
  */
 export default function ReelPong() {
   const uid = useId();
+  const k = useT().arcade.pong;
+  const kRef = useRef(k);
+  kRef.current = k;
   const pong = useGame((s) => s.pong);
   const recordPong = useGame((s) => s.recordPong);
   const [view, setView] = useState<View>(INITIAL_VIEW);
@@ -117,8 +123,9 @@ export default function ReelPong() {
 
     // Banners, mirrored by the DOM buttons below
     const v = viewRef.current;
-    const banner = v.phase === 'idle' ? ['Reel Pong', 'press start'] : v.phase === 'paused' ? ['Paused', 'press resume or P']
-      : v.phase === 'over' ? [v.winner === 'player' ? 'You win' : 'CPU wins', 'play again?'] : null;
+    const kk = kRef.current;
+    const banner = v.phase === 'idle' ? kk.bannerIdle : v.phase === 'paused' ? kk.bannerPaused
+      : v.phase === 'over' ? (v.winner === 'player' ? kk.bannerWin : kk.bannerLose) : null;
     if (banner) {
       // Ink-bordered paper card: on-palette, keeps the accent paddles at full strength, text in ink.
       const cw = Math.min(f.w - 32, 260);
@@ -155,7 +162,7 @@ export default function ReelPong() {
     for (const ev of eng.drain()) {
       if (ev === 'point') {
         if (!prefersReducedMotion()) shake.current = 1;
-        setLive(`You ${eng.s.playerScore}, CPU ${eng.s.cpuScore}`);
+        setLive(fmt(kRef.current.livePoint, { a: eng.s.playerScore, b: eng.s.cpuScore }));
       } else if (ev === 'win') {
         const you = eng.s.playerScore, cpu = eng.s.cpuScore;
         const rec = pongRef.current;
@@ -166,13 +173,14 @@ export default function ReelPong() {
           game.recordPong({ wins: rec.wins + 1 });
           const stamped = !had && 'arcade:pong:win:1' in useGame.getState().events;
           if (stamped) setStampDate(useGame.getState().events['arcade:pong:win:1'] ?? new Date().toISOString());
-          const msg = `You win, ${you} to ${cpu}.${gained > 0 ? ` +${gained} FR.` : ''}${stamped ? ' Arcade stamp earned.' : ''}`;
+          const kk = kRef.current;
+          const msg = `${fmt(kk.win, { a: you, b: cpu })}${gained > 0 ? fmt(kk.gained, { n: gained }) : ''}${stamped ? kk.stamped : ''}`;
           setResult(msg);
           setLive(msg);
         } else {
           useGame.getState().recordPong({ losses: rec.losses + 1 });
-          setResult('CPU wins. Play again?');
-          setLive(`CPU wins, ${cpu} to ${you}. Play again?`);
+          setResult(kRef.current.lose);
+          setLive(fmt(kRef.current.loseLive, { a: you, b: cpu }));
         }
       }
     }
@@ -276,6 +284,9 @@ export default function ReelPong() {
     }
   }, [pong.difficulty, pong.accessible, kick]);
 
+  // A language change repaints the canvas banner.
+  useEffect(() => { draw(); }, [k, draw]);
+
   // Canvas size and orientation (plan 8.3).
   useEffect(() => {
     const stage = stageRef.current;
@@ -356,14 +367,14 @@ export default function ReelPong() {
   return (
     <section className="pong" aria-labelledby={`${uid}-title`}>
       <header className="pong__head">
-        <h2 id={`${uid}-title`} className="pong__title">Reel Pong</h2>
-        <p className="pong__sub">First to {WIN_SCORE}, the rally speeds up</p>
+        <h2 id={`${uid}-title`} className="pong__title">{k.bannerIdle[0]}</h2>
+        <p className="pong__sub">{fmt(k.sub, { n: WIN_SCORE })}</p>
       </header>
 
       <p id={scoreId} className="pong__score" data-testid="pong-score">
-        <span>You <b>{view.you}</b></span>
+        <span>{k.you} <b>{view.you}</b></span>
         <span aria-hidden="true"> · </span>
-        <span>CPU <b>{view.cpu}</b></span>
+        <span>{k.cpu} <b>{view.cpu}</b></span>
       </p>
       <p className="sr-only" role="status" data-testid="pong-live">{live}</p>
 
@@ -372,7 +383,7 @@ export default function ReelPong() {
           ref={canvasRef}
           className="pong__canvas"
           role="img"
-          aria-label={LABEL}
+          aria-label={fmt(k.label, { n: WIN_SCORE })}
           aria-describedby={howId}
           tabIndex={0}
           data-phase={view.phase}
@@ -390,26 +401,26 @@ export default function ReelPong() {
 
       <div className="pong__controls">
         <Button className="pong__main" onClick={onMainButton} data-testid="pong-main">
-          {phaseLabel(view)}
+          {phaseLabel(view, k)}
         </Button>
         <fieldset className="pong__seg">
-          <legend>Difficulty</legend>
+          <legend>{k.difficulty}</legend>
           {DIFFICULTIES.map((d) => (
             <label key={d} className="pong__opt">
               <input type="radio" name={`${uid}-diff`} value={d} checked={pong.difficulty === d} onChange={() => recordPong({ difficulty: d })} disabled={pong.accessible} />
-              <span>{d[0]?.toUpperCase()}{d.slice(1)}</span>
+              <span>{k.levels[d]}</span>
             </label>
           ))}
         </fieldset>
         <label className="pong__toggle">
           <input type="checkbox" checked={pong.accessible} onChange={(e) => recordPong({ accessible: e.target.checked })} />
-          <span>Accessible mode</span>
+          <span>{k.accessible}</span>
         </label>
       </div>
-      {pong.accessible && <p className="pong__note">Accessible mode: slower ball, no speed-up, larger paddle, easy CPU.</p>}
+      {pong.accessible && <p className="pong__note">{k.accessibleNote}</p>}
 
       <p id={howId} className="pong__how">
-        <strong>How to play.</strong> First to 5 points wins. The rally speeds up with every hit. Move your paddle with the mouse, by dragging a finger, or with the arrow keys or W and S. Press P or Escape to pause.
+        <strong>{k.howTitle}</strong> {fmt(k.how, { n: WIN_SCORE })}
       </p>
     </section>
   );

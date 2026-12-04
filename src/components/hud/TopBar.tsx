@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { PROFILE } from '@/content/profile';
+import { Link, useHref, useLocation, useNavigate } from '@/i18n/router';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 import { useGame } from '@/game/store';
 import { IconGamepad, IconMenu } from '@/components/icons/Icons';
 import { useLevelNav } from '@/lib/useLevelNav';
 import { HamzaMark } from '@/components/brand/HamzaMark';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { LevelLabel } from './LevelLabel';
 import { LevelNav } from './LevelNav';
 import { MenuDialog } from './MenuDialog';
@@ -15,6 +17,8 @@ import { XPCounter } from './XPCounter';
 export function TopBar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const t = useT();
+  const href = useHref();
   const goLevel = useLevelNav();
   const [menu, setMenu] = useState(false);
   const passport = useGame((s) => s.passportOpen);
@@ -24,9 +28,9 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar__inner">
-        <Link to="/" className="topbar__home" aria-label={`${PROFILE.name}, home`}>
+        <Link to="/" className="topbar__home" aria-label={fmt(t.ui.homeLabel, { name: t.name })}>
           <HamzaMark className="topbar__logo" />
-          <span className="topbar__name" aria-hidden="true">{PROFILE.name}</span>
+          <span className="topbar__name" aria-hidden="true">{t.name}</span>
         </Link>
         <div className="topbar__center">
           <LevelLabel />
@@ -34,24 +38,25 @@ export function TopBar() {
         </div>
         <div className="topbar__right">
           <XPCounter />
+          <LanguageSwitcher variant="header" />
           <Link to="/arcade" className="topbar__btn topbar__arcade" aria-current={pathname === '/arcade' ? 'page' : undefined}>
             <IconGamepad />
-            <span className="topbar__btntext topbar__arcadetext">Arcade</span>
+            <span className="topbar__btntext topbar__arcadetext">{t.ui.arcade}</span>
           </Link>
           <a
             className="btn btn--primary on-accent topbar__hire"
-            href={pathname === '/' ? '#level-contact' : '/#level-contact'}
+            href={pathname === '/' ? '#level-contact' : href('/#level-contact')}
             onClick={(e) => {
               if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               e.preventDefault();
               goLevel('level-contact');
             }}
           >
-            Hire me
+            {t.ui.hire}
           </a>
           <button type="button" className="topbar__btn topbar__menu" aria-haspopup="dialog" onClick={() => setMenu(true)}>
             <IconMenu />
-            <span className="sr-only">Menu</span>
+            <span className="sr-only">{t.ui.menu}</span>
           </button>
         </div>
       </div>

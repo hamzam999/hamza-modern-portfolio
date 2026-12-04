@@ -1,5 +1,8 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import '@/content/i18n/en.register';
+import { Link } from '@/i18n/router';
+import { fmt } from '@/i18n/locales';
+import { useLocale, useT } from '@/i18n/react';
 import { URDU } from '@/content/urdu';
 import { PageShell } from '@/components/ui/LevelShell';
 import ReelPong from '@/components/arcade/ReelPong';
@@ -13,6 +16,8 @@ type GameId = ArcadeGame['id'];
 
 /** Arcade page: intro, a picker for the four games, the picked game (Reel Pong by default), links back. Text is prerendered; canvases mount on the client. */
 export default function Arcade() {
+  const t = useT().arcade;
+  const locale = useLocale();
   const unlocked = useGame(selectUnlockedArcade);
   const markSeen = useGame((s) => s.markArcadeSeen);
   const [picked, setPicked] = useState<GameId>('reel-pong');
@@ -29,22 +34,23 @@ export default function Arcade() {
   }, [picked]);
 
   const game = GAMES.find((g) => g.id === picked) ?? GAMES[0]!;
+  const info = t.games[game.id];
   const leave = useCallback(() => {
     refocus.current = 'reel-pong';
     setPicked('reel-pong');
   }, []);
 
   return (
-    <PageShell eyebrow="ARCADE" heading="Arcade" urdu={URDU.arcade}>
-      <p className="level__body">Small games built for this site. Win Reel Pong to earn the arcade stamp.</p>
+    <PageShell eyebrow={t.eyebrow} heading={t.title} urdu={URDU.arcade}>
+      <p className="level__body">{t.body}</p>
       {!unlocked && (
         <p className="arcade__banner" data-testid="arcade-early">
-          You found the arcade early. Play anyway.
+          {t.early}
         </p>
       )}
       <div className="arcade__grid">
         <nav className="arcade__picker" aria-labelledby="arcade-picker-t">
-          <h2 id="arcade-picker-t" className="arcade__picker-title">Pick a game</h2>
+          <h2 id="arcade-picker-t" className="arcade__picker-title">{t.pick}</h2>
           <ul className="arcade__list">
             {GAMES.map((g) => (
               <li key={g.id}>
@@ -58,8 +64,8 @@ export default function Arcade() {
                   onPointerEnter={() => { void g.load?.(); }}
                   onFocus={() => { void g.load?.(); }}
                 >
-                  <span className="arcade__card-t">{g.title}</span>
-                  <span className="arcade__card-b">{g.blurb}</span>
+                  <span className="arcade__card-t">{t.games[g.id].title}</span>
+                  <span className="arcade__card-b">{t.games[g.id].blurb}</span>
                 </button>
               </li>
             ))}
@@ -67,8 +73,8 @@ export default function Arcade() {
         </nav>
         <div className="arcade__main">
           {game.load ? (
-            <Suspense fallback={<p className="arcade__loading" role="status">Loading {game.title}.</p>}>
-              <ArcadeGameFrame key={game.id} id={game.id} name={game.title} tagline={game.blurb} load={game.load} onExit={leave} />
+            <Suspense fallback={<p className="arcade__loading" role="status">{fmt(t.loading, { name: info.title })}</p>}>
+              <ArcadeGameFrame key={`${game.id}-${locale}`} id={game.id} name={info.title} tagline={info.blurb} load={game.load} onExit={leave} />
             </Suspense>
           ) : (
             <ReelPong />
@@ -76,8 +82,8 @@ export default function Arcade() {
         </div>
       </div>
       <p className="arcade__links">
-        <Link to="/projects">Back to the archive</Link>
-        <Link to="/">Home</Link>
+        <Link to="/projects">{t.backArchive}</Link>
+        <Link to="/">{t.home}</Link>
       </p>
     </PageShell>
   );

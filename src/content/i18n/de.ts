@@ -7,6 +7,7 @@ export const reviewed = { ui: false, home: false } as const;
 
 export const de: Catalogue = {
   name: 'Mohammad Hamza',
+  location: 'Indien',
 
   ui: {
     skip: 'Zum Inhalt springen',
@@ -72,7 +73,7 @@ export const de: Catalogue = {
       focusValue: 'React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, eigene Apps), Web3 (Solana, Ethers.js, Wagmi), ERPNext/Frappe, Three.js und GLSL',
       education: 'Ausbildung',
       recognition: 'Auszeichnung',
-      recognitionValue: '{award}',
+      recognitionValue: '„Promising Newcomer“ bei ITH Technologies, weil ich mich schnell in komplexe Web3-Systeme eingearbeitet und wirkungsvolle Frontend-Lösungen geliefert habe',
       basedIn: 'Standort',
       works: 'Arbeitsweise',
       email: 'E-Mail',
@@ -325,6 +326,9 @@ export const de: Catalogue = {
     jump: 'Zu einer Kassette springen',
     goTo: 'Zu Kassette {i}: {title}',
     announce: '{title}. {category}. Kassette {i} von {n}.',
+    build: 'EIN WERK VON {name}',
+    private: 'PRIVATE ROLLE',
+    oop: 'VERGRIFFEN',
   },
 
   interview: {

@@ -8,6 +8,7 @@ import type { enLate } from './en.late';
 
 export const en = {
   name: 'Mohammad Hamza',
+  location: 'India',
 
   ui: {
     skip: 'Skip to content',
@@ -77,7 +78,7 @@ export const en = {
       focusValue: 'React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, custom apps), Web3 (Solana, Ethers.js, Wagmi), ERPNext/Frappe, Three.js and GLSL',
       education: 'Education',
       recognition: 'Recognition',
-      recognitionValue: '{award}',
+      recognitionValue: '“Promising Newcomer” at ITH Technologies, for quickly ramping up on complex Web3 systems and delivering high-impact frontend solutions',
       basedIn: 'Based in',
       works: 'Works',
       email: 'Email',

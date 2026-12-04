@@ -1,6 +1,7 @@
 import media from '@/content/profile-media.json';
 import { HamzaGlyph } from '@/components/brand/HamzaMark';
-import { PROFILE } from '@/content/profile';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 
 const portrait = (media as { portrait: { widths: number[] } | null }).portrait;
 
@@ -9,6 +10,7 @@ const portrait = (media as { portrait: { widths: number[] } | null }).portrait;
  * show here with a stamp overlay; without it, a hamza stamp portrait placeholder (no broken image, nothing invented).
  */
 export function Portrait() {
+  const t = useT();
   return (
     <figure className={`portrait${portrait ? ' portrait--photo' : ''}`}>
       <div className="portrait__frame">
@@ -19,7 +21,7 @@ export function Portrait() {
             sizes="(min-width: 1024px) 300px, 60vw"
             width={480}
             height={600}
-            alt={`Portrait of ${PROFILE.name}`}
+            alt={fmt(t.hero.portrait, { name: t.name })}
             loading="lazy"
             decoding="async"
           />

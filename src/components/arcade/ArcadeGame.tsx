@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import '@/content/i18n/en.register';
 import { Button } from '@/components/ui/Button';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 import { prefersReducedMotion } from '@/lib/motion';
 import { readBest, saveBest } from './best';
 import { COLORS } from './fx';
@@ -18,9 +21,9 @@ const KEYS: Record<string, Dir> = {
   ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
   ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down',
 };
-const PAD: Record<Runner['pad'], { d: Dir; label: string; glyph: string }[]> = {
-  lr: [{ d: 'left', label: 'Move left', glyph: '←' }, { d: 'right', label: 'Move right', glyph: '→' }],
-  dpad: [{ d: 'up', label: 'Up', glyph: '↑' }, { d: 'left', label: 'Left', glyph: '←' }, { d: 'down', label: 'Down', glyph: '↓' }, { d: 'right', label: 'Right', glyph: '→' }],
+const PAD: Record<Runner['pad'], { d: Dir; glyph: string }[]> = {
+  lr: [{ d: 'left', glyph: '←' }, { d: 'right', glyph: '→' }],
+  dpad: [{ d: 'up', glyph: '↑' }, { d: 'left', glyph: '←' }, { d: 'down', glyph: '↓' }, { d: 'right', glyph: '→' }],
 };
 const SWIPE_PX = 22;
 const isControl = (t: EventTarget | null): boolean => t instanceof Element && t.closest('button, a, input, select, textarea') !== null;
@@ -32,6 +35,12 @@ const isControl = (t: EventTarget | null): boolean => t instanceof Element && t.
  */
 export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
   const uid = useId();
+  const ta = useT().arcade;
+  const k = ta.frame;
+  const kRef = useRef(k);
+  kRef.current = k;
+  const taRef = useRef(ta);
+  taRef.current = ta;
   const [mod, setMod] = useState<GameModule | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -57,7 +66,7 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
 
   const make = useCallback(() => {
     if (!mod) return null;
-    const r = mod.createRunner({ reduced: prefersReducedMotion() });
+    const r = mod.createRunner({ reduced: prefersReducedMotion(), t: taRef.current });
     runner.current = r;
     return r;
   }, [mod]);
@@ -88,7 +97,8 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
     const p = phaseRef.current;
     if (p !== 'running') {
       const over = p === 'over';
-      const lines = p === 'ready' ? [name, 'press start'] : p === 'paused' ? ['Paused', 'press resume or P'] : ['Game over', `score ${r.score()}`];
+      const kk = kRef.current;
+      const lines = p === 'ready' ? [name, kk.bannerReady] : p === 'paused' ? kk.bannerPaused : [kk.bannerOver[0] ?? '', fmt(kk.bannerOver[1] ?? '', { n: r.score() })];
       const cw = Math.min(r.w - 32, 260), ch = 80;
       ctx.fillStyle = COLORS.paper;
       ctx.fillRect((r.w - cw) / 2, (r.h - ch) / 2, cw, ch);
@@ -119,7 +129,7 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
         const before = bestRef.current;
         bestRef.current = saveBest(id, r.score());
         setBest(bestRef.current);
-        if (r.score() > before && r.score() > 0) { setFresh(true); setStatus((s) => `${s} New best.`); }
+        if (r.score() > before && r.score() > 0) { setFresh(true); setStatus((s) => `${s}${kRef.current.newBestSay}`); }
       }
     }
   }, [id]);
@@ -169,18 +179,18 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
       if (!r || phaseRef.current !== 'running') return;
       r.pause();
       setPhase(r.phase());
-      setStatus(`Paused: ${why}.`);
+      setStatus(fmt(kRef.current.pausedWhy, { why }));
     };
-    const onVis = () => { if (document.hidden) pauseIfRunning('tab hidden'); };
-    const onBlur = () => pauseIfRunning('window lost focus');
+    const onVis = () => { if (document.hidden) pauseIfRunning(kRef.current.whyHidden); };
+    const onBlur = () => pauseIfRunning(kRef.current.whyBlur);
     const c = canvasRef.current;
     const io = c ? new IntersectionObserver(() => {
       const b = c.getBoundingClientRect();
       const ratio = b.height > 0 ? Math.max(0, Math.min(b.bottom, window.innerHeight) - Math.max(b.top, 0)) / b.height : 1;
-      if (ratio < 0.5) pauseIfRunning('board scrolled away');
+      if (ratio < 0.5) pauseIfRunning(kRef.current.whyAway);
     }, { threshold: [0, 0.5, 1] }) : null;
     if (c) io?.observe(c);
-    const mo = new MutationObserver(() => { if (document.querySelector('dialog[open]')) pauseIfRunning('a dialog opened'); });
+    const mo = new MutationObserver(() => { if (document.querySelector('dialog[open]')) pauseIfRunning(kRef.current.whyDialog); });
     mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('blur', onBlur);
@@ -215,7 +225,7 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
     if (!r) return;
     r.start();
     setPhase(r.phase());
-    setStatus(`${name} started.`);
+    setStatus(fmt(k.started, { name }));
     focusBoard();
   };
   const restart = () => {
@@ -224,15 +234,15 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
     if (!r) return;
     r.start();
     setPhase(r.phase());
-    setStatus(`${name} restarted.`);
+    setStatus(fmt(k.restarted, { name }));
     focusBoard();
   };
   const togglePause = () => {
     const r = runner.current;
     if (!r) return;
     const p = phaseRef.current;
-    if (p === 'running') { r.pause(); setPhase(r.phase()); setStatus('Paused.'); }
-    else if (p === 'paused') { r.resume(); setPhase(r.phase()); setStatus('Resumed.'); focusBoard(); }
+    if (p === 'running') { r.pause(); setPhase(r.phase()); setStatus(k.paused); }
+    else if (p === 'paused') { r.resume(); setPhase(r.phase()); setStatus(k.resumed); focusBoard(); }
     else begin();
   };
   const primary = () => (phaseRef.current === 'ready' || phaseRef.current === 'over' ? begin() : togglePause());
@@ -301,7 +311,8 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
   };
 
   const r = runner.current;
-  const label = phase === 'ready' ? 'Start game' : phase === 'running' ? 'Pause' : phase === 'paused' ? 'Resume' : 'Play again';
+  const label = phase === 'ready' ? k.start : phase === 'running' ? k.pause : phase === 'paused' ? k.resume : k.again;
+  const padLabel: Record<Dir, string> = { left: r?.pad === 'lr' ? k.moveLeft : k.left, right: r?.pad === 'lr' ? k.moveRight : k.right, up: k.up, down: k.down };
   const howId = `${uid}-how`;
   return (
     <section className="pong arc" aria-labelledby={`${uid}-title`} data-game={id} onKeyDown={onKeyDown} onKeyUp={onKeyUp} onBlur={releaseAll}>
@@ -311,22 +322,22 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
       </header>
 
       <p className="pong__score arc__hud" data-testid="arc-score">
-        <span>Score <b>{score}</b></span>
+        <span>{k.score} <b>{score}</b></span>
         <span aria-hidden="true"> · </span>
-        <span>Best <b>{Math.max(best, score)}</b></span>
+        <span>{k.best} <b>{Math.max(best, score)}</b></span>
         {extra && <><span aria-hidden="true"> · </span><span>{extra}</span></>}
       </p>
       <p className="sr-only" role="status" aria-live="polite" data-testid="arc-live">{status}</p>
 
       <div className="pong__stage arc__stage" style={r ? ({ '--ar': r.w / r.h } as React.CSSProperties) : undefined}>
         {failed ? (
-          <p className="arc__fail" role="alert">This game did not load. Go back to the picker and try again.</p>
+          <p className="arc__fail" role="alert">{k.fail}</p>
         ) : (
           <canvas
             ref={canvasRef}
             className="pong__canvas arc__canvas"
             role="img"
-            aria-label={r ? `${name} game field. ${r.hint} Press Space to start, P to pause, Escape to go back.` : `${name} game field, loading`}
+            aria-label={r ? fmt(k.field, { name, hint: r.hint }) : fmt(k.fieldLoading, { name })}
             aria-describedby={howId}
             tabIndex={0}
             data-phase={phase}
@@ -339,16 +350,16 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
         )}
       </div>
 
-      <p className="pong__result" aria-hidden={fresh ? undefined : true}>{fresh ? 'New best score.' : ''}</p>
+      <p className="pong__result" aria-hidden={fresh ? undefined : true}>{fresh ? k.newBest : ''}</p>
 
       {r && (
-        <div className="arc__pad" data-pad={r.pad} role="group" aria-label="Touch controls">
+        <div className="arc__pad" data-pad={r.pad} role="group" aria-label={k.touch}>
           {PAD[r.pad].map((p) => (
             <button
               key={p.d}
               type="button"
               className={`arc__padb arc__padb--${p.d}`}
-              aria-label={p.label}
+              aria-label={padLabel[p.d]}
               onPointerDown={padDown(p.d)}
               onPointerUp={padUp(p.d)}
               onPointerCancel={padUp(p.d)}
@@ -363,12 +374,12 @@ export default function ArcadeGame({ id, name, tagline, load, onExit }: Props) {
 
       <div className="pong__controls">
         <Button className="pong__main" onClick={primary} disabled={!r} data-testid="arc-main">{label}</Button>
-        <Button variant="secondary" onClick={restart} disabled={!r} data-testid="arc-restart">Restart</Button>
-        <Button variant="ghost" onClick={onExit} data-testid="arc-back">Back to Reel Pong</Button>
+        <Button variant="secondary" onClick={restart} disabled={!r} data-testid="arc-restart">{k.restart}</Button>
+        <Button variant="ghost" onClick={onExit} data-testid="arc-back">{k.back}</Button>
       </div>
 
       <p id={howId} className="pong__how">
-        <strong>How to play.</strong> {r?.hint ?? 'Loading.'} Press P to pause and Escape to go back.
+        <strong>{k.howTitle}</strong> {r?.hint ?? k.loadingHint}{k.howTail}
       </p>
     </section>
   );

@@ -60,10 +60,10 @@ describe('project content', () => {
 
   it('never contains a phone number in src/content', () => {
     const phone = /(\+\s?\d{1,3}[\s-]?\d{4,}|\b\d{5}[\s-]?\d{5}\b)/;
-    const dir = __dirname;
-    for (const f of readdirSync(dir)) {
-      if (f === 'interview.ts' || f.endsWith('.test.ts')) continue;
-      expect(readFileSync(join(dir, f), 'utf8'), f).not.toMatch(phone);
+    const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)]));
+    for (const f of walk(__dirname)) {
+      if (f.endsWith('interview.ts') || f.endsWith('.test.ts') || f.endsWith('.json')) continue;
+      expect(readFileSync(f, 'utf8'), f).not.toMatch(phone);
     }
   });
 });

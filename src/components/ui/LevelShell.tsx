@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Level } from '@/types/content';
+import { fmt } from '@/i18n/locales';
+import { useLocale, useT } from '@/i18n/react';
 import { HalftoneUrdu } from './HalftoneUrdu';
 import { MaskLine } from './MaskLine';
 
@@ -18,14 +20,18 @@ interface Props {
  * after a ruler jump.
  */
 export function LevelShell({ level, children, urduPosition = 'right', heading, className }: Props) {
+  const t = useT();
+  const locale = useLocale();
   const headingId = `${level.anchor}-heading`;
   const n = String(level.index).padStart(2, '0');
+  const text = t.levels[level.index - 1]!;
+  const eyebrow = fmt(t.levelLabel.full, { level: t.ui.level, nn: n, name: text.name.toLocaleUpperCase(locale) });
   return (
     <section id={level.anchor} aria-labelledby={headingId} data-level={level.index} className={`level level--urdu-${urduPosition}${className ? ` ${className}` : ''}`}>
       <HalftoneUrdu text={level.urdu} />
       <div className="level__inner">
         <p className="level__eyebrow">
-          <MaskLine>{level.eyebrow.replace(`0${level.index}`, n)}</MaskLine>
+          <MaskLine>{eyebrow}</MaskLine>
         </p>
         {heading !== undefined ? (
           level.index === 1 ? (
@@ -39,7 +45,7 @@ export function LevelShell({ level, children, urduPosition = 'right', heading, c
           )
         ) : (
           <MaskLine as={level.index === 1 ? 'h1' : 'h2'} id={headingId} className="level__heading" tabIndex={-1} data-level-heading="">
-            {level.heading}
+            {text.heading}
           </MaskLine>
         )}
         {children}

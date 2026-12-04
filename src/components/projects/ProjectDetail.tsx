@@ -1,23 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { CATEGORY_LABEL, type OwnerClaim, type Project } from '@/types/content';
-import { PROFILE } from '@/content/profile';
+import { Link } from '@/i18n/router';
+import type { Project } from '@/types/content';
+import { fmt } from '@/i18n/locales';
+import { useT } from '@/i18n/react';
 import { MaskLine } from '@/components/ui/MaskLine';
 import { ProjectHero } from '@/components/shelf/media';
 import { FullPageLayout, hasFullPage } from './FullPageLayout';
 import { yearLabel } from './ArchiveIndex';
-
-const SOURCE: Record<OwnerClaim['source'], string> = {
-  csv: 'Project notes',
-  resume: 'Resume',
-  'previous-site': 'Previous portfolio',
-  'owner-confirmed': 'Confirmed by Mohammad Hamza',
-};
-const PRIVATE_NOTE = {
-  client: 'Built for a client. The work is not publicly available.',
-  'client-internal': 'Built for a client’s internal use. The work is not publicly available.',
-  'private-repo': 'Lives in a private repository, so there is no public link.',
-} as const;
 
 interface Props {
   project: Project;
@@ -32,10 +21,12 @@ interface Props {
 
 /** Content block shared by the detail sheet and `/projects/:slug` (plan 3.11, 6.8). */
 export function ProjectDetail({ project: p, headingLevel, showPageLink, poster, reveal }: Props) {
+  const t = useT();
+  const k = t.project;
   const H = headingLevel === 1 ? 'h1' : 'h2';
   const Sub = headingLevel === 1 ? 'h2' : 'h3';
   const link = p.link;
-  const eyebrow = `${CATEGORY_LABEL[p.category]} · ${p.genre}`;
+  const eyebrow = `${t.categories[p.category]} · ${p.genre}`;
   const REVEAL_AT = 450;
   const viewer = hasFullPage(p);
   const [more, setMore] = useState(false);
@@ -75,7 +66,7 @@ export function ProjectDetail({ project: p, headingLevel, showPageLink, poster, 
             {synopsisEl}
             {!reveal && p.synopsis.length > 120 && (
               <button type="button" className="pd__more" aria-expanded={more} onClick={() => setMore((m) => !m)}>
-                {more ? 'Show less' : 'Read more'}
+                {more ? k.showLess : k.readMore}
               </button>
             )}
           </div>
@@ -97,16 +88,16 @@ export function ProjectDetail({ project: p, headingLevel, showPageLink, poster, 
 
           {p.role && (
             <>
-              <Sub className="pd__h">My role</Sub>
+              <Sub className="pd__h">{k.myRole}</Sub>
               <p className="pd__text">{p.role}</p>
             </>
           )}
-          <Sub className="pd__h">Engagement</Sub>
+          <Sub className="pd__h">{k.engagement}</Sub>
           <p className="pd__text">{p.engagement}</p>
 
           {p.highlights && p.highlights.length > 0 && (
             <>
-              <Sub className="pd__h">Highlights</Sub>
+              <Sub className="pd__h">{k.highlights}</Sub>
               <ul className="pd__list">
                 {p.highlights.map((h) => (
                   <li key={h}>{h}</li>
@@ -117,7 +108,7 @@ export function ProjectDetail({ project: p, headingLevel, showPageLink, poster, 
 
           {p.productScope && p.productScope.length > 0 && (
             <>
-              <Sub className="pd__h">Product scope</Sub>
+              <Sub className="pd__h">{k.scope}</Sub>
               <ul className="pd__list">
                 {p.productScope.map((h) => (
                   <li key={h}>{h}</li>
@@ -128,11 +119,11 @@ export function ProjectDetail({ project: p, headingLevel, showPageLink, poster, 
 
           {p.claims && p.claims.length > 0 && (
             <>
-              <Sub className="pd__h">Results</Sub>
+              <Sub className="pd__h">{k.results}</Sub>
               <ul className="pd__list">
                 {p.claims.map((c) => (
                   <li key={c.text}>
-                    {c.text} <span className="pd__src">(Source: {SOURCE[c.source]})</span>
+                    {c.text} <span className="pd__src">{fmt(k.source, { s: fmt(k.sources[c.source], { name: t.name }) })}</span>
                   </li>
                 ))}
               </ul>
@@ -140,8 +131,8 @@ export function ProjectDetail({ project: p, headingLevel, showPageLink, poster, 
           )}
         </div>
 
-        <aside className="pd__side" aria-label="Project facts">
-          <Sub className="pd__h pd__h--first">Stack</Sub>
+        <aside className="pd__side" aria-label={k.facts}>
+          <Sub className="pd__h pd__h--first">{k.stack}</Sub>
           <ul className="pd__chips">
             {p.stack.map((s) => (
               <li key={s}>{s}</li>
@@ -149,7 +140,7 @@ export function ProjectDetail({ project: p, headingLevel, showPageLink, poster, 
           </ul>
           {p.tools && p.tools.length > 0 && (
             <>
-              <Sub className="pd__h">Tools</Sub>
+              <Sub className="pd__h">{k.tools}</Sub>
               <ul className="pd__chips">
                 {p.tools.map((s) => (
                   <li key={s}>{s}</li>
@@ -159,40 +150,40 @@ export function ProjectDetail({ project: p, headingLevel, showPageLink, poster, 
           )}
           {p.year && (
             <>
-              <Sub className="pd__h">Year</Sub>
+              <Sub className="pd__h">{k.year}</Sub>
               {reveal ? (
                 <MaskLine as="p" className="pd__text tabular" trigger="mount" delay={REVEAL_AT + 180}>
-                  {yearLabel(p)}
+                  {yearLabel(p, t)}
                 </MaskLine>
               ) : (
-                <p className="pd__text tabular">{yearLabel(p)}</p>
+                <p className="pd__text tabular">{yearLabel(p, t)}</p>
               )}
             </>
           )}
-          <Sub className="pd__h">Link</Sub>
+          <Sub className="pd__h">{k.link}</Sub>
           {link.kind === 'live' && (
             <>
               <a className="btn btn--primary on-accent" href={link.url} rel="noopener noreferrer" target="_blank">
-                Visit live site<span className="sr-only"> (opens in a new tab)</span>
+                {k.visit}<span className="sr-only">{k.newTab}</span>
               </a>
               {link.note && <p className="pd__note">{link.note}</p>}
             </>
           )}
           {link.kind === 'repo' && (
             <a className="btn btn--primary on-accent" href={link.url} rel="noopener noreferrer" target="_blank">
-              View repository<span className="sr-only"> (opens in a new tab)</span>
+              {k.repo}<span className="sr-only">{k.newTab}</span>
             </a>
           )}
-          {link.kind === 'private' && <p className="pd__text">{PRIVATE_NOTE[link.reason]}</p>}
-          {link.kind === 'offline' && <p className="pd__text pd__oop">Out of print. This project has shut down.</p>}
+          {link.kind === 'private' && <p className="pd__text">{k.private[link.reason]}</p>}
+          {link.kind === 'offline' && <p className="pd__text pd__oop">{k.offline}</p>}
           {showPageLink && (
             <p className="pd__note">
-              <Link to={`/projects/${p.slug}`}>Open as a page</Link>
+              <Link to={`/projects/${p.slug}`}>{k.asPage}</Link>
             </p>
           )}
         </aside>
       </div>
-      <p className="pd__credit">Built by {PROFILE.name}.</p>
+      <p className="pd__credit">{fmt(k.credit, { name: t.name })}</p>
     </article>
   );
 }

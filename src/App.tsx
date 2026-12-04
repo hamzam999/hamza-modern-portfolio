@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
+import { LocaleRoot } from '@/i18n/react';
+import { useLocation } from '@/i18n/router';
 import { Cursor } from '@/components/ui/Cursor';
 import { Grain } from '@/components/ui/Grain';
 import { SkipLink } from '@/components/ui/SkipLink';
@@ -25,6 +27,7 @@ if (typeof window !== 'undefined') {
 
 const DetailSheet = lazy(() => import('@/components/shelf/DetailSheet'));
 const CookieBanner = lazy(() => import('@/components/ui/CookieBanner').then((m) => ({ default: m.CookieBanner })));
+const LanguageHint = lazy(() => import('@/components/ui/LanguageHint'));
 
 /** Loads the cookie banner and analytics code after mount, production only, so none of it is in the initial JS. */
 function ConsentLoader() {
@@ -35,6 +38,7 @@ function ConsentLoader() {
   return on ? (
     <Suspense fallback={null}>
       <CookieBanner />
+      <LanguageHint />
     </Suspense>
   ) : null;
 }
@@ -70,7 +74,7 @@ function useRouteEffects() {
   }, [pathname, hash, isSheet]);
 }
 
-export function App() {
+function Shell() {
   const location = useLocation();
   const state = location.state as LocationState | null;
   const pageLocation = state?.backgroundLocation ?? location;
@@ -111,5 +115,13 @@ export function App() {
         {announcement}
       </div>
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <LocaleRoot>
+      <Shell />
+    </LocaleRoot>
   );
 }

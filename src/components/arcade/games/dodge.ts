@@ -1,11 +1,13 @@
 import { H, PLAYER_H, PLAYER_W, PLAYER_Y, W, createDodge } from '../dodge-engine';
 import { Fx, COLORS, rr } from '../fx';
+import { fmt } from '@/i18n/locales';
 import type { CreateRunner, Dir, RunnerPhase } from '../runner';
 
 const TONES = [COLORS.rose, COLORS.slate, COLORS.moss, COLORS.sand, COLORS.tape];
 
 /** Dodge: slide left and right under falling blocks. One hit ends the run, and the blocks come faster the longer you last. */
-export const createRunner: CreateRunner = ({ reduced }) => {
+export const createRunner: CreateRunner = ({ reduced, t }) => {
+  const k = t.dodge;
   const game = createDodge();
   const fx = new Fx(reduced);
   const held = new Set<Dir>();
@@ -17,13 +19,13 @@ export const createRunner: CreateRunner = ({ reduced }) => {
     h: H,
     pad: 'lr',
     pointer: 'position',
-    hint: 'Slide with the mouse, a finger, or the arrow keys or A and D. One hit ends the run, and the blocks fall faster over time.',
+    hint: k.hint,
     phase: (): RunnerPhase => {
       const p = game.s.phase;
       return p === 'idle' ? 'ready' : p === 'paused' ? 'paused' : p === 'over' ? 'over' : 'running';
     },
     score: () => game.s.score,
-    extra: () => `Time ${game.s.time.toFixed(1)} s`,
+    extra: () => fmt(k.extra, { n: game.s.time.toFixed(1) }),
     start: () => { nextCall = 10; game.start(); },
     pause: () => game.pause(),
     resume: () => game.resume(),
@@ -32,12 +34,12 @@ export const createRunner: CreateRunner = ({ reduced }) => {
       fx.update(dt);
       for (const e of game.drain()) {
         if (e === 'over') {
-          say.push(`Hit. Game over after ${game.s.time.toFixed(1)} seconds. Score ${game.s.score}.`);
+          say.push(fmt(k.hit, { t: game.s.time.toFixed(1), n: game.s.score }));
           fx.burst(game.s.px, PLAYER_Y, COLORS.vermilion, 16, 170);
           fx.shake(7, 0.25);
         }
       }
-      if (game.s.dodged >= nextCall && game.s.phase === 'play') { say.push(`${game.s.dodged} dodged. Score ${game.s.score}.`); nextCall += 10; }
+      if (game.s.dodged >= nextCall && game.s.phase === 'play') { say.push(fmt(k.dodged, { d: game.s.dodged, n: game.s.score })); nextCall += 10; }
     },
     aim: (x) => game.setPlayer(x),
     dir: (d, down) => {

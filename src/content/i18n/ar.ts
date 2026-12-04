@@ -8,6 +8,7 @@ export const reviewed = { ui: false, home: false } as const;
 
 export const ar: Catalogue = {
   name: 'محمد حمزة',
+  location: 'الهند',
 
   ui: {
     skip: 'انتقل إلى المحتوى',
@@ -73,7 +74,7 @@ export const ar: Catalogue = {
       focusValue: 'React وNext.js وTypeScript وShopify (Online Store 2.0 وFunctions وCheckout Extensions وتطبيقات مخصصة) وWeb3 (Solana وEthers.js وWagmi) وERPNext/Frappe وThree.js وGLSL',
       education: 'التعليم',
       recognition: 'التقدير',
-      recognitionValue: '{award}',
+      recognitionValue: '«Promising Newcomer» في ITH Technologies، لسرعة استيعابي لأنظمة Web3 المعقدة وتقديمي حلول واجهات أمامية عالية الأثر',
       basedIn: 'مقيم في',
       works: 'نمط العمل',
       email: 'البريد الإلكتروني',
@@ -326,6 +327,9 @@ export const ar: Catalogue = {
     jump: 'انتقل إلى شريط',
     goTo: 'انتقل إلى الشريط {i}: {title}',
     announce: '{title}. {category}. الشريط {i} من {n}.',
+    build: 'من بناء {name}',
+    private: 'شريط خاص',
+    oop: 'نفد',
   },
 
   interview: {

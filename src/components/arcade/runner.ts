@@ -1,3 +1,5 @@
+import type { Catalogue } from '@/content/i18n/en';
+
 /** What the shared game frame needs from a game. Each game wraps its pure engine in one of these and draws it. */
 export type Dir = 'left' | 'right' | 'up' | 'down';
 export type RunnerPhase = 'ready' | 'running' | 'paused' | 'over';
@@ -32,6 +34,8 @@ export interface Runner {
 export interface RunnerOptions {
   /** Motion off: no screen shake, no particles. */
   reduced: boolean;
+  /** The arcade strings of the page's language (hints, status lines, HUD text). */
+  t: Catalogue['arcade'];
 }
 export type CreateRunner = (o: RunnerOptions) => Runner;
 export interface GameModule { createRunner: CreateRunner }
