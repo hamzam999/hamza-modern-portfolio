@@ -51,10 +51,13 @@ Every event goes to `window.dataLayer` only after analytics consent (`localStora
 | `email_click` | Click on any `mailto:` link. | none |
 | `linkedin_click` | Click on any link to `linkedin.com`. | none |
 | `project_open` | Click on a link to `/projects/<slug>` (any language prefix). | `project_slug` |
+| `ab_switch` | Click on the "Switch to the classic version" link (B) or "Switch to the new version" link (A) when `VITE_AB_SWITCH=1`. A plain link to `?variant=<other>`, so the router sets the cookie. | `ab_from` (`b` in B, `a` in A), `ab_to` (the other one) |
 | `scroll_75` | The bottom of the viewport reaches 75 percent of the page height (once per session). | none |
 | `time_60s` | 60 seconds with the tab visible (once per session). | none |
 
 Variant B implements this in `src/lib/ab.ts` (lazy chunk, one delegated click listener, one scroll listener, one timer; `data-ab="<event>"` overrides the mapping on any element). Variant A uses `ab-router/a-snippet/ab-a.js`, which is NOT applied anywhere: adding it to master needs the owner's explicit yes. Microsoft Clarity also gets the custom tag `ab_variant` (B does this in `analytics.ts` after Clarity starts; the A snippet calls `clarity('set', 'ab_variant', 'a')` if Clarity is present).
+
+The `ab_switch` link is rendered only when the build env `VITE_AB_SWITCH` is `1` (A and B projects behind the router). It is a normal full page load, never a client-side route.
 
 Event names must not be renamed in one variant only. A rename means a change in both and in GA4.
 
@@ -106,4 +109,4 @@ See `ab-router/README.md`: `AB_SPLIT_B=50` starts, `AB_SPLIT_B=0` stops new assi
 ## Open points
 
 - Variant B has no separate "Hire me" button beyond the header link `a.hire`; `cta_hire_me` maps to it. If A has no equivalent, compare on the other three events or add `data-ab` to A's nearest button (needs the owner's yes).
-- P9 (a manual "Switch to the other version" button) is not built; it needs the owner's yes because it changes A.
+- P9, the manual switch link: built in B (`VITE_AB_SWITCH=1`, off by default). The owner decided it goes on both variants; the A side lives on the A branch and must send `ab_switch` with `ab_from: 'a'`, `ab_to: 'b'` and link to `?variant=b`. Visitors who switch are counted in the variant they land in, so switching can blur the comparison: read `ab_switch` counts per variant and exclude users with both values from the decision if they are more than a few percent.

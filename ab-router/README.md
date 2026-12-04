@@ -38,6 +38,10 @@ See `.env.example`. `A_ORIGIN` and `B_ORIGIN` are required (deployment URLs of t
 5. Attach the production domain to the router project, and remove it from the A project. A and B are then reachable only by their `*.vercel.app` URLs and through the router. Both variants must set the same canonical URL (the production domain).
 6. Check `https://<domain>/__ab`: `ok: true`.
 
+## Version switch link (P9)
+
+Both variants can show a small pill, "Switch to the classic version" (footer, and header from 1000 px), that links to the current page plus `?variant=a`. The router sets the `ab_variant` cookie from `?variant=` and rewrites to that variant, so the visitor stays on A afterwards (the same QA override as above, just offered to visitors). Set `VITE_AB_SWITCH=1` on the A and B projects when they are served behind the router, and redeploy them (it is a build-time variable). It is off by default, so standalone deploys render nothing. `AB_FORCE` ignores `?variant=`, so while it is set the link has no effect: remove the link (unset the variable) or the force. The click sends the `ab_switch` event (`docs/AB_TESTING.md`) after consent.
+
 ## Start, stop, switch
 
 - Start the test: set `AB_SPLIT_B=50`, redeploy.
