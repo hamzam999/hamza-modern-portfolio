@@ -82,31 +82,6 @@ export const enLazy = {
     ogLocale: 'en_US',
   },
 
-  passport: {
-    title: 'Passport',
-    close: 'Close passport',
-    intro: 'Your run so far: XP and a stamp for each level. Nothing is locked.',
-    frames: '{xp} of {max} frames',
-    playOff: ' (Play mode is off, so progress is paused)',
-    xpSr: ' Total experience points: {n}.',
-    complete: 'Run complete.',
-    completeRest: ' All six levels cleared.',
-    slot: 'Level {n}, {name}: {status}',
-    cleared: 'cleared on {date}',
-    notYet: 'not yet',
-    arcadeSlot: 'Arcade, Reel Pong champion: {status}',
-    won: 'won on {date}',
-  },
-
-  stamp: {
-    rim: 'LEVEL {nn} CLEARED',
-    rimArcade: 'REEL PONG CHAMPION',
-    emptyLevel: 'Level {n} stamp, not yet earned',
-    emptyArcade: 'Reel Pong stamp, not yet earned',
-    doneLevel: 'Level {n} cleared',
-    doneArcade: 'Reel Pong champion',
-  },
-
   interview: {
     eyebrow: 'Interview framework',
     title: 'Frontend interview questions: JavaScript, React, Next.js and Shopify',

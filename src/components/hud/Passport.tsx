@@ -1,4 +1,3 @@
-import '@/content/i18n/en.register';
 import { useGame } from '@/game/store';
 import { clearedLevels, computeXP, isRunComplete, MAX_XP, LEVEL_NUMS, type LevelNum } from '@/game/rules';
 import { fmt } from '@/i18n/locales';

@@ -6,13 +6,13 @@ import { useGame } from '@/game/store';
 import { IconGamepad, IconMenu } from '@/components/icons/Icons';
 import { useLevelNav } from '@/lib/useLevelNav';
 import { HamzaMark } from '@/components/brand/HamzaMark';
+import { PassportDialog } from './Passport';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { LevelLabel } from './LevelLabel';
 import { LevelNav } from './LevelNav';
 import { XPCounter } from './XPCounter';
 
 const MenuDialog = lazy(() => import('./MenuDialog').then((m) => ({ default: m.MenuDialog })));
-const PassportDialog = lazy(() => import('./Passport').then((m) => ({ default: m.PassportDialog })));
 
 /** Fixed top bar (plan 5.7): logo, six level links, level label, XP counter (opens the Passport), Arcade, Hire me, Menu. Never hides on scroll. */
 export function TopBar() {
@@ -25,10 +25,8 @@ export function TopBar() {
   const passport = useGame((s) => s.passportOpen);
   const setPassport = useGame((s) => s.setPassportOpen);
   const pending = useRef<(() => void) | null>(null);
-  const passportSeen = useRef(false);
   const menuSeen = useRef(false);
   if (menu) menuSeen.current = true;
-  if (passport) passportSeen.current = true;
 
   return (
     <header className="topbar">
@@ -82,11 +80,7 @@ export function TopBar() {
       />
       </Suspense>
       )}
-      {(passport || passportSeen.current) && (
-        <Suspense fallback={null}>
-          <PassportDialog open={passport} onClose={() => setPassport(false)} />
-        </Suspense>
-      )}
+      <PassportDialog open={passport} onClose={() => setPassport(false)} />
     </header>
   );
 }

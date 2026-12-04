@@ -212,6 +212,31 @@ export const de: Catalogue = {
     title: '{xp} von {max} Bildern. Öffne deinen Pass.',
   },
 
+  passport: {
+    title: 'Pass',
+    close: 'Pass schließen',
+    intro: 'Dein bisheriger Lauf: XP und ein Stempel für jedes Level. Nichts ist gesperrt.',
+    frames: '{xp} von {max} Bildern',
+    playOff: ' (Der Spielmodus ist aus, der Fortschritt pausiert)',
+    xpSr: ' Erfahrungspunkte insgesamt: {n}.',
+    complete: 'Lauf abgeschlossen.',
+    completeRest: ' Alle sechs Levels geschafft.',
+    slot: 'Level {n}, {name}: {status}',
+    cleared: 'geschafft am {date}',
+    notYet: 'noch nicht',
+    arcadeSlot: 'Arcade, Reel-Pong-Champion: {status}',
+    won: 'gewonnen am {date}',
+  },
+
+  stamp: {
+    rim: 'LEVEL {nn} GESCHAFFT',
+    rimArcade: 'REEL-PONG-CHAMPION',
+    emptyLevel: 'Stempel für Level {n}, noch nicht verdient',
+    emptyArcade: 'Reel-Pong-Stempel, noch nicht verdient',
+    doneLevel: 'Level {n} geschafft',
+    doneArcade: 'Reel-Pong-Champion',
+  },
+
   game: {
     toastDoor: 'Lass uns sprechen: E-Mail oder LinkedIn wählen',
     cleared: 'Level {n} geschafft. Stempel zu deinem Pass hinzugefügt.',
@@ -304,31 +329,6 @@ export const de: Catalogue = {
     profileName: 'Mohammad Hamza · Senior Frontend Developer',
     logoCaption: 'Logo von Mohammad Hamza: der urdische Buchstabe Hamza auf einem grünen Ticket',
     ogLocale: 'de_DE',
-  },
-
-  passport: {
-    title: 'Pass',
-    close: 'Pass schließen',
-    intro: 'Dein bisheriger Lauf: XP und ein Stempel für jedes Level. Nichts ist gesperrt.',
-    frames: '{xp} von {max} Bildern',
-    playOff: ' (Der Spielmodus ist aus, der Fortschritt pausiert)',
-    xpSr: ' Erfahrungspunkte insgesamt: {n}.',
-    complete: 'Lauf abgeschlossen.',
-    completeRest: ' Alle sechs Levels geschafft.',
-    slot: 'Level {n}, {name}: {status}',
-    cleared: 'geschafft am {date}',
-    notYet: 'noch nicht',
-    arcadeSlot: 'Arcade, Reel-Pong-Champion: {status}',
-    won: 'gewonnen am {date}',
-  },
-
-  stamp: {
-    rim: 'LEVEL {nn} GESCHAFFT',
-    rimArcade: 'REEL-PONG-CHAMPION',
-    emptyLevel: 'Stempel für Level {n}, noch nicht verdient',
-    emptyArcade: 'Reel-Pong-Stempel, noch nicht verdient',
-    doneLevel: 'Level {n} geschafft',
-    doneArcade: 'Reel-Pong-Champion',
   },
 
   interview: {

@@ -212,6 +212,31 @@ export const es: Catalogue = {
     title: '{xp} de {max} fotogramas. Abre tu pasaporte.',
   },
 
+  passport: {
+    title: 'Pasaporte',
+    close: 'Cerrar el pasaporte',
+    intro: 'Tu recorrido hasta ahora: XP y un sello por cada nivel. Nada está bloqueado.',
+    frames: '{xp} de {max} fotogramas',
+    playOff: ' (el modo Juego está desactivado, así que el progreso está en pausa)',
+    xpSr: ' Puntos de experiencia en total: {n}.',
+    complete: 'Recorrido completado.',
+    completeRest: ' Los seis niveles superados.',
+    slot: 'Nivel {n}, {name}: {status}',
+    cleared: 'superado el {date}',
+    notYet: 'todavía no',
+    arcadeSlot: 'Arcade, campeón de Reel Pong: {status}',
+    won: 'ganado el {date}',
+  },
+
+  stamp: {
+    rim: 'NIVEL {nn} SUPERADO',
+    rimArcade: 'CAMPEÓN DE REEL PONG',
+    emptyLevel: 'Sello del nivel {n}, todavía sin conseguir',
+    emptyArcade: 'Sello de Reel Pong, todavía sin conseguir',
+    doneLevel: 'Nivel {n} superado',
+    doneArcade: 'Campeón de Reel Pong',
+  },
+
   game: {
     toastDoor: 'Hablemos: elige correo o LinkedIn',
     cleared: 'Nivel {n} superado. Sello añadido a tu pasaporte.',
@@ -304,31 +329,6 @@ export const es: Catalogue = {
     profileName: 'Mohammad Hamza · Desarrollador frontend sénior',
     logoCaption: 'Logotipo de Mohammad Hamza: la letra urdu hamza sobre un ticket verde',
     ogLocale: 'es_ES',
-  },
-
-  passport: {
-    title: 'Pasaporte',
-    close: 'Cerrar el pasaporte',
-    intro: 'Tu recorrido hasta ahora: XP y un sello por cada nivel. Nada está bloqueado.',
-    frames: '{xp} de {max} fotogramas',
-    playOff: ' (el modo Juego está desactivado, así que el progreso está en pausa)',
-    xpSr: ' Puntos de experiencia en total: {n}.',
-    complete: 'Recorrido completado.',
-    completeRest: ' Los seis niveles superados.',
-    slot: 'Nivel {n}, {name}: {status}',
-    cleared: 'superado el {date}',
-    notYet: 'todavía no',
-    arcadeSlot: 'Arcade, campeón de Reel Pong: {status}',
-    won: 'ganado el {date}',
-  },
-
-  stamp: {
-    rim: 'NIVEL {nn} SUPERADO',
-    rimArcade: 'CAMPEÓN DE REEL PONG',
-    emptyLevel: 'Sello del nivel {n}, todavía sin conseguir',
-    emptyArcade: 'Sello de Reel Pong, todavía sin conseguir',
-    doneLevel: 'Nivel {n} superado',
-    doneArcade: 'Campeón de Reel Pong',
   },
 
   interview: {

@@ -83,7 +83,7 @@ describe('catalogues', () => {
         expect(Boolean(x.role), `${p.slug} role`).toBe(Boolean(p.role));
         expect(x.highlights?.length).toBe(p.highlights?.length);
         expect(x.claims?.length).toBe(p.claims?.length);
-        expect(x.productScope?.length).toBe(p.productScope?.length);
+        expect(x.productScope?.length).toBe((p as { productScope?: readonly string[] }).productScope?.length);
         expect(x.seoTitle.length).toBeLessThanOrEqual(70);
       }
       expect(Object.keys(d.earlier).sort()).toEqual(EARLIER_WORK.map((w) => w.name).sort());

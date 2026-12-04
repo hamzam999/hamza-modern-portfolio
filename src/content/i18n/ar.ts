@@ -213,6 +213,31 @@ export const ar: Catalogue = {
     title: '{xp} من {max} إطارًا. افتح جواز سفرك.',
   },
 
+  passport: {
+    title: 'جواز السفر',
+    close: 'إغلاق جواز السفر',
+    intro: 'رحلتك حتى الآن: نقاط خبرة وختم لكل مستوى. لا شيء مقفل.',
+    frames: '{xp} من {max} إطارًا',
+    playOff: ' (وضع اللعب متوقف، لذلك توقف التقدم)',
+    xpSr: ' إجمالي نقاط الخبرة: {n}.',
+    complete: 'اكتملت الرحلة.',
+    completeRest: ' اجتزت المستويات الستة كلها.',
+    slot: 'المستوى {n}، {name}: {status}',
+    cleared: 'اجتزته في {date}',
+    notYet: 'ليس بعد',
+    arcadeSlot: 'الأركيد، بطل Reel Pong: {status}',
+    won: 'فزت في {date}',
+  },
+
+  stamp: {
+    rim: 'اجتياز المستوى {nn}',
+    rimArcade: 'بطل REEL PONG',
+    emptyLevel: 'ختم المستوى {n}، لم يُكسب بعد',
+    emptyArcade: 'ختم Reel Pong، لم يُكسب بعد',
+    doneLevel: 'تم اجتياز المستوى {n}',
+    doneArcade: 'بطل Reel Pong',
+  },
+
   game: {
     toastDoor: 'لنتواصل: اختر البريد أو LinkedIn',
     cleared: 'تم اجتياز المستوى {n}. أُضيف الختم إلى جواز سفرك.',
@@ -305,31 +330,6 @@ export const ar: Catalogue = {
     profileName: 'محمد حمزة · مطوّر واجهات أمامية أول',
     logoCaption: 'شعار محمد حمزة: حرف الهمزة على تذكرة خضراء',
     ogLocale: 'ar_AR',
-  },
-
-  passport: {
-    title: 'جواز السفر',
-    close: 'إغلاق جواز السفر',
-    intro: 'رحلتك حتى الآن: نقاط خبرة وختم لكل مستوى. لا شيء مقفل.',
-    frames: '{xp} من {max} إطارًا',
-    playOff: ' (وضع اللعب متوقف، لذلك توقف التقدم)',
-    xpSr: ' إجمالي نقاط الخبرة: {n}.',
-    complete: 'اكتملت الرحلة.',
-    completeRest: ' اجتزت المستويات الستة كلها.',
-    slot: 'المستوى {n}، {name}: {status}',
-    cleared: 'اجتزته في {date}',
-    notYet: 'ليس بعد',
-    arcadeSlot: 'الأركيد، بطل Reel Pong: {status}',
-    won: 'فزت في {date}',
-  },
-
-  stamp: {
-    rim: 'اجتياز المستوى {nn}',
-    rimArcade: 'بطل REEL PONG',
-    emptyLevel: 'ختم المستوى {n}، لم يُكسب بعد',
-    emptyArcade: 'ختم Reel Pong، لم يُكسب بعد',
-    doneLevel: 'تم اجتياز المستوى {n}',
-    doneArcade: 'بطل Reel Pong',
   },
 
   interview: {

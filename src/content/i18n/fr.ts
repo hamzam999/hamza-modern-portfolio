@@ -212,6 +212,31 @@ export const fr: Catalogue = {
     title: '{xp} images sur {max}. Ouvrez votre passeport.',
   },
 
+  passport: {
+    title: 'Passeport',
+    close: 'Fermer le passeport',
+    intro: 'Votre parcours jusqu’ici : des XP et un tampon par niveau. Rien n’est verrouillé.',
+    frames: '{xp} images sur {max}',
+    playOff: ' (le mode Jeu est désactivé, la progression est donc en pause)',
+    xpSr: ' Total des points d’expérience : {n}.',
+    complete: 'Parcours terminé.',
+    completeRest: ' Les six niveaux sont franchis.',
+    slot: 'Niveau {n}, {name} : {status}',
+    cleared: 'franchi le {date}',
+    notYet: 'pas encore',
+    arcadeSlot: 'Arcade, champion de Reel Pong : {status}',
+    won: 'gagné le {date}',
+  },
+
+  stamp: {
+    rim: 'NIVEAU {nn} FRANCHI',
+    rimArcade: 'CHAMPION DE REEL PONG',
+    emptyLevel: 'Tampon du niveau {n}, pas encore obtenu',
+    emptyArcade: 'Tampon Reel Pong, pas encore obtenu',
+    doneLevel: 'Niveau {n} franchi',
+    doneArcade: 'Champion de Reel Pong',
+  },
+
   game: {
     toastDoor: 'Parlons-en : choisissez l’e-mail ou LinkedIn',
     cleared: 'Niveau {n} franchi. Tampon ajouté à votre passeport.',
@@ -304,31 +329,6 @@ export const fr: Catalogue = {
     profileName: 'Mohammad Hamza · Développeur frontend senior',
     logoCaption: 'Logo de Mohammad Hamza : la lettre ourdoue hamza sur un ticket vert',
     ogLocale: 'fr_FR',
-  },
-
-  passport: {
-    title: 'Passeport',
-    close: 'Fermer le passeport',
-    intro: 'Votre parcours jusqu’ici : des XP et un tampon par niveau. Rien n’est verrouillé.',
-    frames: '{xp} images sur {max}',
-    playOff: ' (le mode Jeu est désactivé, la progression est donc en pause)',
-    xpSr: ' Total des points d’expérience : {n}.',
-    complete: 'Parcours terminé.',
-    completeRest: ' Les six niveaux sont franchis.',
-    slot: 'Niveau {n}, {name} : {status}',
-    cleared: 'franchi le {date}',
-    notYet: 'pas encore',
-    arcadeSlot: 'Arcade, champion de Reel Pong : {status}',
-    won: 'gagné le {date}',
-  },
-
-  stamp: {
-    rim: 'NIVEAU {nn} FRANCHI',
-    rimArcade: 'CHAMPION DE REEL PONG',
-    emptyLevel: 'Tampon du niveau {n}, pas encore obtenu',
-    emptyArcade: 'Tampon Reel Pong, pas encore obtenu',
-    doneLevel: 'Niveau {n} franchi',
-    doneArcade: 'Champion de Reel Pong',
   },
 
   interview: {

@@ -209,6 +209,31 @@ export const en = {
     title: '{xp} of {max} frames. Open your passport.',
   },
 
+  passport: {
+    title: 'Passport',
+    close: 'Close passport',
+    intro: 'Your run so far: XP and a stamp for each level. Nothing is locked.',
+    frames: '{xp} of {max} frames',
+    playOff: ' (Play mode is off, so progress is paused)',
+    xpSr: ' Total experience points: {n}.',
+    complete: 'Run complete.',
+    completeRest: ' All six levels cleared.',
+    slot: 'Level {n}, {name}: {status}',
+    cleared: 'cleared on {date}',
+    notYet: 'not yet',
+    arcadeSlot: 'Arcade, Reel Pong champion: {status}',
+    won: 'won on {date}',
+  },
+
+  stamp: {
+    rim: 'LEVEL {nn} CLEARED',
+    rimArcade: 'REEL PONG CHAMPION',
+    emptyLevel: 'Level {n} stamp, not yet earned',
+    emptyArcade: 'Reel Pong stamp, not yet earned',
+    doneLevel: 'Level {n} cleared',
+    doneArcade: 'Reel Pong champion',
+  },
+
   game: {
     toastDoor: 'Let’s connect: pick email or LinkedIn',
     cleared: 'Level {n} cleared. Stamp added to your passport.',
