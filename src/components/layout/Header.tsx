@@ -33,7 +33,7 @@ export function Header() {
             <img src="/favicon.svg" width="40" height="40" alt="" />
           </Link>
           {/* Decorative frame-time meter: src/motion/meter.ts writes the live number and the page progress. Shown only with motion on, from 1000 px. */}
-          <span className="fps" aria-hidden="true"><b className="fps__ms">0.0</b><span className="fps__of"> ms / 16.7</span><i className="fps__bar" /></span>
+          {/* <span className="fps" aria-hidden="true"><b className="fps__ms">0.0</b><span className="fps__of"> ms / 16.7</span><i className="fps__bar" /></span> */}
         </div>
         <div className="site-header__end">
           <nav aria-label={t.ui.mainNav} className="site-header__nav">
