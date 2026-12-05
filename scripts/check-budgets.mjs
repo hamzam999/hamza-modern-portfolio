@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
 const KB = 1024;
-const BUDGET = { initialJs: 110 * KB, shelf: 18 * KB, sheet: 14 * KB, arcade: 14 * KB, arcadeGame: 6 * KB, css: 34 * KB, fonts: 5, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB, heroPrint: 64 * KB, urduFont: 80 * KB };
+const BUDGET = { initialJs: 112 * KB /* 110 + 2: the recordings of 12 projects are listed in media-manifest.json, which the home bundle imports */, shelf: 18 * KB, sheet: 14 * KB, arcade: 14 * KB, arcadeGame: 6 * KB, css: 34 * KB, fonts: 5, images: 3800 * KB, fullDesktop: 350 * KB, fullMobile: 300 * KB, fullTotal: 7000 * KB, heroPrint: 64 * KB, urduFont: 80 * KB };
 
 const manifestPath = path.join(DIST, '.vite/manifest.json');
 if (!existsSync(manifestPath)) {
@@ -130,7 +130,10 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
   const IMG = /\.(webp|avif|png|jpe?g|svg)$/;
   const all = ['projects', 'archive', 'profile', 'art'].flatMap((d) => (existsSync(path.join(DIST, d)) ? walkAll(path.join(DIST, d)) : [])).filter((f) => IMG.test(f));
   const isFull = (f) => /full-(desktop|mobile)\.webp$/.test(f);
-  const shared = all.filter((f) => !isFull(f));
+  // Screen-recording posters (project pages only, on request) get their own cap.
+  const isPoster = (f) => /preview-(desktop|mobile)-poster\./.test(f);
+  const posters = all.filter(isPoster);
+  const shared = all.filter((f) => !isFull(f) && !isPoster(f));
   const fulls = all.filter(isFull);
   check('images total (home-reachable)', shared.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.images);
   const prints = all.filter((f) => /print-\d+\.webp$/.test(f));
@@ -138,6 +141,10 @@ check('CSS total', css.reduce((n, f) => n + gz(`assets/${f}`), 0), BUDGET.css);
   check('largest full-page desktop image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-desktop.webp')).map((f) => readFileSync(f).length)), BUDGET.fullDesktop);
   check('largest full-page mobile image', Math.max(0, ...fulls.filter((f) => f.endsWith('full-mobile.webp')).map((f) => readFileSync(f).length)), BUDGET.fullMobile);
   check('full-page layouts total (project pages)', fulls.reduce((n, f) => n + readFileSync(f).length, 0), BUDGET.fullTotal);
+  check('recording posters total (project pages)', posters.reduce((n, f) => n + readFileSync(f).length, 0), 1500 * 1024);
+  // Recordings load only on request (preload none): each file stays under 5 MB.
+  const vids = walkAll(path.join(DIST, 'projects')).filter((f) => /preview-(desktop|mobile)\.(webm|mp4)$/.test(f));
+  check('largest screen recording', Math.max(0, ...vids.map((f) => readFileSync(f).length)), 5 * 1024 * 1024);
   // The home page HTML must not reference a full-page image.
   const homeHtml = readFileSync(path.join(DIST, 'index.html'), 'utf8');
   if (/full-(desktop|mobile)\.webp/.test(homeHtml)) fail.push('home page references a full-page layout image');

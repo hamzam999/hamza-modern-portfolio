@@ -153,7 +153,19 @@ export interface FullPageImage {
   cropped: boolean;
   bytes: number;
 }
+/** One screen recording (scripts/record-previews.mjs): WebM and MP4 plus posters, all in public/projects/<slug>/. */
+export interface PreviewTake {
+  width: number;
+  height: number;
+  /** Seconds. */
+  duration: number;
+  webm: { file: string; bytes: number };
+  mp4: { file: string; bytes: number };
+  poster: { avif: string; webp: string; bytes: number };
+}
 export interface MediaManifestEntry {
+  /** Screen recordings of the public site (desktop and mobile takes). Absent for private or offline work. */
+  preview?: { desktop?: PreviewTake; mobile?: PreviewTake };
   hero: { widths: readonly number[]; ratio: number } | null;
   cover: { widths: readonly number[] } | null;
   full?: { desktop?: FullPageImage; mobile?: FullPageImage } | null;

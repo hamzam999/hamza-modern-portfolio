@@ -262,6 +262,7 @@ async function main() {
       print: { widths: PRINT_W },
       cover: { widths: COVER_W },
       full: Object.keys(full).length ? full : null,
+      preview: prev?.preview ?? undefined, // screen recordings are written by scripts/record-previews.mjs
       dominant: toHex([stats.dominant.r, stats.dominant.g, stats.dominant.b]),
       sourceHash: hash,
     };

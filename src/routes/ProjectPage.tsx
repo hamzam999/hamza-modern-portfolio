@@ -6,6 +6,7 @@ import { useT } from '@/i18n/react';
 import { projectOpenId } from '@/game/rules';
 import { useGame } from '@/game/store';
 import { ProjectDetail } from '@/components/projects/ProjectDetail';
+import { ProjectDevices } from '@/components/projects/ProjectDevices';
 import NotFound from './NotFound';
 
 /** Standalone project page (plan 4.4). Visiting it counts as opening the project (7.2). */
@@ -26,6 +27,7 @@ export default function ProjectPage() {
           <span>{t.categories[project.category]}</span>
         </nav>
         <ProjectDetail project={project} headingLevel={1} />
+        <ProjectDevices project={project} />
       </div>
     </main>
   );

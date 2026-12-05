@@ -135,3 +135,9 @@ html.js .pd__more { display: inline-flex; align-items: center; }
 .fpl-lb .fpl__more { margin: 0 auto; max-width: 585px; }
 @media (prefers-reduced-motion: reduce) { .fpl-lb { transition: none; } }
 
+
+/* Device mockups with screen recordings on the project page (hover plays on desktop, a Play button elsewhere). Tokens of the shared device styles mapped to this site's. */
+.devs { --hi: #dcebe2; --cream: var(--sheet); --c-muted: var(--muted-strong); --c-accent: var(--accent); --ease-span: cubic-bezier(0.22, 1, 0.36, 1); --t-xs: var(--fs-small); --bd: 2px; --u: 1rem; margin-top: var(--space-8); display: grid; gap: var(--space-4); }
+.devs .live__row { grid-column: auto; }
+.devs__intro { max-width: 62ch; color: var(--muted-strong); }
+.devs .dev__open, .devs .dev__btn { min-height: 44px; display: inline-flex; align-items: center; }
