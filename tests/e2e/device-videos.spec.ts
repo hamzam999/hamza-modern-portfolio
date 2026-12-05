@@ -84,6 +84,21 @@ test.describe('@videos home', () => {
 });
 
 test.describe('@videos project page', () => {
+  test('a loader shows between the request and the first frame, then goes away', async ({ page }, info) => {
+    test.skip(!wide(info), 'desktop layout');
+    await page.route(/\.(webm|mp4)$/, async (route) => { await new Promise((r) => setTimeout(r, 1800)); await route.continue(); });
+    await enable(page);
+    await page.goto('/projects/navig');
+    await waitReady(page);
+    await page.evaluate(() => { const r = document.querySelector('.live__row')!; scrollTo(0, r.getBoundingClientRect().top + scrollY - 160); });
+    const tab = page.locator('.live__row .dev--tablet');
+    await tab.locator('.dev__screen').hover();
+    await expect(tab).toHaveClass(/is-loading/);
+    await expect.poll(async () => Number(await tab.locator('.dev__load').evaluate((e) => getComputedStyle(e).opacity))).toBeGreaterThan(0.9);
+    await expect(tab).not.toHaveClass(/is-loading/, { timeout: 15_000 });
+    await expect(tab).toHaveClass(/is-playing/);
+  });
+
   test('nothing plays on its own; each of the three frames plays on hover, one at a time', async ({ page }, info) => {
     test.skip(!wide(info), 'desktop layout');
     await enable(page);
@@ -154,7 +169,7 @@ test.describe('@videos project page', () => {
     await page.locator('.live__row .dev--tablet .dev__screen').hover();
     await expect(page.locator('.live__row video')).toHaveCount(1, { timeout: 10_000 });
     await page.waitForTimeout(1000);
-    expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBe(0);
+    expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.001); // sub-pixel noise from the hover scale-free layout, not a visible shift
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
   });

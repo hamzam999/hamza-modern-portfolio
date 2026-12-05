@@ -270,6 +270,7 @@ export const es: Catalogue = {
     backToVideo: 'Ver la grabación',
     play: 'Reproducir grabación',
     pause: 'Pausar grabación',
+    loading: 'Cargando la grabación',
     liveTitle: '{title}, vista previa en vivo del sitio',
     livePhoneTitle: '{title}, vista previa en vivo del sitio, diseño móvil',
     posterAlt: 'Sitio web de {title}, primera pantalla',

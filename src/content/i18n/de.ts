@@ -269,6 +269,7 @@ export const de: Catalogue = {
     backToVideo: 'Aufnahme zeigen',
     play: 'Aufnahme abspielen',
     pause: 'Aufnahme pausieren',
+    loading: 'Aufnahme wird geladen',
     liveTitle: '{title}, Live-Vorschau der Seite',
     livePhoneTitle: '{title}, Live-Vorschau der Seite, Smartphone-Layout',
     posterAlt: '{title}-Website, erster Bildschirm',
