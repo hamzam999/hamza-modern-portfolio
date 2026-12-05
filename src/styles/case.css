@@ -1,13 +1,16 @@
 /* CASE PAGES (DESIGN 8.10). The .case-hero rect is a contract with the shared-element transition (11.3). */
-.case-hero { margin-top: var(--header-h); width: 100%; height: min(62svh, 62.5vw); overflow: hidden; }
-@media (max-width: 767px) { .case-hero { height: 62.5vw; } }
-.case-hero picture, .case-hero .type-cover { width: 100%; height: 100%; }
-/* The whole capture, never cropped: it keeps its 16:10 shape inside the fixed rect (pillarbox on wide screens). */
-.case-hero { background: var(--c-bg, #f7f3ea); }
-.case-hero picture { display: block; }
-.case-hero img { display: block; margin-inline: auto; width: auto; max-width: 100%; height: 100%; object-fit: contain !important; }
+.case-hero { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: var(--bd, 2px) solid var(--ink); border-radius: 18px; background: var(--c-bg, #f7f3ea); }
+.case-hero picture, .case-hero .type-cover { display: block; width: 100%; height: 100%; }
+.case-hero img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .case-hero .type-cover { aspect-ratio: auto !important; padding: var(--gutter); }
 .case-hero .type-cover__fact { font-size: clamp(2rem, 8cqi, 8rem); max-width: 16ch; }
+/* Detail top: the banner on the left, the title, one-liner and facts on the right (stacked on tablets and phones). */
+.case__top { padding-top: var(--header-h); }
+.case__split { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; row-gap: calc(var(--u) * 3); padding-block: calc(var(--u) * 3) calc(var(--u) * 5); }
+.case__fig { grid-column: 1 / span 7; display: grid; gap: 0.75rem; position: sticky; top: calc(var(--header-h) + 1.25rem); }
+.case__head { grid-column: 8 / -1; display: grid; gap: calc(var(--u) * 2); align-content: start; }
+.case__head h1 { font-size: clamp(2rem, 4.2vw, 4.25rem); overflow-wrap: anywhere; }
+@media (max-width: 1023px) { .case__fig, .case__head { grid-column: 1 / -1; position: static; } }
 
 .frame-strip { background: var(--cream); border-bottom: 1px solid var(--c-line-strong); }
 .frame-strip__in { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; padding-block: 0.6rem; direction: ltr; }
@@ -30,14 +33,11 @@ html.motion a.callstack__bar:active { transform: translateY(1px); box-shadow: no
 .callstack__bar[aria-current='page'] { background: var(--ink); color: var(--cream); font-weight: 800; }
 html:not(.motion) .callstack__bar { transition: none; }
 
-.case__head { padding-block: calc(var(--u) * 6) calc(var(--u) * 6); row-gap: calc(var(--u) * 3); }
-.case__title { grid-column: 1 / span 8; display: grid; gap: calc(var(--u) * 2); align-content: start; }
 .case__lead { max-width: 40ch; }
-.case-meta { grid-column: 9 / -1; display: grid; gap: 0.75rem; margin: 0; align-content: start; }
+.case-meta { display: grid; gap: 0.75rem; margin: 0; align-content: start; }
 .case-meta > div { display: grid; grid-template-columns: 5rem 1fr; gap: 0.5rem; border-top: 1px solid var(--c-line); padding-top: 0.5rem; }
 .case-meta dt, .case-meta dd { margin: 0; }
-@media (min-width: 768px) and (max-width: 1023px) { .case__title { grid-column: 1 / -1; } .case-meta { grid-column: 1 / -1; } }
-@media (max-width: 767px) { .case__title, .case-meta { grid-column: 1 / -1; } .case-meta > div { grid-template-columns: 1fr; gap: 0.15rem; } }
+@media (max-width: 767px) { .case-meta > div { grid-template-columns: 1fr; gap: 0.15rem; } }
 
 .case-sec { padding-block: calc(var(--u) * 5); border-top: 1px solid var(--c-line); row-gap: var(--u); }
 .case-sec__h { grid-column: 1 / span 4; }
@@ -94,13 +94,22 @@ html:not(.motion) .next-bar__label { text-decoration: underline; }
 }
 
 /* Problem / Idea / Decisions / Result: four blocks in a two-column grid, all text from sourced fields. */
-.case-blocks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 5) var(--gutter); }
-.case-block { display: grid; gap: 0.75rem; align-content: start; border-top: 2px solid var(--c-fg); padding-top: 0.75rem; }
-.case-block__k { color: var(--c-muted); font-size: 0.6875rem; }
+.case-blocks { grid-column: 1 / -1; display: grid; gap: calc(var(--u) * 6); }
+/* The four parts as a minimal timeline: a line down the left that draws as you read, a numbered pastel node on it for each part. */
+.case-tl { position: relative; padding-inline-start: clamp(56px, 7vw, 104px); }
+.case-tl__line { position: absolute; inset-block: 20px; inset-inline-start: 19px; width: 2px; background: var(--c-line-strong); border-radius: 2px; overflow: hidden; }
+.case-tl__line i { position: absolute; inset: 0; background: var(--ink); transform-origin: top; }
+.case-block { position: relative; display: grid; gap: 0.75rem; align-content: start; padding-top: 0.15rem; }
+@media (min-width: 900px) { .case-block { grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); column-gap: var(--gutter); } .case-block > :not(.case-block__k, .case-block__h) { grid-column: 2; } .case-block__h { grid-column: 1; grid-row: 1; } }
+.case-block__k { position: absolute; inset-inline-start: calc(-1 * clamp(56px, 7vw, 104px)); top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--butter); color: var(--ink); font-size: 0.8rem; font-weight: 800; z-index: 1; }
+.case-block:nth-of-type(4n+2) .case-block__k { background: var(--mint); }
+.case-block:nth-of-type(4n+3) .case-block__k { background: var(--peach); }
+.case-block:nth-of-type(4n+4) .case-block__k { background: var(--lilac); }
+.case-block__h { margin: 0; padding-top: 0.45rem; font-weight: 900; }
 .case-block__t { max-width: 62ch; }
 .case-block__own { margin-top: 0.25rem; }
-.case-block--placeholder { border-top-style: dashed; color: var(--c-muted); }
-@media (max-width: 767px) { .case-blocks { grid-template-columns: 1fr; } }
+.case-block--placeholder { color: var(--c-muted); }
+.case-block--placeholder .case-block__k { border-style: dashed; }
 .case-captures figcaption.case-captures__cap { margin-top: 0.5rem; }
 .next-bar { margin-bottom: calc(var(--u) * 6); border-bottom: 1px solid var(--c-line); }
 /* The hero above already shows the top of the desktop page, so the tall capture starts below it. */
@@ -109,5 +118,5 @@ html:not(.motion) .next-bar__label { text-decoration: underline; }
 .case-captures__win--skip img { margin-top: -38%; }
 
 /* Result and the other block lists at reading size. */
-.case-block .case-list li { font-size: var(--t-m); line-height: 1.3; max-width: 52ch; }
+.case-block .case-list li { font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.4; max-width: 58ch; }
 .case-block__lead { font-weight: 800; }

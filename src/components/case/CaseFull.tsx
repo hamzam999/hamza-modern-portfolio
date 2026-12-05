@@ -50,20 +50,25 @@ export function CaseFull({ project, card, next }: { project: Project; card: Card
   shown.forEach((on) => { nums.push(on ? String(++n).padStart(2, '0') : ''); });
   return (
     <main id="main" tabIndex={-1} className="case case--full">
-      <CaseHero card={card} />
-      <FrameStrip card={card} />
-      <CallStack lane={project.lane} year={year} title={project.title} />
-      <header className="case__head grid grid--cap">
-        <div className="case__title">
-          <h1 className="t-xl">{project.title}</h1>
-          <p className="t-m case__lead">{project.oneLiner}</p>
+      <div className="case__top">
+        <CallStack lane={project.lane} year={year} title={project.title} />
+        <div className="case__split grid grid--cap">
+          <div className="case__fig">
+            <CaseHero card={card} />
+            <FrameStrip card={card} />
+          </div>
+          <header className="case__head">
+            <h1 className="t-xl">{project.title}</h1>
+            <p className="t-m case__lead">{project.oneLiner}</p>
+            <CaseMeta project={project} />
+          </header>
         </div>
-        <CaseMeta project={project} />
-      </header>
+      </div>
 
       <section className="case-sec case-sec--blocks grid grid--cap" aria-labelledby="story-h">
         <h2 id="story-h" className="sr-only">{k.fourParts}</h2>
-        <div className="case-blocks">
+        <div className="case-blocks case-tl">
+          <span className="case-tl__line" aria-hidden="true"><i /></span>
           <section className="case-block" aria-labelledby="problem-h">
             <p className="case-block__k num" aria-hidden="true">{nums[0]}</p>
             <h3 id="problem-h" className="t-m case-block__h">{k.problem}</h3>

@@ -7,6 +7,7 @@ import { CustomEase } from 'gsap/CustomEase';
 import { onPage } from '@/engine';
 import { idle, startIdle } from './idle';
 import { initHome } from './home';
+import { initCase } from './case';
 import { initTransition } from './transition';
 import { startMeter } from './meter';
 
@@ -18,6 +19,7 @@ export function setupMotion() {
   startDroppedFrame();
   startMeter();
   onPage(({ intro }) => initHome(intro));
+  onPage(() => initCase());
 }
 
 /** 404: the end edge of the dropped-frame bar breathes 2 px from the idle clock. Off under reduced motion. */

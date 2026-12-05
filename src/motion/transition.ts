@@ -40,17 +40,20 @@ function record(e: MouseEvent) {
   if (src && e.type === 'pointerdown') new Image().src = src;
 }
 
-/** The case hero rect (contract with case.css `.case-hero`). */
+/** Where the case hero sits (contract with case.css `.case__fig`): left column on wide screens, full width on small ones. */
 function heroRect() {
-  const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
-  const vw = innerWidth;
-  const phone = vw < 768;
-  return {
-    left: 0,
-    top: header,
-    width: document.documentElement.clientWidth,
-    height: phone ? 0.625 * vw : Math.min(0.62 * innerHeight, 0.625 * vw),
-  };
+  const root = document.documentElement;
+  const header = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 64;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;visibility:hidden;padding-left:var(--gutter)';
+  root.appendChild(probe);
+  const gutter = parseFloat(getComputedStyle(probe).paddingLeft) || 24;
+  probe.remove();
+  const w = root.clientWidth;
+  const inner = Math.min(w, 1600) - 2 * gutter;
+  const wide = innerWidth >= 1024;
+  const width = wide ? (inner * 7) / 12 - gutter * (5 / 12) : inner;
+  return { left: (w - Math.min(w, 1600)) / 2 + gutter, top: header + 80, width, height: width * 0.625 };
 }
 
 function makeGhost(src: HTMLElement): HTMLElement | null {
