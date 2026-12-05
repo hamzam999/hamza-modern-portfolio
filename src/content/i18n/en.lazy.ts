@@ -62,6 +62,7 @@ export const enLazy = {
     backToVideo: 'Show recording',
     play: 'Play recording',
     pause: 'Pause recording',
+    loading: 'Loading recording',
     liveTitle: '{title}, live site preview',
     livePhoneTitle: '{title}, live site preview, phone layout',
     posterAlt: '{title} website, first screen',

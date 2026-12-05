@@ -312,6 +312,7 @@ export const fr: Catalogue = {
     backToVideo: 'Voir l’enregistrement',
     play: 'Lire l’enregistrement',
     pause: 'Mettre en pause',
+    loading: 'Chargement de l’enregistrement',
     liveTitle: '{title}, aperçu en direct du site',
     livePhoneTitle: '{title}, aperçu en direct du site, mise en page téléphone',
     posterAlt: 'Site web de {title}, premier écran',

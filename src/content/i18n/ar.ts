@@ -313,6 +313,7 @@ export const ar: Catalogue = {
     backToVideo: 'اعرض التسجيل',
     play: 'شغّل التسجيل',
     pause: 'أوقف التسجيل مؤقتًا',
+    loading: 'جارٍ تحميل التسجيل',
     liveTitle: '{title}، معاينة مباشرة للموقع',
     livePhoneTitle: '{title}، معاينة مباشرة للموقع، تخطيط الهاتف',
     posterAlt: 'موقع {title}، الشاشة الأولى',

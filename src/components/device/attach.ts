@@ -194,9 +194,12 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
       so.type = type;
       v.append(so);
     }
-    v.addEventListener('playing', () => { v.classList.add('is-playing'); it.el.classList.add('is-playing'); syncPlay(it, true); });
-    v.addEventListener('pause', () => { if (!v.ended) { it.el.classList.remove('is-playing'); syncPlay(it, false); } });
-    v.addEventListener('ended', () => { v.classList.remove('is-playing'); it.el.classList.remove('is-playing'); v.currentTime = 0; syncPlay(it, false); });
+    const loading = (on: boolean) => it.el.classList.toggle('is-loading', on);
+    v.addEventListener('waiting', () => loading(true));
+    v.addEventListener('playing', () => { loading(false); v.classList.add('is-playing'); it.el.classList.add('is-playing'); syncPlay(it, true); });
+    v.addEventListener('pause', () => { loading(false); if (!v.ended) { it.el.classList.remove('is-playing'); syncPlay(it, false); } });
+    v.addEventListener('error', () => loading(false));
+    v.addEventListener('ended', () => { loading(false); v.classList.remove('is-playing'); it.el.classList.remove('is-playing'); v.currentTime = 0; syncPlay(it, false); });
     const pic = poster?.closest('picture');
     if (pic) pic.after(v); else screen.prepend(v);
     it.video = v;
@@ -212,14 +215,17 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     if (it.stage) return;
     if (current && current !== it) pauseVideo(current);
     current = it;
-    void ensureVideo(it).play().catch(() => {});
+    const v = ensureVideo(it);
+    // The recording downloads on first request: show the loader until it plays.
+    if (v.paused && !it.el.classList.contains('is-playing')) it.el.classList.add('is-loading');
+    void v.play().catch(() => it.el.classList.remove('is-loading'));
   }
   function pauseVideo(it: Item) { it.video?.pause(); }
   function dropVideo(it: Item) {
     it.video?.pause();
     it.video?.remove();
     it.video = null;
-    it.el.classList.remove('is-playing');
+    it.el.classList.remove('is-playing', 'is-loading');
     if (current === it) current = null;
   }
 
@@ -235,6 +241,14 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
     b.addEventListener('click', (e) => { e.stopPropagation(); if (it.video && !it.video.paused) pauseVideo(it); else play(it); });
     screen.append(b);
     it.play = b;
+    const spin = document.createElement('span');
+    spin.className = 'dev__load';
+    spin.setAttribute('role', 'status');
+    spin.innerHTML = `<i aria-hidden="true"></i><span class="sr-only"></span>`;
+    screen.append(spin);
+    cleanups.push(() => spin.remove());
+    const msg = spin.querySelector('.sr-only')!;
+    new MutationObserver(() => { msg.textContent = it.el.classList.contains('is-loading') ? dv.loading : ''; }).observe(it.el, { attributes: true, attributeFilter: ['class'] });
     const enter = () => { if (hoverOk() && !it.stage) play(it); };
     const leave = () => { if (hoverOk()) pauseVideo(it); };
     screen.addEventListener('pointerenter', enter);
