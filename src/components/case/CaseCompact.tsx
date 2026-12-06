@@ -13,19 +13,23 @@ export function CaseCompact({ project, card, next }: { project: Project; card: C
   const k = t.case;
   return (
     <main id="main" tabIndex={-1} className="case case--compact">
-      <CaseHero card={card} />
-      <CallStack lane={project.lane} year={formatRange(project.year ?? '', t.ui.number.to)} title={project.title} />
-      <header className="case__head grid grid--cap">
-        <div className="case__title">
-          <h1 className="t-xl">{project.title}</h1>
+      <div className="case__top">
+        <CallStack lane={project.lane} year={formatRange(project.year ?? '', t.ui.number.to)} title={project.title} />
+        <div className="case__split grid grid--cap">
+          <div className="case__fig">
+            <CaseHero card={card} />
+          </div>
+          <header className="case__head">
+            <h1 className="t-xl">{project.title}</h1>
+            <p className="t-m case__lead">{project.oneLiner}</p>
+            <CaseMeta project={project} />
+          </header>
         </div>
-        <CaseMeta project={project} />
-      </header>
+      </div>
 
       <section className="case-sec grid grid--cap" aria-labelledby="summary-h">
         <h2 id="summary-h" className="t-m case-sec__h">{k.summary}</h2>
         <div className="case-sec__body c5">
-          <p className="t-m">{project.oneLiner}</p>
           <p>{project.synopsis}</p>
         </div>
       </section>
