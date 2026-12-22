@@ -53,7 +53,7 @@ export function L1Spawn() {
         <Button as="a" href="#level-archive" variant="secondary" size="lg">
           {h.skipProjects}
         </Button>
-        <Button as="a" href="#level-contact" variant="ghost" size="lg">
+        <Button as="a" href="#level-contact" variant="ghost" size="lg" data-ab="cta_hire_me">
           {h.hire}
         </Button>
       </div>

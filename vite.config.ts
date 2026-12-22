@@ -69,6 +69,9 @@ function serveSeoText(roots: string[]) {
   };
 }
 
+// index.html reads %VITE_AB_SWITCH% (A/B loader). Default it to empty so builds without it replace the token quietly.
+process.env.VITE_AB_SWITCH ??= '';
+
 export default defineConfig(({ mode }) => ({
   server: {
     port: 3000,

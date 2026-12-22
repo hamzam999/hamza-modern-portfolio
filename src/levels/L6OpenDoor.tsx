@@ -77,7 +77,7 @@ export function L6OpenDoor() {
             </a>
           </p>
           <div className="l6__row">
-            <Button as="button" variant="primary" size="lg" onClick={copy}>
+            <Button as="button" variant="primary" size="lg" onClick={copy} data-ab="email_copy">
               {k.copy}
             </Button>
             <span role="status" aria-live="polite" className="l6__copied">
