@@ -48,6 +48,7 @@ export function TopBar() {
           </Link>
           <a
             className="btn btn--primary on-accent topbar__hire"
+            data-ab="cta_hire_me"
             href={pathname === '/' ? '#level-contact' : href('/#level-contact')}
             onClick={(e) => {
               if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

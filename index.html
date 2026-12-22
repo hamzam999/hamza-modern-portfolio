@@ -21,6 +21,16 @@
         if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
       })();
     </script>
+    <script>
+      /* A/B router builds only (VITE_AB_SWITCH=1): load the variant A measurement script (public/ab-a.js, consent-gated). */
+      (function () {
+        if ('%VITE_AB_SWITCH%' !== '1') return;
+        var s = document.createElement('script');
+        s.src = '/ab-a.js';
+        s.defer = true;
+        document.head.appendChild(s);
+      })();
+    </script>
     <!--app-head-->
   </head>
   <body>
