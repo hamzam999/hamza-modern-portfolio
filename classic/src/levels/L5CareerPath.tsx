@@ -8,6 +8,7 @@ import { LevelShell } from '@/components/ui/LevelShell';
 import { MaskLine } from '@/components/ui/MaskLine';
 import { useInView } from '@/lib/useInView';
 import type { Experience, YearMonth } from '@/types/content';
+import { withBase } from '@/i18n/locales';
 
 const level = LEVELS[4];
 function fmtYM(ym: YearMonth, months: readonly string[]): string {
@@ -27,7 +28,7 @@ function Visa({ icon, year, word }: { icon: string; year: string; word: string }
   return (
     <span className="l5__visa" aria-hidden="true">
       <svg width="30" height="30" focusable="false">
-        <use href={`/art/sprite.svg#${icon}`} />
+        <use href={withBase(`/art/sprite.svg#${icon}`)} />
       </svg>
       <span className="l5__visa-t">
         <b>{word}</b>

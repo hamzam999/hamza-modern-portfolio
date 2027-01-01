@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { LevelShell } from '@/components/ui/LevelShell';
 import { prefersReducedMotion } from '@/lib/motion';
 import { useGame } from '@/game/store';
+import { withBase } from '@/i18n/locales';
 
 const level = LEVELS[5];
 const grantDoor = () => {
@@ -121,7 +122,7 @@ export function L6OpenDoor() {
         )}
       </div>
       <div className="l6__scene" aria-hidden="true">
-        <img src="/art/door.svg" width={280} height={360} alt="" loading="lazy" decoding="async" />
+        <img src={withBase('/art/door.svg')} width={280} height={360} alt="" loading="lazy" decoding="async" />
         <i className="l6__mote l6__mote--1" />
         <i className="l6__mote l6__mote--2" />
         <i className="l6__mote l6__mote--3" />

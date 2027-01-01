@@ -13,6 +13,11 @@ export const SHORT: Record<Locale, string> = { en: 'EN', ar: 'AR', de: 'DE', es:
 
 export const isLocale = (s: string | undefined | null): s is Locale => !!s && (LOCALES as readonly string[]).includes(s);
 
+/** Where public files are served from, without the trailing slash: '' on its own, '/classic' inside the merged site. Page URLs never carry it. */
+export const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
+/** A public-folder file as a URL under BASE. */
+export const withBase = (p: string): string => BASE + p;
+
 /** Splits a URL path into its locale and the English-route path: `/de/projects/navig` gives `['de', '/projects/navig']`. */
 export function splitPath(pathname: string): { locale: Locale; path: string } {
   const m = /^\/(ar|de|es|fr)(?=\/|$)(.*)$/.exec(pathname);

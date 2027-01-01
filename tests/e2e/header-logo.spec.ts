@@ -98,7 +98,7 @@ test.describe('@header prerendered icon tags', () => {
   const pages = (dir: string): string[] =>
     readdirSync(dir).flatMap((f) => {
       const p = path.join(dir, f);
-      if (statSync(p).isDirectory()) return f === 'assets' || f === 'og' ? [] : pages(p);
+      if (statSync(p).isDirectory()) return f === 'assets' || f === 'og' || f === 'classic' ? [] : pages(p);
       return f.endsWith('.html') ? [p] : [];
     });
   test('every prerendered page has the icon, apple-touch-icon, manifest and theme-color tags, pointing at existing files', () => {

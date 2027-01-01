@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { fmt } from '@/i18n/locales';
 import { useEarlier } from '@/i18n/localize';
 import { useT } from '@/i18n/react';
+import { withBase } from '@/i18n/locales';
 
 /** Earlier work name to its print under public/archive (built by `npm run media`). The alt text is in the catalogue. No links: these projects are offline. */
 const PRINTS: Record<string, string> = {
@@ -23,7 +24,7 @@ function Wall() {
         return art ? (
           <li key={w.name}>
             <figure className="earlier__print">
-              <img src={`/archive/${art}-360.webp`} srcSet={`/archive/${art}-360.webp 360w, /archive/${art}-720.webp 720w`} sizes="(min-width: 640px) 140px, 30vw" width={360} height={450} alt={alt} loading="lazy" decoding="async" />
+              <img src={withBase(`/archive/${art}-360.webp`)} srcSet={`${withBase(`/archive/${art}-360.webp`)} 360w, ${withBase(`/archive/${art}-720.webp`)} 720w`} sizes="(min-width: 640px) 140px, 30vw" width={360} height={450} alt={alt} loading="lazy" decoding="async" />
               <i className="strip" aria-hidden="true" />
             </figure>
             <span className="earlier__cap">{w.name}</span>
@@ -44,8 +45,8 @@ function List({ prints }: { prints: boolean }) {
           {prints && PRINTS[w.name] && (
             <figure className="earlier__print">
               <img
-                src={`/archive/${PRINTS[w.name]}-360.webp`}
-                srcSet={`/archive/${PRINTS[w.name]}-360.webp 360w, /archive/${PRINTS[w.name]}-720.webp 720w`}
+                src={withBase(`/archive/${PRINTS[w.name]}-360.webp`)}
+                srcSet={`${withBase(`/archive/${PRINTS[w.name]}-360.webp`)} 360w, ${withBase(`/archive/${PRINTS[w.name]}-720.webp`)} 720w`}
                 sizes="(min-width: 768px) 180px, 40vw"
                 width={360}
                 height={450}

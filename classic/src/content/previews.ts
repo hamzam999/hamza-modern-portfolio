@@ -2,6 +2,7 @@
 import manifest from './media-manifest.json';
 import type { MediaManifest, PreviewTake } from '../types/content';
 import type { DeviceKind } from '../components/device/specs';
+import { withBase } from '../i18n/locales';
 
 const media = manifest as unknown as MediaManifest;
 
@@ -14,7 +15,7 @@ export interface Recording {
   height: number;
 }
 
-const url = (slug: string, f: string) => `/projects/${slug}/${f}`;
+const url = (slug: string, f: string) => withBase(`/projects/${slug}/${f}`);
 const toRecording = (slug: string, t: PreviewTake): Recording => ({
   webm: url(slug, t.webm.file),
   mp4: url(slug, t.mp4.file),

@@ -11,6 +11,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { LevelLabel } from './LevelLabel';
 import { LevelNav } from './LevelNav';
 import { XPCounter } from './XPCounter';
+import { UiToggle } from '@/components/ui/UiToggle';
 
 const MenuDialog = lazy(() => import('./MenuDialog').then((m) => ({ default: m.MenuDialog })));
 
@@ -42,6 +43,7 @@ export function TopBar() {
         <div className="topbar__right">
           <XPCounter />
           <LanguageSwitcher variant="header" />
+          <UiToggle variant="header" />
           <Link to="/arcade" className="topbar__btn topbar__arcade" aria-current={pathname === '/arcade' ? 'page' : undefined}>
             <IconGamepad />
             <span className="topbar__btntext topbar__arcadetext">{t.ui.arcade}</span>

@@ -7,6 +7,7 @@ import type { MediaManifest } from '@/types/content';
 import { ARCADE_UPDATED, CONTENT_UPDATED, INTERVIEW_UPDATED, PROJECTS_UPDATED } from './dates';
 import { absoluteUrl, getRouteMeta } from './meta';
 import { SITE_NAME, SITE_URL } from './site';
+import { withBase } from '../i18n/locales';
 
 type Json = Record<string, unknown>;
 type Project = (typeof PROJECTS)[number];
@@ -31,7 +32,7 @@ export function heroImage(slug: string): { url: string; path: string } | null {
   const hero = media[slug]?.hero;
   if (!hero || hero.widths.length === 0) return null;
   const path = `/projects/${slug}/hero-${Math.max(...hero.widths)}.webp`;
-  return { url: SITE_URL + path, path };
+  return { url: SITE_URL + withBase(path), path };
 }
 
 /** Full-page layout images that exist for a project (desktop first), as absolute URLs. */
@@ -42,7 +43,7 @@ export function fullPageImages(slug: string): { url: string; path: string; devic
     const img = full[device];
     if (!img) return [];
     const path = `/projects/${slug}/${img.file}`;
-    return [{ url: SITE_URL + path, path, device }];
+    return [{ url: SITE_URL + withBase(path), path, device }];
   });
 }
 
@@ -92,7 +93,7 @@ function home(c: Ctx): Json {
     '@id': ID.person,
     name: c.name,
     url: c.home,
-    image: `${SITE_URL}/og/default.png`,
+    image: `${SITE_URL}${withBase('/og/default.png')}`,
     jobTitle: profile.title,
     description: profile.summary[0],
     email: `mailto:${profile.email}`,

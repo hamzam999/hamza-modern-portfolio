@@ -1,4 +1,5 @@
 import { techIcon } from '@/content/tech';
+import { withBase } from '@/i18n/locales';
 
 /**
  * Technology icon tile (Round 4). Icons come from the generated sprite (Simple Icons / Devicon, see
@@ -19,7 +20,7 @@ export function TechIcon({ name, size = 24 }: { name: string; size?: 24 | 28 }) 
   return (
     <span className="tech" data-i={t.id} aria-hidden="true" style={style}>
       <svg className="tech__svg" width={size} height={size} focusable="false">
-        <use href={`/art/tech-sprite.svg#${t.id}`} />
+        <use href={withBase(`/art/tech-sprite.svg#${t.id}`)} />
       </svg>
     </span>
   );

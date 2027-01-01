@@ -26,6 +26,7 @@
 
 @import "./base.css";
 @import "./ui.css";
+@import "./ui-toggle.css";
 @import "./hud.css";
 @import "./levels/common.css";
 @import "./arcade.css";

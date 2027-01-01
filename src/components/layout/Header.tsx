@@ -7,6 +7,7 @@ import { AB_SWITCH } from '@/lib/abSwitch';
 import { AbSwitch } from './AbSwitch';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Menu } from './Menu';
+import { UiToggle } from '@/components/ui/UiToggle';
 
 /**
  * Fixed top bar on every page: logo mark and the frame-time meter left (public/favicon.svg as an img, so it costs no JS bytes); right, the nav (from 900 px) or the Menu button (below), and the
@@ -58,6 +59,7 @@ export function Header() {
             {t.ui.menu.open}
           </button>
           <LanguageSwitcher variant="header" />
+          <UiToggle variant="header" />
           {AB_SWITCH && <AbSwitch className="pill ab-switch ab-switch--header" />}
           <Link to={HIRE.href} className="hire">
             {t.ui.hire}

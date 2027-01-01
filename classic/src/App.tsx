@@ -15,6 +15,7 @@ import Home from '@/routes/Home';
 import NotFound from '@/routes/NotFound';
 import ProjectsIndex from '@/routes/ProjectsIndex';
 import { routes } from '@/routes/lazyRoutes';
+import { UiToggle } from '@/components/ui/UiToggle';
 
 /** A reload keeps history.state, but the sheet must not come back over a page that was just loaded: reload shows the standalone page (plan 6.12.8). */
 if (typeof window !== 'undefined') {
@@ -107,6 +108,7 @@ function Shell() {
         </Suspense>
       )}
       <Footer />
+      <UiToggle variant="float" />
       {isHome && <Ruler />}
       {mounted && (
         <Suspense fallback={null}>

@@ -585,6 +585,9 @@ html.motion:not(.anim-off) .fb__used { transform: scaleX(0); }
   color: var(--ink); font-size: clamp(30px, 6.1vw, 100px); font-weight: 900; font-stretch: 112%; letter-spacing: -0.045em; line-height: 0.98;
 }
 .mailrow .mail { margin-top: 28px; }
+/* The address stays on one line: it is sized from the row's width, not the viewport's. */
+.mailrow { container-type: inline-size; }
+.mailrow .mail { font-size: min(100px, 7cqi); white-space: nowrap; overflow-wrap: normal; max-width: 100%; }
 .mail:focus-visible { outline-offset: 6px; }
 @media (hover: hover) {
   .mail:hover { background: linear-gradient(var(--hi), var(--hi)) 0 90% / 100% 100% no-repeat; }

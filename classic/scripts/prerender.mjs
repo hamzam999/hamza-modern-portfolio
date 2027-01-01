@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const base = process.env.CLASSIC_BASE ?? '/';
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
@@ -24,7 +25,7 @@ const fontFiles = Object.values(manifest)
   .filter((f) => /inter-tight-latin-600-normal-.*\.woff2$|newsreader-latin-400-normal-.*\.woff2$/.test(f));
 // The Arabic page font (Noto Sans Arabic subset) is preloaded on /ar pages only; no other language fetches it.
 const arabicFonts = Object.values(manifest).map((e) => e.file).filter((f) => /noto-arabic-page-.*\.woff2$/.test(f));
-const preloadsFor = (locale) => [...fontFiles, ...(locale === 'ar' ? arabicFonts : [])].map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${f}">`);
+const preloadsFor = (locale) => [...fontFiles, ...(locale === 'ar' ? arabicFonts : [])].map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}${f}">`);
 
 /** The language pack chunk (and what it imports) is preloaded in that language's pages, so it is on its way before the bundle runs. */
 function packPreloads(locale) {
@@ -34,7 +35,7 @@ function packPreloads(locale) {
   const files = new Set();
   const walk = (k) => { if (files.has(manifest[k].file)) return; files.add(manifest[k].file); (manifest[k].imports ?? []).forEach(walk); };
   walk(key);
-  return [...files].reverse().map((f) => `<link rel="modulepreload" href="/${f}">`);
+  return [...files].reverse().map((f) => `<link rel="modulepreload" href="${base}${f}">`);
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

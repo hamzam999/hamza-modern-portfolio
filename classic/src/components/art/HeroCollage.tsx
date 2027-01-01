@@ -1,4 +1,5 @@
 import { PROJECTS } from '@/content/projects';
+import { withBase } from '@/i18n/locales';
 
 const PRINTS = [
   { slug: 'gesim', cls: 'c', note: 'eSIM storefront, blockchain' },
@@ -18,8 +19,8 @@ export function HeroCollage() {
         return (
           <figure key={p.slug} className={`print print--${p.cls}`}>
             <img
-              src={`/projects/${p.slug}/print-360.webp`}
-              srcSet={`/projects/${p.slug}/print-360.webp 360w, /projects/${p.slug}/print-720.webp 720w`}
+              src={withBase(`/projects/${p.slug}/print-360.webp`)}
+              srcSet={`${withBase(`/projects/${p.slug}/print-360.webp`)} 360w, ${withBase(`/projects/${p.slug}/print-720.webp`)} 720w`}
               sizes="(min-width: 1024px) 270px, 42vw"
               width={360}
               height={270}
@@ -35,7 +36,7 @@ export function HeroCollage() {
         );
       })}
  
-      <img className="film-reel" src="/art/reel.svg" width={240} height={240} alt="" loading="lazy" decoding="async" />
+      <img className="film-reel" src={withBase('/art/reel.svg')} width={240} height={240} alt="" loading="lazy" decoding="async" />
       <span className="sticker sticker--a">6+ yrs</span>
       <span className="sticker sticker--b">144 FPS</span>
       <span className="sticker sticker--c">Javascript</span>

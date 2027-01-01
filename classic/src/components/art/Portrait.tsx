@@ -2,6 +2,7 @@ import media from '@/content/profile-media.json';
 import { HamzaGlyph } from '@/components/brand/HamzaMark';
 import { fmt } from '@/i18n/locales';
 import { useT } from '@/i18n/react';
+import { withBase } from '@/i18n/locales';
 
 const portrait = (media as { portrait: { widths: number[] } | null }).portrait;
 
@@ -16,8 +17,8 @@ export function Portrait() {
       <div className="portrait__frame">
         {portrait ? (
           <img
-            src="/profile/portrait-800.webp"
-            srcSet="/profile/portrait-480.webp 480w, /profile/portrait-800.webp 800w"
+            src={withBase('/profile/portrait-800.webp')}
+            srcSet={`${withBase('/profile/portrait-480.webp')} 480w, ${withBase('/profile/portrait-800.webp')} 800w`}
             sizes="(min-width: 1024px) 300px, 60vw"
             width={480}
             height={600}

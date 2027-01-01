@@ -11,6 +11,20 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script>
+/* Classic UI chosen (localStorage 'ui'): same URL, the other app. The rest of this page is swallowed so the pop app never starts,
+   then the classic page for this path (built into /classic/) replaces the document. Without that file the choice is dropped. */
+(function () {
+  try { if (localStorage.getItem('ui') !== 'classic') return; } catch (e) { return; }
+  document.write('<plaintext style="display:none">');
+  var path = location.pathname.replace(/\/+$/, ''), mark = '<meta name="ui" content="classi' + 'c"';
+  function get(u) { return fetch(u).then(function (r) { return r.text(); }).then(function (h) { if (h.indexOf(mark) < 0) throw new Error(u); return h; }); }
+  get('/classic' + path)
+    .catch(function () { return get('/classic/404.html'); })
+    .then(function (h) { document.open(); document.write(h); document.close(); })
+    .catch(function () { localStorage.removeItem('ui'); location.reload(); });
+})();
+    </script>
+    <script>
 (function () {
   var d = document.documentElement, c = d.classList; c.add('js');
   var off = false; try { off = localStorage.getItem('motion:v1') === 'off'; } catch (e) {}

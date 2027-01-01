@@ -10,6 +10,7 @@ import { HydrationGate } from '@/lib/hydration';
 import { lifecycle } from '@/lib/lifecycle';
 import { ROUTES } from '@/routes/routes';
 import { Head } from '@/seo/Head';
+import { UiToggle } from '@/components/ui/UiToggle';
 
 const LanguageHint = lazy(() => import('@/components/ui/LanguageHint'));
 const CookieBanner = lazy(() => import('@/components/ui/CookieBanner').then((m) => ({ default: m.CookieBanner })));
@@ -80,6 +81,7 @@ export function App() {
         </Suspense>
       </Page>
       <Footer />
+      <UiToggle variant="float" />
       <ConsentLoader />
       <HintLoader />
     </>

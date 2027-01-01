@@ -70,6 +70,8 @@ function serveSeoText(roots: string[]) {
 }
 
 export default defineConfig(({ mode }) => ({
+  // The merged site serves this app under /classic/ (scripts/build-classic.mjs); on its own it stays at the root.
+  base: process.env.CLASSIC_BASE ?? '/',
   server: {
     port: 3000,
     host: '0.0.0.0',

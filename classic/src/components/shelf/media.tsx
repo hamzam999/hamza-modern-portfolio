@@ -1,13 +1,14 @@
 import manifestJson from '@/content/media-manifest.json';
 import type { MediaManifest, MediaManifestEntry, Project } from '@/types/content';
 import { PosterFallback } from '@/components/projects/PosterFallback';
+import { withBase } from '@/i18n/locales';
 
 const MANIFEST = manifestJson as MediaManifest;
 
 export const mediaOf = (slug: string): MediaManifestEntry | undefined => MANIFEST[slug];
 
 const srcset = (slug: string, kind: 'hero' | 'cover' | 'mobile', widths: readonly number[], ext: 'avif' | 'webp') =>
-  widths.map((w) => `/projects/${slug}/${kind}-${w}.${ext} ${w}w`).join(', ');
+  widths.map((w) => `${withBase(`/projects/${slug}/${kind}-${w}.${ext}`)} ${w}w`).join(', ');
 
 interface CoverProps {
   project: Pick<Project, 'slug' | 'media' | 'cardTitle' | 'spine'>;
@@ -30,7 +31,7 @@ export function CoverArt({ project, eager = false, sizes = '300px', className }:
       <source type="image/webp" srcSet={srcset(project.slug, 'cover', widths, 'webp')} sizes={sizes} />
       <img
         className={className}
-        src={`/projects/${project.slug}/cover-${big}.webp`}
+        src={withBase(`/projects/${project.slug}/cover-${big}.webp`)}
         width={small}
         height={Math.round(small / 0.823)}
         alt=""
@@ -62,7 +63,7 @@ export function ProjectHero({ project, size = 'hero', eager = false }: HeroProps
       <source type="image/webp" srcSet={srcset(project.slug, 'hero', widths, 'webp')} sizes="(min-width: 1024px) 60vw, 100vw" />
       <img
         className="pd__img"
-        src={`/projects/${project.slug}/hero-${big}.webp`}
+        src={withBase(`/projects/${project.slug}/hero-${big}.webp`)}
         width={big}
         height={Math.round(big / m.ratio)}
         alt={project.media.alt}

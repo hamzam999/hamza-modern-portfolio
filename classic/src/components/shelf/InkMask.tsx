@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { Project } from '@/types/content';
 import { mediaOf } from './media';
+import { withBase } from '@/i18n/locales';
 
 /** Circle centres (poster units 0..1) and target radii as a fraction of the poster diagonal (plan 6.8). */
 const CIRCLES: ReadonlyArray<readonly [number, number, number]> = [
@@ -94,7 +95,7 @@ export function InkMask({ project: p, animate }: Props) {
       </defs>
       <g mask={masked ? `url(#${maskId})` : undefined}>
         {hero ? (
-          <image href={`/projects/${p.slug}/hero-${Math.max(...hero.widths)}.webp`} width={W} height={H} preserveAspectRatio="xMidYMid slice" />
+          <image href={withBase(`/projects/${p.slug}/hero-${Math.max(...hero.widths)}.webp`)} width={W} height={H} preserveAspectRatio="xMidYMid slice" />
         ) : (
           <>
             <rect width={W} height={H} style={{ fill: c.bg }} />

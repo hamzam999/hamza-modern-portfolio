@@ -17,6 +17,10 @@
 /.next/
 /out/
 /dist
+classic/node_modules
+classic/dist
+classic/dist-ssr
+classic/test-results
 
 # production
 /build

@@ -6,6 +6,7 @@ import { localizeProject } from '@/i18n/localize';
 import { packOr } from '@/i18n/packs';
 import type { MediaManifest } from '@/types/content';
 import { SITE_NAME, SITE_URL } from './site';
+import { BASE } from '../i18n/locales';
 
 export interface Alternate { locale: Locale | 'x-default'; href: string }
 
@@ -54,7 +55,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
   const n = PROJECTS.length;
   const stat = (title: string, description: string, file: string, alt: string): RouteMeta => ({
     ...base, title, description, robots: 'index, follow', canonical: absoluteUrl(locale, path), alternates: getAlternates(path),
-    og: { type: 'website', image: `${SITE_URL}/og/${file}.png`, imageAlt: alt },
+    og: { type: 'website', image: `${SITE_URL}${BASE}/og/${file}.png`, imageAlt: alt },
   });
   if (path === '/') return stat(m.homeTitle, m.homeDescription, 'default', m.ogAltDefault);
   if (path === '/projects') return stat(fmt(m.projectsTitle, { n }), fmt(m.projectsDescription, { n }), 'projects', m.ogAltProjects);
@@ -67,7 +68,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
     return {
       ...base, title: project.seo.title, description: project.seo.description, robots: 'index, follow', canonical: absoluteUrl(locale, path),
       alternates: getAlternates(path),
-      og: { type: 'article', image: `${SITE_URL}/og/projects/${ogFile(found.slug)}`, imageAlt: project.media.alt },
+      og: { type: 'article', image: `${SITE_URL}${BASE}/og/projects/${ogFile(found.slug)}`, imageAlt: project.media.alt },
     };
   }
   return { ...base, title: m.notFoundTitle, description: '', robots: 'noindex', canonical: null, og: null, alternates: [] };

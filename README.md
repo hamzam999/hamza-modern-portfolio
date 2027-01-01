@@ -11,6 +11,10 @@ A prerendered Vite + React 19 + TypeScript portfolio for erhamza.tech, in five l
 - **Five languages**: `en` at `/`, then `/ar/`, `/de/`, `/es/`, `/fr/` for every route (110 prerendered pages). `hreflang` with `x-default` = English, per-language `llms.txt`, right-to-left layout in Arabic with a self-hosted Noto Sans Arabic subset loaded only on `/ar`. Non-English text is machine-translated and flagged `reviewed: false` (see `docs/TRANSLATION_REVIEW.md`).
 - **Favicons** are generated from `public/favicon.svg` (`npm run favicons`); the header logo is the same SVG.
 
+## Two UIs
+
+The repo holds two apps: the pop UI at the root (default) and the classic UI in `classic/`. Both are served at the same URLs: the header and floating switches save `ui` in `localStorage` and reload, and an inline script in `index.html` then replaces the page with the classic one for that path. `npm run build` builds both; classic lands in `dist/classic` (files only, never linked). The switch needs the built site: under `npm run dev` only the pop UI runs. Crawlers and visitors without storage always get the pop UI.
+
 ## Setup
 
 ```bash

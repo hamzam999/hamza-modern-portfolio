@@ -8,6 +8,7 @@ import { fmt } from '@/i18n/locales';
 import { useBranches, useExperiences, useProjects, type LocalBranch } from '@/i18n/localize';
 import { useT } from '@/i18n/react';
 import type { Experience, Project } from '@/types/content';
+import { withBase } from '@/i18n/locales';
 
 const level = LEVELS[2];
 const PREVIEW = 6;
@@ -61,7 +62,7 @@ function BranchCard({ branch, page, delay, next }: { branch: LocalBranch; page: 
       <div className="l3__head">
         <span className="l3__icon" aria-hidden="true" style={{ '--core': `${core}` } as React.CSSProperties}>
           <svg width="30" height="30" focusable="false">
-            <use href={`/art/sprite.svg#${ICON[branch.id] ?? 'i-frontend'}`} />
+            <use href={withBase(`/art/sprite.svg#${ICON[branch.id] ?? 'i-frontend'}`)} />
           </svg>
         </span>
         <div>
