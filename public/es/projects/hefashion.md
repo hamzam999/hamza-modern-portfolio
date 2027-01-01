@@ -1,6 +1,6 @@
 # HE Fashion
 
-- Categoría: Comercio electrónico y Shopify
+- Categoría: E-commerce y Shopify
 - Estado: en vivo
 - Año: 2026
 - Tipo de encargo: Cliente

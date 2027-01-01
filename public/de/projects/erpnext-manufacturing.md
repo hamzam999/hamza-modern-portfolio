@@ -1,6 +1,6 @@
 # ERPNext for Manufacturing
 
-- Kategorie: Full-Stack und Produkt
+- Kategorie: Full-Stack und Produkte
 - Status: privat (nicht verlinkt)
 - Jahr: 2026
 - Auftragsart: Kunde; im Tagesbetrieb in der Fabrik

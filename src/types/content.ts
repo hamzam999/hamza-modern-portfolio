@@ -15,7 +15,6 @@ export const CATEGORY_LABEL: Record<ProjectCategory, string> = {
   wordpress: 'WordPress and Client',
 };
 
-export type SpineSwatch = 'accent' | 'ink' | 'graphite' | 'paper';
 
 export type ProjectLink =
   | { kind: 'live'; url: `https://${string}`; note?: string }
@@ -52,15 +51,17 @@ export interface Project {
   slug: string;                      // narrowed to ProjectSlug by `as const`
   title: string;                     // full title for H1
   cardTitle: string;                 // caption and cards, <= 28 characters
-  spineTitle: string;                // uppercase on spine, <= 14 characters
   category: ProjectCategory;
   secondaryCategories?: readonly ProjectCategory[];
+  oneLiner: string;                  // one sentence for index rows and cards (03-content, Work index)
+  roleLine: string;                  // short role line for index rows and cards
+  tier: 'full' | 'compact';          // case page template
+  lane: 'ith' | 'freelance';         // employer lane in the trace
   genre: string;                     // short real descriptor (tech or kind of work), paired with the category in the eyebrow and captions
   year: string | null;               // e.g. '2024' or '2025–2026'; null only if genuinely unknown
   yearStatus: 'confirmed' | 'inferred' | 'tbc'; // 'inferred' = derived from resume role dates; UI shows e.g. "2023–2025 (approx.)"
   yearSource?: string;               // e.g. 'resume: ITH Technologies, Feb 2023 – Dec 2025'
   featured: boolean;
-  shelfOrder?: number;               // 1..N for featured items
   synopsis: string;                  // plain-language, faithful to the CSV
   /** Who the work was for and how (owner's answer), for example 'Employer: ITH Technologies'. */
   engagement: string;
@@ -71,23 +72,16 @@ export interface Project {
   claims?: readonly OwnerClaim[];
   productScope?: readonly string[];           // facts about the product, shown under "Product scope", never as the owner's work
   link: ProjectLink;
-  spine: SpineSwatch;
+  /** Live site shown in a device frame. Only for projects with a live link; whether it may be framed comes from framable.json. */
+  preview?: { url: `https://${string}` };
   media: ProjectMedia;
   seo: ProjectSeo;
   flags?: readonly string[];                  // open questions, rendered nowhere in production
   updated: `${number}-${number}-${number}`; // ISO date for sitemap lastmod
 }
 
-export type LevelId = 'spawn' | 'origin' | 'skills' | 'archive' | 'career' | 'contact';
-
-export interface Level {
-  id: LevelId;
-  index: 1 | 2 | 3 | 4 | 5 | 6;
-  anchor: `level-${LevelId}`;
-  // name, eyebrow, heading and ruler descriptor are catalogue strings (`levels[index - 1]` in content/i18n)
-  urdu: string;          // decorative halftone word (Nastaliq), e.g. "کام"
-  xp: { enter: 40; clear: 60 };
-}
+/** The short part of a project (names, years, links, one-liner, media): what the home page and the cards need. */
+export type CoreProject = Omit<Project, 'synopsis' | 'engagement' | 'role' | 'highlights' | 'claims' | 'productScope' | 'seo' | 'flags'>;
 
 export type SkillDepth = 'core' | 'working' | 'familiar';
 
@@ -145,14 +139,6 @@ export interface Profile {
   resumePdf: string | null;      // '/resume.pdf' once the phone-free export exists
 }
 
-export interface FullPageImage {
-  file: string;
-  width: number;
-  height: number;
-  /** True when the page was taller than the cap and the frame shows "Continues on the live site". */
-  cropped: boolean;
-  bytes: number;
-}
 /** One screen recording (scripts/record-previews.mjs): WebM and MP4 plus posters, all in public/projects/<slug>/. */
 export interface PreviewTake {
   width: number;
@@ -164,11 +150,10 @@ export interface PreviewTake {
   poster: { avif: string; webp: string; bytes: number };
 }
 export interface MediaManifestEntry {
-  /** Screen recordings of the public site (desktop and mobile takes). Absent for private or offline work. */
-  preview?: { desktop?: PreviewTake; mobile?: PreviewTake };
   hero: { widths: readonly number[]; ratio: number } | null;
-  cover: { widths: readonly number[] } | null;
-  full?: { desktop?: FullPageImage; mobile?: FullPageImage } | null;
+  focal: { x: number; y: number };
+  /** Screen recordings of the public site: a desktop take (1440x900 page, shipped at 1280x800) and a mobile take (440x956, shipped at 390x844). Absent for private or offline work. */
+  preview?: { desktop?: PreviewTake; mobile?: PreviewTake };
   dominant: string;
   sourceHash: string;
 }

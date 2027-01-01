@@ -49,7 +49,7 @@ describe('serve and scoring', () => {
     run(p, 1.5);
     expect(p.s.vAcross).toBeGreaterThan(0);
   });
-  it('first to 5 ends the game and raises win once', () => {
+  it('first to 7 ends the game and raises win once', () => {
     const p = createPong({}, mid);
     p.start();
     const events: string[] = [];
@@ -59,12 +59,12 @@ describe('serve and scoring', () => {
       run(p, 0.3);
       events.push(...p.drain());
     }
-    expect(p.s.playerScore).toBe(5);
+    expect(p.s.playerScore).toBe(WIN_SCORE);
     expect(p.s.phase).toBe('over');
     expect(p.s.winner).toBe('player');
     expect(events.filter((e) => e === 'win')).toHaveLength(1);
     run(p, 5);
-    expect(p.s.playerScore).toBe(5);
+    expect(p.s.playerScore).toBe(WIN_SCORE);
   });
 });
 

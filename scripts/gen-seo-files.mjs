@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 const S = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
-const { SITE_URL, PROJECTS, heroImage, fullPageImages, getRouteMeta, getAlternates, englishRoutes, LOCALES, NATIVE_NAME, localePath, packOr } = S;
+const { SITE_URL, PROJECTS, EARLIER_WORK, heroImage, fullPageImages, getRouteMeta, getAlternates, LOCALES, NATIVE_NAME, localePath, packOr } = S;
 
 const pub = join(root, 'public');
 const write = (rel, text) => {
@@ -33,14 +33,9 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml
 
 // ---------- sitemap.xml ----------
 // Every page of every language, each with xhtml:link alternates for all languages plus x-default (English).
-const indexable = englishRoutes().filter((r) => r !== '/404');
-const lastmod = (r) => {
-  if (r === '/' || r === '/projects') return S.CONTENT_UPDATED;
-  if (r === '/arcade') return S.ARCADE_UPDATED;
-  if (r === '/interview-framework') return S.INTERVIEW_UPDATED;
-  return PROJECTS.find((p) => `/projects/${p.slug}` === r).updated;
-};
-const urls = LOCALES.flatMap((locale) => indexable.map((r) => {
+const englishRoutes = ['/', '/projects', '/arcade', ...PROJECTS.map((p) => `/projects/${p.slug}`)];
+const lastmod = (r) => (r === '/' || r === '/projects' || r === '/arcade' ? S.CONTENT_UPDATED : PROJECTS.find((p) => `/projects/${p.slug}` === r).updated);
+const urls = LOCALES.flatMap((locale) => englishRoutes.map((r) => {
   const slug = r.startsWith('/projects/') ? r.slice('/projects/'.length) : null;
   const imgs = slug ? [heroImage(slug), ...fullPageImages(slug)].filter(Boolean) : [];
   return [
@@ -68,10 +63,11 @@ for (const locale of LOCALES) {
   const EXPERIENCES = S.localizeExperiences(d);
   const SKILL_BRANCHES = S.localizeBranches(d);
   const EARLIER = S.localizeEarlier(d);
-  const projects = PROJECTS.map((p) => S.localizeProject(p, d, t));
+  const projects = PROJECTS.map((p) => S.localizeProject(p, d));
   const url = (slug) => pageUrl(locale, `/projects/${slug}`);
   const home = pageUrl(locale, '/');
-    const MONTHS = t.career.months;
+  const homeRoot = home.replace(/\/$/, '');
+  const MONTHS = t.ui.number.month;
   const ym = (v) => (v === null ? L.present : `${MONTHS[Number(v.slice(5, 7)) - 1]} ${v.slice(0, 4)}`);
   const span = (e) => `${ym(e.start)}–${ym(e.end)}`;
   const yearOf = (p) => (p.year ? (p.yearStatus === 'confirmed' ? p.year : fmt(L.approx, { year: p.year })) : L.yearUnknown);
@@ -79,12 +75,12 @@ for (const locale of LOCALES) {
   const statusOf = (p) => L.statuses[p.link.kind];
   const count = L.countWords[PROJECTS.length] ?? String(PROJECTS.length);
   const role = PROFILE.currentRole.replace(/ \(Freelance\)$/, '').replace(/ \((?:freelance|Freelance)\)$/i, '');
-  const summary = fmt(L.summary, { name: t.name, title: PROFILE.title, location: t.location, role });
+  const summary = fmt(L.summary, { name: PROFILE.name, title: PROFILE.title, location: t.about.facts[5][1], role });
 
   function projectBody(p, level) {
     const h = '#'.repeat(level);
     const lines = [];
-    lines.push(`- ${L.category}: ${[t.categories[p.category], ...(p.secondaryCategories ?? []).map((c) => t.categories[c])].join('; ')}`);
+    lines.push(`- ${L.category}: ${[t.cards.categories[p.category], ...(p.secondaryCategories ?? []).map((c) => t.cards.categories[c])].join('; ')}`);
     lines.push(`- ${L.status}: ${statusOf(p)}`);
     lines.push(`- ${L.year}: ${yearOf(p)}`);
     lines.push(`- ${L.engagement}: ${p.engagement}`);
@@ -115,11 +111,11 @@ for (const locale of LOCALES) {
     const items = projects.filter((p) => p.category === cat);
     if (!items.length) return '';
     const list = items.map((p) => `- [${p.title}](${url(p.slug)}): ${p.seo.llmsSummary.replace(/\.$/, '')}${statusSuffix(p)}`).join('\n');
-    return `## ${fmt(L.projectsIn, { category: t.categories[cat] })}\n\n${list}\n`;
+    return `## ${fmt(L.projectsIn, { category: t.cards.categories[cat] })}\n\n${list}\n`;
   }).filter(Boolean).join('\n');
 
   const edu = `${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.city}, ${PROFILE.education.year}`;
-  const llms = `# ${t.name}
+  const llms = `# ${PROFILE.name}
 
 > ${summary}
 
@@ -127,16 +123,15 @@ ${L.intro}
 
 ## ${L.about}
 
-- [${L.profileLink}](${home}#level-origin): ${fmt(L.profileDesc, { education: edu })}
-- [${L.careerLink}](${home}#level-career): ${careerLine}
-- [${L.skillsLink}](${home}#level-skills): ${skillTitles}${learningNames ? `; ${fmt(L.learning, { names: learningNames })}` : ''}
-- [${L.contactLink}](${home}#level-contact): ${fmt(L.contactDesc, { email: PROFILE.email })}
+- [${L.profileLink}](${home}#about): ${fmt(L.profileDesc, { education: edu })}
+- [${L.careerLink}](${home}#experience): ${careerLine}
+- [${L.skillsLink}](${home}#skills): ${skillTitles}${learningNames ? `; ${fmt(L.learning, { names: learningNames })}` : ''}
+- [${L.contactLink}](${home}#contact): ${fmt(L.contactDesc, { email: PROFILE.email })}
 
 ${sections}
 ## ${L.optional}
 
 - [${L.archive}](${pageUrl(locale, '/projects')}): ${fmt(L.archiveDesc, { names: EARLIER.map((e) => e.name).join(', ') })}
-- [${t.ui.interview}](${pageUrl(locale, '/interview-framework')}): ${t.meta.interviewDescription}
 - [${L.arcadeLink}](${pageUrl(locale, '/arcade')}): ${L.arcadeDesc}
 - [${L.fullText}](${SITE_URL}${prefix}/llms-full.txt)
 - [GitHub](${PROFILE.links.github})
@@ -155,14 +150,14 @@ ${LOCALES.map((l) => `- [${NATIVE_NAME[l]}](${pageUrl(l, '/')}) (${l})`).join('\
   }).join('\n');
   const projectSections = projects.map((p) => `## ${p.title}\n\n${projectBody(p, 3)}`).join('\n\n');
   const earlier = EARLIER.map((e) => `### ${e.name}\n\n${e.year} · ${e.context}. ${e.description}\n\n${L.stack}: ${e.stack.join(', ')}. ${L.stillOnline}`).join('\n\n');
-  const full = `# ${t.name}
+  const full = `# ${PROFILE.name}
 
 > ${summary}
 
 ## ${L.quickFacts}
 
 - ${L.role}: ${PROFILE.title}; ${L.currently} ${PROFILE.currentRole}
-- ${L.location}: ${t.location}
+- ${L.location}: ${t.about.facts[5][1]}
 - ${L.experience}: ${L.experienceValue}
 - ${L.education}: ${edu}
 - ${L.recognition}: ${PROFILE.award}
@@ -201,7 +196,7 @@ ${fmt(L.generated, { date: S.CONTENT_UPDATED })}
 `;
   write(`${prefix}/llms-full.txt`.replace(/^\//, ''), full);
   for (const p of projects) {
-    const md = `# ${p.title}\n\n${projectBody(p, 2)}\n\n${fmt(L.by, { name: t.name })}: ${home}\n`;
+    const md = `# ${p.title}\n\n${projectBody(p, 2)}\n\n${fmt(L.by, { name: PROFILE.name })}: ${home}\n`;
     write(`${prefix}/projects/${p.slug}.md`.replace(/^\//, ''), md);
     generated.push(md);
   }

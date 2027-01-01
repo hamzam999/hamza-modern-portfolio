@@ -16,4 +16,4 @@
 - سوق يدعم ERC-721 وERC-1155 مع مسارات سك وتداول
 - سك مؤجل ومزادات ولوحات للمبدعين
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

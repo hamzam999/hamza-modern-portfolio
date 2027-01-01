@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-03T13:12:59.027Z",
+  "origin": "https://erhamza.tech",
+  "projects": {
+    "navig": {
+      "url": "https://navig-app.vercel.app/",
+      "finalUrl": "https://navig-app.vercel.app/",
+      "status": 200,
+      "framable": true,
+      "reason": "no blocking header"
+    },
+    "codeslytic-budget": {
+      "url": "https://app.codeslytic.com",
+      "finalUrl": "https://app.codeslytic.com/",
+      "status": 200,
+      "framable": false,
+      "reason": "CSP frame-ancestors 'none'"
+    },
+    "lammles": {
+      "url": "https://www.lammles.com/",
+      "finalUrl": "https://www.lammles.com/",
+      "status": 200,
+      "framable": false,
+      "reason": "X-Frame-Options: DENY"
+    },
+    "gesim": {
+      "url": "https://gesim.xyz",
+      "finalUrl": "https://www.gesim.xyz/",
+      "status": 200,
+      "framable": true,
+      "reason": "no blocking header"
+    },
+    "studio-solyn": {
+      "url": "https://studiosolyn.com/",
+      "finalUrl": "https://studiosolyn.com/",
+      "status": 200,
+      "framable": true,
+      "reason": "no blocking header"
+    },
+    "nighat-ahmad-official": {
+      "url": "https://nighatahmadofficial.com",
+      "finalUrl": "https://nighatahmadofficial.com/",
+      "status": 200,
+      "framable": false,
+      "reason": "X-Frame-Options: DENY"
+    },
+    "berbanto-atelier": {
+      "url": "https://berbanto.com",
+      "finalUrl": "https://berbanto.com/",
+      "status": 200,
+      "framable": false,
+      "reason": "X-Frame-Options: DENY"
+    },
+    "hefashion": {
+      "url": "https://hefashion.in",
+      "finalUrl": "https://hefashion.in/",
+      "status": 200,
+      "framable": false,
+      "reason": "X-Frame-Options: DENY"
+    },
+    "downtowns-fashion": {
+      "url": "https://downtownsfashion.com",
+      "finalUrl": "https://downtownsfashion.com/",
+      "status": 200,
+      "framable": false,
+      "reason": "X-Frame-Options: DENY"
+    },
+    "promenade-medulin": {
+      "url": "https://promenade-medulin.com",
+      "finalUrl": "https://promenade-medulin.com/",
+      "status": 200,
+      "framable": true,
+      "reason": "no blocking header"
+    },
+    "motiongrid": {
+      "url": "https://motiongrid.vercel.app/",
+      "finalUrl": "https://motiongrid.vercel.app/",
+      "status": 200,
+      "framable": true,
+      "reason": "no blocking header"
+    },
+    "muftimaaz": {
+      "url": "https://muftimaaz.com",
+      "finalUrl": "https://muftimaaz.com/",
+      "status": 200,
+      "framable": true,
+      "reason": "no blocking header"
+    }
+  }
+}

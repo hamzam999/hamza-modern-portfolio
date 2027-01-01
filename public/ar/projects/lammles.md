@@ -16,4 +16,4 @@
 - إضافة Checkout Extension على Shopify مع تحقق من نموذج صفحة الدفع
 - تخصيص خيارات التوصيل والدفع عبر Shopify Functions
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

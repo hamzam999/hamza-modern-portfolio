@@ -8,14 +8,14 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'src/content/framable.json');
-const src = readFileSync(path.join(ROOT, 'src/content/projects.ts'), 'utf8');
+const src = readFileSync(path.join(ROOT, 'src/content/projects.core.ts'), 'utf8');
 const site = /\?\?\s*['"`](https:\/\/[^'"`]+)['"`]/.exec(readFileSync(path.join(ROOT, 'src/seo/site.ts'), 'utf8'))?.[1];
 const ORIGIN = new URL(site ?? 'https://example.invalid').origin;
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
 /** slug and preview url pairs, read from the source so this script needs no TypeScript loader. */
 const items = [...src.matchAll(/slug: '([^']+)'[\s\S]*?(?=\n  \{\n|\n\] as const)/g)]
-  .map((m) => ({ slug: m[1], url: /link: \{ kind: 'live', url: '([^']+)'/.exec(m[0])?.[1] }))
+  .map((m) => ({ slug: m[1], url: /preview: \{ url: '([^']+)' \}/.exec(m[0])?.[1] }))
   .filter((x) => x.url);
 
 /** True when a frame-ancestors source list lets `origin` embed the page. */

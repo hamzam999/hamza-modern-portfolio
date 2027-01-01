@@ -22,7 +22,7 @@ Me adapto con rapidez a nuevos ámbitos (Web3, Shopify, web 3D), con gran capaci
 
 ## Trayectoria
 
-### Desarrollador frontend y ERP (freelance), Soluciones de producto y e-commerce (ene. 2026–actualidad)
+### Desarrollador frontend y ERP (freelance), Soluciones de producto y e-commerce (ene 2026–actualidad)
 
 Ubicación: Remoto
 
@@ -33,7 +33,7 @@ Ubicación: Remoto
 - Pruebo skills de Claude y agentes de IA para aumentar la productividad y ampliar mi alcance a nuevos ámbitos: construí automatizaciones con n8n para captación de clientes potenciales y contenido social.
 - Lideré proyectos sin una dirección de diseño predefinida, definiendo por mi cuenta la UI/UX, los sistemas de animación y la arquitectura frontend, y entregué soluciones listas para producción a problemas sin definir con requisitos cambiantes.
 
-### Ingeniero frontend y Web3, ITH Technologies (feb. 2023–dic. 2025)
+### Ingeniero frontend y Web3, ITH Technologies (feb 2023–dic 2025)
 
 Ubicación: U.P
 
@@ -42,7 +42,7 @@ Ubicación: U.P
 - Construí paneles de trading DEX y CEX con datos en tiempo real e integraciones de wallets; integré exchanges de Solana (Raydium SDK, tokens SPL, RPC).
 - Desarrollé una wallet multifirma con flujos de transacción seguros; trabajé con servicios backend en Node.js y APIs junto con el frontend.
 
-### Desarrollador de Shopify / desarrollador frontend, House of THL (mar. 2022–ene. 2023)
+### Desarrollador de Shopify / desarrollador frontend, House of THL (mar 2022–ene 2023)
 
 Ubicación: U.P
 
@@ -50,7 +50,7 @@ Ubicación: U.P
 - Aumenté el tráfico orgánico un 30 % con SEO técnico, datos estructurados y trabajo de rendimiento.
 - Integré APIs de Shopify, apps de terceros y sistemas de pago; construí funciones de carrito que elevaron el valor medio del pedido.
 
-### Desarrollador de Shopify y WordPress (fundador), Autónomo (ene. 2020–ene. 2022)
+### Desarrollador de Shopify y WordPress (fundador), Autónomo (ene 2020–ene 2022)
 
 - Construí y escalé un negocio de e-commerce D2C en Shopify/WooCommerce con temas de Shopify a medida, lógica de checkout personalizada y SEO.
 
@@ -121,7 +121,7 @@ Una app de presupuestos que sigue funcionando sin internet y sincroniza al volve
 
 ## Lammle’s Checkout
 
-- Categoría: Comercio electrónico y Shopify
+- Categoría: E-commerce y Shopify
 - Estado: en vivo
 - Año: 2026
 - Tipo de encargo: Cliente: Lammle’s
@@ -197,7 +197,7 @@ Pantallas de trading en vivo para exchanges de cripto que muestran los precios s
 
 ## Nighat Ahmad Official
 
-- Categoría: Comercio electrónico y Shopify
+- Categoría: E-commerce y Shopify
 - Estado: en vivo
 - Año: 2026
 - Tipo de encargo: Cliente: una marca de moda externa
@@ -246,7 +246,7 @@ Un marketplace, similar a OpenSea, donde los creadores hacen, compran y venden c
 
 ## Berbanto Atelier
 
-- Categoría: Comercio electrónico y Shopify
+- Categoría: E-commerce y Shopify
 - Estado: en vivo
 - Año: 2026
 - Tipo de encargo: Cliente
@@ -263,7 +263,7 @@ Once funciones nuevas para la tienda en línea de un cliente, como carruseles de
 
 ## HE Fashion
 
-- Categoría: Comercio electrónico y Shopify
+- Categoría: E-commerce y Shopify
 - Estado: en vivo
 - Año: 2026
 - Tipo de encargo: Cliente
@@ -277,7 +277,7 @@ Una construcción completa de una tienda Shopify para una tienda de moda multima
 
 ## Downtowns Fashion
 
-- Categoría: Comercio electrónico y Shopify
+- Categoría: E-commerce y Shopify
 - Estado: en vivo
 - Año: 2026
 - Tipo de encargo: Cliente
@@ -411,4 +411,4 @@ Stack: React, VS Code API, DeepSeek, OpenAI. Ya no está en línea.
 - LinkedIn: https://www.linkedin.com/in/er-mohammad-hamza/
 - GitHub: https://github.com/hamzam999
 
-Generado a partir de los archivos de contenido del sitio el 2026-11-25.
+Generado a partir de los archivos de contenido del sitio el 2026-12-02.

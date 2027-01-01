@@ -1,0 +1,106 @@
+/* WORK INDEX (DESIGN 8.9) */
+.work { padding-top: calc(var(--header-h) + var(--u) * 4); }
+.work__head { align-items: end; row-gap: var(--u); padding-bottom: calc(var(--u) * 3); }
+.work__h1 { grid-column: 1 / span 8; }
+.work__count { grid-column: 9 / -1; justify-self: end; color: var(--c-muted); }
+
+.work__filter { min-height: 5.75rem; align-content: start; padding-bottom: var(--u); }
+.work__filter-wrap { grid-column: 1 / -1; position: relative; min-width: 0; }
+.work__filter-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 0.25rem; }
+/* Filter chips: the home pills (2.5px outline, fully rounded, bold label), yellow when active. */
+.filter-btn {
+  min-height: 44px; padding: 0 1.15rem; border: var(--bd) solid var(--ink); border-radius: 99px; color: var(--ink); background: #fff; font-weight: 800;
+  transition: background-color 0.25s, transform 0.25s;
+}
+@media (hover: hover) { .filter-btn:hover { background-color: var(--c-line); } html.motion .filter-btn:hover { transform: rotate(-1.5deg); } }
+.filter-btn[aria-pressed='true'] { background-color: var(--hi); }
+
+.work__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-line); }
+.work-row { border-bottom: 1px solid var(--c-line); }
+/* Each row takes its own pastel on hover and focus, so the whole row reads as the target. */
+.work-row:nth-child(6n + 1) { --row: var(--mint); } .work-row:nth-child(6n + 2) { --row: var(--aqua); } .work-row:nth-child(6n + 3) { --row: var(--butter); }
+.work-row:nth-child(6n + 4) { --row: var(--lilac); } .work-row:nth-child(6n + 5) { --row: var(--blue); } .work-row:nth-child(6n) { --row: var(--peach); }
+.work-row[hidden] { display: none; }
+.work-row__link { align-items: center; padding-block: calc(var(--u) * 2.5); transition: background-color 0.2s var(--ease-soft); }
+.work-row__title { grid-column: 1 / span 4; }
+.work-row__name {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  padding-bottom: 0.1em; transition: background-size 0.35s var(--ease-span);
+}
+.work-row__text { grid-column: 5 / span 5; display: grid; gap: 0.35rem; }
+.work-row__meter { grid-column: 10; display: grid; gap: 0.4rem; align-content: center; }
+.work-row__metric { font-size: 0.9375rem; line-height: 1.15; }
+.work-row__unit { display: block; font-family: var(--f-body); font-size: var(--t-xs); color: var(--c-muted); }
+/* A frame bar: the project's span on the same 2024 to 2027 axis as the home trace. */
+.work-row__track { position: relative; display: block; height: 6px; border-block: 1px solid var(--c-line-strong); }
+.work-row__track i { transform-origin: 0 50%; position: absolute; top: -1px; bottom: -1px; background: var(--c-fg); transition: background-color 0.3s var(--ease-soft); }
+.work-row__year { color: var(--c-muted); font-size: 0.6875rem; }
+@media (hover: hover) { .work-row__link:hover .work-row__track i { background: var(--c-budget); } html.motion .work-row__link:hover .work-row__track i { animation: tracksweep 0.55s var(--ease-span); } }
+@keyframes tracksweep { from { transform: scaleX(0); } to { transform: none; } }
+.work-row__link:focus-visible .work-row__track i { background: var(--c-budget); }
+.work-row__kind { grid-column: 11; }
+/* Rest: a real 120 px still, desaturated like a contact sheet. Hover and focus: it takes its colour and the frame draws in. */
+.work-row__fig { grid-column: 12; margin: 0; aspect-ratio: 16 / 10; width: 120px; justify-self: end; overflow: hidden;
+  clip-path: inset(0); outline: 1px solid var(--c-line); outline-offset: -1px;
+  filter: grayscale(0.85); transform-origin: 100% 50%; position: relative; z-index: 1; transition: filter 0.45s var(--ease-span), clip-path 0.45s var(--ease-span), scale 0.45s var(--ease-span), box-shadow 0.45s; }
+.work-row__fig picture { transition: scale 0.6s var(--ease-span); }
+.work-row__fig picture, .work-row__fig .type-cover { width: 100%; height: 100%; }
+.work-row__fig .type-cover { padding: 0.5rem; }
+.work-row__fig .type-cover { grid-template-rows: 1fr; border-top-width: 2px; }
+.work-row__fig .type-cover__fact { font-size: 0.6875rem; line-height: 1.1; letter-spacing: -0.01em; max-width: none; align-self: start; }
+.work-row__fig .type-cover__note, .work-row__fig .type-cover__title, .work-row__fig .type-cover__year { display: none; }
+@media (hover: hover) {
+  .work-row__link:hover { background-color: var(--row, var(--hi)); }
+  .work-row__link:hover .work-row__fig { scale: 1.35; box-shadow: 4px 4px 0 var(--ink); }
+  .work-row__link:hover .work-row__name { background-size: 100% 3px; }
+  .work-row__link:hover .work-row__fig { filter: none; clip-path: inset(0 0 0 0); }
+  .work-row__link:hover .work-row__fig picture { scale: 1.08; }
+}
+.work-row__link:focus-visible .work-row__name { background-size: 100% 2px; }
+.work-row__link:focus-visible { background-color: var(--row, var(--hi)); }
+.work-row__link:focus-visible .work-row__fig { filter: none; }
+.work-row__link:focus-visible .work-row__fig picture { scale: 1.08; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .work__h1 { grid-column: 1 / span 5; } .work__count { grid-column: 6 / -1; }
+  .work-row__title { grid-column: 1 / span 4; } .work-row__text { grid-column: 1 / span 5; grid-row: 2; }
+  .work-row__meter { grid-column: 6; } .work-row__kind { grid-column: 7; } .work-row__fig { grid-column: 8; }
+}
+@media (max-width: 767px) {
+  .work__h1, .work__count { grid-column: 1 / -1; justify-self: start; }
+  .work__filter-bar { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter) 3.5rem; scroll-padding-inline: var(--gutter);
+    /* The row scrolls: the right edge fades out so a cut-off chip reads as "more", not as a bug. */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 4.5rem), transparent); }
+  html[dir='rtl'] .work__filter-bar { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 4.5rem), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 4.5rem), transparent); }
+  .filter-btn { flex: none; scroll-snap-align: start; }
+  /* An arrow chip at the end edge while more chips lie past it (hidden at the end). Decorative; the chips themselves stay reachable by touch and keyboard. */
+  .work__filter-wrap::after {
+    content: ''; position: absolute; inset-inline-end: 0.35rem; top: 50%; width: 2.25rem; height: 2.25rem; margin-top: -1.125rem; border: var(--bd) solid var(--ink); border-radius: 99px; box-shadow: 3px 3px 0 var(--ink);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314131a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 1rem no-repeat;
+    pointer-events: none; opacity: 0; transition: opacity 0.2s;
+  }
+  html[dir='rtl'] .work__filter-wrap::after { transform: scaleX(-1); }
+  .work__filter-wrap[data-more]::after { opacity: 1; }
+  html.motion .work__filter-wrap[data-more]::after { animation: chipnudge 1.6s var(--ease-soft) 0.6s 2; }
+  html.motion[dir='rtl'] .work__filter-wrap[data-more]::after { animation-name: chipnudge-rtl; }
+  @keyframes chipnudge { 50% { translate: 5px 0; } }
+  @keyframes chipnudge-rtl { 50% { translate: -5px 0; } }
+  .work-row__link { row-gap: 0.5rem; }
+  .work-row__fig { grid-column: 1 / -1; grid-row: 1; width: 100%; justify-self: stretch; clip-path: none; filter: none; }
+  .work-row__title, .work-row__text { grid-column: 1 / -1; }
+  .work-row__meter { grid-column: 1 / span 2; } .work-row__kind { grid-column: 3 / -1; }
+  .work-row__link:active { background-color: var(--c-line); }
+  .work-row__fig .type-cover { grid-template-rows: auto 1fr auto; padding: calc(var(--u) * 2); }
+  .work-row__fig .type-cover__fact { font-size: clamp(1.1rem, 9.5cqi, 3.5rem); line-height: 1; letter-spacing: -0.03em; max-width: 14ch; align-self: center; }
+  .work-row__fig .type-cover__note, .work-row__fig .type-cover__year { display: block; }
+}
+html:not(.motion) .work-row__fig, html:not(.motion) .work-row__fig picture { transition: none; }
+html:not(.motion) .work-row__name, html:not(.motion) .filter-btn { transition: none; }
+/* Project names and page titles in the display weight, like the home cards. */
+.work__h1, .case__title h1 { font-weight: 900; }
+.work-row__title { font-weight: 800; letter-spacing: -0.03em; }
+
+.earlier { padding-block: calc(var(--u) * 8) calc(var(--u) * 10); row-gap: var(--u); }
+.earlier__h { grid-column: 1 / span 4; }
+.earlier__list { grid-column: 5 / span 7; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+@media (max-width: 767px) { .earlier__h, .earlier__list { grid-column: 1 / -1; } }

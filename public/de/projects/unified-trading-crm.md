@@ -1,6 +1,6 @@
 # Unified Trading CRM
 
-- Kategorie: Full-Stack und Produkt; Web3
+- Kategorie: Full-Stack und Produkte; Web3
 - Status: privat (nicht verlinkt)
 - Jahr: 2025
 - Auftragsart: Arbeitgeber: ITH Technologies

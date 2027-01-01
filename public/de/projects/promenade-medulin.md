@@ -1,6 +1,6 @@
 # Promenade Medulin
 
-- Kategorie: WordPress und Kunden
+- Kategorie: WordPress und Kundenprojekte
 - Status: live
 - Jahr: 2026
 - Auftragsart: Direkter Kunde (der Eigentümer des Objekts)

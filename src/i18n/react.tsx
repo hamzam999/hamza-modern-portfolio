@@ -1,8 +1,8 @@
 import { Fragment, createContext, useContext, useEffect, useReducer, useRef, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation, type LinkProps } from 'react-router-dom';
 import type { Catalogue } from '@/content/i18n/en';
 import type { DataText, Pack } from '@/content/i18n/data';
-import { dirOf, splitPath, type Locale } from './locales';
+import { dirOf, localePath, splitPath, type Locale } from './locales';
 import { EN_PACK, getPack, loadPack } from './packs';
 
 interface Value { locale: Locale; pack: Pack }
@@ -33,11 +33,17 @@ export function LocaleRoot({ children }: { children: ReactNode }) {
 }
 
 export const useLocale = (): Locale => useContext(Ctx).locale;
-/** Typed UI strings for the current language. */
+/** Typed UI strings and home copy for the current language. */
 export const useT = (): Catalogue => useContext(Ctx).pack.t;
 /** Translated content data; null in English (the content files are the English data). */
 export const useData = (): DataText | null => useContext(Ctx).pack.d;
 export const usePack = (): Pack => useContext(Ctx).pack;
+
+/** Router link that keeps the visitor's language: `/projects` becomes `/de/projects` on a German page. */
+export function LocaleLink({ to, ...rest }: LinkProps) {
+  const locale = useLocale();
+  return <Link {...rest} to={typeof to === 'string' ? localePath(locale, to) : to} />;
+}
 
 /** Fills `{name}` slots with React nodes: `tpl('{n} projects', { n: <b>3</b> })`. */
 export function tpl(s: string, nodes: Record<string, ReactNode>): ReactNode[] {

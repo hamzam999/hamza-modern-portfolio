@@ -6,10 +6,10 @@ Ce site est son portfolio. Chaque projet ci-dessous a sa propre page avec un ré
 
 ## À propos
 
-- [Profil et chiffres clés](https://erhamza.tech/fr#level-origin): rôle, expérience depuis 2020, formation (Licence en informatique (Bachelor of Computer Science), CSJM University, Kanpur, 2020), distinction (« Promising Newcomer » chez ITH Technologies)
-- [Parcours](https://erhamza.tech/fr#level-career): Développeur frontend et ERP (freelance) (janv. 2026–aujourd’hui); Ingénieur frontend et Web3 chez ITH Technologies (févr. 2023–déc. 2025); Développeur Shopify / développeur frontend chez House of THL (mars 2022–janv. 2023); Développeur Shopify et WordPress (fondateur) (janv. 2020–janv. 2022)
-- [Compétences](https://erhamza.tech/fr#level-skills): Frontend, Architecture, 3D et animation, Shopify, Web3 et blockchain, E-commerce et SaaS, ERP, DevOps et outils, IA et automatisation; apprend actuellement le backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
-- [Contact](https://erhamza.tech/fr#level-contact): e-mail erhamza.dev@gmail.com, LinkedIn, GitHub
+- [Profil et chiffres clés](https://erhamza.tech/fr#about): rôle, expérience depuis 2020, formation (Licence en informatique (Bachelor of Computer Science), CSJM University, Kanpur, 2020), distinction (« Promising Newcomer » chez ITH Technologies)
+- [Parcours](https://erhamza.tech/fr#experience): Développeur frontend et ERP (freelance) (janv. 2026–aujourd’hui); Ingénieur frontend et Web3 chez ITH Technologies (févr. 2023–déc. 2025); Développeur Shopify / développeur frontend chez House of THL (mars 2022–janv. 2023); Développeur Shopify et WordPress (fondateur) (janv. 2020–janv. 2022)
+- [Compétences](https://erhamza.tech/fr#skills): Frontend, Architecture, 3D et animation, Shopify, Web3 et blockchain, E-commerce et SaaS, ERP, DevOps et outils, IA et automatisation; apprend actuellement le backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
+- [Contact](https://erhamza.tech/fr#contact): e-mail erhamza.dev@gmail.com, LinkedIn, GitHub
 
 ## Projets : Web interactif
 
@@ -31,7 +31,7 @@ Ce site est son portfolio. Chaque projet ci-dessous a sa propre page avec un ré
 - [Trading Desk and Multi-sig](https://erhamza.tech/fr/projects/dex-cex-multisig-wallet): Travail privé : tableaux de bord de trading DEX et CEX en temps réel et frontend d’un wallet multisignature
 - [NFT Marketplace](https://erhamza.tech/fr/projects/nft-marketplace): Place de marché NFT arrêtée : ERC-721 et ERC-1155 sur Base, plus Sui et Solana ; lazy minting et enchères; arrêté
 
-## Projets : Full-stack et produit
+## Projets : Full-stack et produits
 
 - [CodesLytic Budget](https://erhamza.tech/fr/projects/codeslytic-budget): Application de budget offline first en Next.js avec suivi multidevise, partage de dépenses par UPI et plus de 160 tests E2E
 - [Unified Trading CRM](https://erhamza.tech/fr/projects/unified-trading-crm): Travail privé : outils de trading Angular fusionnés dans un seul CRM Next.js, temps de chargement réduits de 35 %
@@ -50,7 +50,6 @@ Ce site est son portfolio. Chaque projet ci-dessous a sa propre page avec un ré
 ## Facultatif
 
 - [Archive complète des projets](https://erhamza.tech/fr/projects): avec une liste de « Réalisations précédentes » de sites et d’outils clients plus anciens (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) qui ne sont plus en ligne
-- [Guide d’entretien](https://erhamza.tech/fr/interview-framework): Un ensemble de questions d’entretien frontend avec de courtes réponses sur JavaScript, TypeScript, React, Next.js, Angular et Shopify, avec recherche. Les réponses sont en anglais.
 - [Arcade](https://erhamza.tech/fr/arcade): quatre petits jeux dans le navigateur (Pong, Brick Breaker, Snake et Dodge) avec commandes au clavier, à la souris et au toucher ; les scores restent dans le navigateur
 - [Texte intégral pour les modèles de langage](https://erhamza.tech/fr/llms-full.txt)
 - [GitHub](https://github.com/hamzam999)

@@ -170,7 +170,7 @@ export function enhance(root: ParentNode, opts: Opts = {}): () => void {
   // (and a desktop frame on touch or with reduced motion) has a Play button. One recording plays at a time. A recording that ends
   // goes back to its poster. Nothing downloads before the first request (preload none).
   const withVideo = items.filter((i) => i.el.dataset.vmp4);
-  const hoverOk = () => matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('reduced');
+  const hoverOk = () => matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current: Item | null = null;
 
   function ensureVideo(it: Item) {

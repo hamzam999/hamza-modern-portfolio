@@ -1,15 +1,21 @@
-import type { Catalogue } from '@/content/i18n/en';
-
 /** What the shared game frame needs from a game. Each game wraps its pure engine in one of these and draws it. */
 export type Dir = 'left' | 'right' | 'up' | 'down';
 export type RunnerPhase = 'ready' | 'running' | 'paused' | 'over';
+export type Sfx = 'hit' | 'point' | 'eat' | 'life' | 'over' | 'win';
+
+export interface RunnerEvent {
+  /** A short sound, played only when the visitor turned sound on. */
+  sfx?: Sfx;
+  /** Text for the polite status line: score milestones and game over. */
+  say?: string;
+}
 
 export interface Runner {
   /** Logical field size; the frame scales it to the canvas. */
   readonly w: number;
   readonly h: number;
   /** Which on-screen buttons to show on touch screens. */
-  readonly pad: 'lr' | 'dpad';
+  readonly pad: 'lr' | 'ud' | 'dpad';
   /** `position`: the pointer sets the paddle or player. `swipe`: a drag steers. */
   readonly pointer: 'position' | 'swipe';
   /** One line of how to play, shown under the board and used as the canvas label. */
@@ -27,15 +33,23 @@ export interface Runner {
   aim: (x: number, y: number) => void;
   /** A direction key or button went down or up. */
   dir: (d: Dir, down: boolean) => void;
-  /** Text for the polite status line (score milestones, lost lives, game over). */
-  drain: () => string[];
+  drain: () => RunnerEvent[];
 }
 
+import type { Catalogue } from '@/content/i18n/en';
+
 export interface RunnerOptions {
+  /** Strings of the visitor's language (hints and the spoken status lines). */
+  a: Catalogue['arcade'];
   /** Motion off: no screen shake, no particles. */
   reduced: boolean;
-  /** The arcade strings of the page's language (hints, status lines, HUD text). */
-  t: Catalogue['arcade'];
+  /** Narrow screens: Pong stands upright. */
+  portrait: boolean;
 }
+
 export type CreateRunner = (o: RunnerOptions) => Runner;
-export interface GameModule { createRunner: CreateRunner }
+
+/** What a game module exports. */
+export interface GameModule {
+  createRunner: CreateRunner;
+}

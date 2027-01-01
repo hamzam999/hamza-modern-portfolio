@@ -1,14 +1,16 @@
 import type { GameModule } from './runner';
 
-/** The four arcade games. Reel Pong renders inline from the Arcade chunk (its text is prerendered); the other three load only when picked. Names and blurbs are in the catalogue. */
-export interface ArcadeGame {
-  id: 'reel-pong' | 'bricks' | 'snake' | 'dodge';
-  load?: () => Promise<GameModule>;
+/** The four games. Each module loads only when its card is picked, so the picker stays small. */
+export interface GameInfo {
+  id: 'pong' | 'bricks' | 'snake' | 'dodge';
+  name: string;
+  tone: 'mint' | 'butter' | 'aqua' | 'lilac';
+  load: () => Promise<GameModule>;
 }
 
-export const GAMES: readonly ArcadeGame[] = [
-  { id: 'reel-pong' },
-  { id: 'bricks', load: () => import('./games/bricks') },
-  { id: 'snake', load: () => import('./games/snake') },
-  { id: 'dodge', load: () => import('./games/dodge') },
+export const GAMES: readonly GameInfo[] = [
+  { id: 'pong', name: 'Pong', tone: 'mint', load: () => import('./games/pong') },
+  { id: 'bricks', name: 'Brick Breaker', tone: 'butter', load: () => import('./games/bricks') },
+  { id: 'snake', name: 'Snake', tone: 'aqua', load: () => import('./games/snake') },
+  { id: 'dodge', name: 'Dodge', tone: 'lilac', load: () => import('./games/dodge') },
 ];

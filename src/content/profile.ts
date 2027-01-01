@@ -1,5 +1,5 @@
 import type { Profile } from '../types/content';
-import { PROJECTS } from './projects';
+import { PROJECT_CORE as PROJECTS } from './projects.core';
 
 /** Profile from resume v6. There is deliberately no phone field anywhere. */
 export const PROFILE = {
@@ -14,8 +14,8 @@ export const PROFILE = {
     site: 'https://erhamza.tech',
   },
   summary: [
-    'Results-driven Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. Proficient in React, Next.js, TypeScript and Shopify, with deep expertise in Shopify Store 2.0, Shopify Functions, Shopify Extensions and custom app development.',
-    'Strong focus on performance optimization (SSR/SSG and code splitting, 30–50% gains), scalable architectures, reusable components, REST/GraphQL API integration, offline-first apps and conversion-driven UI/UX.',
+    'Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences. Proficient in React, Next.js, TypeScript and Shopify, with deep expertise in Shopify Store 2.0, Shopify Functions, Shopify Extensions and custom app development.',
+    'Strong focus on performance optimization (SSR/SSG and code splitting, 30 to 50% gains), scalable architectures, reusable components, REST/GraphQL API integration, offline-first apps and conversion-driven UI/UX.',
     'Adapts quickly to new domains (Web3, Shopify, 3D web), with strong problem-solving and self-learning capabilities. Currently learning backend development (Node.js, Express, PostgreSQL).',
   ],
   education: {
@@ -38,17 +38,22 @@ export const SOCIAL_LINKS = {
 } as const;
 
 export const HERO_CONTENT = {
+  name: PROFILE.name,
   focus: ['React', 'Next.js', 'Three.js / WebGL', 'Shopify', 'Web3'],
 } as const;
 
-/** Credit-style stats (plan 5.2); the label of each one is `origin.statLabels[i]` in the catalogue, so a number is never shown bare. */
+/** Credit-style stats (plan 5.2). Each carries its context so it is never shown bare. */
 export const ABOUT_STATS = [
-  { value: '6+', source: 'resume' },
-  { value: String(PROJECTS.length), source: 'site' },
-  { value: '35%', source: 'resume' },
-  { value: '30–50%', source: 'resume' },
-  { value: '30%', source: 'resume' },
+  { value: '6+', label: 'years of experience', source: 'resume' },
+  { value: String(PROJECTS.length), label: 'projects in the archive', source: 'site' },
+  {
+    value: '35%',
+    label: 'shorter load times after merging trading tools into one Next.js CRM',
+    source: 'resume',
+  },
+  { value: '30 to 50%', label: 'performance gains from SSR/SSG and code splitting', source: 'resume' },
+  { value: '30%', label: 'more organic traffic from technical SEO at House of THL', source: 'resume' },
 ] as const;
 
 /** ISO date for sitemap lastmod and JSON-LD dateModified; bump by hand when this file's content changes (plan 9.7). */
-export const PROFILE_UPDATED = '2026-11-25' as const;
+export const PROFILE_UPDATED = '2026-12-02' as const;

@@ -6,10 +6,10 @@ Diese Website ist sein Portfolio. Jedes Projekt unten hat eine eigene Seite mit 
 
 ## Über mich
 
-- [Profil und Kurzfakten](https://erhamza.tech/de#level-origin): Rolle, Erfahrung seit 2020, Ausbildung (Bachelor of Computer Science, CSJM University, Kanpur, 2020), Auszeichnung („Promising Newcomer“ bei ITH Technologies)
-- [Karriereweg](https://erhamza.tech/de#level-career): Frontend- und ERP-Entwickler (freiberuflich) (Jan. 2026–heute); Frontend- und Web3-Engineer bei ITH Technologies (Feb. 2023–Dez. 2025); Shopify-Entwickler / Frontend-Entwickler bei House of THL (März 2022–Jan. 2023); Shopify- und WordPress-Entwickler (Gründer) (Jan. 2020–Jan. 2022)
-- [Skills](https://erhamza.tech/de#level-skills): Frontend, Architektur, 3D und Animation, Shopify, Web3 und Blockchain, E-Commerce und SaaS, ERP, DevOps und Tools, KI und Automatisierung; lernt derzeit Backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
-- [Kontakt](https://erhamza.tech/de#level-contact): E-Mail erhamza.dev@gmail.com, LinkedIn, GitHub
+- [Profil und Kurzfakten](https://erhamza.tech/de#about): Rolle, Erfahrung seit 2020, Ausbildung (Bachelor of Computer Science, CSJM University, Kanpur, 2020), Auszeichnung („Promising Newcomer“ bei ITH Technologies)
+- [Karriereweg](https://erhamza.tech/de#experience): Frontend- und ERP-Entwickler (freiberuflich) (Jan 2026–heute); Frontend- und Web3-Engineer bei ITH Technologies (Feb 2023–Dez 2025); Shopify-Entwickler / Frontend-Entwickler bei House of THL (Mär 2022–Jan 2023); Shopify- und WordPress-Entwickler (Gründer) (Jan 2020–Jan 2022)
+- [Skills](https://erhamza.tech/de#skills): Frontend, Architektur, 3D und Animation, Shopify, Web3 und Blockchain, E-Commerce und SaaS, ERP, DevOps und Tools, KI und Automatisierung; lernt derzeit Backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
+- [Kontakt](https://erhamza.tech/de#contact): E-Mail erhamza.dev@gmail.com, LinkedIn, GitHub
 
 ## Projekte: Interaktives Web
 
@@ -31,7 +31,7 @@ Diese Website ist sein Portfolio. Jedes Projekt unten hat eine eigene Seite mit 
 - [Trading Desk and Multi-sig](https://erhamza.tech/de/projects/dex-cex-multisig-wallet): Private Arbeit: DEX- und CEX-Trading-Dashboards in Echtzeit und das Frontend einer Multi-Signatur-Wallet
 - [NFT Marketplace](https://erhamza.tech/de/projects/nft-marketplace): Eingestellter NFT-Marktplatz: ERC-721 und ERC-1155 auf Base, dazu Sui und Solana; Lazy Minting und Auktionen
 
-## Projekte: Full-Stack und Produkt
+## Projekte: Full-Stack und Produkte
 
 - [CodesLytic Budget](https://erhamza.tech/de/projects/codeslytic-budget): Offline-first-Budget-App mit Next.js, Mehrwährungsverwaltung, UPI-Ausgabenteilung und über 160 E2E-Tests
 - [Unified Trading CRM](https://erhamza.tech/de/projects/unified-trading-crm): Private Arbeit: Angular-Trading-Tools in einem Next.js-CRM zusammengeführt, Ladezeiten um 35 % gesenkt
@@ -42,7 +42,7 @@ Diese Website ist sein Portfolio. Jedes Projekt unten hat eine eigene Seite mit 
 
 - [Agent Workflows](https://erhamza.tech/de/projects/agent-workflows): Private Arbeit: KI-Agenten für Lead-Generierung und Social-Media-Inhalte mit menschlicher Freigabe, gebaut mit n8n und ERPNext
 
-## Projekte: WordPress und Kunden
+## Projekte: WordPress und Kundenprojekte
 
 - [Promenade Medulin](https://erhamza.tech/de/projects/promenade-medulin): Fünfsprachige WordPress-Seite für ein Ferienobjekt in Medulin, Kroatien, auf Kadence mit eigenem Child-Theme
 - [BookEase](https://erhamza.tech/de/projects/bookease): WordPress-Buchungs-Plugin in PHP 8 mit Auswahl freier Termine, Bestätigungs-E-Mails und CSV-Export
@@ -50,7 +50,6 @@ Diese Website ist sein Portfolio. Jedes Projekt unten hat eine eigene Seite mit 
 ## Optional
 
 - [Vollständiges Projektarchiv](https://erhamza.tech/de/projects): mit einer Liste „Frühere Arbeiten“ älterer Kundenseiten und Tools (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor), die nicht mehr online sind
-- [Interview-Leitfaden](https://erhamza.tech/de/interview-framework): Eine durchsuchbare Sammlung von Frontend-Interviewfragen mit kurzen Antworten zu JavaScript, TypeScript, React, Next.js, Angular und Shopify. Die Antworten sind auf Englisch.
 - [Arcade](https://erhamza.tech/de/arcade): vier kleine Browserspiele (Pong, Brick Breaker, Snake und Dodge) mit Tastatur-, Maus- und Touch-Steuerung; Punktestände bleiben im Browser
 - [Volltext für Sprachmodelle](https://erhamza.tech/de/llms-full.txt)
 - [GitHub](https://github.com/hamzam999)

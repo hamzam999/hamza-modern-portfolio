@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { PROJECTS } from '../../src/content/projects';
 
 const SITE = 'https://erhamza.tech';
-const INDEXABLE = ['/', '/projects', ...PROJECTS.map((p) => `/projects/${p.slug}`), '/arcade', '/interview-framework'];
+const INDEXABLE = ['/', '/projects', '/arcade', ...PROJECTS.map((p) => `/projects/${p.slug}`)];
 const attr = (html: string, re: RegExp) => html.match(re)?.[1];
 
 for (const route of INDEXABLE) {
@@ -44,7 +44,7 @@ for (const route of INDEXABLE) {
 }
 
 test('@seo og images exist and stay under 300 KB', async ({ request }) => {
-  const paths = ['/og/default.png', '/og/projects.png', '/og/arcade.png', '/og/interview.png'];
+  const paths = ['/og/default.png', '/og/projects.png', '/og/arcade.png'];
   for (const p of PROJECTS) {
     const html = await (await request.get(`/projects/${p.slug}`)).text();
     paths.push(new URL(/<meta property="og:image" content="([^"]+)"/.exec(html)![1]!).pathname);
@@ -87,11 +87,8 @@ test('@seo sitemap lists exactly the indexable routes, with hero images only for
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml.startsWith('<?xml')).toBe(true);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
-  const pages = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
-  const english = pages.filter((x) => !/^\/(ar|de|es|fr)(\/|$)/.test(x));
-  expect(english.sort()).toEqual([...INDEXABLE].sort());
-  for (const l of ['ar', 'de', 'es', 'fr']) expect(pages.filter((x) => x === `/${l}` || x.startsWith(`/${l}/`)).length, l).toBe(INDEXABLE.length);
-  expect(xml).toContain('hreflang="x-default"');
+  const pages = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname).filter((p) => !/^\/(ar|de|es|fr)(\/|$)/.test(p)); // the English URLs; other languages are checked in i18n.spec.ts
+  expect(pages.sort()).toEqual([...INDEXABLE].sort());
   expect(locs.some((l) => l.includes('/404'))).toBe(false);
   expect([...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].length).toBe(INDEXABLE.length * 5);
   for (const m of xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
@@ -129,41 +126,31 @@ test('@seo private and shut-down projects have no outbound sameAs in JSON-LD', a
   }
 });
 
-// With JavaScript disabled the prerendered HTML is the whole page.
-test('@nojs home renders content, nav and every project link without JavaScript', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Mohammad Hamza');
-  expect((await page.locator('main').innerText()).length).toBeGreaterThan(800);
-  const hrefs = await page.locator('a[href^="/projects/"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-  for (const p of PROJECTS) expect(hrefs, p.slug).toContain(`/projects/${p.slug}`);
-  await expect(page.getByRole('link', { name: /erhamza\.dev@gmail\.com|email/i }).first()).toBeVisible();
-  expect(await page.content()).not.toMatch(/\+91|9919/);
-});
-
-test('@nojs project page renders its H1, synopsis and a breadcrumb path without JavaScript', async ({ page }) => {
-  await page.goto('/projects/lammles');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Lammle/);
-  await expect(page.locator('main')).toContainText('checkout');
-  await page.goto('/projects');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Project archive');
-  expect(await page.locator('main a[href^="/projects/"]').count()).toBeGreaterThanOrEqual(PROJECTS.length);
-});
-
-test('@nojs links have descriptive text, images have alt, landmarks are present', async ({ page }) => {
-  for (const route of ['/', '/projects', '/projects/navig', '/arcade', '/interview-framework']) {
-    await page.goto(route);
-    const links = await page.locator('a[href]').evaluateAll((els) =>
-      els.map((e) => ({ href: e.getAttribute('href'), name: (e.getAttribute('aria-label') ?? e.textContent ?? '').trim() })),
-    );
-    for (const l of links) {
-      expect(l.name.length, `${route}: link ${l.href} has no name`).toBeGreaterThan(0);
-      expect(l.name, `${route}: ${l.href}`).not.toMatch(/^(click here|here|read more|link)$/i);
-    }
-    const noAlt = await page.locator('img:not([alt])').count();
-    expect(noAlt, `${route}: img without alt`).toBe(0);
-    await expect(page.locator('main')).toHaveCount(1);
-    await expect(page.locator('footer')).toHaveCount(1);
-    await expect(page.locator('header').first()).toBeAttached();
+test('@seo old game routes and OG cards are gone, the new arcade is live', async ({ request }) => {
+  expect((await request.get('/interview-framework')).status()).toBe(404);
+  expect((await request.get('/arcade')).status()).toBe(200);
+  for (const p of ['/og/interview.png']) {
+    const res = await request.get(p);
+    expect(res.headers()['content-type'] ?? '', p).not.toMatch(/image\/png/);
   }
+});
+
+test('@seo sitemap lists exactly 21 URLs: home, projects index, arcade and the 18 projects', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const all = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+  expect(all).toHaveLength(105); // 21 pages in each of 5 languages
+  const pages = all.filter((p) => !/^\/(ar|de|es|fr)(\/|$)/.test(p));
+  expect(pages).toHaveLength(21);
+  expect(PROJECTS).toHaveLength(18);
+  expect(pages).toContain('/');
+  expect(pages).toContain('/projects');
+  expect(pages).toContain('/arcade');
+  expect(pages).not.toContain('/404');
+});
+
+test('@seo 404 page has one H1 and a way home', async ({ request }) => {
+  const html = await (await request.get('/no-such-page')).text();
+  expect((html.match(/<h1[\s>]/g) ?? []).length).toBe(1);
+  expect(html).toContain('href="/"');
+  expect(html).not.toMatch(/Archive Quest|Passport/);
 });

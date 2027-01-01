@@ -15,4 +15,4 @@
 
 - إحدى عشرة ميزة جديدة (صرّح بها صاحب الموقع)
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

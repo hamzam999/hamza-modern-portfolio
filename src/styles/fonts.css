@@ -1,32 +1,18 @@
-/* Self-hosted fonts (plan 3.7). Latin subsets only; font-display swap; fontaine adds metric fallbacks. */
-@import "@fontsource/inter-tight/latin-500.css";
-@import "@fontsource/inter-tight/latin-600.css";
-@import "@fontsource/newsreader/latin-400.css";
-@import "@fontsource/newsreader/latin-400-italic.css";
-
-/* Decorative Urdu (Nastaliq) for the halftone words: subset of Noto Nastaliq Urdu 700 built by scripts/build-urdu.mjs (npm run urdu).
-   font-display: block, because the glyphs are painted through a dot-grid clip and a fallback face would flash wrong shapes. */
-@font-face {
-  font-family: "Noto Nastaliq Urdu Subset";
-  font-style: normal;
-  font-weight: 700;
-  font-display: block;
-  src: url("/fonts/noto-nastaliq-urdu-700-subset.5c0ef437.woff2") format("woff2");
-}
-
-/* Arabic pages only (html[lang='ar'] names this family; the two files are preloaded in /ar HTML and fetched nowhere else).
-   Subset of Noto Sans Arabic (OFL), regular and heavy; Latin names and numerals keep Inter Tight. */
-@font-face {
-  font-family: "Noto Sans Arabic Page";
-  src: url("../assets/fonts/noto-arabic-page-400.woff2") format("woff2");
-  font-weight: 400 600;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
-}
-@font-face {
-  font-family: "Noto Sans Arabic Page";
-  src: url("../assets/fonts/noto-arabic-page-800.woff2") format("woff2");
-  font-weight: 700 900;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
-}
+/* Self-hosted subsets built by scripts/build-fonts.mjs (npm run fonts). fontaine adds metric-matched fallbacks. */
+@font-face { font-family: 'Archivo'; src: url('../assets/fonts/archivo-var.woff2') format('woff2-variations');
+  font-weight: 400 900; font-stretch: 75% 125%; font-display: swap; }
+/* Latin-1 supplement (accented capitals and letters, ¿ ¡ « » ß, Œ œ Ÿ): fetched only when a German, Spanish or French page uses them. */
+@font-face { font-family: 'Archivo'; src: url('../assets/fonts/archivo-latin1.woff2') format('woff2-variations');
+  font-weight: 400 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+00A1-00A8, U+00AA-00AD, U+00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00E6, U+00E8, U+00EA-00F0, U+00F2-00FF, U+0152-0153, U+0178, U+201A, U+201E; }
+@font-face { font-family: 'Newsreader'; src: url('../assets/fonts/newsreader-600i-latin1.woff2') format('woff2');
+  font-weight: 600; font-style: italic; font-display: swap; unicode-range: U+00A1-00A8, U+00AA-00AD, U+00AF, U+00B1-00B6, U+00B8-00D6, U+00D8-00E6, U+00E8, U+00EA-00F0, U+00F2-00FF, U+0152-0153, U+0178, U+201A, U+201E; }
+@font-face { font-family: 'Newsreader'; src: url('../assets/fonts/newsreader-600i.woff2') format('woff2');
+  font-weight: 600; font-style: italic; font-display: swap; }
+/* Martian Mono only sets the figures on the work index and case pages; it is never preloaded. */
+@font-face { font-family: 'Martian Mono'; src: url('../assets/fonts/martian-mono-400.woff2') format('woff2');
+  font-weight: 400; font-display: swap; }
+/* Arabic pages only (html[lang='ar'] names this family; the two files are preloaded in /ar HTML and fetched nowhere else). */
+@font-face { font-family: 'Noto Sans Arabic Page'; src: url('../assets/fonts/noto-arabic-page-400.woff2') format('woff2');
+  font-weight: 400 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+0020-0040; }
+@font-face { font-family: 'Noto Sans Arabic Page'; src: url('../assets/fonts/noto-arabic-page-800.woff2') format('woff2');
+  font-weight: 700 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+0020-0040; }

@@ -1,6 +1,6 @@
 # CodesLytic Budget
 
-- Kategorie: Full-Stack und Produkt
+- Kategorie: Full-Stack und Produkte
 - Status: live
 - Jahr: 2026
 - Auftragsart: Für einen Kunden gebaut

@@ -22,7 +22,7 @@ Findet sich schnell in neuen Fachgebieten zurecht (Web3, Shopify, 3D-Web), mit a
 
 ## Karriere
 
-### Frontend- und ERP-Entwickler (freiberuflich), Produkt- und E-Commerce-Lösungen (Jan. 2026–heute)
+### Frontend- und ERP-Entwickler (freiberuflich), Produkt- und E-Commerce-Lösungen (Jan 2026–heute)
 
 Standort: Remote
 
@@ -33,7 +33,7 @@ Standort: Remote
 - Claude Skills und KI-Agenten getestet, um die Produktivität zu steigern und neue Bereiche zu erschließen: n8n-Automatisierungen für Lead-Generierung und Social-Media-Inhalte gebaut.
 - Projekte ohne vorgegebene Designrichtung geleitet, dabei UI/UX, Animationssysteme und Frontend-Architektur eigenständig definiert und produktionsreife Lösungen für unklare Probleme bei sich ändernden Anforderungen geliefert.
 
-### Frontend- und Web3-Engineer, ITH Technologies (Feb. 2023–Dez. 2025)
+### Frontend- und Web3-Engineer, ITH Technologies (Feb 2023–Dez 2025)
 
 Standort: U.P
 
@@ -42,7 +42,7 @@ Standort: U.P
 - DEX- und CEX-Trading-Dashboards mit Echtzeitdaten und Wallet-Integrationen gebaut; Solana-Börsen eingebunden (Raydium SDK, SPL-Token, RPCs).
 - Eine Multi-Signatur-Wallet mit sicheren Transaktionsabläufen entwickelt; neben dem Frontend mit Node.js-Backend-Diensten und APIs gearbeitet.
 
-### Shopify-Entwickler / Frontend-Entwickler, House of THL (März 2022–Jan. 2023)
+### Shopify-Entwickler / Frontend-Entwickler, House of THL (Mär 2022–Jan 2023)
 
 Standort: U.P
 
@@ -50,7 +50,7 @@ Standort: U.P
 - Den organischen Traffic um 30 % gesteigert durch technisches SEO, strukturierte Daten und Performance-Arbeit.
 - Shopify-APIs, Drittanbieter-Apps und Zahlungssysteme integriert; Warenkorb-Funktionen gebaut, die den durchschnittlichen Bestellwert steigerten.
 
-### Shopify- und WordPress-Entwickler (Gründer), Selbstständig (Jan. 2020–Jan. 2022)
+### Shopify- und WordPress-Entwickler (Gründer), Selbstständig (Jan 2020–Jan 2022)
 
 - Ein D2C-E-Commerce-Geschäft auf Shopify/WooCommerce aufgebaut und skaliert, mit eigenen Shopify-Themes, individueller Checkout-Logik und SEO.
 
@@ -95,7 +95,7 @@ Eine visuell eindrucksvolle Website für ein Krypto- und KI-Intelligence-Produkt
 
 ## CodesLytic Budget
 
-- Kategorie: Full-Stack und Produkt
+- Kategorie: Full-Stack und Produkte
 - Status: live
 - Jahr: 2026
 - Auftragsart: Für einen Kunden gebaut
@@ -210,7 +210,7 @@ Ein Online-Shop für eine externe Modemarke, die Kundschaft in Indien und im Aus
 
 ## Unified Trading CRM
 
-- Kategorie: Full-Stack und Produkt; Web3
+- Kategorie: Full-Stack und Produkte; Web3
 - Status: privat (nicht verlinkt)
 - Jahr: 2025
 - Auftragsart: Arbeitgeber: ITH Technologies
@@ -290,7 +290,7 @@ Ein kompletter Shopify-Shop-Aufbau für Downtowns Fashion, einen Multi-Brand-Mod
 
 ## ERPNext for Manufacturing
 
-- Kategorie: Full-Stack und Produkt
+- Kategorie: Full-Stack und Produkte
 - Status: privat (nicht verlinkt)
 - Jahr: 2026
 - Auftragsart: Kunde; im Tagesbetrieb in der Fabrik
@@ -323,7 +323,7 @@ Ein Team von KI-Assistenten für Marketingaufgaben: Leads finden, Social-Media-B
 
 ## Promenade Medulin
 
-- Kategorie: WordPress und Kunden
+- Kategorie: WordPress und Kundenprojekte
 - Status: live
 - Jahr: 2026
 - Auftragsart: Direkter Kunde (der Eigentümer des Objekts)
@@ -336,7 +336,7 @@ Eine Website für ein Ferienobjekt in Medulin, Kroatien, in fünf Sprachen verf�
 
 ## BookEase
 
-- Kategorie: WordPress und Kunden
+- Kategorie: WordPress und Kundenprojekte
 - Status: öffentliches Repository
 - Jahr: 2026
 - Auftragsart: Kunde
@@ -362,7 +362,7 @@ Eine einseitige Präsentation von 12 Projekten, die eine Designagentur ihren Kun
 
 ## Muftimaaz.com
 
-- Kategorie: Full-Stack und Produkt
+- Kategorie: Full-Stack und Produkte
 - Status: live
 - Jahr: 2026
 - Auftragsart: Ehrenamtliche und gemeinnützige Arbeit (unbezahlt)
@@ -411,4 +411,4 @@ Stack: React, VS Code API, DeepSeek, OpenAI. Nicht mehr online.
 - LinkedIn: https://www.linkedin.com/in/er-mohammad-hamza/
 - GitHub: https://github.com/hamzam999
 
-Erzeugt aus den Inhaltsdateien der Website am 2026-11-25.
+Erzeugt aus den Inhaltsdateien der Website am 2026-12-02.

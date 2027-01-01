@@ -1,44 +1,32 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { waitReady } from './helpers';
 
-// Visual baselines (plan 11.2). Viewport screenshots per level and route; XP counter, toasts and the
-// live shelf stage are masked because they depend on timing. Baselines are committed only after review.
+// Baselines are generated with `npm run test:visual -- --update-snapshots` and committed after a reviewed change.
+// Kept small on purpose: five page types in English and Arabic (the RTL check) at 1440 and 390 wide, viewport only, Chromium.
+// Reduced motion removes motion noise (the hero shows its final name, frames show posters, no video plays).
 const ROUTES = [
+  ['home', ''],
   ['projects', '/projects'],
   ['project-navig', '/projects/navig'],
   ['arcade', '/arcade'],
-  ['interview', '/interview-framework'],
   ['404', '/no-such-page'],
 ] as const;
+const SIZES = [{ name: '1440', width: 1440, height: 900 }, { name: '390', width: 390, height: 844 }] as const;
 
-async function prepare(page: Page, route: string) {
-  await page.goto(route);
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForLoadState('networkidle');
-  // Fire one-shot reveals, then hide timing-dependent overlays.
-  const h = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let y = 0; y < h; y += 500) {
-    await page.evaluate((v) => window.scrollTo(0, v), y);
-    await page.waitForTimeout(30);
+for (const lang of ['en', 'ar'] as const) {
+  for (const [name, route] of ROUTES) {
+    for (const size of SIZES) {
+      test(`@visual ${lang} ${name} ${size.name}`, async ({ page }, info) => {
+        test.skip(info.project.name !== 'desktop-1440', 'one Chromium project; the two widths are set in the test');
+        await page.setViewportSize({ width: size.width, height: size.height });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto((lang === 'en' ? '' : '/ar') + (route || (lang === 'en' ? '/' : '')));
+        await waitReady(page);
+        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => Promise.all([...document.images].filter((i) => i.getBoundingClientRect().top < innerHeight).map((i) => Promise.race([i.decode().catch(() => undefined), new Promise((r) => setTimeout(r, 3000))]))));
+        await page.waitForTimeout(600);
+        await expect(page).toHaveScreenshot(`${lang}-${name}-${size.name}.png`, { animations: 'disabled', maxDiffPixelRatio: 0.01, mask: [page.locator('canvas'), page.locator('.consent')] });
+      });
+    }
   }
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(700);
-}
-
-const masks = (page: Page) => [page.locator('.xp'), page.locator('[role=status]'), page.locator('.toast'), page.locator('[data-shelf]'), page.locator('canvas')];
-
-for (const [name, route] of ROUTES) {
-  test(`@visual ${name}`, async ({ page }) => {
-    await prepare(page, route);
-    await expect(page).toHaveScreenshot(`${name}.png`, { animations: 'disabled', mask: masks(page), maxDiffPixelRatio: 0.01, fullPage: false });
-  });
-}
-
-for (let n = 1; n <= 6; n += 1) {
-  test(`@visual home level ${n}`, async ({ page }) => {
-    await prepare(page, '/');
-    const level = page.locator(`section[data-level="${n}"]`);
-    await level.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
-    await page.waitForTimeout(900);
-    await expect(page).toHaveScreenshot(`home-level-${n}.png`, { animations: 'disabled', mask: masks(page), maxDiffPixelRatio: 0.01 });
-  });
 }

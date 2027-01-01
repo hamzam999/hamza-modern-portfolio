@@ -6,10 +6,10 @@ Este sitio es su portafolio. Cada proyecto de abajo tiene su propia página con 
 
 ## Sobre mí
 
-- [Perfil y datos rápidos](https://erhamza.tech/es#level-origin): rol, experiencia desde 2020, formación (Grado en Ciencias de la Computación (Bachelor of Computer Science), CSJM University, Kanpur, 2020), reconocimiento («Promising Newcomer» en ITH Technologies)
-- [Trayectoria](https://erhamza.tech/es#level-career): Desarrollador frontend y ERP (freelance) (ene. 2026–actualidad); Ingeniero frontend y Web3 en ITH Technologies (feb. 2023–dic. 2025); Desarrollador de Shopify / desarrollador frontend en House of THL (mar. 2022–ene. 2023); Desarrollador de Shopify y WordPress (fundador) (ene. 2020–ene. 2022)
-- [Habilidades](https://erhamza.tech/es#level-skills): Frontend, Arquitectura, 3D y animación, Shopify, Web3 y blockchain, E-commerce y SaaS, ERP, DevOps y herramientas, IA y automatización; aprende actualmente backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
-- [Contacto](https://erhamza.tech/es#level-contact): correo erhamza.dev@gmail.com, LinkedIn, GitHub
+- [Perfil y datos rápidos](https://erhamza.tech/es#about): rol, experiencia desde 2020, formación (Grado en Ciencias de la Computación (Bachelor of Computer Science), CSJM University, Kanpur, 2020), reconocimiento («Promising Newcomer» en ITH Technologies)
+- [Trayectoria](https://erhamza.tech/es#experience): Desarrollador frontend y ERP (freelance) (ene 2026–actualidad); Ingeniero frontend y Web3 en ITH Technologies (feb 2023–dic 2025); Desarrollador de Shopify / desarrollador frontend en House of THL (mar 2022–ene 2023); Desarrollador de Shopify y WordPress (fundador) (ene 2020–ene 2022)
+- [Habilidades](https://erhamza.tech/es#skills): Frontend, Arquitectura, 3D y animación, Shopify, Web3 y blockchain, E-commerce y SaaS, ERP, DevOps y herramientas, IA y automatización; aprende actualmente backend (Node.js, Express, PostgreSQL, Prisma, Zod, JWT auth)
+- [Contacto](https://erhamza.tech/es#contact): correo erhamza.dev@gmail.com, LinkedIn, GitHub
 
 ## Proyectos: Web interactiva
 
@@ -17,7 +17,7 @@ Este sitio es su portafolio. Cada proyecto de abajo tiene su propia página con 
 - [Studio Solyn](https://erhamza.tech/es/projects/studio-solyn): Pantallas móviles diseñadas y construidas en Framer para el sitio de un estudio de diseño de producto
 - [MotionGrid](https://erhamza.tech/es/projects/motiongrid): Página React con un escaparate de 12 proyectos para una agencia de diseño, con animación marquee en CSS
 
-## Proyectos: Comercio electrónico y Shopify
+## Proyectos: E-commerce y Shopify
 
 - [Lammle’s Checkout](https://erhamza.tech/es/projects/lammles): Shopify Checkout Extension con validación de formulario y Shopify Functions para opciones de envío y de pago
 - [Nighat Ahmad Official](https://erhamza.tech/es/projects/nighat-ahmad-official): Tienda rápida y mobile first en Shopify Online Store 2.0 sobre Dawn para una marca de moda
@@ -50,7 +50,6 @@ Este sitio es su portafolio. Cada proyecto de abajo tiene su propia página con 
 ## Opcional
 
 - [Archivo completo de proyectos](https://erhamza.tech/es/projects): con una lista de «Trabajos anteriores» de sitios y herramientas antiguos de clientes (Louis Cardin, Sedef Anatolia, Slurvo, WanHam Leathers, Bizthon Cursor) que ya no están en línea
-- [Guía de entrevistas](https://erhamza.tech/es/interview-framework): Un conjunto con buscador de preguntas de entrevista frontend y respuestas breves sobre JavaScript, TypeScript, React, Next.js, Angular y Shopify. Las respuestas están en inglés.
 - [Arcade](https://erhamza.tech/es/arcade): cuatro juegos pequeños en el navegador (Pong, Brick Breaker, Snake y Dodge) con controles de teclado, ratón y táctil; las puntuaciones se quedan en el navegador
 - [Texto completo para modelos de lenguaje](https://erhamza.tech/es/llms-full.txt)
 - [GitHub](https://github.com/hamzam999)

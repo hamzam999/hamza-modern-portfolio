@@ -7,38 +7,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5250,
-        "cropped": false,
-        "bytes": 334338,
-        "quality": 74
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 8471,
-        "cropped": false,
-        "bytes": 263828,
-        "quality": 80
-      }
-    },
-    "dominant": "#080808",
-    "sourceHash": "24ecdbe561cd73bb6f17eb9fca57e4e474b260da",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -76,7 +48,9 @@
           "bytes": 14421
         }
       }
-    }
+    },
+    "dominant": "#080808",
+    "sourceHash": "6850bc90e632adbf71526c3169f6e2166fd265cf"
   },
   "codeslytic-budget": {
     "hero": {
@@ -86,38 +60,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 146488,
-        "quality": 80
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 13500,
-        "cropped": true,
-        "bytes": 299734,
-        "quality": 74
-      }
-    },
-    "dominant": "#f8f8f8",
-    "sourceHash": "07c65de7ef8ce36cf52ed109b45fa40b6c07d099",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -155,7 +101,9 @@
           "bytes": 11530
         }
       }
-    }
+    },
+    "dominant": "#f8f8f8",
+    "sourceHash": "7c019fab5694c21a35faa0ff627faa9a77cbcca4"
   },
   "downtowns-fashion": {
     "hero": {
@@ -165,38 +113,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 342900,
-        "quality": 68
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 495,
-        "height": 11423,
-        "cropped": true,
-        "bytes": 294064,
-        "quality": 50
-      }
-    },
-    "dominant": "#f8f8f8",
-    "sourceHash": "f2c527ac48031ca371e915549b8116961c1e56e1",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -234,7 +154,9 @@
           "bytes": 16869
         }
       }
-    }
+    },
+    "dominant": "#f8f8f8",
+    "sourceHash": "3e81eb3b094c45bfac2ac543fc9ae7c2a51004af"
   },
   "gesim": {
     "hero": {
@@ -244,38 +166,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 197420,
-        "quality": 80
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 13500,
-        "cropped": true,
-        "bytes": 282412,
-        "quality": 74
-      }
-    },
-    "dominant": "#f8f8f8",
-    "sourceHash": "e1171cd81a13aeec744c05d08c736cba6a84df94",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -313,7 +207,9 @@
           "bytes": 11219
         }
       }
-    }
+    },
+    "dominant": "#f8f8f8",
+    "sourceHash": "a0400d467be477fc21dc213961274eb3a699c562"
   },
   "hefashion": {
     "hero": {
@@ -323,38 +219,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5312,
-        "cropped": false,
-        "bytes": 354886,
-        "quality": 62
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 9930,
-        "cropped": false,
-        "bytes": 306658,
-        "quality": 56
-      }
-    },
-    "dominant": "#f8f8f8",
-    "sourceHash": "95442ab383972310ba290ad98d193445b889c0f8",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -392,7 +260,9 @@
           "bytes": 13407
         }
       }
-    }
+    },
+    "dominant": "#f8f8f8",
+    "sourceHash": "0f1d84146d0946ac549b94f8c3e9c06fcce9b963"
   },
   "lammles": {
     "hero": {
@@ -402,38 +272,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 357430,
-        "quality": 62
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 455,
-        "height": 10500,
-        "cropped": true,
-        "bytes": 293098,
-        "quality": 50
-      }
-    },
-    "dominant": "#f8f8f8",
-    "sourceHash": "0dad3d01364436aa128b46cb70a79b4c2029f920",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -471,7 +313,9 @@
           "bytes": 23604
         }
       }
-    }
+    },
+    "dominant": "#f8f8f8",
+    "sourceHash": "4f5653f5ebbfc2f1506ddabf46507844aabd42d8"
   },
   "motiongrid": {
     "hero": {
@@ -481,38 +325,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 3660,
-        "cropped": false,
-        "bytes": 209132,
-        "quality": 80
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 13118,
-        "cropped": false,
-        "bytes": 303680,
-        "quality": 50
-      }
-    },
-    "dominant": "#f8f8f8",
-    "sourceHash": "33d0cc4b52810b5f30a0aebb36ca31bb0800c2c7",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -550,7 +366,9 @@
           "bytes": 13520
         }
       }
-    }
+    },
+    "dominant": "#f8f8f8",
+    "sourceHash": "90aa6611e4563402f7221ed11315b2c372cdcf5e"
   },
   "muftimaaz": {
     "hero": {
@@ -560,38 +378,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 321068,
-        "quality": 80
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 13500,
-        "cropped": true,
-        "bytes": 301516,
-        "quality": 50
-      }
-    },
-    "dominant": "#184838",
-    "sourceHash": "867792101530bab104f25690236d54a838fb9dc1",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -629,7 +419,9 @@
           "bytes": 15668
         }
       }
-    }
+    },
+    "dominant": "#184838",
+    "sourceHash": "6c3d0e0f798f304c94224ee21c706b4ebe3ef048"
   },
   "navig": {
     "hero": {
@@ -639,38 +431,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 860,
-        "height": 4181,
-        "cropped": true,
-        "bytes": 341408,
-        "quality": 50
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 495,
-        "height": 11423,
-        "cropped": true,
-        "bytes": 304692,
-        "quality": 50
-      }
-    },
-    "dominant": "#080808",
-    "sourceHash": "d0638b2c03adf683748e7130fe077e027884ac5e",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -708,7 +472,9 @@
           "bytes": 22662
         }
       }
-    }
+    },
+    "dominant": "#080808",
+    "sourceHash": "b9d62d6e01ff6b3f754d79dc8bc5b7693d834286"
   },
   "nighat-ahmad-official": {
     "hero": {
@@ -718,38 +484,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 231218,
-        "quality": 80
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 538,
-        "height": 12415,
-        "cropped": true,
-        "bytes": 296320,
-        "quality": 56
-      }
-    },
-    "dominant": "#181818",
-    "sourceHash": "de79fade0a4945afdee4a7b7febaccf64351351d",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -787,7 +525,9 @@
           "bytes": 15533
         }
       }
-    }
+    },
+    "dominant": "#181818",
+    "sourceHash": "8e0a35fcb6350428cbf3ec98fb3478af1b5ab96f"
   },
   "promenade-medulin": {
     "hero": {
@@ -797,38 +537,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.35
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 3695,
-        "cropped": false,
-        "bytes": 302802,
-        "quality": 80
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 11406,
-        "cropped": false,
-        "bytes": 304282,
-        "quality": 50
-      }
-    },
-    "dominant": "#f8f8f8",
-    "sourceHash": "86bb4d502c4fb8995e3a61bc8dcc049093bc4e1a",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -866,7 +578,9 @@
           "bytes": 18314
         }
       }
-    }
+    },
+    "dominant": "#f8f8f8",
+    "sourceHash": "a95c6afa132d3006ff64faa0cc4bf1e91372b9ce"
   },
   "studio-solyn": {
     "hero": {
@@ -876,38 +590,10 @@
       ],
       "ratio": 1.6
     },
-    "print": {
-      "widths": [
-        360,
-        720
-      ]
+    "focal": {
+      "x": 0.5,
+      "y": 0.5
     },
-    "cover": {
-      "widths": [
-        300,
-        600
-      ]
-    },
-    "full": {
-      "desktop": {
-        "file": "full-desktop.webp",
-        "width": 1200,
-        "height": 5833,
-        "cropped": true,
-        "bytes": 167458,
-        "quality": 80
-      },
-      "mobile": {
-        "file": "full-mobile.webp",
-        "width": 585,
-        "height": 7469,
-        "cropped": false,
-        "bytes": 220530,
-        "quality": 80
-      }
-    },
-    "dominant": "#f8f8f8",
-    "sourceHash": "90df94c564d13690c933fa60b5de85d5f6e7609c",
     "preview": {
       "desktop": {
         "width": 1280,
@@ -945,6 +631,8 @@
           "bytes": 9326
         }
       }
-    }
+    },
+    "dominant": "#f8f8f8",
+    "sourceHash": "4021d78aee2ff126427322c47fc518900f920b12"
   }
 }

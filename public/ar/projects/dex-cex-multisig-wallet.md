@@ -17,4 +17,4 @@
 - تكاملات منصات تبادل Solana (Raydium SDK وSPL tokens وRPCs)
 - محفظة متعددة التوقيعات بمسارات معاملات آمنة
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

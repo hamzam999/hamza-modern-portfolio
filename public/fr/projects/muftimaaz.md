@@ -1,6 +1,6 @@
 # Muftimaaz.com
 
-- Catégorie: Full-stack et produit
+- Catégorie: Full-stack et produits
 - Statut: en ligne
 - Année: 2026
 - Type de mission: Bénévolat et action communautaire (non rémunéré)

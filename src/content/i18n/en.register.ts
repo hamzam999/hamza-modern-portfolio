@@ -1,5 +1,5 @@
-// Side-effect module: adds the lazy-route strings (arcade, interview, shelf) to the English catalogue. Imported by those chunks.
+// Side-effect module: adds the project-page and arcade strings to the English catalogue. Imported by those route modules.
 import { en } from './en';
-import { enLazy } from './en.lazy';
+import { enRoutes } from './en.routes';
 
-Object.assign(en, enLazy);
+Object.assign(en, enRoutes);

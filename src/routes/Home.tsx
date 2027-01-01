@@ -1,29 +1,23 @@
-import { Divider } from '@/components/art/Divider';
-import { Ticker } from '@/components/art/Ticker';
-import { useLevelTracker } from '@/game/useLevelTracker';
-import { L1Spawn } from '@/levels/L1Spawn';
-import { L2Origin } from '@/levels/L2Origin';
-import { L3SkillTree } from '@/levels/L3SkillTree';
-import { L4Archive } from '@/levels/L4Archive';
-import { L5CareerPath } from '@/levels/L5CareerPath';
-import { L6OpenDoor } from '@/levels/L6OpenDoor';
+import { About } from '@/components/sections/About';
+import { Build } from '@/components/sections/Build';
+import { Contact } from '@/components/sections/Contact';
+import { Experience } from '@/components/sections/Experience';
+import { Hero } from '@/components/sections/Hero';
+import { How } from '@/components/sections/How';
+import { Skills } from '@/components/sections/Skills';
+import { Work } from '@/components/sections/Work';
 
-/** The six-level run (plan 5). Level XP, clears and the arcade unlock are handled by the level tracker and store. */
 export default function Home() {
-  useLevelTracker();
   return (
-    <main id="main" tabIndex={-1}>
-      <L1Spawn />
-      <Ticker />
-      <L2Origin />
-      <Divider kind="perf" />
-      <L3SkillTree />
-      <Divider kind="tear" />
-      <L4Archive />
-      <Divider kind="sprocket" tone="accent" />
-      <L5CareerPath />
-      <Divider kind="ticket" />
-      <L6OpenDoor />
+    <main id="main" tabIndex={-1} className="home">
+      <Hero />
+      <About />
+      <Build />
+      <Work />
+      <Skills />
+      <How />
+      <Experience />
+      <Contact />
     </main>
   );
 }

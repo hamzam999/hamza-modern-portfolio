@@ -1,6 +1,6 @@
 # ERPNext for Manufacturing
 
-- Catégorie: Full-stack et produit
+- Catégorie: Full-stack et produits
 - Statut: privé (sans lien)
 - Année: 2026
 - Type de mission: Client ; utilisée au quotidien à l’usine

@@ -1,6 +1,6 @@
 # CodesLytic Budget
 
-- Catégorie: Full-stack et produit
+- Catégorie: Full-stack et produits
 - Statut: en ligne
 - Année: 2026
 - Type de mission: Construite pour un client

@@ -1,11 +1,11 @@
 // The shape of the translated content data (projects, earlier work, experience, skills, profile). English lives in the
 // content files themselves (projects.ts and friends); every other language supplies this object as `projects.<lang>.ts`.
-import type { EARLIER_WORK, ProjectSlug } from '../projects';
-
-export type EarlierName = (typeof EARLIER_WORK)[number]['name'];
-export type ExperienceId = 'founder' | 'thl' | 'ith' | 'freelance';
+import type { EarlierName, ProjectSlug } from '../projects.core';
+import type { ExperienceId } from '../experience';
 
 export interface ProjectText {
+  oneLiner: string;
+  roleLine: string;
   synopsis: string;
   engagement: string;
   /** Present exactly when the English project has a role. */
@@ -31,6 +31,14 @@ export interface DataText {
     names: Record<string, string>;
   };
   profile: { title: string; currentRole: string; summary: string[]; award: string; degree: string };
+}
+
+/** Which strings a native speaker has checked. All false until the owner has them reviewed. */
+export interface Reviewed {
+  ui: boolean;
+  home: boolean;
+  projects: boolean;
+  experience: boolean;
 }
 
 export interface Pack {

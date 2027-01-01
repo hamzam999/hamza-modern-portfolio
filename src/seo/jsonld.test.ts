@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PROJECTS } from '@/content/projects';
 import { getJsonLd } from './jsonld';
-import { splitPath } from '@/i18n/locales';
 import { getAllRoutes } from './meta';
 
 type Node = Record<string, unknown> & { '@id'?: string; '@type'?: string };
@@ -10,18 +9,27 @@ const nodes = (route: string): Node[] => ((getJsonLd(route) as { '@graph': Node[
 describe('JSON-LD', () => {
   it('every indexable route has a graph; 404 has none', () => {
     for (const r of getAllRoutes()) {
-      if (splitPath(r).path === '/404') expect(getJsonLd(r)).toBeNull();
+      if (r.endsWith('/404')) expect(getJsonLd(r)).toBeNull();
       else expect(nodes(r).length).toBeGreaterThan(0);
     }
   });
 
   it('every @id reference resolves inside its own graph', () => {
-    for (const r of getAllRoutes().filter((x) => splitPath(x).path !== '/404')) {
+    for (const r of getAllRoutes().filter((x) => !x.endsWith('/404'))) {
       const g = nodes(r);
       const defined = new Set(g.map((n) => n['@id']).filter(Boolean));
       const refs = [...JSON.stringify(g).matchAll(/\{"@id":"([^"]+)"\}/g)].map((m) => m[1]);
       for (const ref of refs) expect(defined.has(ref), `${r}: dangling ${ref}`).toBe(true);
     }
+  });
+
+  it('arcade is a WebPage with a two-step breadcrumb', () => {
+    const g = nodes('/arcade');
+    const page = g.find((n) => n['@type'] === 'WebPage')!;
+    expect(page.url).toMatch(/\/arcade$/);
+    expect(page.isPartOf).toEqual({ '@id': expect.stringMatching(/#website$/) });
+    const crumb = g.find((n) => n['@type'] === 'BreadcrumbList')! as { itemListElement: unknown[] };
+    expect(crumb.itemListElement).toHaveLength(2);
   });
 
   it('home graph carries the logo ImageObject and the WebSite points at it', () => {

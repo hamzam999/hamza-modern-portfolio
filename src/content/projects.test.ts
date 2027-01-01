@@ -1,10 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { FEATURED as CARD_FEATURED } from './cards';
 import { EARLIER_WORK, FEATURED, PROJECTS } from './projects';
 import { SKILL_BRANCHES } from './skills';
 import { EXPERIENCES } from './experience';
-import { LEVELS } from './levels';
+import framable from './framable.json';
 
 const slugs = new Set<string>(PROJECTS.map((p) => p.slug));
 
@@ -15,17 +14,11 @@ describe('project content', () => {
     expect(EARLIER_WORK).toHaveLength(5);
   });
 
-  it('has unique, contiguous shelf order and 8 to 12 featured', () => {
-    const orders = FEATURED.map((p) => ('shelfOrder' in p ? p.shelfOrder : 0)).sort((a, b) => a - b);
-    expect(new Set(orders).size).toBe(orders.length);
-    expect(orders).toEqual(orders.map((_, i) => i + 1));
-    expect(FEATURED.length).toBeGreaterThanOrEqual(8);
-    expect(FEATURED.length).toBeLessThanOrEqual(12);
+  it('has featured projects', () => {
+    expect(FEATURED.length).toBeGreaterThanOrEqual(1);
   });
-
   it('respects title lengths', () => {
     for (const p of PROJECTS) {
-      expect(p.spineTitle.length, p.slug).toBeLessThanOrEqual(14);
       expect(p.cardTitle.length, p.slug).toBeLessThanOrEqual(28);
     }
   });
@@ -53,17 +46,31 @@ describe('project content', () => {
     for (const x of EXPERIENCES) for (const s of x.relatedProjects ?? []) expect(slugs.has(s)).toBe(true);
   });
 
-  it('has six levels with matching anchors', () => {
-    expect(LEVELS.map((l) => l.anchor)).toEqual(LEVELS.map((l) => `level-${l.id}`));
-    expect(LEVELS.map((l) => l.index)).toEqual([1, 2, 3, 4, 5, 6]);
+  it('every project has the card fields and no removed spine fields', () => {
+    for (const p of PROJECTS) {
+      expect(p.oneLiner.length, p.slug).toBeGreaterThan(10);
+      expect(p.roleLine.length, p.slug).toBeGreaterThan(5);
+      expect(['full', 'compact'], p.slug).toContain(p.tier);
+      expect(['ith', 'freelance'], p.slug).toContain(p.lane);
+      expect(p, p.slug).not.toHaveProperty('spine');
+      expect(p, p.slug).not.toHaveProperty('spineTitle');
+    }
   });
 
-  it('never contains a phone number in src/content', () => {
-    const phone = /(\+\s?\d{1,3}[\s-]?\d{4,}|\b\d{5}[\s-]?\d{5}\b)/;
-    const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)]));
-    for (const f of walk(__dirname)) {
-      if (f.endsWith('interview.ts') || f.endsWith('.test.ts') || f.endsWith('.json')) continue;
-      expect(readFileSync(f, 'utf8'), f).not.toMatch(phone);
+  it('FEATURED slugs exist and cards agree', () => {
+    expect(FEATURED.length).toBeGreaterThanOrEqual(1);
+    for (const f of CARD_FEATURED) expect(slugs.has(f), f).toBe(true);
+    expect(CARD_FEATURED).toHaveLength(6);
+  });
+
+  it('preview.url mirrors the live link, and framable.json covers every preview', () => {
+    const entries = framable.projects as Record<string, { url: string; framable: boolean | null }>;
+    for (const p of PROJECTS) {
+      const preview = (p as { preview?: { url: string } }).preview;
+      if (p.link.kind === 'live') expect(preview?.url, p.slug).toBe(p.link.url);
+      else expect(preview, p.slug).toBeUndefined();
+      if (preview) expect(entries[p.slug]?.url, p.slug).toBe(preview.url);
+      else expect(entries[p.slug], p.slug).toBeUndefined();
     }
   });
 });

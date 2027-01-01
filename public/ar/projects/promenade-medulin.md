@@ -1,6 +1,6 @@
 # Promenade Medulin
 
-- الفئة: WordPress والعملاء
+- الفئة: WordPress ومشاريع العملاء
 - الحالة: مباشر
 - السنة: 2026
 - نوع التعاقد: عميل مباشر (مالك العقار)
@@ -11,4 +11,4 @@
 
 موقع لعقار سياحي في ميدولين بكرواتيا، متاح بخمس لغات، مبني على WordPress بقالب Kadence وقالب فرعي مخصص فوقه.
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

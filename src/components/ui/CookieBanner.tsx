@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/Button';
 import '@/content/i18n/en.register.late';
 import { useT } from '@/i18n/react';
 import { analyticsEnabled, denyConsent, grantConsent, initAnalytics, readConsent } from '@/lib/analytics';
@@ -9,8 +8,8 @@ import { analyticsEnabled, denyConsent, grantConsent, initAnalytics, readConsent
  * HTML and the first client render match. It is a plain region, not a modal: the page stays usable behind it.
  */
 export function CookieBanner() {
-  const k = useT().late.consent;
   const [show, setShow] = useState(false);
+  const t = useT().late.consent;
 
   useEffect(() => {
     if (!analyticsEnabled()) return;
@@ -26,20 +25,20 @@ export function CookieBanner() {
   };
 
   return (
-    <section className="consent" aria-labelledby="consent-title">
-      <h2 id="consent-title" className="consent__title">
-        {k.title}
+    <section className="consent" aria-labelledby="consent-title" data-lenis-prevent>
+      <h2 id="consent-title" className="consent__title t-s">
+        {t.title}
       </h2>
-      <p className="consent__text">
-        {k.text}
+      <p className="consent__text t-xs">
+        {t.text}
       </p>
       <div className="consent__actions">
-        <Button variant="secondary" onClick={() => choose(false)}>
-          {k.reject}
-        </Button>
-        <Button variant="secondary" onClick={() => choose(true)}>
-          {k.accept}
-        </Button>
+        <button type="button" className="consent__btn t-s" onClick={() => choose(false)}>
+          {t.reject}
+        </button>
+        <button type="button" className="consent__btn t-s" onClick={() => choose(true)}>
+          {t.accept}
+        </button>
       </div>
     </section>
   );

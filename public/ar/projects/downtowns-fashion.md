@@ -11,4 +11,4 @@
 
 بناء كامل لمتجر Shopify لـ Downtowns Fashion، متجر أزياء متعدد العلامات.
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

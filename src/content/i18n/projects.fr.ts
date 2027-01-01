@@ -8,6 +8,8 @@ export const reviewed = { projects: false, experience: false } as const;
 export const data: DataText = {
   projects: {
     navig: {
+      oneLiner: 'Un site produit pour la crypto et l’IA où plus de 25 000 particules lumineuses se transforment en vagues, cascades et flux de données au défilement, à 144 images par seconde.',
+      roleLine: 'Unique développeur frontend, responsable de l’architecture et de la direction artistique',
       synopsis: 'Un site visuellement riche pour un produit d’intelligence crypto et IA. Au défilement, une scène 3D de plus de 25 000 particules lumineuses se remodèle en vagues océaniques, cascades et flux de données, et tourne à 144 images par seconde.',
       engagement: 'Projet client en freelance',
       role: 'Unique développeur frontend. J’ai pris en charge l’architecture frontend et la direction artistique à partir d’un brief produit abstrait.',
@@ -22,6 +24,8 @@ export const data: DataText = {
       llmsSummary: 'Site Three.js et GLSL piloté par le défilement avec plus de 25 000 particules gérées par le GPU à 144 FPS.',
     },
     'codeslytic-budget': {
+      oneLiner: 'Une application de budget qui fonctionne hors ligne, gère plusieurs devises et répartit les dépenses partagées, avec règlement par UPI.',
+      roleLine: 'Construite de bout en bout en tant que seul développeur, pour un client',
       synopsis: 'Une application de budget qui continue de fonctionner sans internet et se synchronise au retour de la connexion. Elle suit l’argent en plusieurs devises, répète seule les factures mensuelles et répartit les dépenses partagées entre amis, y compris le remboursement entre eux par UPI.',
       engagement: 'Construite pour un client',
       role: 'Construite par moi de bout en bout en tant que seul développeur, pour un client',
@@ -39,6 +43,8 @@ export const data: DataText = {
       llmsSummary: 'Application de budget offline first en Next.js avec suivi multidevise, partage de dépenses par UPI et plus de 160 tests E2E.',
     },
     lammles: {
+      oneLiner: 'Des modifications du checkout de Lammle’s qui valident les informations du client et ajustent les options de livraison et de paiement avant le paiement.',
+      roleLine: 'Seul développeur du travail sur le checkout',
       synopsis: 'Des modifications du checkout de la boutique Shopify de Lammle’s. Il vérifie les informations du client avant qu’il paie et ajuste les options de livraison et de paiement affichées.',
       engagement: 'Client : Lammle’s',
       role: 'Seul développeur du travail sur le checkout',
@@ -52,6 +58,8 @@ export const data: DataText = {
       llmsSummary: 'Shopify Checkout Extension avec validation de formulaire et Shopify Functions pour les options de livraison et de paiement.',
     },
     gesim: {
+      oneLiner: 'Le premier MVP web d’une application eSIM Web3 : connexion du wallet, achats et statut des transactions.',
+      roleLine: 'MVP web construit en React, surtout l’intégration blockchain ; contribution à l’intégration de l’application React Native',
       synopsis: 'Le premier MVP de GeSIM, une application Web3 de données mobiles eSIM mondiales. J’ai construit l’application web en React, principalement l’intégration blockchain : connexion du wallet, achats, transactions et leur statut. J’ai aussi travaillé sur l’intégration blockchain de l’application mobile React Native. L’application web est en ligne ; l’application mobile n’est pas publiée.',
       engagement: 'Freelance pour l’équipe GeSIM',
       role: 'J’ai construit le premier MVP (l’application web) en React, principalement l’intégration blockchain : transactions, leur statut, achats et connexion du wallet. J’ai aussi travaillé sur l’intégration blockchain de l’application mobile React Native.',
@@ -66,6 +74,8 @@ export const data: DataText = {
       llmsSummary: 'MVP eSIM Web3 : connexion du wallet, achats et statut des transactions en React et React Native.',
     },
     'studio-solyn': {
+      oneLiner: 'Tous les écrans mobiles du site d’un studio de design produit, construit au départ uniquement pour ordinateur.',
+      roleLine: 'J’ai conçu et construit tous les écrans mobiles dans Framer',
       synopsis: 'Le site de Studio Solyn, un studio de design produit contemporain pour le mobilier, l’éclairage et les objets fonctionnels, avait d’abord été construit uniquement pour ordinateur. J’ai conçu et construit dans Framer tous les écrans mobiles de l’ensemble du site.',
       engagement: 'Client',
       role: 'J’ai conçu et construit, dans Framer, tous les écrans mobiles de l’ensemble du site',
@@ -76,6 +86,8 @@ export const data: DataText = {
       llmsSummary: 'Écrans mobiles conçus et construits dans Framer pour le site d’un studio de design produit.',
     },
     'dex-cex-multisig-wallet': {
+      oneLiner: 'Des écrans de trading crypto en direct et un wallet multisignature dans le style de Safe (anciennement Gnosis Safe).',
+      roleLine: 'Développeur frontend au sein d’une équipe, ITH Technologies',
       synopsis: 'Des écrans de trading en direct pour des plateformes d’échange crypto, qui affichent les prix au fil de leur évolution, et un wallet multisignature à contrat intelligent dans le style de Safe (anciennement Gnosis Safe), qui exige l’approbation d’un nombre minimum de propriétaires (par exemple 2 sur 3) avant toute transaction. Il supprime les points de défaillance uniques pour les particuliers, les équipes et les DAO qui gèrent des actifs numériques sur Ethereum et les chaînes compatibles.',
       engagement: 'Employeur : ITH Technologies',
       role: 'Développeur frontend au sein d’une équipe. J’ai construit des tableaux de bord de trading DEX et CEX avec données en temps réel et intégrations de wallets ; intégré des plateformes d’échange Solana (Raydium SDK, jetons SPL, RPC). J’ai développé un wallet multisignature avec des flux de transaction sécurisés ; travaillé avec des services backend Node.js et des API en plus du frontend.',
@@ -90,6 +102,8 @@ export const data: DataText = {
       llmsSummary: 'Travail privé : tableaux de bord de trading DEX et CEX en temps réel et frontend d’un wallet multisignature.',
     },
     'nighat-ahmad-official': {
+      oneLiner: 'La boutique Shopify d’une marque de mode pour l’Inde et l’étranger, personnalisée pour se charger vite et bien fonctionner sur téléphone.',
+      roleLine: 'J’ai personnalisé le thème et ajouté des fonctionnalités',
       synopsis: 'Une boutique en ligne pour une marque de mode externe qui vend à des clients en Inde et à l’étranger. J’ai personnalisé le thème Shopify et ajouté des fonctionnalités, en gardant la boutique rapide et adaptée au téléphone.',
       engagement: 'Client : une marque de mode externe',
       role: 'J’ai personnalisé le thème Shopify et ajouté des fonctionnalités',
@@ -99,6 +113,8 @@ export const data: DataText = {
       llmsSummary: 'Boutique rapide et mobile first sur Shopify Online Store 2.0 avec Dawn pour une marque de mode.',
     },
     'unified-trading-crm': {
+      oneLiner: 'Plusieurs outils de trading Angular fusionnés dans un seul CRM Next.js, avec contrôle d’accès multi-tenant et 35 % de temps de chargement en moins.',
+      roleLine: 'Développeur au sein d’une équipe, ITH Technologies',
       synopsis: 'Plusieurs outils de trading distincts construits sur Angular ont été fusionnés dans un seul CRM Next.js, avec un contrôle d’accès multi-tenant pour que chaque compte client ne voie que ce qu’il doit voir. Les temps de chargement ont baissé de 35 %, et les performances ont progressé de 30 à 50 % grâce au SSR/SSG et au code splitting.',
       engagement: 'Employeur : ITH Technologies',
       role: 'Développeur au sein d’une équipe. J’ai fusionné plusieurs plateformes de trading dans un seul CRM Next.js avec contrôle d’accès multi-tenant, réduisant les temps de chargement de 35 %.',
@@ -112,6 +128,8 @@ export const data: DataText = {
       llmsSummary: 'Travail privé : outils de trading Angular fusionnés dans un seul CRM Next.js, temps de chargement réduits de 35 %.',
     },
     'nft-marketplace': {
+      oneLiner: 'Une place de marché NFT avec lazy minting, enchères et tableaux de bord pour les créateurs ; contrats ERC-721 et ERC-1155 sur Base, avec prise en charge de Sui et Solana. Aujourd’hui arrêtée.',
+      roleLine: 'Développeur frontend principal, j’ai dirigé l’intégration de contrats écrits par d’autres, ITH Technologies',
       synopsis: 'Une place de marché, semblable à OpenSea, où les créateurs fabriquent, achètent et vendent des objets de collection numériques. Elle utilisait des contrats ERC-721 et ERC-1155 sur Base, avec Sui et Solana pris en charge en parallèle. Elle proposait des parcours de mint et d’échange, du lazy minting (mettre un objet en vente avant qu’il soit minté), des enchères et des ventes à prix fixe, et des tableaux de bord pour les créateurs, et la plateforme prenait en charge les frais de réseau lorsque les créateurs mintaient. J’étais le développeur frontend principal et j’ai dirigé l’intégration blockchain des contrats intelligents, écrits par d’autres. Le projet a depuis été arrêté.',
       engagement: 'Employeur : ITH Technologies',
       role: 'Développeur frontend principal, à la tête de l’intégration blockchain des contrats intelligents. Les contrats ont été écrits par d’autres.',
@@ -125,6 +143,8 @@ export const data: DataText = {
       llmsSummary: 'Place de marché NFT arrêtée : ERC-721 et ERC-1155 sur Base, plus Sui et Solana ; lazy minting et enchères.',
     },
     'berbanto-atelier': {
+      oneLiner: 'Onze nouvelles fonctionnalités de boutique, des carrousels de catégories à une bannière inclinée défilante, toutes modifiables dans l’éditeur de thème de Shopify.',
+      roleLine: 'J’ai construit les onze fonctionnalités',
       synopsis: 'Onze nouvelles fonctionnalités pour la boutique en ligne d’un client, comme des carrousels de catégories, des popups et une bannière inclinée défilante. Le propriétaire de la boutique peut toutes les modifier depuis l’éditeur visuel de Shopify.',
       engagement: 'Client',
       role: 'J’ai construit onze fonctionnalités pour la boutique, toutes modifiables dans l’éditeur de thème de Shopify',
@@ -135,6 +155,8 @@ export const data: DataText = {
       llmsSummary: 'Onze fonctionnalités sur mesure pour une boutique Shopify avec le thème Atelier, modifiables dans l’éditeur de thème.',
     },
     hefashion: {
+      oneLiner: 'Une boutique Shopify complète pour un magasin de mode multimarque, avec avis clients et mentions de popularité sur les produits.',
+      roleLine: 'Construction complète de la boutique',
       synopsis: 'La construction complète d’une boutique Shopify pour un magasin de mode multimarque, avec avis clients et mentions de popularité sur les produits.',
       engagement: 'Client',
       role: 'Construction complète de la boutique sur Shopify',
@@ -144,6 +166,8 @@ export const data: DataText = {
       llmsSummary: 'Construction complète d’une boutique Shopify pour un magasin de mode multimarque : avis et mentions de popularité.',
     },
     'downtowns-fashion': {
+      oneLiner: 'Une boutique Shopify complète pour un magasin de mode multimarque.',
+      roleLine: 'Construction complète de la boutique',
       synopsis: 'La construction complète d’une boutique Shopify pour Downtowns Fashion, un magasin de mode multimarque.',
       engagement: 'Client',
       role: 'Construction complète de la boutique sur Shopify',
@@ -153,6 +177,8 @@ export const data: DataText = {
       llmsSummary: 'Construction complète d’une boutique Shopify pour un magasin de mode multimarque.',
     },
     'erpnext-manufacturing': {
+      oneLiner: 'Une application ERPNext sur mesure qui a remplacé le suivi manuel de la production d’une usine et génère chaque semaine les bons de paie des ouvriers. Utilisée au quotidien.',
+      roleLine: 'Seul développeur',
       synopsis: 'Une application sur mesure construite sur ERPNext, qui a remplacé le suivi manuel de la production d’une usine en reproduisant le flux de travail existant. Elle enregistre ce qui entre dans chaque produit, les ordres de fabrication et la production de chaque ouvrier, puis génère les bons de paie hebdomadaires des ouvriers. Elle est utilisée tous les jours à l’usine.',
       engagement: 'Client ; utilisée au quotidien à l’usine',
       role: 'Seul développeur. J’ai cartographié le flux de production manuel du client, puis construit une application frontend sur mesure pour le remplacer, en m’appuyant sur les API et fonctions natives du backend.',
@@ -167,6 +193,8 @@ export const data: DataText = {
       llmsSummary: 'Travail privé : application ERPNext sur mesure remplaçant le suivi manuel de la production dans une usine.',
     },
     'agent-workflows': {
+      oneLiner: 'Des agents IA pour les tâches marketing, pilotés depuis un panneau de contrôle, avec une personne qui valide chaque résultat. En test, usage interne.',
+      roleLine: 'Propriétaire : conçu, construit et exploité par moi',
       synopsis: 'Une équipe d’assistants IA pour les tâches marketing : trouver des prospects, rédiger des publications pour les réseaux sociaux et repérer des offres d’emploi. Un panneau de contrôle les pilote, les données clients vivent dans un CRM ERPNext auto-hébergé, et chaque résultat est validé par une personne avant sa diffusion. Encore en test, pour un usage interne.',
       engagement: 'Projet personnel',
       role: 'Propriétaire : conçu, construit et exploité par moi',
@@ -176,6 +204,8 @@ export const data: DataText = {
       llmsSummary: 'Travail privé : agents IA pour la génération de prospects et de contenu social avec validation humaine, construits avec n8n et ERPNext.',
     },
     'promenade-medulin': {
+      oneLiner: 'Un site WordPress en cinq langues pour un hébergement de vacances à Medulin, en Croatie.',
+      roleLine: 'J’ai construit tout le site : thème enfant, plugin, types de contenu, traductions',
       synopsis: 'Un site web pour un hébergement de vacances à Medulin, en Croatie, disponible en cinq langues, construit sur WordPress avec le thème Kadence et un thème enfant sur mesure par-dessus.',
       engagement: 'Client direct (le propriétaire de l’hébergement)',
       role: 'J’ai construit tout le site : thème Kadence avec un thème enfant sur mesure, un plugin sur mesure, des types de contenu personnalisés et des traductions JSON en cinq langues',
@@ -185,6 +215,8 @@ export const data: DataText = {
       llmsSummary: 'Site WordPress en cinq langues pour un hébergement de vacances à Medulin, en Croatie, sur Kadence avec un thème enfant sur mesure.',
     },
     bookease: {
+      oneLiner: 'Un plugin de réservation WordPress : les clients choisissent un créneau libre, reçoivent des e-mails de confirmation et reprogramment depuis un lien ; le personnel exporte en CSV.',
+      roleLine: 'Construit pour un client',
       synopsis: 'Un plugin de réservation pour les sites WordPress. Hôtels, restaurants et cabinets permettent à leurs clients de choisir un créneau libre, de recevoir des e-mails de confirmation et d’annuler ou reprogrammer depuis un lien. Le personnel peut exporter les réservations en CSV. Il s’installe depuis GitHub : téléchargez-le et installez-le.',
       engagement: 'Client',
       role: 'Construit pour un client',
@@ -194,6 +226,8 @@ export const data: DataText = {
       llmsSummary: 'Plugin de réservation WordPress en PHP 8 avec choix d’un créneau libre, e-mails de confirmation et export CSV.',
     },
     motiongrid: {
+      oneLiner: 'Une vitrine d’une page présentant 12 projets qu’une agence de design joint à ses propositions.',
+      roleLine: 'J’ai construit la page, mission rémunérée pour une agence',
       synopsis: 'Une vitrine d’une page présentant 12 projets qu’une agence de design joint à ses propositions clients.',
       engagement: 'Mission rémunérée pour une agence de design',
       role: 'J’ai construit la page',
@@ -203,6 +237,8 @@ export const data: DataText = {
       llmsSummary: 'Vitrine React d’une page présentant 12 projets pour une agence de design, avec animation marquee en CSS.',
     },
     muftimaaz: {
+      oneLiner: 'Un site pour un érudit musulman, avec les données de sa chaîne YouTube en cache et de l’audio diffusé depuis Cloudflare R2.',
+      roleLine: 'J’ai construit le site, bénévolat',
       synopsis: 'Un site web pour un érudit musulman avec intégration de sa chaîne YouTube et mise en cache de l’API YouTube pour réduire les appels, ainsi que la diffusion audio via Cloudflare R2.',
       engagement: 'Bénévolat et action communautaire (non rémunéré)',
       role: 'J’ai construit le site web',

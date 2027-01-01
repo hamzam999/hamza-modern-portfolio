@@ -1,5 +1,5 @@
 import type { SkillBranch, SkillDepth, SkillNode } from '../types/content';
-import type { ProjectSlug } from './projects';
+import type { ProjectSlug } from './projects.core';
 
 /**
  * Skill tree, mirroring the Skills section of resume v6 in its order.
@@ -7,14 +7,14 @@ import type { ProjectSlug } from './projects';
  * everything else is `working`, and "Currently learning" is `familiar`.
  * Only core nodes are `confirmed`; the rest are `assumed` until the owner confirms (Q15).
  */
-const slug = (s: string) =>
+export const slugOf = (s: string) =>
   s
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
 function node(name: string, depth: SkillDepth = 'working'): SkillNode<ProjectSlug> {
-  return { id: slug(name), name, depth, depthStatus: depth === 'core' ? 'confirmed' : 'assumed', evidence: [] };
+  return { id: slugOf(name), name, depth, depthStatus: depth === 'core' ? 'confirmed' : 'assumed', evidence: [] };
 }
 const core = (name: string) => node(name, 'core');
 

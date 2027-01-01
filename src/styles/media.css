@@ -1,0 +1,19 @@
+/* MEDIA: project pictures and typographic covers. */
+picture { display: block; }
+picture img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Cover for work with no public capture: type only, on ink. One sourced fact set large, an honest label, the year.
+   No fake screen and no placeholder bars. */
+.type-cover {
+  container-type: inline-size; position: relative; display: grid; grid-template-rows: auto 1fr auto; align-content: stretch; row-gap: 0.5em;
+  width: 100%; padding: calc(var(--u) * 2); overflow: clip;
+  background-color: var(--c-bg); /* data-tone=ink flips the tokens, so this is the ink ground */
+  border-top: 3px solid var(--c-budget);
+}
+.type-cover__note { color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.type-cover__fact {
+  align-self: center; font-stretch: 125%; font-weight: 800; font-size: clamp(1.1rem, 9.5cqi, 3.5rem);
+  line-height: 1; letter-spacing: -0.03em; text-wrap: balance; max-width: 14ch;
+}
+.type-cover__title { color: var(--c-muted); max-width: 70%; }
+.type-cover__year { position: absolute; right: calc(var(--u) * 2); bottom: calc(var(--u) * 2); color: var(--c-muted); }

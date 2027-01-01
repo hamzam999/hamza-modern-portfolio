@@ -1,0 +1,122 @@
+/* CASE PAGES (DESIGN 8.10). The .case-hero rect is a contract with the shared-element transition (11.3). */
+.case-hero { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: var(--bd, 2px) solid var(--ink); border-radius: 18px; background: var(--c-bg, #f7f3ea); }
+.case-hero picture, .case-hero .type-cover { display: block; width: 100%; height: 100%; }
+.case-hero img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.case-hero .type-cover { aspect-ratio: auto !important; padding: var(--gutter); }
+.case-hero .type-cover__fact { font-size: clamp(2rem, 8cqi, 8rem); max-width: 16ch; }
+/* Detail top: the banner on the left, the title, one-liner and facts on the right (stacked on tablets and phones). */
+.case__top { padding-top: var(--header-h); }
+.case__split { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; row-gap: calc(var(--u) * 3); padding-block: calc(var(--u) * 3) calc(var(--u) * 5); }
+.case__fig { grid-column: 1 / span 7; display: grid; gap: 0.75rem; position: sticky; top: calc(var(--header-h) + 1.25rem); }
+.case__head { grid-column: 8 / -1; display: grid; gap: calc(var(--u) * 2); align-content: start; }
+.case__head h1 { font-size: clamp(2rem, 4.2vw, 4.25rem); overflow-wrap: anywhere; }
+@media (max-width: 1023px) { .case__fig, .case__head { grid-column: 1 / -1; position: static; } }
+
+.frame-strip { background: var(--cream); border-bottom: 1px solid var(--c-line-strong); }
+.frame-strip__in { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; padding-block: 0.6rem; direction: ltr; }
+.frame-strip__k { font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.frame-strip__ruler { position: relative; height: 12px; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden; background: #fff
+  repeating-linear-gradient(90deg, transparent 0 calc(100% / 16.7 - 1px), rgb(20 19 26 / 0.45) calc(100% / 16.7 - 1px) calc(100% / 16.7)); }
+.frame-strip__ruler i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-inline-end: 1.5px solid var(--ink); transform-origin: left; }
+html.motion .frame-strip__ruler i { animation: stripfill 0.9s var(--ease-span) 0.35s both; }
+@keyframes stripfill { from { transform: scaleX(0); } }
+.callstack { padding-block: calc(var(--u) * 3) 0; }
+.callstack__list { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* The call stack reads as one flat row of pills (no staircase): Career, lane and year, then the current project filled in ink. */
+.callstack__bar {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.95rem; border: var(--bd) solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink);
+  font-weight: 700; transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+a.callstack__bar:focus-visible { background: var(--hi); }
+@media (hover: hover) { a.callstack__bar:hover { background: var(--hi); } html.motion a.callstack__bar:hover { transform: translateY(-3px) rotate(-1.5deg); box-shadow: 0 3px 0 var(--ink); } }
+html.motion a.callstack__bar:active { transform: translateY(1px); box-shadow: none; }
+.callstack__bar[aria-current='page'] { background: var(--ink); color: var(--cream); font-weight: 800; }
+html:not(.motion) .callstack__bar { transition: none; }
+
+.case__lead { max-width: 40ch; }
+.case-meta { display: grid; gap: 0.75rem; margin: 0; align-content: start; }
+.case-meta > div { display: grid; grid-template-columns: 5rem 1fr; gap: 0.5rem; border-top: 1px solid var(--c-line); padding-top: 0.5rem; }
+.case-meta dt, .case-meta dd { margin: 0; }
+@media (max-width: 767px) { .case-meta > div { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+.case-sec { padding-block: calc(var(--u) * 5); border-top: 1px solid var(--c-line); row-gap: var(--u); }
+.case-sec__h { grid-column: 1 / span 4; }
+.case-sec__body { grid-column: 5 / span 6; display: grid; gap: 1rem; align-content: start; }
+.case-sec__body.c5 { grid-column: 5 / span 6; }
+.case-sec__wide { grid-column: 1 / -1; }
+.case-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+.case-list li { padding-inline-start: 1rem; border-inline-start: 2px solid var(--c-line-strong); max-width: 62ch; }
+.case-sec--stack .case-frame { grid-column: 6 / span 6; padding-inline-start: var(--u); border-inline-start: 1px solid var(--c-line-strong); }
+@media (max-width: 1023px) { .case-sec__h { grid-column: 1 / -1; } .case-sec__body, .case-sec__body.c5, .case-sec--stack .case-frame { grid-column: 1 / -1; } .case-sec--stack .case-frame { margin-inline-start: 1rem; } }
+
+.frame-axis { margin: 0.5rem 0 0; max-width: 28rem; }
+.frame-axis__track { position: relative; height: 12px; border-block: 1px solid var(--c-fg); }
+.frame-axis__line { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--c-budget); }
+.frame-axis__ticks { display: flex; justify-content: space-between; margin-top: 0.35rem; color: var(--c-muted); }
+
+.next-bar {
+  position: relative; display: flex; align-items: center; justify-content: space-between; height: 96px;
+  margin: calc(var(--u) * 6) var(--gutter) 0; padding-inline: 0; overflow: hidden; border-top: 1px solid var(--c-line); isolation: isolate;
+}
+/* The bar itself draws a 4 px ink rule along its top edge on hover and focus, and the arrow slides: the span verb. */
+.next-bar {
+  container-type: inline-size;
+  background: linear-gradient(var(--c-fg), var(--c-fg)) 0 0 / 0 4px no-repeat;
+  transition: background-size 0.5s var(--ease-span);
+}
+@media (hover: hover) { .next-bar:hover { background-size: 100% 4px; } }
+.next-bar:focus-visible { background-size: 100% 4px; }
+.next-bar__arrow { display: inline-block; vertical-align: -0.05em; margin-inline-start: 0.5em; width: 0.9em; height: 0.45em; translate: 0 0; transition: translate 0.45s var(--ease-span); }
+@media (hover: hover) { .next-bar:hover .next-bar__arrow { translate: 0.5em 0; } }
+.next-bar:focus-visible .next-bar__arrow { translate: 0.5em 0; }
+html:not(.motion) .next-bar, html:not(.motion) .next-bar__arrow { transition: none; }
+.next-bar__label {
+  position: relative; z-index: 1; padding: 0 0.5rem; padding-bottom: 0.1em;
+  background: linear-gradient(currentColor, currentColor) 0.5rem 100% / 0 3px no-repeat var(--c-bg);
+  transition: background-size 0.45s var(--ease-span);
+}
+@media (hover: hover) { .next-bar:hover .next-bar__label { background-size: calc(100% - 1rem) 3px; } }
+.next-bar:focus-visible .next-bar__label { background-size: calc(100% - 1rem) 3px; }
+.next-bar__fig { position: absolute; inset: 0 0 0 auto; width: 6px; margin: 0; z-index: 0; overflow: hidden; transition: width 0.45s var(--ease-span); }
+.next-bar__fig picture, .next-bar__fig .type-cover { width: 100cqi; height: 100%; }
+.next-bar__fig img { width: 100cqi; max-width: none; height: 100%; object-fit: cover; margin-inline-start: auto; }
+.next-bar__fig .type-cover__fact, .next-bar__fig .type-cover__note, .next-bar__fig .type-cover__title { display: none; }
+.next-bar__fig .type-cover { width: 100cqi; aspect-ratio: auto !important; }
+/* The preview opens into the right half of the bar only, so the link text stays clear of it. */
+@media (hover: hover) { .next-bar:hover .next-bar__fig { width: 46%; } }
+.next-bar:focus-visible .next-bar__fig { width: 46%; }
+html:not(.motion) .next-bar__fig { width: 46%; transition: none; }
+html:not(.motion) .next-bar__label { text-decoration: underline; }
+@media (max-width: 767px) { .next-bar { height: 80px; } }
+
+.case-meta .link {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 2px 0.9rem; border: var(--bd) solid var(--ink); border-radius: 99px; background: #fff; font-weight: 700;
+}
+
+/* Problem / Idea / Decisions / Result: four blocks in a two-column grid, all text from sourced fields. */
+.case-blocks { grid-column: 1 / -1; display: grid; gap: calc(var(--u) * 6); }
+/* The four parts as a minimal timeline: a line down the left that draws as you read, a numbered pastel node on it for each part. */
+.case-tl { position: relative; padding-inline-start: clamp(56px, 7vw, 104px); }
+.case-tl__line { position: absolute; inset-block: 20px; inset-inline-start: 19px; width: 2px; background: var(--c-line-strong); border-radius: 2px; overflow: hidden; }
+.case-tl__line i { position: absolute; inset: 0; background: var(--ink); transform-origin: top; }
+.case-block { position: relative; display: grid; gap: 0.75rem; align-content: start; padding-top: 0.15rem; }
+@media (min-width: 900px) { .case-block { grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); column-gap: var(--gutter); } .case-block > :not(.case-block__k, .case-block__h) { grid-column: 2; } .case-block__h { grid-column: 1; grid-row: 1; } }
+.case-block__k { position: absolute; inset-inline-start: calc(-1 * clamp(56px, 7vw, 104px)); top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--butter); color: var(--ink); font-size: 0.8rem; font-weight: 800; z-index: 1; }
+.case-block:nth-of-type(4n+2) .case-block__k { background: var(--mint); }
+.case-block:nth-of-type(4n+3) .case-block__k { background: var(--peach); }
+.case-block:nth-of-type(4n+4) .case-block__k { background: var(--lilac); }
+.case-block__h { margin: 0; padding-top: 0.45rem; font-weight: 900; }
+.case-block__t { max-width: 62ch; }
+.case-block__own { margin-top: 0.25rem; }
+.case-block--placeholder { color: var(--c-muted); }
+.case-block--placeholder .case-block__k { border-style: dashed; }
+.case-captures figcaption.case-captures__cap { margin-top: 0.5rem; }
+.next-bar { margin-bottom: calc(var(--u) * 6); border-bottom: 1px solid var(--c-line); }
+/* The hero above already shows the top of the desktop page, so the tall capture starts below it. */
+.case-captures__win { overflow: hidden; border: 1px solid var(--c-line); }
+.case-captures__win img { border: 0; }
+.case-captures__win--skip img { margin-top: -38%; }
+
+/* Result and the other block lists at reading size. */
+.case-block .case-list li { font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.4; max-width: 58ch; }
+.case-block__lead { font-weight: 800; }

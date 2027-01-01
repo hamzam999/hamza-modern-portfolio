@@ -2,23 +2,30 @@ import { describe, expect, it } from 'vitest';
 import { abSwitchHref } from './abSwitch';
 
 describe('abSwitchHref', () => {
-  it('adds variant=b to a plain path', () => {
-    expect(abSwitchHref('/')).toBe('/?variant=b');
-    expect(abSwitchHref('/projects/x')).toBe('/projects/x?variant=b');
-  });
-  it('keeps the locale prefix', () => {
-    expect(abSwitchHref('/ar')).toBe('/ar?variant=b');
-    expect(abSwitchHref('/de/projects')).toBe('/de/projects?variant=b');
+  it('appends ?variant=a to the path and keeps the locale prefix', () => {
+    expect(abSwitchHref('/')).toBe('/?variant=a');
+    expect(abSwitchHref('/ar')).toBe('/ar?variant=a');
+    expect(abSwitchHref('/de/projects/navig')).toBe('/de/projects/navig?variant=a');
+    expect(abSwitchHref('/fr/arcade/')).toBe('/fr/arcade/?variant=a');
   });
   it('keeps the hash after the query', () => {
-    expect(abSwitchHref('/es', '', '#level-contact')).toBe('/es?variant=b#level-contact');
-    expect(abSwitchHref('/fr', '', '#')).toBe('/fr?variant=b');
+    expect(abSwitchHref('/es', '', '#contact')).toBe('/es?variant=a#contact');
+    expect(abSwitchHref('/es', '', 'contact')).toBe('/es?variant=a#contact');
+    expect(abSwitchHref('/', '', '#')).toBe('/?variant=a');
   });
-  it('merges into an existing query', () => {
-    expect(abSwitchHref('/', '?a=1&b=2')).toBe('/?a=1&b=2&variant=b');
+  it('merges an existing query string', () => {
+    expect(abSwitchHref('/', '?utm_source=x&ref=y')).toBe('/?utm_source=x&ref=y&variant=a');
+    expect(abSwitchHref('/', 'utm=1')).toBe('/?utm=1&variant=a');
   });
-  it('replaces an existing variant', () => {
-    expect(abSwitchHref('/', '?variant=a&x=1', '#h')).toBe('/?variant=b&x=1#h');
-    expect(abSwitchHref('/', '?variant=b')).toBe('/?variant=b');
+  it('replaces an earlier variant parameter', () => {
+    expect(abSwitchHref('/', '?variant=b')).toBe('/?variant=a');
+    expect(abSwitchHref('/de', '?x=1&variant=b&y=2', '#how')).toBe('/de?x=1&y=2&variant=a#how');
+    expect(abSwitchHref('/', '?variant')).toBe('/?variant=a');
+  });
+  it('does not touch parameters that only start with variant', () => {
+    expect(abSwitchHref('/', '?variants=2')).toBe('/?variants=2&variant=a');
+  });
+  it('falls back to / for an empty path', () => {
+    expect(abSwitchHref('')).toBe('/?variant=a');
   });
 });

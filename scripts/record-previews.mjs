@@ -67,10 +67,10 @@ const HIDE_CSS = `
 const PRIVACY_CSS = `a[href^="tel:"], a[href^="https://wa.me"] { filter: blur(7px) !important; }`;
 
 async function loadPublic() {
-  const code = readFileSync(path.join(ROOT, 'src/content/projects.ts'), 'utf8');
+  const code = readFileSync(path.join(ROOT, 'src/content/projects.core.ts'), 'utf8');
   const js = ts.transpileModule(code, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   const mod = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
-  return mod.PROJECTS.filter((p) => p.link?.kind === 'live').map((p) => ({ slug: p.slug, url: p.link.url }));
+  return mod.PROJECT_CORE.filter((p) => p.link?.kind === 'live' || p.preview?.url).map((p) => ({ slug: p.slug, url: p.preview?.url ?? p.link.url }));
 }
 
 async function blurPhones(page) {

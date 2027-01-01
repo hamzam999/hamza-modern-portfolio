@@ -5,20 +5,23 @@ import { pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
-import { projectCard, siteCard, halftoneUrdu } from './og/templates.mjs';
+import subsetFont from 'subset-font';
+import { projectCard, siteCard } from './og/templates.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 const S = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
 const { PROJECTS, CATEGORY_LABEL, heroImage } = S;
-const URDU = JSON.parse(readFileSync(join(root, 'scripts/og/urdu-paths.json'), 'utf8'));
 const favicon = readFileSync(join(root, 'public/favicon.svg'));
 const logo = `data:image/svg+xml;base64,${favicon.toString('base64')}`;
 
-const font = (pkg, file) => readFileSync(join(root, 'node_modules/@fontsource', pkg, 'files', file));
+// satori reads TrueType/OpenType, not woff2: pin the Archivo variable file to one instance and convert it.
+const archivo = readFileSync(join(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'));
+const glyphs = Array.from({ length: 0x7e - 0x20 + 1 }, (_, i) => String.fromCodePoint(0x20 + i)).join('') + '’‘“”…×é·•';
+const instance = (wght) => subsetFont(archivo, glyphs, { targetFormat: 'truetype', variationAxes: { wght, wdth: 100 } });
 const fonts = [
-  { name: 'Inter Tight', data: font('inter-tight', 'inter-tight-latin-600-normal.woff'), weight: 600, style: 'normal' },
-  { name: 'Newsreader', data: font('newsreader', 'newsreader-latin-400-normal.woff'), weight: 400, style: 'normal' },
+  { name: 'Archivo', data: await instance(400), weight: 400, style: 'normal' },
+  { name: 'Archivo', data: await instance(700), weight: 700, style: 'normal' },
 ];
 
 const MAX = 300 * 1024;
@@ -34,20 +37,16 @@ async function emit(rel, tree) {
   return png.length;
 }
 
-const urdu = (word) => {
-  if (!URDU[word]) throw new Error(`no shaped outline for ${word}; run npm run urdu`);
-  return halftoneUrdu(URDU[word], 230);
-};
 const sizes = [];
 const site = [
-  ['default.png', { title: 'Mohammad Hamza', line: 'Senior Frontend Engineer', focus: 'React · Next.js · Three.js · Shopify · Web3', urdu: urdu('آغاز'), logo }],
-  ['projects.png', { title: 'Project archive', line: 'Selected work by Mohammad Hamza', focus: 'Shopify · Web3 · 3D · Full-stack', urdu: urdu('کام'), logo }],
-  ['arcade.png', { title: 'Arcade', line: 'Four small games on this portfolio', focus: 'Pong · Brick Breaker · Snake · Dodge', urdu: urdu('کھیل'), logo }],
-  ['interview.png', { title: 'Frontend interview questions', line: 'JavaScript, React and Next.js', focus: 'Short answers, searchable', urdu: urdu('ہنر'), logo }],
+  ['default.png', { title: 'Mohammad Hamza', line: 'Senior frontend engineer', focus: '3D websites · Shopify checkouts · React and Next.js apps', logo }],
+  ['arcade.png', { title: 'Arcade', line: 'Four small games to take a break', focus: 'Pong · Brick Breaker · Snake · Dodge', logo }],
+  ['projects.png', { title: 'Work', line: `${PROJECTS.length} projects by Mohammad Hamza`, focus: 'Shopify · Web3 · 3D · Full-stack', logo }],
 ];
 for (const [file, props] of site) {
   // `/` uses a real capture of the hero (media-src/og/home-hero.png, made by `npm run og:hero`) so the build needs no browser.
-  if (file === 'default.png' && existsSync(HOME_HERO)) {
+  // The old capture shows the retired design: use the generated card until WP9 re-captures the hero (OG_USE_HERO=1).
+  if (file === 'default.png' && process.env.OG_USE_HERO === '1' && existsSync(HOME_HERO)) {
     let png = await sharp(HOME_HERO).resize(1200, 630, { fit: 'cover', position: 'top' }).png({ compressionLevel: 9, palette: true, quality: 90, effort: 9 }).toBuffer();
     if (png.length > MAX) throw new Error(`home hero og image is ${(png.length / 1024).toFixed(0)} KB (max 300)`);
     writeFileSync(join(dist, 'og', file), png);
@@ -75,7 +74,7 @@ for (const p of PROJECTS) {
     continue;
   }
   const summary = p.seo.llmsSummary.length > 120 ? `${p.seo.llmsSummary.slice(0, 117).replace(/\s+\S*$/, '')}…` : p.seo.llmsSummary;
-  const tree = projectCard({ eyebrow: CATEGORY_LABEL[p.category], title: p.title, summary, imageUri, swatch: p.spine, spine: p.spineTitle, logo });
+  const tree = projectCard({ eyebrow: CATEGORY_LABEL[p.category], title: p.title, summary, imageUri, year: p.year, logo });
   sizes.push([`projects/${p.slug}.png`, await emit(`projects/${p.slug}.png`, tree)]);
 }
 const total = sizes.reduce((n, [, s]) => n + s, 0);

@@ -15,4 +15,4 @@
 
 - يمزج عمل الاستوديو بين تجريب المواد والأشكال الهندسية والحرفية
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

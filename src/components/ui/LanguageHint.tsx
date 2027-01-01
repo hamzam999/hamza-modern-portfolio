@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import '@/content/i18n/en.register.late';
 import { matchBrowserLocale } from '@/i18n/browser';
 import { saveChoice } from '@/i18n/choice';
 import { readChoice } from '@/i18n/read-choice';
-import { NATIVE_NAME, fmt, localePath, type Locale } from '@/i18n/locales';
-import { useLocation } from '@/i18n/router';
+import { NATIVE_NAME, fmt, localePath, splitPath, type Locale } from '@/i18n/locales';
 import { useLocale, useT } from '@/i18n/react';
 
 const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|pagespeed/i;
@@ -17,7 +17,7 @@ const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternal
 export default function LanguageHint() {
   const locale = useLocale();
   const t = useT().late.hint;
-  const label = useT().lang.label;
+  const label = useT().ui.switcher.label;
   const { pathname, search } = useLocation();
   const [target, setTarget] = useState<Locale | null>(null);
 
@@ -29,7 +29,7 @@ export default function LanguageHint() {
   }, [locale]);
 
   if (!target) return null;
-  const href = localePath(target, pathname) + (search || '');
+  const href = localePath(target, splitPath(pathname).path) + (search || '');
   const [before, after] = fmt(t.text, { name: '\u0000' }).split('\u0000');
   return (
     <aside className="lang-hint" aria-label={label}>

@@ -15,16 +15,23 @@ else if (existsSync(savedTemplate)) template = readFileSync(savedTemplate, 'utf8
 else throw new Error('dist/index.html is already prerendered and no template copy exists. Run the client build first.');
 
 const manifest = JSON.parse(readFileSync(join(dist, '.vite', 'manifest.json'), 'utf8'));
+if (/ScrollTrigger|from "(?:gsap|lenis)[/"]/.test(readFileSync(join(ssrDir, 'entry-server.js'), 'utf8'))) {
+  throw new Error('SSR bundle contains motion code');
+}
 const { render, getAllRoutes, getRouteMeta, getJsonLd, splitPath, dirOf } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const t0 = Date.now();
 
-/** Preload exactly the two above-the-fold fonts (plan 3.7). */
+/** Preload the two first-view fonts: Archivo variable (everything) and Newsreader italic (the hero accent line). */
 const fontFiles = Object.values(manifest)
   .map((e) => e.file)
-  .filter((f) => /inter-tight-latin-600-normal-.*\.woff2$|newsreader-latin-400-normal-.*\.woff2$/.test(f));
-// The Arabic page font (Noto Sans Arabic subset) is preloaded on /ar pages only; no other language fetches it.
+  .filter((f) => /(archivo-var|newsreader-600i)-(?!latin1).*\.woff2$/.test(f));
+// Only the home page sets type in Newsreader, so only it preloads that file. The Arabic font is preloaded on /ar pages only.
 const arabicFonts = Object.values(manifest).map((e) => e.file).filter((f) => /noto-arabic-page-.*\.woff2$/.test(f));
-const preloadsFor = (locale) => [...fontFiles, ...(locale === 'ar' ? arabicFonts : [])].map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${f}">`);
+const preloadsFor = (path, locale) =>
+  [
+    ...fontFiles.filter((f) => path === '/' || !/newsreader/.test(f)),
+    ...(locale === 'ar' ? arabicFonts : []),
+  ].map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${f}">`);
 
 /** The language pack chunk (and what it imports) is preloaded in that language's pages, so it is on its way before the bundle runs. */
 function packPreloads(locale) {
@@ -36,6 +43,30 @@ function packPreloads(locale) {
   walk(key);
   return [...files].reverse().map((f) => `<link rel="modulepreload" href="/${f}">`);
 }
+
+/**
+ * First-view loading: the stylesheet is inlined (no extra round trip before the first paint) and the app bundle is injected
+ * once the load event has fired, so the huge hero name paints from HTML + CSS + fonts alone and the bundle never delays
+ * first paint or the load event. The page is complete without script; the bundle only adds motion and navigation.
+ */
+function optimizeTemplate(t) {
+  const css = t.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+  if (css) t = t.replace(css[0], () => `<style>${readFileSync(join(dist, css[1]), 'utf8')}</style>`);
+  const entry = t.match(/<script type="module"[^>]*src="(\/assets\/[^"]+\.js)"[^>]*><\/script>/);
+  if (!entry) return t;
+  const pre = [...t.matchAll(/<link rel="modulepreload"[^>]*href="(\/assets\/[^"]+\.js)"[^>]*>/g)];
+  for (const m of pre) t = t.replace(m[0], '');
+  // The engine chunk (GSAP, Lenis, the hero intro) is a dynamic import the entry only discovers after it has run; hint it now so it downloads beside the entry instead of after it.
+  const engineKey = Object.keys(manifest).find((k) => /src\/engine\/react\.tsx$/.test(k));
+  const engineFiles = new Set();
+  const addChunk = (k) => { const e = manifest[k]; if (!e || engineFiles.has(e.file)) return; engineFiles.add(e.file); (e.imports ?? []).forEach(addChunk); };
+  if (engineKey) addChunk(engineKey);
+  const preList = [...new Set([...pre.map((m) => m[1]), ...[...engineFiles].map((f) => '/' + f)])];
+  t = t.replace(entry[0], '');
+  const loader = `<script>(function(){var P=${JSON.stringify(preList)};function go(){P.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)});var s=document.createElement('script');s.type='module';s.src=${JSON.stringify(entry[1])};document.body.appendChild(s)}if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',function(){setTimeout(go,0)})})()</script>`;
+  return t.replace('</body>', () => `${loader}\n  </body>`);
+}
+template = optimizeTemplate(template);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -71,7 +102,7 @@ function headFor(meta, route) {
   const ld = getJsonLd(route);
   // `<` is escaped so a stray "</script>" in content can never close the block.
   if (ld) tags.push(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
-  return [...tags, ...packPreloads(locale), ...preloadsFor(locale)].join('\n    ');
+  return [...tags, ...packPreloads(locale), ...preloadsFor(path, locale)].join('\n    ');
 }
 
 const problems = [];
@@ -84,7 +115,6 @@ for (const route of routes) {
   if (!/<main[\s>][\s\S]*?<\/main>/.test(html) || /<main[^>]*><\/main>/.test(html)) problems.push(`${route}: empty or missing <main>`);
   if (h1s !== 1) problems.push(`${route}: expected exactly one <h1>, found ${h1s}`);
   if (meta.title.length > 70) problems.push(`${route}: title is ${meta.title.length} characters (max 70)`);
-
   if (meta.canonical && meta.alternates.length !== 6) problems.push(`${route}: expected 5 hreflang alternates plus x-default`);
 
   const page = template
@@ -92,7 +122,6 @@ for (const route of routes) {
     .replace('<!--app-head-->', () => headFor(meta, route))
     .replace('<!--app-html-->', () => html);
   const prefix = locale === 'en' ? '' : `/${locale}`;
-  // English 404 stays /404.html (Vercel serves it); other languages get /<lang>/404.html.
   const file = path === '/404' ? join(dist, prefix, '404.html') : path === '/' ? join(dist, prefix, 'index.html') : join(dist, prefix, path, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, page);

@@ -1,17 +1,25 @@
-# Translation review (master, P14)
+# Translation review (P12)
 
-Everything below is machine-translated by Claude and flagged `reviewed: false`. Needs a native speaker before launch, Arabic first.
+Every non-English text was machine-translated by Claude and is flagged `// machine-translated by Claude, reviewed: false` at the top of its file, with a `reviewed` object (set the flags to `true` once a native speaker has signed off; `src/content/i18n/i18n.test.ts` checks the header and the flag exist).
 
-## Arabic (`ar`), highest priority
-- `src/content/i18n/ar.ts`: all UI text, level names (الانطلاق, الجذور, شجرة المهارات, الأرشيف, المسار المهني, الباب المفتوح), hero lead and tagline, passport and stamp texts, arcade names and hints (كاسر الطوب, الثعبان, التفادي), cookie banner, meta titles and descriptions.
-- `src/content/i18n/projects.ar.ts`: project synopses, roles, highlights, results, experience and profile text.
-- `src/content/i18n/llms.ar.ts`: labels of the generated llms files.
-- Also check the layout in a real Arabic environment: mixed Latin names inside Arabic lines, the career rail on the right, and the decision to keep the tape shelf and the year ruler left to right.
+## Arabic first (right to left, highest risk)
+
+Files: `src/content/i18n/ar.ts` (UI and home copy), `src/content/i18n/projects.ar.ts` (projects, earlier work, experience, skills, profile), `src/content/i18n/llms.ar.ts` (llms.txt labels).
+
+Most visible strings, in order of importance:
+1. Hero: name `محمد حمزة`, role line, lead sentence with the three highlighted phrases, accent line, calls to action (`hero` in ar.ts).
+2. Process: the six steps (`how`), with titles and the highlighted phrases.
+3. Contact and call to action: `contact`, the header "Hire me" (`وظّفني`) and the arcade teaser.
+4. Footer and navigation: `ui.nav`, `ui.footer`, `ui.sections`, language switcher labels.
+5. About facts and highlight labels (`about`), skill category titles, the six project one-liners shown on the home page.
+6. Project pages: synopsis, role and highlight texts in `projects.ar.ts` (check that no claim became stronger, numbers unchanged).
+
+Checks the reviewer should make: plural forms of counts (kept neutral on purpose), Arabic comma and question mark usage, tone (professional, first person), brand and tech names left in Latin script.
 
 ## German, Spanish, French
-- `src/content/i18n/{de,es,fr}.ts`, `projects.{de,es,fr}.ts`, `llms.{de,es,fr}.ts`. Check the gaming wording (levels, tapes, stamps, "Passport") and the genre labels in `genres`.
 
-## Known gaps and differences
-- Interview Framework answers and questions (about 300) stay in English on purpose (`lang="en"`); only chrome and topic names are translated. Translating the bodies is a separate job.
-- The redesign's translated first profile paragraph omits "Results-driven", and the freelance bullet says "social content" where master's English says "reels/LinkedIn content". Meaning is close, wording is slightly weaker; align if wanted.
-- Arcade game names are localised in `de` (Ausweichen), `es` (Rompeladrillos, Serpiente, Esquiva), `fr` (Casse-briques, Serpent, Esquive) and `ar`; `Reel Pong` stays everywhere. Meta descriptions still name the English titles.
+Same structure: `de.ts`, `es.ts`, `fr.ts`, `projects.<lang>.ts`, `llms.<lang>.ts`. German uses the formal "Sie", French "vous", Spanish "tú" in calls to action. Review the same strings in the same order (hero, process, contact, footer, then project texts).
+
+## Not translated
+
+OG share images (`public/og/*.png`) are English only; project names, company names, tech names, URLs and numbers are the same in every language.

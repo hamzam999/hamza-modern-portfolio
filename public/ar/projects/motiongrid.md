@@ -11,4 +11,4 @@
 
 صفحة واحدة تعرض 12 مشروعًا تُرفقها وكالة تصميم بعروضها لعملائها.
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

@@ -1,6 +1,6 @@
 # Muftimaaz.com
 
-- Kategorie: Full-Stack und Produkt
+- Kategorie: Full-Stack und Produkte
 - Status: live
 - Jahr: 2026
 - Auftragsart: Ehrenamtliche und gemeinnützige Arbeit (unbezahlt)

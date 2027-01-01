@@ -1,5 +1,5 @@
 // Full-page captures of the owner's own live sites. Run: `npm run shots:projects [-- slug ...] [--force]`
-// Reads every project with link.kind === 'live' from src/content/projects.ts and writes
+// Reads every project with link.kind === 'live' from src/content/projects.core.ts and writes
 //   media-src/projects/<slug>/desktop-full.png  (1440x900, dpr 1)
 //   media-src/projects/<slug>/mobile-full.png   (390x844, dpr 2, touch)
 // Idempotent: existing captures are skipped unless --force. Polite: one site at a time, pauses between loads.
@@ -63,10 +63,10 @@ const PRIVACY_CSS = `a[href^="tel:"], a[href^="https://wa.me"] { filter: blur(7p
 const FREEZE_CSS = `*,*::before,*::after{animation-play-state:paused !important;scroll-behavior:auto !important;}`;
 
 async function loadLive() {
-  const code = readFileSync(path.join(ROOT, 'src/content/projects.ts'), 'utf8');
+  const code = readFileSync(path.join(ROOT, 'src/content/projects.core.ts'), 'utf8');
   const js = ts.transpileModule(code, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   const mod = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
-  return mod.PROJECTS.filter((p) => p.link?.kind === 'live').map((p) => ({ slug: p.slug, url: p.link.url }));
+  return mod.PROJECT_CORE.filter((p) => p.link?.kind === 'live').map((p) => ({ slug: p.slug, url: p.link.url }));
 }
 
 const MAX_RAW = 6 * 1024 * 1024;

@@ -1,5 +1,5 @@
 /**
- * Reel Pong engine (plan 8.2). Pure TypeScript, no DOM, no dependencies.
+ * Pong engine. Pure TypeScript, no DOM, no dependencies.
  * Coordinates: `along` runs along the paddle axis (0..FIELD_ALONG), `across` runs from the player's edge (0)
  * toward the CPU (FIELD_ACROSS). The renderer maps them to landscape (across = x) or portrait (along = x,
  * CPU at the top) with `project`.
@@ -17,7 +17,7 @@ export const PADDLE_T = 8;
 export const PADDLE_LEN = 60;
 export const PADDLE_LEN_ACCESSIBLE = 90;
 export const PADDLE_INSET = 14;
-export const WIN_SCORE = 5;
+export const WIN_SCORE = 7;
 export const SERVE_SPEED = 240;
 export const MAX_SPEED = 660;
 export const KEY_SPEED = 360;

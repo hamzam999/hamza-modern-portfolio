@@ -1,6 +1,6 @@
 # BookEase
 
-- Kategorie: WordPress und Kunden
+- Kategorie: WordPress und Kundenprojekte
 - Status: öffentliches Repository
 - Jahr: 2026
 - Auftragsart: Kunde

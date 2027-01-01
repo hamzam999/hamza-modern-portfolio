@@ -95,7 +95,7 @@ Un site visuellement riche pour un produit d’intelligence crypto et IA. Au dé
 
 ## CodesLytic Budget
 
-- Catégorie: Full-stack et produit
+- Catégorie: Full-stack et produits
 - Statut: en ligne
 - Année: 2026
 - Type de mission: Construite pour un client
@@ -210,7 +210,7 @@ Une boutique en ligne pour une marque de mode externe qui vend à des clients en
 
 ## Unified Trading CRM
 
-- Catégorie: Full-stack et produit; Web3
+- Catégorie: Full-stack et produits; Web3
 - Statut: privé (sans lien)
 - Année: 2025
 - Type de mission: Employeur : ITH Technologies
@@ -290,7 +290,7 @@ La construction complète d’une boutique Shopify pour Downtowns Fashion, un ma
 
 ## ERPNext for Manufacturing
 
-- Catégorie: Full-stack et produit
+- Catégorie: Full-stack et produits
 - Statut: privé (sans lien)
 - Année: 2026
 - Type de mission: Client ; utilisée au quotidien à l’usine
@@ -362,7 +362,7 @@ Une vitrine d’une page présentant 12 projets qu’une agence de design joint 
 
 ## Muftimaaz.com
 
-- Catégorie: Full-stack et produit
+- Catégorie: Full-stack et produits
 - Statut: en ligne
 - Année: 2026
 - Type de mission: Bénévolat et action communautaire (non rémunéré)
@@ -411,4 +411,4 @@ Stack: React, VS Code API, DeepSeek, OpenAI. N’est plus en ligne.
 - LinkedIn: https://www.linkedin.com/in/er-mohammad-hamza/
 - GitHub: https://github.com/hamzam999
 
-Généré à partir des fichiers de contenu du site le 2026-11-25.
+Généré à partir des fichiers de contenu du site le 2026-12-02.

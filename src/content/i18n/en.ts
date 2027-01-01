@@ -1,91 +1,130 @@
-// English catalogue: every UI string of the Archive Quest site. It is the source of truth for the shape: the other
+// English catalogue: every UI string and all home-page copy. It is the source of truth for the shape: the other
 // catalogues are typed `Catalogue`, so a missing or extra key fails `npm run typecheck`.
-// No phone number, no em or en dashes, sentence case. Counts and names are filled in with {n}, {name}, never typed here.
-// Long English strings that only a lazy route needs (arcade, interview framework, shelf) live in en.lazy.ts and are
-// merged into `en` when that route's chunk loads (en.register.ts), so the home bundle does not carry them.
-import type { EnLazy } from './en.lazy';
-import type { enLate } from './en.late';
+// No phone number, no em or en dashes, sentence case. Counts are filled in with {n}, never typed here.
+import { R, type Rich } from '../../i18n/types';
+import { CATEGORY_LABEL } from '../../types/content';
 
+const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * The part of the English catalogue every page needs. The strings of the project page and the arcade live in en.routes.ts
+ * and are added to this object when those route chunks load (see `useT()`), so the home page bundle does not carry them.
+ */
 export const en = {
-  name: 'Mohammad Hamza',
-  location: 'India',
-
   ui: {
     skip: 'Skip to content',
-    skipProjects: 'Skip to projects',
-    homeLabel: '{name}, home',
-    menu: 'Menu',
-    menuClose: 'Close menu',
+    mainNav: 'Main',
+    sectionsNav: 'Sections',
+    menu: { open: 'Menu', close: 'Close', label: 'Menu' },
+    nav: { work: 'Work', how: 'How I work', contact: 'Contact', arcade: 'Arcade' },
     hire: 'Hire me',
-    arcade: 'Arcade',
-    arcadeNew: 'Arcade · NEW',
-    newTag: 'NEW',
-    passport: 'Passport',
-    settings: 'Settings',
-    interview: 'Interview framework',
-    allProjects: 'All projects',
-    resume: 'Resume (PDF)',
-    jumpLevel: 'Jump to a level',
-    levelsNav: 'Levels',
-    footerLevels: 'Footer levels',
-    footerArchive: 'Footer archive',
-    breadcrumb: 'Breadcrumb',
-    level: 'LEVEL',
-    pages: { archive: 'ARCHIVE', arcade: 'ARCADE', interview: 'INTERVIEW FRAMEWORK', lost: 'LOST REEL' },
+    logoLabel: 'Mohammad Hamza, home',
+    /** Section names for the dots rail, in page order (ids live in site.ts). */
+    sections: { hero: 'Intro', about: 'About', build: 'What I build', work: 'Work', skills: 'Skills', how: 'Method', experience: 'Experience', contact: 'Contact' },
+    curtain: { home: 'Home', work: 'Work', arcade: 'Arcade', ready: 'ready in {ms} ms' },
+    motion: { on: 'Motion: on', off: 'Motion: off', system: 'Motion: off (system setting)' },
+    footer: {
+      roleLine: 'Senior Frontend Engineer, India, remote.',
+      backToTop: 'Back to top',
+      allProjects: 'All projects',
+      arcade: 'Arcade',
+      llms: 'llms.txt',
+      languages: 'Languages',
+      copyright: '© Mohammad Hamza {year}',
+    },
+    abSwitch: 'Switch to the classic version',
+    switcher: {
+      label: 'Language',
+      menuLabel: 'Choose a language',
+    },
+    notFound: {
+      label: 'Dropped frame',
+      title: 'Nothing rendered here',
+      body: 'This address has no page. The link may be old, or the page moved.',
+      home: 'Back to home',
+      work: 'See all projects',
+    },
+    placeholderAvailability: 'confirm availability',
+    placeholderReply: 'confirm reply time',
+    number: { to: 'to', present: 'present', month },
   },
-
-  lang: {
-    label: 'Language',
-    menuLabel: 'Choose a language',
-  },
-
-  /** The six levels, in order: name (nav, menu, footer, label), descriptive heading and the ruler descriptor. */
-  levels: [
-    { name: 'Spawn', heading: 'Mohammad Hamza, Senior Frontend Engineer', descriptor: 'introduction' },
-    { name: 'Origin', heading: 'From running a D2C store to building Web3, ERP and 3D interfaces', descriptor: 'my story' },
-    { name: 'Skill Tree', heading: 'Skill tree: React, Next.js, Shopify, Web3, ERP and 3D', descriptor: 'skills and tools' },
-    { name: 'Archive', heading: 'Selected projects', descriptor: 'selected projects' },
-    { name: 'Career Path', heading: 'Career path: 6+ years of frontend engineering', descriptor: 'career path' },
-    { name: 'Open Door', heading: 'Hire a senior frontend developer', descriptor: 'contact' },
-  ],
-  rulerMark: 'Level {n}: {name}, {descriptor}',
-  levelLabel: { full: '{level} {nn} / 06 · {name}', short: '{nn}/06' },
 
   hero: {
-    title: 'Senior Frontend Engineer',
-    tagline: 'Engineering Business Impact.',
-    lead: 'Results-driven Frontend Engineer with 6+ years of experience building e-commerce platforms, Web3 applications, ERP interfaces and interactive web experiences.',
-    focus: 'Focus',
-    availability: 'Available for Collaborations',
-    remote: 'Remote',
-    start: 'Press start',
-    skipProjects: 'Skip to projects',
-    hire: 'Hire me',
-    note: 'This page is a six-level run. Scroll to play, or turn Play mode off in the passport.',
-    credits: 'A {name} build · 2020–2026 · {n} reels in the archive',
-    portrait: 'Portrait of {name}',
+    nameLines: ['Mohammad', 'Hamza'] as [string, string],
+    role: 'Senior frontend engineer',
+    roleLine: { role: 'Senior Frontend Engineer', place: 'India · Remote' },
+    lead: R('I build ', { mark: '3D websites' }, ', ', { mark: 'Shopify checkouts' }, ' and ', { mark: 'web apps that keep working offline' }, '.'),
+    accent: 'Six years, one developer, brief to production.',
+    chipsLabel: 'Main tools',
+    ctaPrimary: 'Start a project',
+    ctaSecondary: 'See the work',
+    badge: 'Open for freelance',
+    floatLabel: '{title}, project details',
   },
 
-  ticker: { label: 'Skills ticker', pause: 'Pause', play: 'Play', srPause: 'Pause ticker' },
+  build: {
+    kicker: 'What I build',
+    title: R('Four kinds of work ', { mark: 'clients hire me for' }),
+    hint: 'Hover or tap for detail',
+    cards: [
+      { title: '3D and WebGL sites', big: '25K+', line: 'Particles that reshape as you scroll, at 144 FPS.', detail: R({ mark: 'NAVIG' }, ': a crypto and AI product site. 25,000+ GPU particles turn into ocean waves, waterfalls and data streams. Three.js, GLSL, GSAP. I was the sole frontend developer.') },
+      { title: 'Shopify, end to end', big: '11', line: 'Themes, Functions and checkout extensions.', detail: R({ mark: 'Berbanto' }, ' got 11 new store features, all editable in the theme editor. ', { mark: 'Lammle’s' }, ' checkout validates customers and adjusts delivery and payment before they pay.') },
+      { title: 'Offline-first apps', big: '1.5K', line: 'Works with no signal. Syncs when back.', detail: R({ mark: 'CodesLytic Budget' }, ': many currencies, shared expenses, UPI settle-up. 1,500+ unit and integration tests, 160+ E2E.') },
+      { title: 'Web3 interfaces', big: '190+', line: 'Wallets, trading screens, eSIM data.', detail: R({ mark: 'GeSIM' }, ' sells eSIM data across 190+ countries. Also trading dashboards and a multi-signature wallet in the style of Safe.') },
+      { title: 'ERP for factories', big: 'Daily', line: 'A custom ERPNext app in daily use.', detail: R('Replaced manual production tracking and creates weekly ', { mark: 'labour vouchers' }, ' automatically. Private project, in daily use at the factory.') },
+    ],
+  },
 
-  origin: {
-    facts: {
-      role: 'Role',
-      roleValue: '{title} (current title: {current})',
-      experience: 'Experience',
-      experienceValue: '6+ years, since January 2020',
-      focus: 'Focus',
-      focusValue: 'React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, custom apps), Web3 (Solana, Ethers.js, Wagmi), ERPNext/Frappe, Three.js and GLSL',
-      education: 'Education',
-      recognition: 'Recognition',
-      recognitionValue: '“Promising Newcomer” at ITH Technologies, for quickly ramping up on complex Web3 systems and delivering high-impact frontend solutions',
-      basedIn: 'Based in',
-      works: 'Works',
-      email: 'Email',
-    },
-    stats: 'Highlights',
+  work: {
+    kicker: 'Selected work',
+    title: R('Real products. ', { mark: 'Real numbers.' }),
+    cards: [
+      { big: '144', unit: 'frames per second', title: 'NAVIG', text: 'A crypto and AI product site where 25,000+ glowing particles reshape as you scroll. Sole frontend developer.', alt: 'NAVIG website, full page' },
+      { big: '1,500+', unit: 'automated tests', title: 'CodesLytic Budget', text: 'Budgeting that works offline, tracks many currencies and splits shared expenses. Built end to end.', alt: 'CodesLytic Budget, full page' },
+      { big: 'Live', unit: 'in production', title: 'Lammle’s checkout', text: 'Checkout changes that validate details and adjust delivery and payment options before the customer pays.', alt: 'Lammle’s checkout, full page' },
+      { big: '190+', unit: 'countries of eSIM data', title: 'GeSIM', text: 'The first web MVP of a Web3 eSIM app: wallet connection, purchases and transaction status.', alt: 'GeSIM, full page' },
+    ],
+    moreLabel: 'Every project, by kind of work',
+    frameNote: 'A frame lasts 16.7 ms at 60 FPS and 6.94 ms at 144 FPS. The first project above runs at 144.',
+    earlierLabel: 'Earlier work',
+    projectOne: '{n} project',
+    projectMany: '{n} projects',
+    seeAll: 'See all {n} projects',
+    caseLabel: 'Read the case study',
+  },
+
+  how: {
+    kicker: 'How I work',
+    title: R('Six steps, ', { mark: 'start to handover' }),
+    steps: [
+      { title: 'Understand', text: R('I learn about the project or the problem and try to ', { mark: 'picture what the client describes' }, '.') },
+      { title: 'Ask', text: R('I ask follow-up questions and ', { mark: 'research the domain' }, '.') },
+      { title: 'Propose', text: R('I propose ', { mark: 'one solution, or several' }, ', depending on the project or the problem.') },
+      { title: 'Build a first version', text: R('I build the ', { mark: 'MVP' }, ', or a trial demo for ERP work, following industry standards for frontend, backend, data security and scalability.') },
+      { title: 'Agree the scope', text: R('Once the features are final, I share ', { mark: 'milestones and pricing' }, ' and, for ERP, training for each module.') },
+      { title: 'Hand over', text: R('I hand over ', { mark: 'technical documentation' }, ' and plain-language documentation for future use and troubleshooting.') },
+    ],
+  },
+
+  about: {
+    kicker: 'About',
+    title: R('From running a D2C store to building ', { mark: 'Web3, ERP and 3D interfaces' }),
+    statsLabel: 'Highlights',
+    factsLabel: 'Quick facts',
+    /** Phrases set in bold inside the three summary paragraphs (they must appear in that language's summary). */
+    bold: ['6+ years', 'React, Next.js, TypeScript and Shopify', 'Shopify Store 2.0, Shopify Functions, Shopify Extensions', '30 to 50% gains', 'offline-first apps'],
+    emailLabel: 'Email',
+    facts: [
+      ['Role', 'Senior Frontend Engineer (current title: Frontend & ERP Developer, freelance)'],
+      ['Experience', '6+ years, since January 2020'],
+      ['Focus', 'React, Next.js, TypeScript, Shopify (Online Store 2.0, Functions, Checkout Extensions, custom apps), Web3 (Solana, Ethers.js, Wagmi), ERPNext/Frappe, Three.js and GLSL'],
+      ['Education', 'Bachelor of Computer Science, CSJM University, Kanpur, 2020'],
+      ['Recognition', '“Promising Newcomer” at ITH Technologies, for quickly ramping up on complex Web3 systems and delivering high-impact frontend solutions'],
+      ['Based in', 'India'],
+      ['Works', 'Remote'],
+    ],
     /** Labels of the five highlight numbers, in the order of ABOUT_STATS. */
-    statLabels: [
+    stats: [
       'years of experience',
       'projects in the archive',
       'shorter load times after merging trading tools into one Next.js CRM',
@@ -95,158 +134,113 @@ export const en = {
   },
 
   skills: {
-    intro: 'Skills as listed on my resume, linked to the projects where they were used.',
-    legend: 'How to read the skill marks',
-    core: 'core skill',
-    working: 'working skill',
-    familiar: 'currently learning',
-    count: '{n} skills',
-    coreCount: '{n} core',
-    workingSkills: 'working skills',
-    more: 'Show {n} more skills',
-    moreOne: 'Show 1 more skill',
-    fewer: 'Show fewer skills',
-    hide: 'Hide skills',
-    showAll: 'Show {n} skills',
-    srIn: ' in {title}',
-    seenIn: 'Seen in:',
+    kicker: 'Skills',
+    title: R('Every tool, ', { mark: 'and where I used it' }),
+    intro: 'Pick a category to see its tools and the projects that used them.',
+    coreTitle: 'Core stack',
+    legend: 'Yellow marks my core skills.',
+    tabsLabel: 'Skill categories',
+    usedIn: 'Used in',
+    noDirect: 'No project names this skill on its own, so these are the category projects.',
+    skillsWord: 'skills',
+    skillsCount: '{n} skills',
+    skillsOf: '{title} skills',
+    career: 'Career',
+    experience: { ith: 'Career at ITH Technologies', freelance: 'Freelance career' } as Record<string, string>,
   },
 
-  archive: {
-    intro: '{f} tapes on the shelf, {n} in the archive. Open a tape for the full story.',
-    full: 'Full archive',
-    open: 'Open the archive page',
-    pageEyebrow: 'ARCHIVE',
-    pageTitle: 'Project archive',
-    pageBody: 'All {n} projects, grouped by kind of work: {f} of them are on the shelf on the home page.',
-    showGrid: 'Show as grid',
-    showShelf: 'Show as shelf',
-    status: { live: 'Live', repo: 'Repo', private: 'Private', oop: 'Out of print' },
-    approx: '{year} (approx.)',
-  },
-
-  earlier: {
-    title: 'Earlier work',
-    intro: 'Client stores and tools from earlier years. They have no live links, so they have no pages.',
-    summary: 'Earlier work · out of print ({n})',
-    oop: 'Out of print',
-    relatedLink: 'Earlier client work',
-    alts: {
-      'Louis Cardin': 'Screenshot of the Louis Cardin Shopify homepage: a perfume bottle on a rock in water',
-      'Sedef Anatolia': 'Screenshot of the Sedef Anatolia Shopify homepage: a dark perfume bottle with vanilla and ice cream',
-      Slurvo: 'Screenshot of the Slurvo website: pet treat exporter homepage with dogs and treats',
-      'WanHam Leathers': 'Screenshot of the WanHam Leathers website: a leather craftsman at work and the company name',
-      'Bizthon Cursor': 'Screenshot of the code editor window used to build the Bizthon Cursor extension',
-    } as Record<string, string>,
-  },
-
-  categories: {
-    interactive: 'Interactive web',
-    ecommerce: 'E-commerce and Shopify',
-    web3: 'Web3',
-    product: 'Full-stack and Product',
-    ai: 'AI and Automation',
-    wordpress: 'WordPress and Client',
-  },
-  /** Project genre labels by English text; tech names stay, so English needs no entries. */
-  genres: {} as Record<string, string>,
-
-  career: {
-    now: 'Now: {role}, {company}, since {date}, {location}.',
-    education: 'Education',
-    degree: 'Degree',
-    entry: 'Entry',
-    present: 'Present',
-    award: '“Promising Newcomer” award.',
-    related: 'Related projects:',
-    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  experience: {
+    kicker: 'Experience',
+    title: R('Four roles, ', { mark: 'six years' }),
+    hereLabel: 'I am here',
+    roadmapLabel: 'Career roadmap, newest first',
+    relatedLabel: 'Related projects',
+    educationLabel: 'Education',
+    awardLabel: 'Recognition',
+    range: '{from} to {to}',
     eduLine: '{degree}, {school}, {city}, {year}.',
   },
 
   contact: {
+    kicker: 'Contact',
+    title: ['Got a build?', 'Say '] as readonly string[],
+    titleMark: 'hello.',
     lead: 'Whether it’s a storefront, a dashboard, a 3D landing page, an ERP or anything else, let’s connect and talk it through.',
-    chip: 'Available for collaborations, remote',
-    label: 'Contact',
-    copy: 'Copy email',
+    copyLabel: 'Copy email',
     copied: 'Email address copied',
     copyFailed: 'Email address selected. Press copy to finish.',
-    resume: 'Download resume (PDF)',
-    stamp: 'Let’s connect',
-    exit: 'EXIT',
-    open: 'Open the red door',
-    thanks: 'Thanks for playing.',
-    elsewhere: 'Elsewhere',
+    availability: 'Available for collaborations, remote',
+    projectTitle: 'For a project',
+    projectBody: 'Send the goal, the deadline and a link. I reply with a plan.',
+    reply: 'I reply within two working days.',
+    teamTitle: 'For a team',
+    teamBefore: 'Work history on ',
+    teamMiddle: ', code on ',
+    teamAfter: '.',
+    allProjects: 'All projects',
   },
 
-  footer: {
-    levels: 'Levels',
-    archive: 'Archive',
-    elsewhere: 'Elsewhere',
-    extras: 'Extras',
-    email: 'Email',
-    languages: 'Languages',
-    tryNew: 'Try the new version',
-    icons: 'Technology icons: Simple Icons (CC0), Devicon (MIT); logos are trademarks of their owners.',
-    built: 'Set in Inter Tight and Newsreader. Built with React and Vite. © {year} {name}.',
+  arcadeTeaser: {
+    title: 'Take a break',
+    text: 'Four small games: Pong, Brick Breaker, Snake and Dodge.',
+    cta: 'Open the arcade',
   },
 
-  settings: {
-    play: 'Play mode',
-    playHint: 'XP, stamps and toasts. Nothing is locked either way.',
-    motion: 'Motion',
-    motionSystem: 'Off, because your system asks for reduced motion.',
-    cursor: 'Classic cursor',
-    reset: 'Reset progress',
-    resetGroup: 'Confirm reset',
-    resetText: 'This clears your XP and stamps on this device.',
-    resetYes: 'Yes, reset',
-    cancel: 'Cancel',
+  /** The /projects index page. */
+  index: {
+    title: 'Work',
+    count: '{n} projects, {from} to {to}',
+    filterLabel: 'Filter projects by category',
+    all: 'All',
+    showing: 'Showing {n} projects',
+    earlier: 'Earlier work',
   },
 
-  xp: {
-    fr: 'FR',
-    open: 'Open passport, {xp} frames',
-    newStamp: ', new stamp',
-    title: '{xp} of {max} frames. Open your passport.',
+  device: {
+    desktop: 'Desktop',
+    tablet: 'Tablet',
+    phone: 'Phone',
+    open: 'Open live site',
+    openNote: ' ({host}, opens in a new tab)',
+    skip: 'Skip live preview',
+    expand: 'Expand',
+    close: 'Close',
+    expandLabel: 'Expand {kind} preview',
+    closeLabel: 'Close {kind} preview',
+    iframeTitle: 'Live site preview',
+    blockedCapture: 'This site blocks embedding, so you see a recording.',
+    videoLabel: '{title}, screen recording, {device} view',
+    tryLive: 'Try it live',
+    backToVideo: 'Show recording',
+    play: 'Play recording',
+    pause: 'Pause recording',
+    loading: 'Loading recording',
+    liveTitle: '{title}, live site preview',
+    livePhoneTitle: '{title}, live site preview, phone layout',
+    posterAlt: '{title} website, first screen',
+    phoneAlt: '{title} website, phone layout',
   },
 
-  passport: {
-    title: 'Passport',
-    close: 'Close passport',
-    intro: 'Your run so far: XP and a stamp for each level. Nothing is locked.',
-    frames: '{xp} of {max} frames',
-    playOff: ' (Play mode is off, so progress is paused)',
-    xpSr: ' Total experience points: {n}.',
-    complete: 'Run complete.',
-    completeRest: ' All six levels cleared.',
-    slot: 'Level {n}, {name}: {status}',
-    cleared: 'cleared on {date}',
-    notYet: 'not yet',
-    arcadeSlot: 'Arcade, Reel Pong champion: {status}',
-    won: 'won on {date}',
-  },
-
-  stamp: {
-    rim: 'LEVEL {nn} CLEARED',
-    rimArcade: 'REEL PONG CHAMPION',
-    emptyLevel: 'Level {n} stamp, not yet earned',
-    emptyArcade: 'Reel Pong stamp, not yet earned',
-    doneLevel: 'Level {n} cleared',
-    doneArcade: 'Reel Pong champion',
-  },
-
-  game: {
-    toastDoor: 'Let’s connect: pick email or LinkedIn',
-    cleared: 'Level {n} cleared. Stamp added to your passport.',
-    unlocked: ' Arcade unlocked: Reel Pong.',
-  },
-
-  notFound: {
-    eyebrow: '404',
-    title: 'Lost reel',
-    body: 'This tape is not in the archive. It may have been renamed or never existed.',
-    home: 'Home',
+  cards: {
+    /** One fact per capture-less project. */
+    keyFacts: {
+      'unified-trading-crm': '35% shorter load times',
+      'dex-cex-multisig-wallet': 'Real-time DEX and CEX trading screens',
+      'nft-marketplace': 'ERC-721 and ERC-1155 on Base',
+      'erpnext-manufacturing': 'Weekly labour vouchers, in daily use',
+      'agent-workflows': 'A person approves every output',
+      bookease: 'Free slots, confirmation emails, CSV export',
+    } as Record<string, string>,
+    metricUnits: { navig: 'FPS', 'codeslytic-budget': 'tests', 'unified-trading-crm': 'shorter loads', gesim: 'countries', 'berbanto-atelier': 'new features' } as Record<string, string>,
+    link: { live: 'Live', repo: 'Repository', privateRepo: 'Private repository', privateClient: 'Private client work', offline: 'Shut down' },
+    noCaptureOffline: 'Shut down, no public capture',
+    noCaptureRepo: 'No public capture',
+    noCapturePrivate: 'Private work, no public capture',
+    coverLabel: '{title}, {note}: {fact}',
+    categories: CATEGORY_LABEL,
+    /** Case-study "Idea" notes appear here once the owner writes them (never invented). */
   },
 };
 
-export type Catalogue = typeof en & EnLazy & typeof enLate;
+export type Catalogue = typeof en & typeof import('./en.routes').enRoutes & typeof import('./en.late').enLate;
+export type { Rich };

@@ -12,4 +12,4 @@
 
 بناء كامل لمتجر Shopify لمتجر أزياء متعدد العلامات، يتضمن تقييمات العملاء وإشعارات الرواج على المنتجات.
 
-بقلم محمد حمزة: https://erhamza.tech/ar
+بقلم Mohammad Hamza: https://erhamza.tech/ar

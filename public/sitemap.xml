@@ -4,7 +4,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://erhamza.tech/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de"/>
@@ -14,13 +14,23 @@
   </url>
   <url>
     <loc>https://erhamza.tech/projects</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/projects"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/projects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/projects"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects"/>
+  </url>
+  <url>
+    <loc>https://erhamza.tech/arcade</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/navig</loc>
@@ -32,8 +42,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/navig"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/navig"/>
     <image:image><image:loc>https://erhamza.tech/projects/navig/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/codeslytic-budget</loc>
@@ -45,8 +55,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/codeslytic-budget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/codeslytic-budget"/>
     <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/lammles</loc>
@@ -58,8 +68,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/lammles"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/lammles"/>
     <image:image><image:loc>https://erhamza.tech/projects/lammles/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/gesim</loc>
@@ -71,8 +81,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/gesim"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/gesim"/>
     <image:image><image:loc>https://erhamza.tech/projects/gesim/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/studio-solyn</loc>
@@ -84,8 +94,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/studio-solyn"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/studio-solyn"/>
     <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/dex-cex-multisig-wallet</loc>
@@ -107,8 +117,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/nighat-ahmad-official"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/nighat-ahmad-official"/>
     <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/unified-trading-crm</loc>
@@ -140,8 +150,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/berbanto-atelier"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/berbanto-atelier"/>
     <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/hefashion</loc>
@@ -153,8 +163,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/hefashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/hefashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/hefashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/downtowns-fashion</loc>
@@ -166,8 +176,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/downtowns-fashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/downtowns-fashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/erpnext-manufacturing</loc>
@@ -199,8 +209,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/promenade-medulin"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/promenade-medulin"/>
     <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/bookease</loc>
@@ -222,8 +232,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/motiongrid"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/motiongrid"/>
     <image:image><image:loc>https://erhamza.tech/projects/motiongrid/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/projects/muftimaaz</loc>
@@ -235,32 +245,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/muftimaaz"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/muftimaaz"/>
     <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-mobile.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/arcade</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/interview-framework</loc>
-    <lastmod>2026-11-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/interview-framework"/>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de"/>
@@ -270,13 +260,23 @@
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/projects"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/projects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/projects"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects"/>
+  </url>
+  <url>
+    <loc>https://erhamza.tech/ar/arcade</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/navig</loc>
@@ -288,8 +288,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/navig"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/navig"/>
     <image:image><image:loc>https://erhamza.tech/projects/navig/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/codeslytic-budget</loc>
@@ -301,8 +301,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/codeslytic-budget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/codeslytic-budget"/>
     <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/lammles</loc>
@@ -314,8 +314,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/lammles"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/lammles"/>
     <image:image><image:loc>https://erhamza.tech/projects/lammles/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/gesim</loc>
@@ -327,8 +327,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/gesim"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/gesim"/>
     <image:image><image:loc>https://erhamza.tech/projects/gesim/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/studio-solyn</loc>
@@ -340,8 +340,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/studio-solyn"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/studio-solyn"/>
     <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/dex-cex-multisig-wallet</loc>
@@ -363,8 +363,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/nighat-ahmad-official"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/nighat-ahmad-official"/>
     <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/unified-trading-crm</loc>
@@ -396,8 +396,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/berbanto-atelier"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/berbanto-atelier"/>
     <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/hefashion</loc>
@@ -409,8 +409,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/hefashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/hefashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/hefashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/downtowns-fashion</loc>
@@ -422,8 +422,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/downtowns-fashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/downtowns-fashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/erpnext-manufacturing</loc>
@@ -455,8 +455,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/promenade-medulin"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/promenade-medulin"/>
     <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/bookease</loc>
@@ -478,8 +478,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/motiongrid"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/motiongrid"/>
     <image:image><image:loc>https://erhamza.tech/projects/motiongrid/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/ar/projects/muftimaaz</loc>
@@ -491,32 +491,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/muftimaaz"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/muftimaaz"/>
     <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-mobile.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/ar/arcade</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/ar/interview-framework</loc>
-    <lastmod>2026-11-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/interview-framework"/>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de"/>
@@ -526,13 +506,23 @@
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/projects"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/projects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/projects"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects"/>
+  </url>
+  <url>
+    <loc>https://erhamza.tech/de/arcade</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/navig</loc>
@@ -544,8 +534,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/navig"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/navig"/>
     <image:image><image:loc>https://erhamza.tech/projects/navig/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/codeslytic-budget</loc>
@@ -557,8 +547,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/codeslytic-budget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/codeslytic-budget"/>
     <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/lammles</loc>
@@ -570,8 +560,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/lammles"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/lammles"/>
     <image:image><image:loc>https://erhamza.tech/projects/lammles/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/gesim</loc>
@@ -583,8 +573,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/gesim"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/gesim"/>
     <image:image><image:loc>https://erhamza.tech/projects/gesim/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/studio-solyn</loc>
@@ -596,8 +586,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/studio-solyn"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/studio-solyn"/>
     <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/dex-cex-multisig-wallet</loc>
@@ -619,8 +609,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/nighat-ahmad-official"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/nighat-ahmad-official"/>
     <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/unified-trading-crm</loc>
@@ -652,8 +642,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/berbanto-atelier"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/berbanto-atelier"/>
     <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/hefashion</loc>
@@ -665,8 +655,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/hefashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/hefashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/hefashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/downtowns-fashion</loc>
@@ -678,8 +668,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/downtowns-fashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/downtowns-fashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/erpnext-manufacturing</loc>
@@ -711,8 +701,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/promenade-medulin"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/promenade-medulin"/>
     <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/bookease</loc>
@@ -734,8 +724,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/motiongrid"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/motiongrid"/>
     <image:image><image:loc>https://erhamza.tech/projects/motiongrid/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/de/projects/muftimaaz</loc>
@@ -747,32 +737,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/muftimaaz"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/muftimaaz"/>
     <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-mobile.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/de/arcade</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/de/interview-framework</loc>
-    <lastmod>2026-11-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/interview-framework"/>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de"/>
@@ -782,13 +752,23 @@
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/projects"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/projects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/projects"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects"/>
+  </url>
+  <url>
+    <loc>https://erhamza.tech/es/arcade</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/navig</loc>
@@ -800,8 +780,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/navig"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/navig"/>
     <image:image><image:loc>https://erhamza.tech/projects/navig/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/codeslytic-budget</loc>
@@ -813,8 +793,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/codeslytic-budget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/codeslytic-budget"/>
     <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/lammles</loc>
@@ -826,8 +806,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/lammles"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/lammles"/>
     <image:image><image:loc>https://erhamza.tech/projects/lammles/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/gesim</loc>
@@ -839,8 +819,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/gesim"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/gesim"/>
     <image:image><image:loc>https://erhamza.tech/projects/gesim/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/studio-solyn</loc>
@@ -852,8 +832,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/studio-solyn"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/studio-solyn"/>
     <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/dex-cex-multisig-wallet</loc>
@@ -875,8 +855,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/nighat-ahmad-official"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/nighat-ahmad-official"/>
     <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/unified-trading-crm</loc>
@@ -908,8 +888,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/berbanto-atelier"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/berbanto-atelier"/>
     <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/hefashion</loc>
@@ -921,8 +901,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/hefashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/hefashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/hefashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/downtowns-fashion</loc>
@@ -934,8 +914,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/downtowns-fashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/downtowns-fashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/erpnext-manufacturing</loc>
@@ -967,8 +947,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/promenade-medulin"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/promenade-medulin"/>
     <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/bookease</loc>
@@ -990,8 +970,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/motiongrid"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/motiongrid"/>
     <image:image><image:loc>https://erhamza.tech/projects/motiongrid/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/es/projects/muftimaaz</loc>
@@ -1003,32 +983,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/muftimaaz"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/muftimaaz"/>
     <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-mobile.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/es/arcade</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/es/interview-framework</loc>
-    <lastmod>2026-11-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/interview-framework"/>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de"/>
@@ -1038,13 +998,23 @@
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/projects"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/projects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/projects"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects"/>
+  </url>
+  <url>
+    <loc>https://erhamza.tech/fr/arcade</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/navig</loc>
@@ -1056,8 +1026,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/navig"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/navig"/>
     <image:image><image:loc>https://erhamza.tech/projects/navig/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/navig/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/navig/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/codeslytic-budget</loc>
@@ -1069,8 +1039,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/codeslytic-budget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/codeslytic-budget"/>
     <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/codeslytic-budget/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/lammles</loc>
@@ -1082,8 +1052,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/lammles"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/lammles"/>
     <image:image><image:loc>https://erhamza.tech/projects/lammles/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/lammles/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/lammles/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/gesim</loc>
@@ -1095,8 +1065,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/gesim"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/gesim"/>
     <image:image><image:loc>https://erhamza.tech/projects/gesim/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/gesim/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/gesim/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/studio-solyn</loc>
@@ -1108,8 +1078,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/studio-solyn"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/studio-solyn"/>
     <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/studio-solyn/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/dex-cex-multisig-wallet</loc>
@@ -1131,8 +1101,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/nighat-ahmad-official"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/nighat-ahmad-official"/>
     <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/nighat-ahmad-official/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/unified-trading-crm</loc>
@@ -1164,8 +1134,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/berbanto-atelier"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/berbanto-atelier"/>
     <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/berbanto-atelier/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/hefashion</loc>
@@ -1177,8 +1147,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/hefashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/hefashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/hefashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/hefashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/hefashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/downtowns-fashion</loc>
@@ -1190,8 +1160,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/downtowns-fashion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/downtowns-fashion"/>
     <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/downtowns-fashion/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/erpnext-manufacturing</loc>
@@ -1223,8 +1193,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/promenade-medulin"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/promenade-medulin"/>
     <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/promenade-medulin/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/bookease</loc>
@@ -1246,8 +1216,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/motiongrid"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/motiongrid"/>
     <image:image><image:loc>https://erhamza.tech/projects/motiongrid/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/full-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/motiongrid/preview-mobile-poster.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://erhamza.tech/fr/projects/muftimaaz</loc>
@@ -1259,27 +1229,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/projects/muftimaaz"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/projects/muftimaaz"/>
     <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/hero-1280.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/full-mobile.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/fr/arcade</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/arcade"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/arcade"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/arcade"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/arcade"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/arcade"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/arcade"/>
-  </url>
-  <url>
-    <loc>https://erhamza.tech/fr/interview-framework</loc>
-    <lastmod>2026-11-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://erhamza.tech/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://erhamza.tech/ar/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://erhamza.tech/de/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://erhamza.tech/es/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://erhamza.tech/fr/interview-framework"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://erhamza.tech/interview-framework"/>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-desktop-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://erhamza.tech/projects/muftimaaz/preview-mobile-poster.webp</image:loc></image:image>
   </url>
 </urlset>
